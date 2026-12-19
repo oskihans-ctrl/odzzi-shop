@@ -23,10 +23,10 @@
 <script>
 // every design → its product page; ?typ=snowboard is passed on
 const FILTER_GROUPS = [
-  { id: 'all', label: { pl: 'Wszystkie', en: 'All', de: 'Alle' }, match: () => true },
-  { id: 'retro', label: { pl: 'Retro & Race', en: 'Retro & Race', de: 'Retro & Race' }, match: (d) => d.tags.some((g) => ['retro', 'race', '80s', '90s', 'checkerboard', 'stripes', 'playful'].includes(g)) },
-  { id: 'freeride', label: { pl: 'Freeride & Natura', en: 'Freeride & Nature', de: 'Freeride & Natur' }, match: (d) => d.tags.some((g) => ['freeride', 'powder', 'forest', 'wood', 'alpine', 'touring', 'waves', 'ice', 'flowers', 'wild'].includes(g)) },
-  { id: 'dark', label: { pl: 'Ciemne & Park', en: 'Dark & Park', de: 'Dark & Park' }, match: (d) => d.tags.some((g) => ['dark', 'carbon', 'tech', 'park', 'gothic', 'bold'].includes(g)) },
+  { id: 'all', label: { pl: 'Wszystkie', en: 'All', de: 'Alle', fr: 'Tous', it: 'Tutti' }, match: () => true },
+  { id: 'retro', label: { pl: 'Retro & Race', en: 'Retro & Race', de: 'Retro & Race', fr: 'Rétro & Race', it: 'Retrò & Race' }, match: (d) => d.tags.some((g) => ['retro', 'race', '80s', '90s', 'checkerboard', 'stripes', 'playful'].includes(g)) },
+  { id: 'freeride', label: { pl: 'Freeride & Natura', en: 'Freeride & Nature', de: 'Freeride & Natur', fr: 'Freeride & Nature', it: 'Freeride & Natura' }, match: (d) => d.tags.some((g) => ['freeride', 'powder', 'forest', 'wood', 'alpine', 'touring', 'waves', 'ice', 'flowers', 'wild'].includes(g)) },
+  { id: 'dark', label: { pl: 'Ciemne & Park', en: 'Dark & Park', de: 'Dark & Park', fr: 'Sombre & Park', it: 'Dark & Park' }, match: (d) => d.tags.some((g) => ['dark', 'carbon', 'tech', 'park', 'gothic', 'bold'].includes(g)) },
 ];
 i18nReady.then(() => {
   document.title = `${t('site.nav.designs')} · Ödzzi`;

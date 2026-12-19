@@ -5,7 +5,9 @@
     "name": {
       "pl": "Red Line",
       "en": "Red Line",
-      "de": "Red Line"
+      "de": "Red Line",
+      "fr": "Red Line",
+      "it": "Red Line"
     },
     "theme": "retro-stripes",
     "tags": [
@@ -34,7 +36,9 @@
     "name": {
       "pl": "Kropka nad Ö",
       "en": "Double Dot",
-      "de": "Umlaut Club"
+      "de": "Umlaut Club",
+      "fr": "Double Point",
+      "it": "Doppio Punto"
     },
     "theme": "playful-geometric",
     "tags": [
@@ -63,7 +67,9 @@
     "name": {
       "pl": "Leśny Duch",
       "en": "Timber Ghost",
-      "de": "Waldgeist"
+      "de": "Waldgeist",
+      "fr": "Esprit des Bois",
+      "it": "Spirito del Bosco"
     },
     "theme": "camo",
     "tags": [
@@ -92,7 +98,9 @@
     "name": {
       "pl": "Szachownica",
       "en": "Warp Check",
-      "de": "Tempo-Karo"
+      "de": "Tempo-Karo",
+      "fr": "Damier Warp",
+      "it": "Scacchiera Warp"
     },
     "theme": "checkerboard",
     "tags": [
@@ -121,7 +129,9 @@
     "name": {
       "pl": "Après Sunset",
       "en": "Après Sunset",
-      "de": "Après-Sonne"
+      "de": "Après-Sonne",
+      "fr": "Après Sunset",
+      "it": "Après Sunset"
     },
     "theme": "retro-gradient",
     "tags": [
@@ -150,7 +160,9 @@
     "name": {
       "pl": "Ryś Śnieżny",
       "en": "Snow Lynx",
-      "de": "Schneeluchs"
+      "de": "Schneeluchs",
+      "fr": "Lynx des Neiges",
+      "it": "Lince delle Nevi"
     },
     "theme": "animal-print",
     "tags": [
@@ -179,7 +191,9 @@
     "name": {
       "pl": "Prąd Zmienny",
       "en": "Tiger Surge",
-      "de": "Tigerwelle"
+      "de": "Tigerwelle",
+      "fr": "Vague Tigre",
+      "it": "Onda Tigre"
     },
     "theme": "animal-stripes",
     "tags": [
@@ -208,7 +222,9 @@
     "name": {
       "pl": "Izohipsa",
       "en": "Topo Lines",
-      "de": "Höhenlinie"
+      "de": "Höhenlinie",
+      "fr": "Courbes Alti",
+      "it": "Curve di Livello"
     },
     "theme": "topographic",
     "tags": [
@@ -237,7 +253,9 @@
     "name": {
       "pl": "Kryształ Lodu",
       "en": "Glacier Shard",
-      "de": "Eiskristall"
+      "de": "Eiskristall",
+      "fr": "Éclat de Glace",
+      "it": "Cristallo di Ghiaccio"
     },
     "theme": "geometric-crystal",
     "tags": [
@@ -266,7 +284,9 @@
     "name": {
       "pl": "Karbon Hexa",
       "en": "Carbon Hex",
-      "de": "Karbon-Wabe"
+      "de": "Karbon-Wabe",
+      "fr": "Carbone Hexa",
+      "it": "Carbonio Hexa"
     },
     "theme": "tech-carbon",
     "tags": [
@@ -295,7 +315,9 @@
     "name": {
       "pl": "Dziki Kwiat",
       "en": "Alpine Bloom",
-      "de": "Alpenblüte"
+      "de": "Alpenblüte",
+      "fr": "Fleur Alpine",
+      "it": "Fiore Alpino"
     },
     "theme": "botanical",
     "tags": [
@@ -324,7 +346,9 @@
     "name": {
       "pl": "Szczyt Formy",
       "en": "Peak Nineties",
-      "de": "Gipfel-Retro"
+      "de": "Gipfel-Retro",
+      "fr": "Sommet 90",
+      "it": "Vetta 90"
     },
     "theme": "abstract-peaks",
     "tags": [
@@ -353,7 +377,9 @@
     "name": {
       "pl": "Słój Deski",
       "en": "Cedar Grain",
-      "de": "Holzmaser"
+      "de": "Holzmaser",
+      "fr": "Veine de Cèdre",
+      "it": "Venatura Cedro"
     },
     "theme": "wood-grain",
     "tags": [
@@ -382,7 +408,9 @@
     "name": {
       "pl": "Pajęcza Sieć",
       "en": "Frost Web",
-      "de": "Frostnetz"
+      "de": "Frostnetz",
+      "fr": "Toile de Givre",
+      "it": "Rete di Gelo"
     },
     "theme": "dark-ornament",
     "tags": [
@@ -411,7 +439,9 @@
     "name": {
       "pl": "Fala Puchu",
       "en": "Powder Swell",
-      "de": "Powder-Welle"
+      "de": "Powder-Welle",
+      "fr": "Houle de Poudre",
+      "it": "Onda di Powder"
     },
     "theme": "waves",
     "tags": [

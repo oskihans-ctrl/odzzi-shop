@@ -33,7 +33,7 @@ for (const d of designs) {
   if (!svg.startsWith('<svg') || !svg.includes(`viewBox="0 0 ${d.tile.w} ${d.tile.h}"`)) throw new Error(`${d.file}: viewBox does not match tile ${d.tile.w}x${d.tile.h}`);
   if (/\{[{%]/.test(svg)) throw new Error(`${d.file}: contains Liquid syntax`);
   if (/<script|<style|<image|href=/i.test(svg)) throw new Error(`${d.file}: only plain shapes are allowed`);
-  for (const k of ['pl', 'en', 'de']) if (!d.name[k] || /["'<>&{}|]/.test(d.name[k])) throw new Error(`${d.id}: missing or unsafe ${k} name`);
+  for (const k of ['pl', 'en', 'de', 'fr', 'it']) if (!d.name[k] || /["'<>&{}|]/.test(d.name[k])) throw new Error(`${d.id}: missing or unsafe ${k} name`);
   tiles[d.id] = svg;
 }
 
@@ -96,7 +96,7 @@ function objectEnd(text, start) { // index after the } that closes the { at text
   }
   throw new Error('unbalanced braces');
 }
-const LOCALES = { pl: 'pl', en: 'en.default', de: 'de' };
+const LOCALES = { pl: 'pl', en: 'en.default', de: 'de', fr: 'fr', it: 'it' };
 for (const [lang, file] of Object.entries(LOCALES)) {
   const p = theme('locales', `${file}.json`);
   const text = fs.readFileSync(p, 'utf8');

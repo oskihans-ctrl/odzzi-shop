@@ -2,7 +2,7 @@
 // Language: ?lang= > localStorage > pl. Strings: i18n/odzzi.<lang>.json (copied from theme/locales by scripts/sync-i18n.js)
 // plus i18n/site.json (prototype-only copy). Static HTML carries Polish text and data-t="key" / data-th="key" (html) /
 // data-ta="attr:key" hooks; pages run their own code in `i18nReady.then(...)`.
-const LANGS = ['pl', 'en', 'de'];
+const LANGS = ['pl', 'en', 'de', 'fr', 'it'];
 const params = new URLSearchParams(location.search);
 const storedLang = () => { try { return localStorage.getItem('odzzi-lang'); } catch { return null; } };
 const LANG = [params.get('lang'), storedLang()].find((l) => LANGS.includes(l)) || 'pl';

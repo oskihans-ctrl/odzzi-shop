@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const FILES = { pl: 'pl.json', en: 'en.default.json', de: 'de.json' };
+const FILES = { pl: 'pl.json', en: 'en.default.json', de: 'de.json', fr: 'fr.json', it: 'it.json' };
 const check = process.argv.includes('--check');
 let stale = 0;
 

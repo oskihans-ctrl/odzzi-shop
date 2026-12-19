@@ -1,0 +1,195 @@
+{
+  "config": {
+    "preview_label": "Anteprima pellicola",
+    "preview_note_later": "Invierai le misure via e-mail.",
+    "type": {
+      "legend": "Forma degli sci",
+      "guide_html": "{{ link }}",
+      "guide_link": "Non sei sicuro? Vedi la guida alle forme",
+      "eg": "es. {{ models }}"
+    },
+    "types": {
+      "ski_classic": {
+        "name": "Classic",
+        "desc": "Punta tonda, coda piatta"
+      },
+      "ski_round_twin": {
+        "name": "Round twin",
+        "desc": "Punta e coda tonde"
+      },
+      "ski_tapered": {
+        "name": "Tapered",
+        "desc": "Punta affusolata, coda piatta"
+      },
+      "ski_freeride_twin": {
+        "name": "Freeride twin",
+        "desc": "Punta e coda affusolate"
+      },
+      "ski_pin_tail": {
+        "name": "Pin tail",
+        "desc": "Punta affusolata, coda a punta"
+      },
+      "ski_touring": {
+        "name": "Scialpinismo",
+        "desc": "Intagli per pelli punta e coda"
+      },
+      "ski_unknown": {
+        "name": "Non lo so",
+        "desc": "Controlliamo dalla foto"
+      },
+      "sb_twin": {
+        "name": "Twin",
+        "desc": "Completamente simmetrica"
+      },
+      "sb_directional_twin": {
+        "name": "Directional twin",
+        "desc": "Quasi simmetrica"
+      },
+      "sb_directional": {
+        "name": "Directional",
+        "desc": "Punta più lunga e larga"
+      },
+      "sb_swallowtail": {
+        "name": "Swallowtail",
+        "desc": "Coda a rondine, fresca"
+      },
+      "sb_splitboard": {
+        "name": "Splitboard",
+        "desc": "Divisibile in due metà"
+      },
+      "sb_unknown": {
+        "name": "Non lo so",
+        "desc": "Controlliamo dalla foto"
+      }
+    },
+    "ski": {
+      "legend": "I tuoi sci",
+      "brand": "Marca",
+      "model": "Modello",
+      "year": "Anno",
+      "optional": "opz."
+    },
+    "dims": {
+      "legend": "Dimensioni",
+      "length": "Lunghezza (cm)",
+      "tip": "Punta (mm)",
+      "waist": "Centro (mm)",
+      "tail": "Coda (mm)",
+      "hint": "Di solito vicino alla coda, es. 128-88-114.",
+      "later": "Invierò le misure via e-mail",
+      "later_value": "Via e-mail dopo l’ordine",
+      "placeholder": "es. {{ value }}",
+      "warn": "Punta o coda più stretta del centro? Ricontrolla."
+    },
+    "photo": {
+      "legend": "Foto dall’alto",
+      "hint": "Per verificare la forma.",
+      "later": "Invierò la foto via e-mail",
+      "later_value": "Via e-mail dopo l’ordine",
+      "required": "Senza foto non possiamo abbinare la forma."
+    },
+    "colours": {
+      "legend": "Colori",
+      "original": "Colori originali",
+      "custom": "Colori personalizzati",
+      "zone_1": "Sfondo",
+      "zone_2": "Accento",
+      "zone_3": "Motivo",
+      "hex_placeholder": "O inserisci un colore (#hex)"
+    },
+    "props": {
+      "type": "Forma",
+      "design": "Grafica",
+      "dims": "Dimensioni",
+      "photo": "Foto",
+      "colours": "Colori",
+      "zone_1": "Zona 1",
+      "zone_2": "Zona 2",
+      "zone_3": "Zona 3"
+    },
+    "errors": {
+      "type": "Seleziona una forma.",
+      "photo": "Carica una foto o scegli l’invio via e-mail.",
+      "photo_req": "Carica una foto.",
+      "photo_bad": "File immagine, max 10 MB.",
+      "length": "Lunghezza: 70–200 cm.",
+      "width": "Larghezza: 60–160 mm.",
+      "tip": "Punta > centro.",
+      "tail": "Coda > centro.",
+      "required": "Inserisci un valore o scegli l’invio via e-mail.",
+      "year": "Anno: 1980–{{ max }}."
+    },
+    "info": {
+      "print_title": "Stampa + laminato.",
+      "print_text": "Attenzione alle lamine durante il trasporto.",
+      "made_title": "Fatto su misura",
+      "made_text": "— nessun reso 14 giorni. Errore nostro? Rimediamo."
+    },
+    "preview_example": "Inserisci le misure per vedere la tua forma.",
+    "preview_badge": "Esempio",
+    "summary": "Correggi i campi evidenziati.",
+    "sb": {
+      "legend": "Il tuo snowboard",
+      "type_legend": "Forma della tavola",
+      "preview_label": "Anteprima pellicola",
+      "dims_hint": "Sulla soletta o nella scheda tecnica.",
+      "photo_legend": "Foto dall’alto",
+      "errors": {
+        "length": "Lunghezza: 90–190 cm.",
+        "width": "Larghezza: 180–350 mm."
+      },
+      "preview_hover": "Passa sopra per vedere tutta la tavola",
+      "preview_full_btn": "Vedi tutta la tavola"
+    },
+    "trust": {
+      "time": "Spedizione in {{ time }}",
+      "how_to": "Applicazione",
+      "shape_guide": "Forme"
+    },
+    "preview_hover": "Passa sopra per vedere gli sci interi",
+    "preview_expand": "Mostra tutto / ingrandisci",
+    "not_chosen": "Non scelto",
+    "optional_short": "Opzionale",
+    "tier_standard": "Standard",
+    "tier_premium": "Extra",
+    "view_2d": "2D",
+    "view_3d": "3D",
+    "drag_3d": "Trascina per ruotare 360° · rotella = zoom",
+    "loading_3d": "Caricamento modello 3D…",
+    "cam_front": "Fronte",
+    "cam_side": "Profilo",
+    "cam_back": "Soletta",
+    "cam_spin": "Auto-rotazione",
+    "cam_bindings": "Attacchi",
+    "share_design": "Copia link",
+    "share_copied": "Link copiato!",
+    "custom_art_btn": "Carica tua grafica",
+    "custom_art_clear": "Torna alle grafiche",
+    "custom_art_name": "Tua grafica",
+    "progress_done": "Configurazione pronta ✓",
+    "progress_steps": "Avanzamento: {{ done }} di {{ total }}",
+    "popular_badge": "Popolare",
+    "risk_1": "Laminato UV contro gelo e umidità",
+    "risk_2": "Spatola e guida incluse",
+    "risk_3": "Rimozione pulita senza residui",
+    "preview_full_btn": "Anteprima sci interi",
+    "preview_zoom_btn": "Ingrandisci punta"
+  },
+  "designs": {
+    "red-line": "Red Line",
+    "kropka-nad-o": "Doppio Punto",
+    "lesny-duch": "Spirito del Bosco",
+    "szachownica": "Scacchiera Warp",
+    "apres-sunset": "Après Sunset",
+    "rys-sniezny": "Lince delle Nevi",
+    "prad-zmienny": "Onda Tigre",
+    "izohipsa": "Curve di Livello",
+    "krysztal-lodu": "Cristallo di Ghiaccio",
+    "karbon-hexa": "Carbonio Hexa",
+    "dziki-kwiat": "Fiore Alpino",
+    "szczyt-formy": "Vetta 90",
+    "sloj-deski": "Venatura Cedro",
+    "pajecza-siec": "Rete di Gelo",
+    "fala-puchu": "Onda di Powder"
+  }
+}

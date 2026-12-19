@@ -118,5 +118,85 @@
       "year_eg": "2024"
     },
     "opt": { "plain": "Standarddruck", "gloss": "Glänzend", "matte": "Matt" }
+  },
+  "fr": {
+    "announce": "Livraison gratuite dès 299 PLN · Sur mesure",
+    "nav": { "home": "Accueil", "designs": "Motifs", "skis": "Skis", "snowboard": "Snowboard", "howto": "Pose", "faq": "FAQ", "about": "À propos" },
+    "aria": { "menu": "Menu", "main": "Menu principal", "mobile": "Menu mobile", "lang": "Langue", "equipment": "Équipement", "specs": "Caractéristiques du film" },
+    "cart": "Panier (0)",
+    "footer": {
+      "tagline": "Stickers et coverings pour skis et snowboards. Sur mesure.",
+      "shop": "Boutique", "help": "Aide", "custom": "Design perso", "copy": "© 2026 Ödzzi · Prototype"
+    },
+    "pages": { "jak-nakleic": "Pose", "przewodnik-po-ksztaltach": "Formes", "faq": "FAQ", "o-nas": "À propos", "wysylka-i-platnosci": "Livraison", "co-w-paczce": "Dans la boîte", "zwroty": "Retours", "default": "Page" },
+    "page": { "start": "Accueil", "loading": "Chargement…", "missing": "Page introuvable.", "failed": "Impossible de charger la page." },
+    "home": {
+      "title": "Ödzzi · Coverings pour skis et snowboards",
+      "hero1": "Tu skies moyen, <strong>tu as l’air pro.</strong>",
+      "hero2": "Ça protège ? Oui. C’est fun ? <strong>Carrément.</strong>",
+      "shop": "Voir la boutique",
+      "usp1": "Sur mesure", "usp1b": "Pour ton modèle",
+      "usp2": "Impression + laminat", "usp2b": "Neige, soleil, gel",
+      "usp3": "Pose facile", "usp3b": "Tutoriel",
+      "categories": "Catégories", "designs": "Motifs", "artwork": "Ton visuel", "bikes": "Vélos", "soon": "Bientôt",
+      "buy": "Acheter", "upload": "Importer un visuel", "all": "Tous les motifs"
+    },
+    "product": {
+      "design": "Motif",
+      "price": "Prix bientôt",
+      "material": "Matériau", "finish": "Finition",
+      "add": "Ajouter au panier",
+      "added": "Ajouté (prototype).",
+      "payments": "Paiement :", "tbd": "[à compléter]",
+      "specs": {
+        "uv": "Laminat UV", "uvb": "Gel et soleil",
+        "fit": "Sur mesure", "fitb": "Pour ton modèle",
+        "kit": "Inclus", "kitb_ski": "Paire + raclette", "kitb_snowboard": "Planche + raclette"
+      },
+      "brand_eg": { "ski": "Atomic", "snowboard": "Burton" },
+      "model_eg": { "ski": "Bent 100", "snowboard": "Custom" },
+      "year_eg": "2024"
+    },
+    "opt": { "plain": "Impression standard", "gloss": "Brillant", "matte": "Mat" }
+  },
+  "it": {
+    "announce": "Spedizione gratuita da 299 PLN · Su misura",
+    "nav": { "home": "Home", "designs": "Grafiche", "skis": "Sci", "snowboard": "Snowboard", "howto": "Applicazione", "faq": "FAQ", "about": "Chi siamo" },
+    "aria": { "menu": "Menu", "main": "Menu principale", "mobile": "Menu mobile", "lang": "Lingua", "equipment": "Attrezzatura", "specs": "Caratteristiche pellicola" },
+    "cart": "Carrello (0)",
+    "footer": {
+      "tagline": "Pellicole e wrap per sci e snowboard. Su misura.",
+      "shop": "Negozio", "help": "Aiuto", "custom": "Grafica personalizzata", "copy": "© 2026 Ödzzi · Prototipo"
+    },
+    "pages": { "jak-nakleic": "Applicazione", "przewodnik-po-ksztaltach": "Forme", "faq": "FAQ", "o-nas": "Chi siamo", "wysylka-i-platnosci": "Spedizione", "co-w-paczce": "Nella scatola", "zwroty": "Resi", "default": "Pagina" },
+    "page": { "start": "Home", "loading": "Caricamento…", "missing": "Pagina non trovata.", "failed": "Impossibile caricare la pagina." },
+    "home": {
+      "title": "Ödzzi · Pellicole per sci e snowboard",
+      "hero1": "Scii nella media, <strong>sembri un pro.</strong>",
+      "hero2": "Protegge? Certo. Diverte? <strong>Eccome.</strong>",
+      "shop": "Vai al negozio",
+      "usp1": "Su misura", "usp1b": "Per il tuo modello",
+      "usp2": "Stampa + laminato", "usp2b": "Neve, sole, gelo",
+      "usp3": "Applichi tu", "usp3b": "Tutorial",
+      "categories": "Categorie", "designs": "Grafiche", "artwork": "La tua grafica", "bikes": "Bici", "soon": "In arrivo",
+      "buy": "Acquista", "upload": "Carica grafica", "all": "Tutte le grafiche"
+    },
+    "product": {
+      "design": "Grafica",
+      "price": "Prezzo in arrivo",
+      "material": "Materiale", "finish": "Finitura",
+      "add": "Aggiungi al carrello",
+      "added": "Aggiunto (prototipo).",
+      "payments": "Pagamenti:", "tbd": "[da completare]",
+      "specs": {
+        "uv": "Laminato UV", "uvb": "Gelo e sole",
+        "fit": "Su misura", "fitb": "Per il tuo modello",
+        "kit": "Incluso", "kitb_ski": "Paio + spatola", "kitb_snowboard": "Tavola + spatola"
+      },
+      "brand_eg": { "ski": "Atomic", "snowboard": "Burton" },
+      "model_eg": { "ski": "Bent 100", "snowboard": "Custom" },
+      "year_eg": "2024"
+    },
+    "opt": { "plain": "Stampa standard", "gloss": "Lucido", "matte": "Opaco" }
   }
 }

@@ -225,6 +225,10 @@
     }
   },
   "templates": {
+    "404": {
+      "title": "Page non trouvée",
+      "subtext": "404"
+    },
     "search": {
       "no_results": "Aucun résultat trouvé pour « {{ terms }} ». Vérifiez l'orthographe ou utilisez un autre mot ou une autre expression.",
       "results_with_count": {
@@ -273,10 +277,6 @@
         "error_heading": "Veuillez ajuster les éléments suivants :",
         "title": "Formulaire de contact"
       }
-    },
-    "404": {
-      "title": "Page non trouvée",
-      "subtext": "404"
     }
   },
   "sections": {
@@ -542,6 +542,201 @@
       "send_on_label": "Envoyer le (facultatif)",
       "expanded": "Formulaire de destinataire de carte-cadeau agrandi",
       "collapsed": "Formulaire de destinataire de carte-cadeau réduit"
+    }
+  },
+  "odzzi": {
+    "config": {
+      "preview_label": "Aperçu du covering",
+      "preview_note_later": "Tu enverras tes dimensions par e-mail.",
+      "type": {
+        "legend": "Forme des skis",
+        "guide_html": "{{ link }}",
+        "guide_link": "Pas sûr ? Voir le guide des formes",
+        "eg": "ex. {{ models }}"
+      },
+      "types": {
+        "ski_classic": {
+          "name": "Classic",
+          "desc": "Spatule ronde, talon plat"
+        },
+        "ski_round_twin": {
+          "name": "Round twin",
+          "desc": "Spatule et talon ronds"
+        },
+        "ski_tapered": {
+          "name": "Tapered",
+          "desc": "Spatule fuselée, talon plat"
+        },
+        "ski_freeride_twin": {
+          "name": "Freeride twin",
+          "desc": "Spatule et talon fuselés"
+        },
+        "ski_pin_tail": {
+          "name": "Pin tail",
+          "desc": "Spatule fuselée, talon pointu"
+        },
+        "ski_touring": {
+          "name": "Rando",
+          "desc": "Encoches peaux avant et arrière"
+        },
+        "ski_unknown": {
+          "name": "Je ne sais pas",
+          "desc": "On vérifie sur ta photo"
+        },
+        "sb_twin": {
+          "name": "Twin",
+          "desc": "Parfaitement symétrique"
+        },
+        "sb_directional_twin": {
+          "name": "Directional twin",
+          "desc": "Presque symétrique"
+        },
+        "sb_directional": {
+          "name": "Directional",
+          "desc": "Nose plus long et plus large"
+        },
+        "sb_swallowtail": {
+          "name": "Swallowtail",
+          "desc": "Talon fendu, poudreuse"
+        },
+        "sb_splitboard": {
+          "name": "Splitboard",
+          "desc": "Se sépare en deux"
+        },
+        "sb_unknown": {
+          "name": "Je ne sais pas",
+          "desc": "On vérifie sur ta photo"
+        }
+      },
+      "ski": {
+        "legend": "Tes skis",
+        "brand": "Marque",
+        "model": "Modèle",
+        "year": "Année",
+        "optional": "optionnel"
+      },
+      "dims": {
+        "legend": "Dimensions",
+        "length": "Longueur (cm)",
+        "tip": "Spatule (mm)",
+        "waist": "Patin (mm)",
+        "tail": "Talon (mm)",
+        "hint": "Souvent noté près du talon, ex. 128-88-114.",
+        "later": "J’enverrai les dimensions par e-mail",
+        "later_value": "Par e-mail après commande",
+        "placeholder": "ex. {{ value }}",
+        "warn": "Spatule ou talon plus étroit que le patin ? Vérifie."
+      },
+      "photo": {
+        "legend": "Photo vue de dessus",
+        "hint": "Pour vérifier la forme.",
+        "later": "J’enverrai la photo par e-mail",
+        "later_value": "Par e-mail après commande",
+        "required": "Sans photo, impossible d’ajuster la forme."
+      },
+      "colours": {
+        "legend": "Couleurs",
+        "original": "Couleurs d’origine",
+        "custom": "Couleurs perso",
+        "zone_1": "Fond",
+        "zone_2": "Accent",
+        "zone_3": "Motif",
+        "hex_placeholder": "Ou saisis une couleur (#hex)"
+      },
+      "props": {
+        "type": "Forme",
+        "design": "Motif",
+        "dims": "Dimensions",
+        "photo": "Photo",
+        "colours": "Couleurs",
+        "zone_1": "Zone 1",
+        "zone_2": "Zone 2",
+        "zone_3": "Zone 3"
+      },
+      "errors": {
+        "type": "Choisis une forme.",
+        "photo": "Ajoute une photo ou coche l’envoi par e-mail.",
+        "photo_req": "Ajoute une photo.",
+        "photo_bad": "Fichier image, 10 Mo max.",
+        "length": "Longueur : 70–200 cm.",
+        "width": "Largeur : 60–160 mm.",
+        "tip": "Spatule > patin.",
+        "tail": "Talon > patin.",
+        "required": "Saisis une valeur ou choisis l’envoi par e-mail.",
+        "year": "Année : 1980–{{ max }}."
+      },
+      "info": {
+        "print_title": "Impression + laminat.",
+        "print_text": "Attention aux carres lors du transport.",
+        "made_title": "Fait sur mesure",
+        "made_text": "— pas de retour 14 jours. Erreur de notre part ? On répare."
+      },
+      "preview_example": "Saisis tes dimensions pour voir ta forme.",
+      "preview_badge": "Exemple",
+      "summary": "Corrige les champs indiqués.",
+      "sb": {
+        "legend": "Ton snowboard",
+        "type_legend": "Forme de la planche",
+        "preview_label": "Aperçu du covering",
+        "dims_hint": "Sur la semelle ou la fiche technique.",
+        "photo_legend": "Photo vue de dessus",
+        "errors": {
+          "length": "Longueur : 90–190 cm.",
+          "width": "Largeur : 180–350 mm."
+        },
+        "preview_hover": "Survole pour voir la planche entière",
+        "preview_full_btn": "Voir toute la planche"
+      },
+      "trust": {
+        "time": "Expédition sous {{ time }}",
+        "how_to": "Pose",
+        "shape_guide": "Formes"
+      },
+      "preview_hover": "Survole pour voir les skis entiers",
+      "preview_expand": "Tout voir / zoomer",
+      "not_chosen": "Non choisi",
+      "optional_short": "Optionnel",
+      "tier_standard": "Standard",
+      "tier_premium": "Option",
+      "view_2d": "2D",
+      "view_3d": "3D",
+      "drag_3d": "Glisse pour pivoter à 360° · molette = zoom",
+      "loading_3d": "Chargement du modèle 3D…",
+      "cam_front": "Face",
+      "cam_side": "Profil",
+      "cam_back": "Semelle",
+      "cam_spin": "Rotation",
+      "cam_bindings": "Fixations",
+      "share_design": "Copier le lien",
+      "share_copied": "Lien copié !",
+      "custom_art_btn": "Importer ton visuel",
+      "custom_art_clear": "Retour aux motifs",
+      "custom_art_name": "Ton visuel perso",
+      "progress_done": "Configuration prête ✓",
+      "progress_steps": "Avancement : {{ done }} sur {{ total }}",
+      "popular_badge": "Populaire",
+      "risk_1": "Laminat UV anti-gel et humidité",
+      "risk_2": "Raclette et guide inclus",
+      "risk_3": "Retrait propre sans traces",
+      "preview_full_btn": "Voir les skis entiers",
+      "preview_zoom_btn": "Zoomer le haut"
+    },
+    "designs": {
+      "red-line": "Red Line",
+      "kropka-nad-o": "Double Point",
+      "lesny-duch": "Esprit des Bois",
+      "szachownica": "Damier Warp",
+      "apres-sunset": "Après Sunset",
+      "rys-sniezny": "Lynx des Neiges",
+      "prad-zmienny": "Vague Tigre",
+      "izohipsa": "Courbes Alti",
+      "krysztal-lodu": "Éclat de Glace",
+      "karbon-hexa": "Carbone Hexa",
+      "dziki-kwiat": "Fleur Alpine",
+      "szczyt-formy": "Sommet 90",
+      "sloj-deski": "Veine de Cèdre",
+      "pajecza-siec": "Toile de Givre",
+      "fala-puchu": "Houle de Poudre"
     }
   }
 }
