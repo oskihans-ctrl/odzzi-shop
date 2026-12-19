@@ -533,22 +533,22 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
   /* Big vertical mobile hero card: ONLY upper half (bindings up) visible until tapped; full view fills ~90% height! */
   .preview {
     position: relative; top: auto; z-index: 2;
-    height: clamp(370px, 50svh, 435px);
+    height: clamp(354px, 46svh, 408px);
     padding: 0;
     border-radius: 18px;
     box-shadow: 0 10px 28px rgba(15, 23, 42, .08);
     display: flex;
   }
-  .preview__stage { padding: 54px 0 12px; }
+  .preview__stage { padding: 50px 0 12px; }
   .preview__stage::after {
-    height: 86px;
-    background: linear-gradient(to top, rgba(235, 240, 246, 1) 0%, rgba(235, 240, 246, .98) 38%, rgba(235, 240, 246, 0) 100%);
+    height: 82px;
+    background: linear-gradient(to top, rgba(235, 240, 246, 1) 0%, rgba(235, 240, 246, .98) 44%, rgba(235, 240, 246, 0) 100%);
   }
-  .preview.is-full .preview__stage { padding: 38px 0 42px; }
+  .preview.is-full .preview__stage { padding: 36px 0 44px; }
   .preview svg#preview {
     height: 94%;
-    transform-origin: 50% 2%;
-    transform: scale(1.78) translateY(0%);
+    transform-origin: 50% 0%;
+    transform: scale(1.90) translateY(-1%);
     transition: transform .65s cubic-bezier(.22, 1, .36, 1);
   }
   .preview.is-full svg#preview {
@@ -561,10 +561,10 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
   .preview__mode button { padding: 6px 10px; font-size: 11px; }
   .preview__badge { top: 10px; left: 10px; font-size: 9.5px; padding: 4px 9px; }
   .preview__fullbtn {
-    bottom: 8px; padding: 7px 14px; font-size: 11.5px; min-height: 34px; max-width: calc(100% - 24px);
-    background: rgba(255, 255, 255, .90); color: #0f172a;
-    border: 1px solid rgba(15, 23, 42, .14);
-    box-shadow: 0 4px 14px rgba(15, 23, 42, .12);
+    bottom: 8px; padding: 7px 15px; font-size: 11.5px; min-height: 34px; max-width: calc(100% - 24px);
+    background: rgba(15, 23, 42, .88); color: #fff;
+    border: 1px solid rgba(255, 255, 255, .16);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, .22);
     backdrop-filter: blur(8px);
   }
   .preview__3d-bar { bottom: 38px; gap: 2px; padding: 3px; max-width: calc(100% - 14px); overflow-x: auto; scrollbar-width: none; }
@@ -789,3 +789,12 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
 .swatches label:hover { transform: translateY(-2px); }
 .swatches input:checked + label { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--dark); }
 .swatches input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 900px) {
+  .swatches {
+    flex-wrap: nowrap; overflow-x: auto; gap: 8px;
+    padding: 4px 2px 4px; scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .swatches::-webkit-scrollbar { display: none; }
+  .swatches label { --tk: .34; width: 46px; height: 46px; border-radius: 8px; flex-shrink: 0; scroll-snap-align: start; }
+}
