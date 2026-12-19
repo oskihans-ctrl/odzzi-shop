@@ -567,12 +567,13 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
   .preview__3d-bar::-webkit-scrollbar { display: none; }
   .preview__3d-bar button { padding: 6px 8px; font-size: 10.5px; }
   .preview__3d-drag { font-size: 10px; bottom: 14px; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
-  .preview__meta { flex-wrap: nowrap; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 6px; }
+  .preview__meta { flex-wrap: nowrap; justify-content: flex-end; align-items: center; gap: 8px; margin: 10px 0 -38px; position: relative; z-index: 3; pointer-events: none; }
+  .preview__meta .preview__share { pointer-events: auto; padding: 5px 11px; font-size: 11px; }
   .preview__note { display: none; }
   .media-specs { display: none; }
 
-  /* Compact title + progress + swipeable design strip visible right above sticky bar! */
-  .product h1 { font-size: 22px; margin-bottom: 1px; }
+  /* Compact title + progress + swipeable design strip 100% visible above sticky bar! */
+  .product h1 { font-size: 22px; margin-bottom: 1px; padding-right: 112px; }
   .price { font-size: 14px; margin-bottom: 8px; color: #475569; }
   .progress { margin-bottom: 10px; }
   .field--design {
