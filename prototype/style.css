@@ -222,7 +222,7 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
 }
 .preview__3d-loading[hidden] { display: none; }
 .preview__3d-bar {
-  position: absolute; left: 50%; bottom: 38px; transform: translateX(-50%); z-index: 3;
+  position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); z-index: 3;
   display: inline-flex; align-items: center; gap: 3px; padding: 4px; max-width: calc(100% - 16px);
   border-radius: 999px; background: rgba(255, 255, 255, .94); border: 1px solid #dce3ec;
   box-shadow: 0 4px 14px rgba(15, 23, 42, .10); backdrop-filter: blur(6px);
@@ -237,7 +237,7 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
 .preview__3d-bar button.is-active { background: #0f172a; color: #fff; }
 .preview__3d-bar button.is-spinning { background: #0369a1; color: #fff; }
 .preview__3d-drag {
-  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 2;
+  position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 2;
   font-size: 11px; font-weight: 500; color: #475569; white-space: nowrap; pointer-events: none;
 }
 .preview__meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
@@ -530,50 +530,51 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
   .switch a { padding: 7px 14px; font-size: 12px; border-radius: 999px; background: transparent; color: #475569; }
   .switch a[aria-current] { background: #0f172a; color: #fff; box-shadow: 0 2px 6px rgba(15, 23, 42, .16); }
 
-  /* Big vertical mobile hero card: ONLY upper half (bindings up) visible until tapped */
+  /* Big vertical mobile hero card: ONLY upper half (bindings up) visible until tapped; full view fills ~90% height! */
   .preview {
     position: relative; top: auto; z-index: 2;
-    height: clamp(410px, 56svh, 485px);
+    height: clamp(370px, 50svh, 435px);
     padding: 0;
     border-radius: 18px;
     box-shadow: 0 10px 28px rgba(15, 23, 42, .08);
     display: flex;
   }
-  .preview__stage { padding-top: 56px; }
+  .preview__stage { padding: 54px 0 12px; }
+  .preview.is-full .preview__stage { padding: 38px 0 42px; }
   .preview svg#preview {
-    height: 92%;
+    height: 94%;
     transform-origin: 50% 2%;
-    transform: scale(1.72) translateY(0%);
+    transform: scale(1.78) translateY(0%);
     transition: transform .65s cubic-bezier(.22, 1, .36, 1);
   }
   .preview.is-full svg#preview {
-    height: 82%;
-    transform: scale(1) translateY(-4%);
+    height: 94%;
+    transform: scale(1.06) translateY(-1%);
   }
-  .preview.is-3d { height: clamp(410px, 56svh, 480px); }
+  .preview.is-3d { height: clamp(390px, 53svh, 460px); }
   .preview__expand { display: none; }
   .preview__mode { top: 10px; right: 10px; max-width: calc(100% - 20px); }
   .preview__mode button { padding: 6px 10px; font-size: 11px; }
   .preview__badge { top: 10px; left: 10px; font-size: 9.5px; padding: 4px 9px; }
   .preview__fullbtn {
-    bottom: 10px; padding: 8px 15px; font-size: 12px; min-height: 36px; max-width: calc(100% - 24px);
+    bottom: 8px; padding: 7px 14px; font-size: 11.5px; min-height: 34px; max-width: calc(100% - 24px);
     background: rgba(255, 255, 255, .90); color: #0f172a;
     border: 1px solid rgba(15, 23, 42, .14);
     box-shadow: 0 4px 14px rgba(15, 23, 42, .12);
     backdrop-filter: blur(8px);
   }
-  .preview__3d-bar { bottom: 34px; gap: 2px; padding: 3px; max-width: calc(100% - 14px); overflow-x: auto; scrollbar-width: none; }
+  .preview__3d-bar { bottom: 38px; gap: 2px; padding: 3px; max-width: calc(100% - 14px); overflow-x: auto; scrollbar-width: none; }
   .preview__3d-bar::-webkit-scrollbar { display: none; }
   .preview__3d-bar button { padding: 6px 8px; font-size: 10.5px; }
-  .preview__3d-drag { font-size: 10px; bottom: 10px; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
-  .preview__meta { flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
-  .preview__note { text-align: left; font-size: 11.5px; min-width: 0; }
+  .preview__3d-drag { font-size: 10px; bottom: 14px; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
+  .preview__meta { flex-wrap: nowrap; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 6px; }
+  .preview__note { display: none; }
   .media-specs { display: none; }
 
-  /* Compact title + progress + swipeable design strip right below the skis */
-  .product h1 { font-size: 24px; margin-bottom: 2px; }
-  .price { font-size: 16px; margin-bottom: 10px; color: #475569; }
-  .progress { margin-bottom: 14px; }
+  /* Compact title + progress + swipeable design strip visible right above sticky bar! */
+  .product h1 { font-size: 22px; margin-bottom: 1px; }
+  .price { font-size: 14px; margin-bottom: 8px; color: #475569; }
+  .progress { margin-bottom: 10px; }
   .field--design {
     background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
     padding: 12px; margin-bottom: 12px;

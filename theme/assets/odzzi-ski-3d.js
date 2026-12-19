@@ -277,11 +277,11 @@ function buildBoardGeometry(THREE, equipment, type, dims, splitHalf = 0) {
   return geo;
 }
 
-// Procedural high-contrast alpine studio softbox environment map (dark studio cyclorama + bright strip softboxes for crisp lacquer reflections).
+// Procedural high-contrast alpine studio softbox environment map (vertical strip softboxes placed inside the 3/4 camera reflection cone for liquid-gloss lacquer sweeps!).
 function buildStudioEnv(THREE, renderer) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color('#111827');
+  envScene.background = new THREE.Color('#141c2b');
 
   const panel = (color, w, h, x, y, z, rx = 0, ry = 0) => {
     const m = new THREE.Mesh(
@@ -292,18 +292,20 @@ function buildStudioEnv(THREE, renderer) {
     m.rotation.set(rx, ry, 0);
     envScene.add(m);
   };
-  // Tall narrow vertical strip softboxes + dark negative-fill studio flags for photographic lacquer & chrome contrast
-  panel('#ffffff', 8.5, 8.5, 0, 5.4, 2.0, Math.PI / 2, 0);
-  panel('#ffffff', 2.0, 11.0, -4.1, 0.5, 3.2, 0, Math.PI / 3.2);
-  panel('#e0f2fe', 1.8, 11.0, 4.4, 0.4, 2.8, 0, -Math.PI / 3.1);
-  panel('#ffffff', 1.2, 10.0, -0.9, 1.2, 5.0, 0, 0.12);
-  panel('#020617', 2.4, 10.0, -2.2, 0.2, 4.1, 0, Math.PI / 6);
-  panel('#020617', 2.4, 10.0, 2.3, 0.2, 4.1, 0, -Math.PI / 6);
+  // Tall narrow vertical strip softboxes angled to sweep a continuous specular highlight ribbon across camber & upturned shovel!
+  panel('#ffffff', 9.0, 9.0, 0, 5.2, 2.2, Math.PI / 2, 0);
+  panel('#ffffff', 1.65, 11.5, -0.85, 1.3, 4.9, 0.08, 0.16);
+  panel('#f8fafc', 1.5, 10.5, 1.75, 2.1, 4.4, 0.10, -0.32);
+  panel('#ffffff', 2.2, 11.0, -4.0, 0.6, 3.0, 0, Math.PI / 3.1);
+  panel('#e0f2fe', 1.9, 11.0, 4.3, 0.4, 2.8, 0, -Math.PI / 3.0);
+  // Dark negative-fill flags flanking the strips so gloss contrast reads like studio photography
+  panel('#020617', 1.6, 10.0, 0.55, 0.2, 4.6, 0, -0.05);
+  panel('#020617', 2.0, 10.0, -2.5, 0.2, 4.0, 0, Math.PI / 5.5);
   panel('#64748b', 6.5, 4.5, 0, -4.4, 1.5, -Math.PI / 2, 0);
   panel('#ffffff', 2.2, 9.0, 3.5, 1.4, -3.6, 0, -Math.PI * 0.72);
   panel('#e0f2fe', 2.4, 9.0, -3.5, 1.0, -3.6, 0, Math.PI * 0.72);
 
-  const rt = pmrem.fromScene(envScene, 0.015);
+  const rt = pmrem.fromScene(envScene, 0.012);
   pmrem.dispose();
   return rt;
 }
@@ -361,31 +363,49 @@ function createBaseTextures(THREE) {
   return { map, roughnessMap };
 }
 
-// Tight ambient-occlusion contact ellipse directly under the standing ski/board tail edges
+// Tight dark ambient-occlusion contact ellipse directly under the standing ski/board tail edges
 function createShadowTexture(THREE) {
   const c = document.createElement('canvas');
   c.width = 256;
   c.height = 256;
   const ctx = c.getContext('2d');
-  const g = ctx.createRadialGradient(128, 128, 6, 128, 128, 118);
-  g.addColorStop(0, 'rgba(15, 23, 42, 0.28)');
-  g.addColorStop(0.45, 'rgba(15, 23, 42, 0.11)');
+  const g = ctx.createRadialGradient(128, 128, 4, 128, 128, 120);
+  g.addColorStop(0, 'rgba(15, 23, 42, 0.44)');
+  g.addColorStop(0.28, 'rgba(15, 23, 42, 0.22)');
+  g.addColorStop(0.62, 'rgba(15, 23, 42, 0.06)');
   g.addColorStop(1, 'rgba(15, 23, 42, 0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 256, 256);
   return new THREE.CanvasTexture(c);
 }
 
+// Soft dark baked ambient-occlusion footprint decal placed directly under 3D bindings on the topsheet
+function createBindingAoTexture(THREE) {
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 128;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(64, 64, 14, 64, 64, 62);
+  g.addColorStop(0, 'rgba(2, 6, 23, 0.68)');
+  g.addColorStop(0.58, 'rgba(2, 6, 23, 0.36)');
+  g.addColorStop(0.84, 'rgba(2, 6, 23, 0.10)');
+  g.addColorStop(1, 'rgba(2, 6, 23, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+
 // Builds a sculpted, flat-mounted two-piece 3D Marker Griffon 13 alpine ski binding aligned to local camber slope
-// (beveled ExtrudeGeometry shells, recessed stainless screws, stepped spring collar, titanium jaws, stainless AFD, tubular chrome brakes & sloped heel turret).
-function buildSkiBinding(THREE, equipment, type, dims) {
+// (beveled ExtrudeGeometry shells, baked topsheet AO footprint, recessed stainless screws, stepped spring collar, titanium jaws, stainless AFD, tubular chrome brakes & sloped heel turret).
+function buildSkiBinding(THREE, equipment, type, dims, aoTex) {
   const len = dims.length / 100;
   const group = new THREE.Group();
-  const nylonMat = new THREE.MeshPhysicalMaterial({ color: 0x222936, roughness: 0.34, metalness: 0.16, clearcoat: 0.28, clearcoatRoughness: 0.34 });
-  const anodizedMat = new THREE.MeshStandardMaterial({ color: 0x2f3948, roughness: 0.24, metalness: 0.78 });
+  const nylonMat = new THREE.MeshPhysicalMaterial({ color: 0x2b3443, roughness: 0.34, metalness: 0.16, clearcoat: 0.30, clearcoatRoughness: 0.32 });
+  const anodizedMat = new THREE.MeshStandardMaterial({ color: 0x3b4759, roughness: 0.26, metalness: 0.78 });
   const titaniumMat = new THREE.MeshStandardMaterial({ color: 0xe6ecf3, roughness: 0.18, metalness: 0.94 });
-  const rubberMat = new THREE.MeshStandardMaterial({ color: 0x11151c, roughness: 0.86, metalness: 0.04 });
-  const dinRedMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.32, metalness: 0.14 });
+  const rubberMat = new THREE.MeshStandardMaterial({ color: 0x141922, roughness: 0.84, metalness: 0.04 });
+  const dinRedMat = new THREE.MeshStandardMaterial({ color: 0xc81e1e, roughness: 0.30, metalness: 0.14 });
+  const aoMat = aoTex ? new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }) : null;
 
   const mountU = type.wp;
   const surfaceZ = (u) => evalProfileZ(equipment, type, u) + evalThickness(equipment, u);
@@ -414,6 +434,12 @@ function buildSkiBinding(THREE, equipment, type, dims) {
   const toeGrp = new THREE.Group();
   toeGrp.position.set(0, toeY, toeZ);
   toeGrp.rotation.x = slopeAt(toeU);
+  if (aoMat) {
+    const toeAo = new THREE.Mesh(new THREE.PlaneGeometry(0.082, 0.120), aoMat);
+    toeAo.position.set(-0.002, -0.002, 0.0008);
+    toeAo.userData.noShadow = true;
+    toeGrp.add(toeAo);
+  }
 
   // Tapered beveled composite base chassis
   const toeShape = new THREE.Shape();
@@ -509,6 +535,12 @@ function buildSkiBinding(THREE, equipment, type, dims) {
   const heelGrp = new THREE.Group();
   heelGrp.position.set(0, heelY, heelZ);
   heelGrp.rotation.x = slopeAt(heelU);
+  if (aoMat) {
+    const heelAo = new THREE.Mesh(new THREE.PlaneGeometry(0.080, 0.155), aoMat);
+    heelAo.position.set(-0.002, -0.012, 0.0008);
+    heelAo.userData.noShadow = true;
+    heelGrp.add(heelAo);
+  }
 
   // Anodized slide track base + twin brushed-steel rails + recessed rear mounting screws
   const hBaseShape = new THREE.Shape();
@@ -596,21 +628,25 @@ function buildSkiBinding(THREE, equipment, type, dims) {
   hDin.position.set(0, -0.010, 0.056);
   heelGrp.add(hDin);
 
-  // True curved tubular stainless steel brake arms clearing the ski steel edges + rubber brake spoons!
+  // True curved tubular stainless steel brake arms clearing the ski steel edges + stepped pivot collars & sculpted rectangular brake pads!
   const brakeX = Math.max(0.046, dims.waist / 2000 + 0.011);
   for (const s of [-1, 1]) {
+    const pivot = new THREE.Mesh(new THREE.BoxGeometry(0.010, 0.014, 0.010), anodizedMat);
+    pivot.position.set(s * 0.025, 0.032, 0.016);
+    heelGrp.add(pivot);
+
     const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(s * 0.018, 0.034, 0.016),
+      new THREE.Vector3(s * 0.020, 0.034, 0.016),
       new THREE.Vector3(s * brakeX, 0.022, 0.018),
       new THREE.Vector3(s * (brakeX + 0.002), -0.032, 0.024),
       new THREE.Vector3(s * (brakeX - 0.003), -0.068, 0.030),
     ]);
-    const arm = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.0024, 8, false), titaniumMat);
+    const arm = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.0028, 8, false), titaniumMat);
     heelGrp.add(arm);
 
-    const spoon = new THREE.Mesh(new THREE.BoxGeometry(0.010, 0.028, 0.006), rubberMat);
+    const spoon = new THREE.Mesh(new THREE.BoxGeometry(0.013, 0.032, 0.007), rubberMat);
     spoon.position.set(s * (brakeX - 0.004), -0.072, 0.031);
-    spoon.rotation.z = s * 0.16;
+    spoon.rotation.z = s * 0.14;
     spoon.rotation.x = 0.2;
     heelGrp.add(spoon);
   }
@@ -620,15 +656,17 @@ function buildSkiBinding(THREE, equipment, type, dims) {
 }
 
 // Builds full adult-scale sculpted 3D Union Force snowboard strap bindings aligned to local camber slope
-// (edge-to-edge baseplate, forged aluminum heelcup hoop, SOLID 6mm thick beveled crescent highback with EVA top lip,
-// 3D curved padded ankle & toe straps with toothed ladder tongues + beveled aluminum ratchets, 4-screw mini-disc).
-function buildSnowboardBindings(THREE, equipment, type, dims) {
+// (edge-to-edge baseplate, baked topsheet AO footprint, sandblasted gunmetal aluminum heelcup tucked flush beneath highback,
+// SOLID 6.5mm thick beveled crescent highback with EVA top lip, 3D curved padded ankle & toe straps with toothed ladder tongues + beveled ratchets, 4-screw mini-disc).
+function buildSnowboardBindings(THREE, equipment, type, dims, aoTex) {
   const len = dims.length / 100;
   const group = new THREE.Group();
-  const nylonMat = new THREE.MeshPhysicalMaterial({ color: 0x212834, roughness: 0.36, metalness: 0.14, clearcoat: 0.24, clearcoatRoughness: 0.36 });
-  const rubberMat = new THREE.MeshStandardMaterial({ color: 0x12161e, roughness: 0.86, metalness: 0.04 });
-  const metalMat = new THREE.MeshStandardMaterial({ color: 0xe6ecf3, roughness: 0.18, metalness: 0.94 });
-  const redAccent = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.32, metalness: 0.15 });
+  const nylonMat = new THREE.MeshPhysicalMaterial({ color: 0x28313f, roughness: 0.36, metalness: 0.14, clearcoat: 0.28, clearcoatRoughness: 0.34 });
+  const gunmetalMat = new THREE.MeshStandardMaterial({ color: 0x525d6d, roughness: 0.44, metalness: 0.78 });
+  const rubberMat = new THREE.MeshStandardMaterial({ color: 0x151a23, roughness: 0.84, metalness: 0.04 });
+  const metalMat = new THREE.MeshStandardMaterial({ color: 0xdbe3ec, roughness: 0.22, metalness: 0.90 });
+  const redAccent = new THREE.MeshStandardMaterial({ color: 0xc81e1e, roughness: 0.30, metalness: 0.15 });
+  const aoMat = aoTex ? new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }) : null;
 
   const surfaceZ = (u) => evalProfileZ(equipment, type, u) + evalThickness(equipment, u);
   // Positive dx (+0.01 * len) along +Y so atan2 stays near 0 rad (never flips 180°!)
@@ -673,6 +711,13 @@ function buildSnowboardBindings(THREE, equipment, type, dims) {
     fg.rotation.x = slopeAt(st.u);
     fg.rotation.z = st.angle;
 
+    if (aoMat) {
+      const sbAo = new THREE.Mesh(new THREE.PlaneGeometry(0.285, 0.168), aoMat);
+      sbAo.position.set(-0.008, -0.004, 0.0007);
+      sbAo.userData.noShadow = true;
+      fg.add(sbAo);
+    }
+
     // Sculpted adult baseplate (~250 mm heel-to-toe x 145 mm wide, reaching board edges)
     const bp = new THREE.Shape();
     bp.moveTo(-0.118, -0.056);
@@ -698,15 +743,15 @@ function buildSnowboardBindings(THREE, equipment, type, dims) {
       fg.add(sc);
     }
 
-    // Forged brushed-aluminum curved U-shaped heelcup hoop
+    // Sandblasted gunmetal aluminum low-profile heelcup hoop tucked flush beneath the highback (zero protruding drawer-handle chrome!)
     const hoopCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.042, -0.068, 0.018),
-      new THREE.Vector3(-0.105, -0.062, 0.036),
-      new THREE.Vector3(-0.132, 0, 0.046),
-      new THREE.Vector3(-0.105, 0.062, 0.036),
-      new THREE.Vector3(-0.042, 0.068, 0.018),
+      new THREE.Vector3(-0.042, -0.062, 0.016),
+      new THREE.Vector3(-0.102, -0.058, 0.032),
+      new THREE.Vector3(-0.126, 0, 0.042),
+      new THREE.Vector3(-0.102, 0.058, 0.032),
+      new THREE.Vector3(-0.042, 0.062, 0.016),
     ]);
-    fg.add(new THREE.Mesh(new THREE.TubeGeometry(hoopCurve, 24, 0.0075, 10, false), metalMat));
+    fg.add(new THREE.Mesh(new THREE.TubeGeometry(hoopCurve, 24, 0.0056, 10, false), gunmetalMat));
 
     // SOLID 6.5mm thick beveled cupped asymmetric highback + soft EVA top calf pad seated inside the heelcup hoop!
     const hbGrp = new THREE.Group();
@@ -870,11 +915,22 @@ function renderTopsheetCanvas(state) {
         ctx.globalAlpha = 1;
       }
 
-      // Crisp "Ödzzi." wordmark near the tail (clears swallowtail V-cutout cleanly)
-      const ink = hexLum(safeCols[0]) > 0.216 ? '#1e293b' : '#ffffff';
-      const halo = ink === '#ffffff' ? 'rgba(0,0,0,0.32)' : 'rgba(255,255,255,0.35)';
-      ctx.save();
+      // Crisp "Ödzzi." wordmark near the tail — sample ACTUAL local pixel luminance under the mark so dark patterns like Leśny Duch get crisp white ink!
       const wmY = H * (state.type?.tail === 'swallow' ? 0.825 : 0.89);
+      let localLum = hexLum(safeCols[0]);
+      try {
+        const sw = Math.max(8, Math.round(W * 0.45)), sh = Math.max(8, Math.round(W * 0.14));
+        const px = ctx.getImageData(Math.round((W - sw) / 2), Math.max(0, Math.round(wmY - sh / 2)), sw, sh).data;
+        let sum = 0, n = 0;
+        for (let i = 0; i < px.length; i += 16) {
+          sum += (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
+          n++;
+        }
+        if (n > 0) localLum = sum / n;
+      } catch {}
+      const ink = localLum > 0.46 ? '#0f172a' : '#ffffff';
+      const halo = ink === '#ffffff' ? 'rgba(0,0,0,0.42)' : 'rgba(255,255,255,0.45)';
+      ctx.save();
       const fontSize = Math.round(W * 0.14);
       ctx.font = `800 ${fontSize}px Montserrat, sans-serif`;
       ctx.textAlign = 'center';
@@ -883,7 +939,7 @@ function renderTopsheetCanvas(state) {
       ctx.strokeStyle = halo;
       ctx.strokeText('Ödzzi.', W / 2, wmY);
       ctx.fillStyle = ink;
-      ctx.globalAlpha = 0.94;
+      ctx.globalAlpha = 0.96;
       ctx.fillText('Ödzzi.', W / 2, wmY);
       ctx.restore();
 
@@ -942,33 +998,34 @@ export async function createSki3DViewer(container) {
     container.dispatchEvent(new CustomEvent('odzzi3d:spin', { detail: { spinning: false } }));
   });
 
-  // High-contrast studio 3-point lighting with real soft shadow casting onto topsheet & floor
-  const amb = new THREE.HemisphereLight('#ffffff', '#94a3b8', 0.54);
+  // High-contrast studio 3-point lighting with buttery soft-penumbra shadows (no cardboard cutout floor edges!)
+  const amb = new THREE.HemisphereLight('#ffffff', '#94a3b8', 0.56);
   scene.add(amb);
-  const key = new THREE.DirectionalLight('#ffffff', 1.72);
+  const key = new THREE.DirectionalLight('#ffffff', 1.78);
   key.position.set(2.2, 3.8, 3.3);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.mapSize.set(512, 512);
+  key.shadow.radius = 5.5;
   key.shadow.camera.left = -1.8;
   key.shadow.camera.right = 1.8;
   key.shadow.camera.top = 2.2;
   key.shadow.camera.bottom = -1.6;
   key.shadow.camera.near = 0.5;
   key.shadow.camera.far = 11.0;
-  key.shadow.bias = -0.0004;
-  key.shadow.normalBias = 0.015;
+  key.shadow.bias = -0.0005;
+  key.shadow.normalBias = 0.018;
   scene.add(key);
-  const rim = new THREE.DirectionalLight('#dbeafe', 1.12);
+  const rim = new THREE.DirectionalLight('#dbeafe', 1.18);
   rim.position.set(-2.6, 1.7, -2.8);
   scene.add(rim);
-  const fill = new THREE.DirectionalLight('#ffffff', 0.42);
-  fill.position.set(-2.2, -0.8, 2.4);
+  const fill = new THREE.DirectionalLight('#ffffff', 0.46);
+  fill.position.set(-2.2, -0.6, 2.5);
   scene.add(fill);
 
-  // Real studio floor receiving PCFSoftShadowMap cast + tight AO contact ellipse directly under tail edges
+  // Subtle soft studio floor shadow + tight dark grounded AO seam directly under tail edges
   const floorShadow = new THREE.Mesh(
     new THREE.PlaneGeometry(5.5, 4.5),
-    new THREE.ShadowMaterial({ opacity: 0.16 }),
+    new THREE.ShadowMaterial({ opacity: 0.075 }),
   );
   floorShadow.rotation.x = -Math.PI / 2;
   floorShadow.receiveShadow = true;
@@ -977,24 +1034,26 @@ export async function createSki3DViewer(container) {
 
   const shadowTex = createShadowTexture(THREE);
   const shadowPlane = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.68, 0.34),
+    new THREE.PlaneGeometry(0.76, 0.36),
     new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }),
   );
   shadowPlane.rotation.x = -Math.PI / 2;
   shadowPlane.position.y = -0.859;
   scene.add(shadowPlane);
 
-  // Shared PBR materials
+  const bindingAoTex = createBindingAoTexture(THREE);
+
+  // Shared PBR materials (liquid-gloss clearcoat for Połysk!)
   const topMat = new THREE.MeshPhysicalMaterial({
     color: 0xffffff,
-    roughness: 0.16,
+    roughness: 0.12,
     metalness: 0.04,
     clearcoat: 1.0,
-    clearcoatRoughness: 0.06,
-    envMapIntensity: 1.15,
+    clearcoatRoughness: 0.035,
+    envMapIntensity: 1.45,
   });
-  const sidewallMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.40, metalness: 0.10 });
-  const edgeMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.14, metalness: 0.96 });
+  const sidewallMat = new THREE.MeshStandardMaterial({ color: 0x1e2532, roughness: 0.38, metalness: 0.12 });
+  const edgeMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.12, metalness: 0.96 });
   const baseTex = createBaseTextures(THREE);
   const baseMat = new THREE.MeshStandardMaterial({
     map: baseTex.map,
@@ -1074,11 +1133,11 @@ export async function createSki3DViewer(container) {
       topMat.envMapIntensity = 1.3;
     } else {
       topMat.metalness = spec.glitter !== 'none' ? 0.18 : 0.04;
-      topMat.roughness = spec.matte ? 0.78 : (spec.rigid ? 0.42 : 0.15);
+      topMat.roughness = spec.matte ? 0.78 : (spec.rigid ? 0.40 : 0.11);
       topMat.clearcoat = spec.matte ? 0.0 : 1.0;
-      topMat.clearcoatRoughness = spec.glitter !== 'none' ? 0.04 : 0.06;
+      topMat.clearcoatRoughness = spec.glitter !== 'none' ? 0.03 : 0.035;
       topMat.iridescence = 0;
-      topMat.envMapIntensity = spec.matte ? 0.55 : 1.15;
+      topMat.envMapIntensity = spec.matte ? 0.55 : 1.48;
     }
     topMat.needsUpdate = true;
   }
@@ -1111,9 +1170,9 @@ export async function createSki3DViewer(container) {
       addBoardMesh(left);
       addBoardMesh(right);
 
-      const bL = buildSkiBinding(THREE, equipment, type, dims);
+      const bL = buildSkiBinding(THREE, equipment, type, dims, bindingAoTex);
       bL.position.x = -offset;
-      const bR = buildSkiBinding(THREE, equipment, type, dims);
+      const bR = buildSkiBinding(THREE, equipment, type, dims, bindingAoTex);
       bR.position.x = offset;
       bindingsGroup.add(bL, bR);
     } else if (type.split) {
@@ -1121,14 +1180,14 @@ export async function createSki3DViewer(container) {
       const gR = buildBoardGeometry(THREE, equipment, type, dims, 1);
       addBoardMesh(new THREE.Mesh(gL, materials));
       addBoardMesh(new THREE.Mesh(gR, materials));
-      bindingsGroup.add(buildSnowboardBindings(THREE, equipment, type, dims));
+      bindingsGroup.add(buildSnowboardBindings(THREE, equipment, type, dims, bindingAoTex));
     } else {
       const geo = buildBoardGeometry(THREE, equipment, type, dims, 0);
       addBoardMesh(new THREE.Mesh(geo, materials));
-      bindingsGroup.add(buildSnowboardBindings(THREE, equipment, type, dims));
+      bindingsGroup.add(buildSnowboardBindings(THREE, equipment, type, dims, bindingAoTex));
     }
     bindingsGroup.traverse((o) => {
-      if (o.isMesh) {
+      if (o.isMesh && !o.userData.noShadow) {
         o.castShadow = true;
         o.receiveShadow = true;
       }
@@ -1217,6 +1276,7 @@ export async function createSki3DViewer(container) {
     baseTex.map.dispose();
     baseTex.roughnessMap.dispose();
     shadowTex.dispose();
+    bindingAoTex.dispose();
     envRT.dispose();
     renderer.dispose();
   }

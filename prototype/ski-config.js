@@ -344,29 +344,50 @@ function previewFinishDefs(uid, spec, portrait) {
   let metalGrad = '';
   if (metal === 'gold') {
     metalGrad = matte
-      ? `<linearGradient id="${uid}-metal" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#e6b848" stop-opacity=".28"/><stop offset=".5" stop-color="#9e6d12" stop-opacity=".22"/><stop offset="1" stop-color="#d49b27" stop-opacity=".28"/></linearGradient>`
-      : `<linearGradient id="${uid}-metal" x1="0" y1="0" x2="1" y2=".22"><stop offset="0" stop-color="#fff6c7" stop-opacity=".54"/><stop offset=".18" stop-color="#e9b83d" stop-opacity=".40"/><stop offset=".38" stop-color="#7c5206" stop-opacity=".28"/><stop offset=".58" stop-color="#fff0a6" stop-opacity=".50"/><stop offset=".78" stop-color="#6e4704" stop-opacity=".24"/><stop offset="1" stop-color="#f2c14e" stop-opacity=".36"/></linearGradient>`;
+      ? `<linearGradient id="${uid}-metal" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#e6b848" stop-opacity=".34"/><stop offset=".5" stop-color="#6b4506" stop-opacity=".32"/><stop offset="1" stop-color="#d49b27" stop-opacity=".34"/></linearGradient>`
+      : `<linearGradient id="${uid}-metal" x1="0" y1="0" x2="1" y2=".26"><stop offset="0" stop-color="#fff9d6" stop-opacity=".72"/><stop offset=".16" stop-color="#d99a1e" stop-opacity=".46"/><stop offset=".34" stop-color="#3f2702" stop-opacity=".44"/><stop offset=".52" stop-color="#fff4b8" stop-opacity=".76"/><stop offset=".72" stop-color="#3a2301" stop-opacity=".42"/><stop offset=".88" stop-color="#facc15" stop-opacity=".54"/><stop offset="1" stop-color="#fef08a" stop-opacity=".50"/></linearGradient>`;
   } else if (metal === 'holo' || prizm) {
-    const o = matte ? '.22' : '.38';
-    metalGrad = `<linearGradient id="${uid}-metal" x1="0" y1="0" x2="1" y2=".28"><stop offset="0" stop-color="#ff6eb4" stop-opacity="${o}"/><stop offset=".18" stop-color="#38e8ff" stop-opacity="${o}"/><stop offset=".38" stop-color="#fde047" stop-opacity="${o}"/><stop offset=".58" stop-color="#c084fc" stop-opacity="${o}"/><stop offset=".78" stop-color="#2dd4bf" stop-opacity="${o}"/><stop offset="1" stop-color="#fb7185" stop-opacity="${o}"/></linearGradient>`;
+    // High-contrast liquid-mirror holographic foil: dark metallic troughs + blinding white mirror crests + vivid saturated rainbow diffraction!
+    const o = matte ? '.34' : '.68';
+    metalGrad =
+      `<linearGradient id="${uid}-metal" x1="0" y1="0" x2="1" y2=".34">` +
+        `<stop offset="0" stop-color="#ff2e93" stop-opacity="${o}"/>` +
+        `<stop offset=".16" stop-color="#00e5ff" stop-opacity="${o}"/>` +
+        `<stop offset=".32" stop-color="#ffe600" stop-opacity="${o}"/>` +
+        `<stop offset=".50" stop-color="#a855f7" stop-opacity="${o}"/>` +
+        `<stop offset=".68" stop-color="#00f5b8" stop-opacity="${o}"/>` +
+        `<stop offset=".84" stop-color="#ff4d8d" stop-opacity="${o}"/>` +
+        `<stop offset="1" stop-color="#38bdf8" stop-opacity="${o}"/>` +
+      '</linearGradient>' +
+      `<linearGradient id="${uid}-foil-contrast" x1="0" y1="0" x2="1" y2=".22">` +
+        `<stop offset="0" stop-color="#ffffff" stop-opacity="${matte ? '.18' : '.62'}"/>` +
+        `<stop offset=".15" stop-color="#1e293b" stop-opacity="${matte ? '.22' : '.42'}"/>` +
+        `<stop offset=".30" stop-color="#ffffff" stop-opacity="${matte ? '.16' : '.72'}"/>` +
+        `<stop offset=".48" stop-color="#0f172a" stop-opacity="${matte ? '.24' : '.46'}"/>` +
+        `<stop offset=".66" stop-color="#ffffff" stop-opacity="${matte ? '.18' : '.76'}"/>` +
+        `<stop offset=".84" stop-color="#1e293b" stop-opacity="${matte ? '.20' : '.38'}"/>` +
+        `<stop offset="1" stop-color="#ffffff" stop-opacity="${matte ? '.14' : '.56'}"/>` +
+      '</linearGradient>';
   } else if (metal === 'silver') {
     metalGrad = matte
-      ? `<linearGradient id="${uid}-metal" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#d8dee6" stop-opacity=".24"/><stop offset=".5" stop-color="#5c6773" stop-opacity=".18"/><stop offset="1" stop-color="#d8dee6" stop-opacity=".24"/></linearGradient>`
-      : `<linearGradient id="${uid}-metal" x1="0" y1="0" x2="1" y2=".22"><stop offset="0" stop-color="#ffffff" stop-opacity=".52"/><stop offset=".18" stop-color="#b8c4d0" stop-opacity=".28"/><stop offset=".36" stop-color="#111827" stop-opacity=".22"/><stop offset=".56" stop-color="#f1f5f9" stop-opacity=".46"/><stop offset=".76" stop-color="#475569" stop-opacity=".24"/><stop offset="1" stop-color="#ffffff" stop-opacity=".34"/></linearGradient>`;
+      ? `<linearGradient id="${uid}-metal" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#e2e8f0" stop-opacity=".30"/><stop offset=".5" stop-color="#334155" stop-opacity=".32"/><stop offset="1" stop-color="#e2e8f0" stop-opacity=".30"/></linearGradient>`
+      : `<linearGradient id="${uid}-metal" x1="0" y1="0" x2="1" y2=".24"><stop offset="0" stop-color="#ffffff" stop-opacity=".74"/><stop offset=".16" stop-color="#94a3b8" stop-opacity=".38"/><stop offset=".34" stop-color="#0f172a" stop-opacity=".42"/><stop offset=".54" stop-color="#ffffff" stop-opacity=".78"/><stop offset=".74" stop-color="#1e293b" stop-opacity=".40"/><stop offset=".90" stop-color="#e2e8f0" stop-opacity=".58"/><stop offset="1" stop-color="#ffffff" stop-opacity=".50"/></linearGradient>`;
   } else if (bloom) {
-    metalGrad = `<radialGradient id="${uid}-metal" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff" stop-opacity=".30"/><stop offset=".45" stop-color="#bae6fd" stop-opacity=".18"/><stop offset=".8" stop-color="#fbcfe8" stop-opacity=".16"/><stop offset="1" stop-color="#e0e7ff" stop-opacity=".10"/></radialGradient>`;
+    metalGrad = `<radialGradient id="${uid}-metal" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff" stop-opacity=".36"/><stop offset=".45" stop-color="#bae6fd" stop-opacity=".22"/><stop offset=".8" stop-color="#fbcfe8" stop-opacity=".20"/><stop offset="1" stop-color="#e0e7ff" stop-opacity=".12"/></radialGradient>`;
   }
 
-  const gc = { gold: ['#fffbeb', '#fde047', '#ffffff'], red: ['#ffffff', '#f87171', '#fecaca'], cosmic: ['#ffffff', '#c4b5fd', '#7dd3fc'], silver: ['#ffffff', '#e2e8f0', '#cbd5e1'] }[glitter];
+  // Crisp multi-size specular glitter pinpricks & 4-point star sparkles visible cleanly at 1x desktop zoom!
+  const gc = { gold: ['#ffffff', '#fde047', '#f59e0b'], red: ['#ffffff', '#f87171', '#fecaca'], cosmic: ['#ffffff', '#38bdf8', '#e879f9'], silver: ['#ffffff', '#f1f5f9', '#cbd5e1'] }[glitter];
   const glitterPat = gc
-    ? `<pattern id="${uid}-glitter" width="22" height="22" patternUnits="userSpaceOnUse">` +
-        `<circle cx="2.5" cy="3.2" r=".42" fill="${gc[0]}" opacity=".88"/><circle cx="8.1" cy="1.9" r=".3" fill="${gc[1]}" opacity=".62"/>` +
-        `<circle cx="14.4" cy="4.8" r=".52" fill="${gc[2]}" opacity=".8"/><circle cx="19.6" cy="2.6" r=".34" fill="${gc[0]}" opacity=".68"/>` +
-        `<circle cx="5.2" cy="9.4" r=".36" fill="${gc[1]}" opacity=".75"/><circle cx="11.8" cy="10.2" r=".6" fill="${gc[0]}" opacity=".95"/>` +
-        `<circle cx="17.8" cy="9.1" r=".32" fill="${gc[2]}" opacity=".7"/><circle cx="3.1" cy="15.8" r=".48" fill="${gc[2]}" opacity=".82"/>` +
-        `<circle cx="9.6" cy="17.2" r=".32" fill="${gc[1]}" opacity=".64"/><circle cx="15.7" cy="15.4" r=".44" fill="${gc[0]}" opacity=".85"/>` +
-        `<circle cx="20.4" cy="19.1" r=".38" fill="${gc[1]}" opacity=".72"/><circle cx="6.8" cy="20.6" r=".3" fill="${gc[0]}" opacity=".62"/>` +
-        `<path d="M11.8 8.9L12.05 9.95L13.1 10.2L12.05 10.45L11.8 11.5L11.55 10.45L10.5 10.2L11.55 9.95Z" fill="${gc[0]}" opacity=".92"/>` +
+    ? `<pattern id="${uid}-glitter" width="26" height="26" patternUnits="userSpaceOnUse">` +
+        `<circle cx="3.2" cy="4.0" r=".85" fill="${gc[0]}" opacity=".95"/><circle cx="9.6" cy="2.4" r=".65" fill="${gc[1]}" opacity=".88"/>` +
+        `<circle cx="17.2" cy="5.8" r="1.05" fill="${gc[2]}" opacity=".92"/><circle cx="23.4" cy="3.1" r=".72" fill="${gc[0]}" opacity=".88"/>` +
+        `<circle cx="6.4" cy="11.2" r=".78" fill="${gc[1]}" opacity=".90"/><circle cx="14.0" cy="12.2" r="1.15" fill="${gc[0]}" opacity="1"/>` +
+        `<circle cx="21.0" cy="10.8" r=".70" fill="${gc[2]}" opacity=".86"/><circle cx="3.8" cy="18.8" r=".95" fill="${gc[2]}" opacity=".92"/>` +
+        `<circle cx="11.4" cy="20.4" r=".72" fill="${gc[1]}" opacity=".85"/><circle cx="18.6" cy="18.2" r=".90" fill="${gc[0]}" opacity=".95"/>` +
+        `<circle cx="24.2" cy="22.8" r=".78" fill="${gc[1]}" opacity=".88"/><circle cx="8.2" cy="24.4" r=".68" fill="${gc[0]}" opacity=".82"/>` +
+        `<path d="M14.0 9.6L14.55 11.65L16.6 12.2L14.55 12.75L14.0 14.8L13.45 12.75L11.4 12.2L13.45 11.65Z" fill="${gc[0]}" opacity="1"/>` +
+        `<path d="M3.2 1.8L3.55 3.65L5.4 4.0L3.55 4.35L3.2 6.2L2.85 4.35L1.0 4.0L2.85 3.65Z" fill="${gc[1]}" opacity=".95"/>` +
       '</pattern>'
     : '';
 
@@ -558,7 +579,9 @@ function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, 
   const layers = [
     `<g${patShift}><rect x="${(x0 - 40).toFixed(1)}" y="${(cy - hLocal - 40).toFixed(1)}" width="${(len + 80).toFixed(1)}" height="${(2 * hLocal + 80).toFixed(1)}" fill="url(#${uid}-design)"/></g>`,
     `<text transform="${wmTx}" fill="${ink}" fill-opacity=".86" font-family="'Montserrat', sans-serif" font-weight="800" font-size="${wm.size.toFixed(1)}" letter-spacing=".4" text-anchor="middle" dominant-baseline="central">Ödzzi.</text>`,
-    spec.metal !== 'none' || spec.prizm || spec.bloom ? `<rect ${box} fill="url(#${uid}-metal)" style="mix-blend-mode:${spec.bloom ? 'screen' : 'hard-light'}"/>` : '',
+    spec.metal === 'holo' || spec.prizm ? `<rect ${box} fill="url(#${uid}-foil-contrast)" style="mix-blend-mode:hard-light"/>` : '',
+    spec.metal !== 'none' || spec.prizm || spec.bloom ? `<rect ${box} fill="url(#${uid}-metal)" style="mix-blend-mode:${spec.bloom ? 'screen' : spec.metal === 'holo' || spec.prizm ? 'color' : 'hard-light'}"/>` : '',
+    spec.metal === 'holo' || spec.prizm ? `<rect ${box} fill="url(#${uid}-metal)" opacity=".38" style="mix-blend-mode:overlay"/>` : '',
     spec.rigid ? `<rect ${box} fill="url(#${uid}-rigid)"/>` : '',
     // Fine monochrome micro-polycarbonate texture across ALL finishes (kills flat vector plastic feel without muddying inks!)
     `<rect ${box} filter="url(#${uid}-grain)" style="mix-blend-mode:soft-light"/>`,

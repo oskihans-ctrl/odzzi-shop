@@ -1133,11 +1133,11 @@ export async function createSki3DViewer(container) {
       topMat.envMapIntensity = 1.3;
     } else {
       topMat.metalness = spec.glitter !== 'none' ? 0.18 : 0.04;
-      topMat.roughness = spec.matte ? 0.78 : (spec.rigid ? 0.42 : 0.15);
+      topMat.roughness = spec.matte ? 0.78 : (spec.rigid ? 0.40 : 0.11);
       topMat.clearcoat = spec.matte ? 0.0 : 1.0;
-      topMat.clearcoatRoughness = spec.glitter !== 'none' ? 0.04 : 0.06;
+      topMat.clearcoatRoughness = spec.glitter !== 'none' ? 0.03 : 0.035;
       topMat.iridescence = 0;
-      topMat.envMapIntensity = spec.matte ? 0.55 : 1.15;
+      topMat.envMapIntensity = spec.matte ? 0.55 : 1.48;
     }
     topMat.needsUpdate = true;
   }
@@ -1170,9 +1170,9 @@ export async function createSki3DViewer(container) {
       addBoardMesh(left);
       addBoardMesh(right);
 
-      const bL = buildSkiBinding(THREE, equipment, type, dims);
+      const bL = buildSkiBinding(THREE, equipment, type, dims, bindingAoTex);
       bL.position.x = -offset;
-      const bR = buildSkiBinding(THREE, equipment, type, dims);
+      const bR = buildSkiBinding(THREE, equipment, type, dims, bindingAoTex);
       bR.position.x = offset;
       bindingsGroup.add(bL, bR);
     } else if (type.split) {
@@ -1180,14 +1180,14 @@ export async function createSki3DViewer(container) {
       const gR = buildBoardGeometry(THREE, equipment, type, dims, 1);
       addBoardMesh(new THREE.Mesh(gL, materials));
       addBoardMesh(new THREE.Mesh(gR, materials));
-      bindingsGroup.add(buildSnowboardBindings(THREE, equipment, type, dims));
+      bindingsGroup.add(buildSnowboardBindings(THREE, equipment, type, dims, bindingAoTex));
     } else {
       const geo = buildBoardGeometry(THREE, equipment, type, dims, 0);
       addBoardMesh(new THREE.Mesh(geo, materials));
-      bindingsGroup.add(buildSnowboardBindings(THREE, equipment, type, dims));
+      bindingsGroup.add(buildSnowboardBindings(THREE, equipment, type, dims, bindingAoTex));
     }
     bindingsGroup.traverse((o) => {
-      if (o.isMesh) {
+      if (o.isMesh && !o.userData.noShadow) {
         o.castShadow = true;
         o.receiveShadow = true;
       }
@@ -1276,6 +1276,7 @@ export async function createSki3DViewer(container) {
     baseTex.map.dispose();
     baseTex.roughnessMap.dispose();
     shadowTex.dispose();
+    bindingAoTex.dispose();
     envRT.dispose();
     renderer.dispose();
   }
