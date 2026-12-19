@@ -511,12 +511,17 @@ function buildSkiBinding(THREE, equipment, type, dims, aoTex) {
     toeGrp.add(jaw);
   }
 
-  // Stepped brushed stainless AFD gliding plate with machined low-friction ridges
+  // Iconic Marker Griffon machined front nose DIN adjustment bolt collar
+  const dinBolt = new THREE.Mesh(new THREE.CylinderGeometry(0.0052, 0.0052, 0.008, 12), titaniumMat);
+  dinBolt.position.set(0, 0.046, 0.017);
+  toeGrp.add(dinBolt);
+
+  // Authentic 2-material Marker Griffon AFD gliding plate: brushed stainless steel carrier + recessed dark low-friction PTFE center glider bar
   const afdShape = new THREE.Shape();
-  afdShape.moveTo(-0.027, 0.012);
-  afdShape.lineTo(0.027, 0.012);
-  afdShape.lineTo(0.025, -0.012);
-  afdShape.lineTo(-0.025, -0.012);
+  afdShape.moveTo(-0.028, 0.012);
+  afdShape.lineTo(0.028, 0.012);
+  afdShape.lineTo(0.026, -0.013);
+  afdShape.lineTo(-0.026, -0.013);
   afdShape.closePath();
   const afd = new THREE.Mesh(
     new THREE.ExtrudeGeometry(afdShape, { depth: 0.0045, bevelEnabled: true, bevelThickness: 0.001, bevelSize: 0.001, bevelSegments: 2 }),
@@ -524,9 +529,12 @@ function buildSkiBinding(THREE, equipment, type, dims, aoTex) {
   );
   afd.position.set(0, -0.032, 0.0125);
   toeGrp.add(afd);
-  for (const dy of [-0.0065, 0, 0.0065]) {
-    const rib = new THREE.Mesh(new THREE.BoxGeometry(0.046, 0.002, 0.0018), anodizedMat);
-    rib.position.set(0, -0.032 + dy, 0.0182);
+  const afdPtfe = new THREE.Mesh(new THREE.BoxGeometry(0.044, 0.014, 0.0022), rubberMat);
+  afdPtfe.position.set(0, -0.032, 0.018);
+  toeGrp.add(afdPtfe);
+  for (const dy of [-0.004, 0.004]) {
+    const rib = new THREE.Mesh(new THREE.BoxGeometry(0.040, 0.0016, 0.0014), anodizedMat);
+    rib.position.set(0, -0.032 + dy, 0.0195);
     toeGrp.add(rib);
   }
   group.add(toeGrp);
@@ -915,8 +923,21 @@ function renderTopsheetCanvas(state) {
         ctx.globalAlpha = 1;
       }
 
-      // Crisp "Ödzzi." wordmark near the tail — sample ACTUAL local pixel luminance under the mark so dark patterns like Leśny Duch get crisp white ink!
-      const wmY = H * (state.type?.tail === 'swallow' ? 0.825 : 0.89);
+      // Subtle subsurface PBT/fiberglass diagonal laminate micro-weave so flat vector colors read as real laminated ski topsheets!
+      ctx.save();
+      ctx.globalAlpha = spec.matte ? 0.05 : 0.032;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1;
+      for (let d = -H; d < W + H; d += 10) {
+        ctx.beginPath();
+        ctx.moveTo(d, 0);
+        ctx.lineTo(d - H, H);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Crisp "Ödzzi." studio badge lozenge + live factory sidecut spec typography near tail (sampled from local pixel luminance!)
+      const wmY = H * (state.type?.tail === 'swallow' ? 0.825 : 0.895);
       let localLum = hexLum(safeCols[0]);
       try {
         const sw = Math.max(8, Math.round(W * 0.45)), sh = Math.max(8, Math.round(W * 0.14));
@@ -929,18 +950,29 @@ function renderTopsheetCanvas(state) {
         if (n > 0) localLum = sum / n;
       } catch {}
       const ink = localLum > 0.46 ? '#0f172a' : '#ffffff';
-      const halo = ink === '#ffffff' ? 'rgba(0,0,0,0.42)' : 'rgba(255,255,255,0.45)';
+      const pillBg = ink === '#ffffff' ? 'rgba(11, 15, 23, 0.72)' : 'rgba(255, 255, 255, 0.74)';
       ctx.save();
-      const fontSize = Math.round(W * 0.14);
+      const fontSize = Math.round(W * 0.13);
       ctx.font = `800 ${fontSize}px Montserrat, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.lineWidth = Math.max(3, fontSize * 0.08);
-      ctx.strokeStyle = halo;
-      ctx.strokeText('Ödzzi.', W / 2, wmY);
+      const pw = fontSize * 3.8, ph = fontSize * 1.48, pr = fontSize * 0.34;
+      ctx.fillStyle = pillBg;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(W / 2 - pw / 2, wmY - ph / 2, pw, ph, pr);
+      else ctx.rect(W / 2 - pw / 2, wmY - ph / 2, pw, ph);
+      ctx.fill();
       ctx.fillStyle = ink;
       ctx.globalAlpha = 0.96;
       ctx.fillText('Ödzzi.', W / 2, wmY);
+      // Factory sidecut spec micro-typography above tail badge (updates live with dimensions!)
+      if (state.dims) {
+        const specTxt = `${Math.round(state.dims.length)} CM · ${Math.round(state.dims.tip)}/${Math.round(state.dims.waist)}/${Math.round(state.dims.tail)}`;
+        const specSize = Math.max(11, Math.round(W * 0.044));
+        ctx.font = `700 ${specSize}px Montserrat, sans-serif`;
+        ctx.globalAlpha = 0.74;
+        ctx.fillText(specTxt, W / 2, wmY - ph * 1.15);
+      }
       ctx.restore();
 
       resolve(c);
