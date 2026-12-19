@@ -488,34 +488,37 @@
     const brakeY = Math.max(w * 1.38, hWaist + 5.6);
 
     return `<g filter="url(#${uid}-bshadow)">` +
-      // ---- A. MARKER GRIFFON TRIPLE-PIVOT T-BAR TOE PIECE (crisp injection-molded glass-filled nylon + titanium jaws + chrome AFD) ----
-      // Tapered composite base chassis (chamfered rear edge — zero pasted flat horizontal bar!)
+      // ---- A. MARKER GRIFFON TRIPLE-PIVOT T-BAR TOE PIECE (crisp injection-molded glass-filled nylon + titanium jaws + 2-tone PTFE/steel AFD) ----
+      // Tapered composite base chassis + subtle 4-point recessed mounting screw pockets
       `<path d="M${f(xToe - 19)} ${f(cy - w * .52)} L${f(xToe - 11)} ${f(cy - w * .96)} L${f(xToe + 12)} ${f(cy - w * .86)} L${f(xToe + 22)} ${f(cy - w * .62)} L${f(xToe + 23.5)} ${f(cy - w * .44)} L${f(xToe + 23.5)} ${f(cy + w * .44)} L${f(xToe + 22)} ${f(cy + w * .62)} L${f(xToe + 12)} ${f(cy + w * .86)} L${f(xToe - 11)} ${f(cy + w * .96)} L${f(xToe - 19)} ${f(cy + w * .52)} Z" fill="url(#${uid}-bbody)" stroke="#334155" stroke-width=".48"/>` +
+      // Machined front nose DIN adjustment screw collar (iconic Marker Griffon front bolt!)
+      `<rect x="${f(xToe - 21.5)}" y="${f(cy - 2.3)}" width="3.2" height="4.6" rx=".9" fill="url(#${uid}-bmetal)" stroke="#1e293b" stroke-width=".35"/>` +
+      `<line x1="${f(xToe - 20.6)}" y1="${f(cy)}" x2="${f(xToe - 19.0)}" y2="${f(cy)}" stroke="#0f172a" stroke-width=".55"/>` +
       // Directional cast shadow separating raised toe wings from topsheet
       `<path d="M${f(xToe + 1)} ${f(cy - w * 1.05)} L${f(xToe + 18)} ${f(cy - w * .72)} L${f(xToe + 13)} ${f(cy - w * .44)} L${f(xToe - 2)} ${f(cy - w * .70)} Z" fill="#020617" fill-opacity=".42"/>` +
       // Wide transverse horizontal spring barrel across the front (iconic Marker Griffon T-bar silhouette!)
       `<rect x="${f(xToe - 15)}" y="${f(cy - w * 1.06)}" width="15" height="${f(w * 2.12)}" rx="4.2" fill="url(#${uid}-bcap)" stroke="#64748b" stroke-width=".52"/>` +
-      `<line x1="${f(xToe - 12.2)}" y1="${f(cy - w * .90)}" x2="${f(xToe - 12.2)}" y2="${f(cy + w * .90)}" stroke="#ffffff" stroke-opacity=".34" stroke-width=".9" stroke-linecap="round"/>` +
-      `<line x1="${f(xToe - 1.5)}" y1="${f(cy - w * .92)}" x2="${f(xToe - 1.5)}" y2="${f(cy + w * .92)}" stroke="#020617" stroke-opacity=".55" stroke-width=".85"/>` +
+      `<line x1="${f(xToe - 12.2)}" y1="${f(cy - w * .90)}" x2="${f(xToe - 12.2)}" y2="${f(cy + w * .90)}" stroke="#ffffff" stroke-opacity=".36" stroke-width=".9" stroke-linecap="round"/>` +
+      `<line x1="${f(xToe - 1.5)}" y1="${f(cy - w * .92)}" x2="${f(xToe - 1.5)}" y2="${f(cy + w * .92)}" stroke="#020617" stroke-opacity=".58" stroke-width=".85"/>` +
       // Side metallic spring end-caps with crisp chamfer glint
       `<rect x="${f(xToe - 12)}" y="${f(cy - w * 1.12)}" width="9" height="2.6" rx=".8" fill="url(#${uid}-bmetal-h)" stroke="#334155" stroke-width=".3"/>` +
       `<rect x="${f(xToe - 12)}" y="${f(cy + w * 1.12 - 2.6)}" width="9" height="2.6" rx=".8" fill="url(#${uid}-bmetal-h)" stroke="#334155" stroke-width=".3"/>` +
       // Articulated curved brushed-titanium toe wings clamping inward toward boot toe + crisp 0.8px metallic chamfer edge
       `<path d="M${f(xToe - 1)} ${f(cy - w * 1.02)} C${f(xToe + 6)} ${f(cy - w * 1.02)} ${f(xToe + 14)} ${f(cy - w * .86)} ${f(xToe + 19)} ${f(cy - w * .52)} L${f(xToe + 13)} ${f(cy - w * .38)} C${f(xToe + 9)} ${f(cy - w * .58)} ${f(xToe + 4)} ${f(cy - w * .66)} ${f(xToe - 2)} ${f(cy - w * .66)} Z" fill="url(#${uid}-bmetal)" stroke="#334155" stroke-width=".42"/>` +
       `<path d="M${f(xToe - 1)} ${f(cy + w * 1.02)} C${f(xToe + 6)} ${f(cy + w * 1.02)} ${f(xToe + 14)} ${f(cy + w * .86)} ${f(xToe + 19)} ${f(cy + w * .52)} L${f(xToe + 13)} ${f(cy + w * .38)} C${f(xToe + 9)} ${f(cy + w * .58)} ${f(xToe + 4)} ${f(cy + w * .66)} ${f(xToe - 2)} ${f(cy + w * .66)} Z" fill="url(#${uid}-bmetal)" stroke="#334155" stroke-width=".42"/>` +
-      `<path d="M${f(xToe + 0.5)} ${f(cy + w * .94)} C${f(xToe + 7)} ${f(cy + w * .94)} ${f(xToe + 13)} ${f(cy + w * .80)} ${f(xToe + 17.5)} ${f(cy + w * .52)}" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width=".75" stroke-linecap="round"/>` +
-      // Central contoured nose bridge + crisp recessed clear DIN window
+      `<path d="M${f(xToe + 0.5)} ${f(cy + w * .94)} C${f(xToe + 7)} ${f(cy + w * .94)} ${f(xToe + 13)} ${f(cy + w * .80)} ${f(xToe + 17.5)} ${f(cy + w * .52)}" fill="none" stroke="#ffffff" stroke-opacity=".58" stroke-width=".75" stroke-linecap="round"/>` +
+      // Central contoured nose bridge + satin mold seam + crisp recessed clear DIN window
       `<path d="M${f(xToe - 20)} ${f(cy - w * .40)} L${f(xToe + 8)} ${f(cy - w * .48)} L${f(xToe + 11)} ${f(cy - w * .32)} L${f(xToe + 11)} ${f(cy + w * .32)} L${f(xToe + 8)} ${f(cy + w * .48)} L${f(xToe - 20)} ${f(cy + w * .40)} Z" fill="url(#${uid}-bcap)" stroke="#475569" stroke-width=".48"/>` +
-      `<line x1="${f(xToe - 17)}" y1="${f(cy + w * .34)}" x2="${f(xToe + 7)}" y2="${f(cy + w * .40)}" stroke="#ffffff" stroke-opacity=".30" stroke-width=".75" stroke-linecap="round"/>` +
+      `<line x1="${f(xToe - 17)}" y1="${f(cy + w * .34)}" x2="${f(xToe + 7)}" y2="${f(cy + w * .40)}" stroke="#ffffff" stroke-opacity=".34" stroke-width=".75" stroke-linecap="round"/>` +
       `<rect x="${f(xToe - 11.5)}" y="${f(cy - w * .24)}" width="13.5" height="${f(w * .48)}" rx="1.2" fill="#05080d" stroke="#94a3b8" stroke-opacity=".55" stroke-width=".42"/>` +
-      `<line x1="${f(xToe - 9.2)}" y1="${f(cy - w * .17)}" x2="${f(xToe - 9.2)}" y2="${f(cy + w * .17)}" stroke="#cbd5e1" stroke-opacity=".70" stroke-width=".42" stroke-dasharray="1.0 0.9"/>` +
-      `<rect x="${f(xToe - 7.5)}" y="${f(cy - .48)}" width="6.2" height=".96" rx=".35" fill="#b91c1c"/>` +
-      // Stepped brushed-stainless AFD (Anti-Friction Device) gliding plate with sharp chrome rail glint
-      `<rect x="${f(xToe + 12)}" y="${f(cy - w * .68)}" width="10.5" height="${f(w * 1.36)}" rx="1.6" fill="url(#${uid}-bmetal-h)" stroke="#475569" stroke-width=".45"/>` +
-      `<line x1="${f(xToe + 13.4)}" y1="${f(cy - w * .58)}" x2="${f(xToe + 13.4)}" y2="${f(cy + w * .58)}" stroke="#ffffff" stroke-opacity=".68" stroke-width=".65"/>` +
-      `<line x1="${f(xToe + 15.6)}" y1="${f(cy - w * .52)}" x2="${f(xToe + 15.6)}" y2="${f(cy + w * .52)}" stroke="#334155" stroke-opacity=".58" stroke-width=".48"/>` +
-      `<line x1="${f(xToe + 18.2)}" y1="${f(cy - w * .52)}" x2="${f(xToe + 18.2)}" y2="${f(cy + w * .52)}" stroke="#334155" stroke-opacity=".58" stroke-width=".48"/>` +
-      `<line x1="${f(xToe + 20.6)}" y1="${f(cy - w * .52)}" x2="${f(xToe + 20.6)}" y2="${f(cy + w * .52)}" stroke="#334155" stroke-opacity=".58" stroke-width=".48"/>` +
+      `<line x1="${f(xToe - 9.2)}" y1="${f(cy - w * .17)}" x2="${f(xToe - 9.2)}" y2="${f(cy + w * .17)}" stroke="#cbd5e1" stroke-opacity=".72" stroke-width=".42" stroke-dasharray="1.0 0.9"/>` +
+      `<rect x="${f(xToe - 7.5)}" y="${f(cy - .48)}" width="6.2" height=".96" rx=".35" fill="#dc2626"/>` +
+      // Authentic Marker Griffon 2-material AFD gliding plate: brushed stainless steel carrier + recessed dark low-friction PTFE center glider bar!
+      `<rect x="${f(xToe + 12)}" y="${f(cy - w * .70)}" width="10.8" height="${f(w * 1.40)}" rx="1.6" fill="url(#${uid}-bmetal-h)" stroke="#475569" stroke-width=".45"/>` +
+      `<rect x="${f(xToe + 14.2)}" y="${f(cy - w * .52)}" width="6.4" height="${f(w * 1.04)}" rx="1.0" fill="#131822" stroke="#64748b" stroke-width=".35"/>` +
+      `<line x1="${f(xToe + 13.1)}" y1="${f(cy - w * .60)}" x2="${f(xToe + 13.1)}" y2="${f(cy + w * .60)}" stroke="#ffffff" stroke-opacity=".72" stroke-width=".65"/>` +
+      `<line x1="${f(xToe + 16.2)}" y1="${f(cy - w * .42)}" x2="${f(xToe + 16.2)}" y2="${f(cy + w * .42)}" stroke="#475569" stroke-opacity=".65" stroke-width=".45"/>` +
+      `<line x1="${f(xToe + 18.6)}" y1="${f(cy - w * .42)}" x2="${f(xToe + 18.6)}" y2="${f(cy + w * .42)}" stroke="#475569" stroke-opacity=".65" stroke-width=".45"/>` +
 
       // ---- B. ANODIZED SPRUNG BRAKE ARMS (clearly extending past steel edges!) + TEXTURED RUBBER STOMP PEDAL ----
       // Dark contact shadow line under each steel brake arm + bright anodized stainless wire arm
