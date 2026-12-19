@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" style="--c1:#1f4e79;--c2:#f2b134;--c3:#f6f5f5"><rect x="-2" y="-2" width="124" height="124" fill="var(--c1)"/><g transform="translate(30 34) rotate(-10)">
+        <rect x="-15" y="-10" width="30" height="32" rx="15" fill="none" stroke="var(--c3)" stroke-width="7"/>
+        <circle cx="-8.5" cy="-21" r="5" fill="var(--c2)"/>
+        <circle cx="8.5" cy="-21" r="5" fill="var(--c2)"/>
+      </g><g transform="translate(30 154) rotate(-10)">
+        <rect x="-15" y="-10" width="30" height="32" rx="15" fill="none" stroke="var(--c3)" stroke-width="7"/>
+        <circle cx="-8.5" cy="-21" r="5" fill="var(--c2)"/>
+        <circle cx="8.5" cy="-21" r="5" fill="var(--c2)"/>
+      </g><g transform="translate(150 34) rotate(-10)">
+        <rect x="-15" y="-10" width="30" height="32" rx="15" fill="none" stroke="var(--c3)" stroke-width="7"/>
+        <circle cx="-8.5" cy="-21" r="5" fill="var(--c2)"/>
+        <circle cx="8.5" cy="-21" r="5" fill="var(--c2)"/>
+      </g><g transform="translate(150 154) rotate(-10)">
+        <rect x="-15" y="-10" width="30" height="32" rx="15" fill="none" stroke="var(--c3)" stroke-width="7"/>
+        <circle cx="-8.5" cy="-21" r="5" fill="var(--c2)"/>
+        <circle cx="8.5" cy="-21" r="5" fill="var(--c2)"/>
+      </g><g transform="translate(-30 -26) rotate(-10)">
+        <rect x="-15" y="-10" width="30" height="32" rx="15" fill="none" stroke="var(--c3)" stroke-width="7"/>
+        <circle cx="-8.5" cy="-21" r="5" fill="var(--c2)"/>
+        <circle cx="8.5" cy="-21" r="5" fill="var(--c2)"/>
+      </g><g transform="translate(-30 94) rotate(-10)">
+        <rect x="-15" y="-10" width="30" height="32" rx="15" fill="none" stroke="var(--c3)" stroke-width="7"/>
+        <circle cx="-8.5" cy="-21" r="5" fill="var(--c2)"/>
+        <circle cx="8.5" cy="-21" r="5" fill="var(--c2)"/>
+      </g><g transform="translate(90 -26) rotate(-10)">
+        <rect x="-15" y="-10" width="30" height="32" rx="15" fill="none" stroke="var(--c3)" stroke-width="7"/>
+        <circle cx="-8.5" cy="-21" r="5" fill="var(--c2)"/>
+        <circle cx="8.5" cy="-21" r="5" fill="var(--c2)"/>
+      </g><g transform="translate(90 94) rotate(-10)">
+        <rect x="-15" y="-10" width="30" height="32" rx="15" fill="none" stroke="var(--c3)" stroke-width="7"/>
+        <circle cx="-8.5" cy="-21" r="5" fill="var(--c2)"/>
+        <circle cx="8.5" cy="-21" r="5" fill="var(--c2)"/>
+      </g><g transform="translate(-30 30) rotate(-10)">
+        <path d="M-15,5 L0,-10 L15,5" fill="none" stroke="var(--c2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="-8" cy="14" r="4.2" fill="var(--c3)"/>
+        <circle cx="8" cy="14" r="4.2" fill="var(--c3)"/>
+      </g><g transform="translate(-30 150) rotate(-10)">
+        <path d="M-15,5 L0,-10 L15,5" fill="none" stroke="var(--c2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="-8" cy="14" r="4.2" fill="var(--c3)"/>
+        <circle cx="8" cy="14" r="4.2" fill="var(--c3)"/>
+      </g><g transform="translate(90 30) rotate(-10)">
+        <path d="M-15,5 L0,-10 L15,5" fill="none" stroke="var(--c2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="-8" cy="14" r="4.2" fill="var(--c3)"/>
+        <circle cx="8" cy="14" r="4.2" fill="var(--c3)"/>
+      </g><g transform="translate(90 150) rotate(-10)">
+        <path d="M-15,5 L0,-10 L15,5" fill="none" stroke="var(--c2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="-8" cy="14" r="4.2" fill="var(--c3)"/>
+        <circle cx="8" cy="14" r="4.2" fill="var(--c3)"/>
+      </g><g transform="translate(30 -30) rotate(-10)">
+        <path d="M-15,5 L0,-10 L15,5" fill="none" stroke="var(--c2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="-8" cy="14" r="4.2" fill="var(--c3)"/>
+        <circle cx="8" cy="14" r="4.2" fill="var(--c3)"/>
+      </g><g transform="translate(30 90) rotate(-10)">
+        <path d="M-15,5 L0,-10 L15,5" fill="none" stroke="var(--c2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="-8" cy="14" r="4.2" fill="var(--c3)"/>
+        <circle cx="8" cy="14" r="4.2" fill="var(--c3)"/>
+      </g><g transform="translate(150 -30) rotate(-10)">
+        <path d="M-15,5 L0,-10 L15,5" fill="none" stroke="var(--c2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="-8" cy="14" r="4.2" fill="var(--c3)"/>
+        <circle cx="8" cy="14" r="4.2" fill="var(--c3)"/>
+      </g><g transform="translate(150 90) rotate(-10)">
+        <path d="M-15,5 L0,-10 L15,5" fill="none" stroke="var(--c2)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="-8" cy="14" r="4.2" fill="var(--c3)"/>
+        <circle cx="8" cy="14" r="4.2" fill="var(--c3)"/>
+      </g></svg>

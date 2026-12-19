@@ -1,0 +1,175 @@
+{{ 'odzzi.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="odzzi-tiles__title {{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    <ul class="odzzi-tiles__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- capture design_style -%}
+          {%- render 'odzzi-design-bg', id: block.settings.design_id -%}
+        {%- endcapture -%}
+        {%- capture tile_inner -%}
+          {%- if block.settings.image != blank -%}
+            {{
+              block.settings.image
+              | image_url: width: 800
+              | image_tag: class: 'odzzi-media', widths: '300, 400, 600, 800', sizes: '(min-width: 750px) 25vw, 50vw', loading: 'lazy', alt: ''
+            }}
+          {%- elsif design_style != blank -%}
+            <span class="odzzi-media odzzi-bg" style="{{ design_style }}"></span>
+          {%- else -%}
+            <span class="odzzi-media odzzi-ph--{{ forloop.index0 | modulo: 4 }}"></span>
+          {%- endif -%}
+          <span class="odzzi-tile__text">
+            {{- block.settings.title | escape -}}
+            {%- if block.settings.subtitle != blank -%}
+              <small class="odzzi-tile__sub">{{ block.settings.subtitle | escape }}</small>
+            {%- endif -%}
+          </span>
+        {%- endcapture -%}
+        <li {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}
+            <a class="odzzi-tile" href="{{ block.settings.link }}">{{ tile_inner }}</a>
+          {%- else -%}
+            <div class="odzzi-tile">{{ tile_inner }}</div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Ödzzi category tiles",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Kategorie"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h2", "label": "Medium" },
+        { "value": "h1", "label": "Large" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Without an image the design below is shown. Square images work best."
+        },
+        {
+          "type": "select",
+          "id": "design_id",
+          "label": "Design",
+          "info": "Background when no image is picked.",
+          "options": [
+            { "value": "none", "label": "— none —" },
+            { "value": "red-line", "label": "Red Line" },
+            { "value": "kropka-nad-o", "label": "Double Dot" },
+            { "value": "lesny-duch", "label": "Timber Ghost" },
+            { "value": "szachownica", "label": "Warp Check" },
+            { "value": "apres-sunset", "label": "Après Sunset" },
+            { "value": "rys-sniezny", "label": "Snow Lynx" },
+            { "value": "prad-zmienny", "label": "Tiger Surge" },
+            { "value": "izohipsa", "label": "Topo Lines" },
+            { "value": "krysztal-lodu", "label": "Glacier Shard" },
+            { "value": "karbon-hexa", "label": "Carbon Hex" },
+            { "value": "dziki-kwiat", "label": "Alpine Bloom" },
+            { "value": "szczyt-formy", "label": "Peak Nineties" },
+            { "value": "sloj-deski", "label": "Cedar Grain" },
+            { "value": "pajecza-siec", "label": "Frost Web" },
+            { "value": "fala-puchu", "label": "Powder Swell" }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Narty"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ödzzi category tiles",
+      "blocks": [
+        { "type": "tile", "settings": { "design_id": "red-line", "title": "Narty", "subtitle": "12 wzorów" } },
+        { "type": "tile", "settings": { "design_id": "fala-puchu", "title": "Snowboard", "subtitle": "8 wzorów" } },
+        { "type": "tile", "settings": { "design_id": "szczyt-formy", "title": "Własny projekt", "subtitle": "Wgraj swoją grafikę" } },
+        { "type": "tile", "settings": { "design_id": "karbon-hexa", "title": "Rowery", "subtitle": "Wkrótce" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

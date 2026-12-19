@@ -1,0 +1,19 @@
+# Local Windows junction (copied cleanly during build-vercel.js)
+prototype/content
+
+# Build output
+dist/
+
+# Test dependencies & transient Playwright output
+tests/node_modules/
+tests/test-results/
+tests/results.json
+tests/run-output.txt
+tests/baseline.txt
+tests/_probe*.js
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+.vercel

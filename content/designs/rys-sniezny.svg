@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" style="--c1:#eceae4;--c2:#c98a4b;--c3:#232220"><rect x="-2" y="-2" width="164" height="164" fill="var(--c1)"/><g transform="translate(32 30) rotate(18) scale(1.45)">
+        <path d="M-9,-4 C-4,-11 8,-9 10,0 C11,8 1,12 -7,8 C-12,5 -12,-1 -9,-4 Z" fill="var(--c2)"/>
+        <path d="M-12,-3 C-14,-13 -3,-18 7,-13 C12,-10 14,-5 12,0" fill="none" stroke="var(--c3)" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M12,7 C7,15 -6,16 -12,9 C-15,6 -15,2 -14,0" fill="none" stroke="var(--c3)" stroke-width="4.0" stroke-linecap="round"/>
+        <circle cx="14.5" cy="2" r="2.7" fill="var(--c3)"/>
+        <circle cx="-2" cy="14.5" r="2.3" fill="var(--c3)"/>
+      </g><g transform="translate(32 190) rotate(18) scale(1.45)">
+        <path d="M-9,-4 C-4,-11 8,-9 10,0 C11,8 1,12 -7,8 C-12,5 -12,-1 -9,-4 Z" fill="var(--c2)"/>
+        <path d="M-12,-3 C-14,-13 -3,-18 7,-13 C12,-10 14,-5 12,0" fill="none" stroke="var(--c3)" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M12,7 C7,15 -6,16 -12,9 C-15,6 -15,2 -14,0" fill="none" stroke="var(--c3)" stroke-width="4.0" stroke-linecap="round"/>
+        <circle cx="14.5" cy="2" r="2.7" fill="var(--c3)"/>
+        <circle cx="-2" cy="14.5" r="2.3" fill="var(--c3)"/>
+      </g><g transform="translate(192 30) rotate(18) scale(1.45)">
+        <path d="M-9,-4 C-4,-11 8,-9 10,0 C11,8 1,12 -7,8 C-12,5 -12,-1 -9,-4 Z" fill="var(--c2)"/>
+        <path d="M-12,-3 C-14,-13 -3,-18 7,-13 C12,-10 14,-5 12,0" fill="none" stroke="var(--c3)" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M12,7 C7,15 -6,16 -12,9 C-15,6 -15,2 -14,0" fill="none" stroke="var(--c3)" stroke-width="4.0" stroke-linecap="round"/>
+        <circle cx="14.5" cy="2" r="2.7" fill="var(--c3)"/>
+        <circle cx="-2" cy="14.5" r="2.3" fill="var(--c3)"/>
+      </g><g transform="translate(192 190) rotate(18) scale(1.45)">
+        <path d="M-9,-4 C-4,-11 8,-9 10,0 C11,8 1,12 -7,8 C-12,5 -12,-1 -9,-4 Z" fill="var(--c2)"/>
+        <path d="M-12,-3 C-14,-13 -3,-18 7,-13 C12,-10 14,-5 12,0" fill="none" stroke="var(--c3)" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M12,7 C7,15 -6,16 -12,9 C-15,6 -15,2 -14,0" fill="none" stroke="var(--c3)" stroke-width="4.0" stroke-linecap="round"/>
+        <circle cx="14.5" cy="2" r="2.7" fill="var(--c3)"/>
+        <circle cx="-2" cy="14.5" r="2.3" fill="var(--c3)"/>
+      </g><g transform="translate(112 36) rotate(115) scale(1.25)">
+        <path d="M-9,-4 C-4,-11 8,-9 10,0 C11,8 1,12 -7,8 C-12,5 -12,-1 -9,-4 Z" fill="var(--c2)"/>
+        <path d="M-12,-3 C-14,-13 -3,-18 7,-13 C12,-10 14,-5 12,0" fill="none" stroke="var(--c3)" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M12,7 C7,15 -6,16 -12,9 C-15,6 -15,2 -14,0" fill="none" stroke="var(--c3)" stroke-width="4.0" stroke-linecap="round"/>
+        <circle cx="14.5" cy="2" r="2.7" fill="var(--c3)"/>
+        <circle cx="-2" cy="14.5" r="2.3" fill="var(--c3)"/>
+      </g><g transform="translate(112 196) rotate(115) scale(1.25)">
+        <path d="M-9,-4 C-4,-11 8,-9 10,0 C11,8 1,12 -7,8 C-12,5 -12,-1 -9,-4 Z" fill="var(--c2)"/>
+        <path d="M-12,-3 C-14,-13 -3,-18 7,-13 C12,-10 14,-5 12,0" fill="none" stroke="var(--c3)" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M12,7 C7,15 -6,16 -12,9 C-15,6 -15,2 -14,0" fill="none" stroke="var(--c3)" stroke-width="4.0" stroke-linecap="round"/>
+        <circle cx="14.5" cy="2" r="2.7" fill="var(--c3)"/>
+        <circle cx="-2" cy="14.5" r="2.3" fill="var(--c3)"/>
+      </g><g transform="translate(68 84) rotate(215) scale(1.55)">
+        <path d="M-9,-4 C-4,-11 8,-9 10,0 C11,8 1,12 -7,8 C-12,5 -12,-1 -9,-4 Z" fill="var(--c2)"/>
+        <path d="M-12,-3 C-14,-13 -3,-18 7,-13 C12,-10 14,-5 12,0" fill="none" stroke="var(--c3)" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M12,7 C7,15 -6,16 -12,9 C-15,6 -15,2 -14,0" fill="none" stroke="var(--c3)" stroke-width="4.0" stroke-linecap="round"/>
+        <circle cx="14.5" cy="2" r="2.7" fill="var(--c3)"/>
+        <circle cx="-2" cy="14.5" r="2.3" fill="var(--c3)"/>
+      </g><g transform="translate(-18 100) rotate(50) scale(1.2)">
+        <path d="M-9,-4 C-4,-11 8,-9 10,0 C11,8 1,12 -7,8 C-12,5 -12,-1 -9,-4 Z" fill="var(--c2)"/>
+        <path d="M-12,-3 C-14,-13 -3,-18 7,-13 C12,-10 14,-5 12,0" fill="none" stroke="var(--c3)" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M12,7 C7,15 -6,16 -12,9 C-15,6 -15,2 -14,0" fill="none" stroke="var(--c3)" stroke-width="4.0" stroke-linecap="round"/>
+        <circle cx="14.5" cy="2" r="2.7" fill="var(--c3)"/>
+        <circle cx="-2" cy="14.5" r="2.3" fill="var(--c3)"/>
+      </g><g transform="translate(142 100) rotate(50) scale(1.2)">
+        <path d="M-9,-4 C-4,-11 8,-9 10,0 C11,8 1,12 -7,8 C-12,5 -12,-1 -9,-4 Z" fill="var(--c2)"/>
+        <path d="M-12,-3 C-14,-13 -3,-18 7,-13 C12,-10 14,-5 12,0" fill="none" stroke="var(--c3)" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M12,7 C7,15 -6,16 -12,9 C-15,6 -15,2 -14,0" fill="none" stroke="var(--c3)" stroke-width="4.0" stroke-linecap="round"/>
+        <circle cx="14.5" cy="2" r="2.7" fill="var(--c3)"/>
+        <circle cx="-2" cy="14.5" r="2.3" fill="var(--c3)"/>
+      </g><g transform="translate(24 -28) rotate(295) scale(1.35)">
+        <path d="M-9,-4 C-4,-11 8,-9 10,0 C11,8 1,12 -7,8 C-12,5 -12,-1 -9,-4 Z" fill="var(--c2)"/>
+        <path d="M-12,-3 C-14,-13 -3,-18 7,-13 C12,-10 14,-5 12,0" fill="none" stroke="var(--c3)" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M12,7 C7,15 -6,16 -12,9 C-15,6 -15,2 -14,0" fill="none" stroke="var(--c3)" stroke-width="4.0" stroke-linecap="round"/>
+        <circle cx="14.5" cy="2" r="2.7" fill="var(--c3)"/>
+        <circle cx="-2" cy="14.5" r="2.3" fill="var(--c3)"/>
+      </g><g transform="translate(24 132) rotate(295) scale(1.35)">
+        <path d="M-9,-4 C-4,-11 8,-9 10,0 C11,8 1,12 -7,8 C-12,5 -12,-1 -9,-4 Z" fill="var(--c2)"/>
+        <path d="M-12,-3 C-14,-13 -3,-18 7,-13 C12,-10 14,-5 12,0" fill="none" stroke="var(--c3)" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M12,7 C7,15 -6,16 -12,9 C-15,6 -15,2 -14,0" fill="none" stroke="var(--c3)" stroke-width="4.0" stroke-linecap="round"/>
+        <circle cx="14.5" cy="2" r="2.7" fill="var(--c3)"/>
+        <circle cx="-2" cy="14.5" r="2.3" fill="var(--c3)"/>
+      </g><g transform="translate(184 -28) rotate(295) scale(1.35)">
+        <path d="M-9,-4 C-4,-11 8,-9 10,0 C11,8 1,12 -7,8 C-12,5 -12,-1 -9,-4 Z" fill="var(--c2)"/>
+        <path d="M-12,-3 C-14,-13 -3,-18 7,-13 C12,-10 14,-5 12,0" fill="none" stroke="var(--c3)" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M12,7 C7,15 -6,16 -12,9 C-15,6 -15,2 -14,0" fill="none" stroke="var(--c3)" stroke-width="4.0" stroke-linecap="round"/>
+        <circle cx="14.5" cy="2" r="2.7" fill="var(--c3)"/>
+        <circle cx="-2" cy="14.5" r="2.3" fill="var(--c3)"/>
+      </g><g transform="translate(184 132) rotate(295) scale(1.35)">
+        <path d="M-9,-4 C-4,-11 8,-9 10,0 C11,8 1,12 -7,8 C-12,5 -12,-1 -9,-4 Z" fill="var(--c2)"/>
+        <path d="M-12,-3 C-14,-13 -3,-18 7,-13 C12,-10 14,-5 12,0" fill="none" stroke="var(--c3)" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M12,7 C7,15 -6,16 -12,9 C-15,6 -15,2 -14,0" fill="none" stroke="var(--c3)" stroke-width="4.0" stroke-linecap="round"/>
+        <circle cx="14.5" cy="2" r="2.7" fill="var(--c3)"/>
+        <circle cx="-2" cy="14.5" r="2.3" fill="var(--c3)"/>
+      </g><g transform="translate(104 -18) rotate(155) scale(1.3)">
+        <path d="M-9,-4 C-4,-11 8,-9 10,0 C11,8 1,12 -7,8 C-12,5 -12,-1 -9,-4 Z" fill="var(--c2)"/>
+        <path d="M-12,-3 C-14,-13 -3,-18 7,-13 C12,-10 14,-5 12,0" fill="none" stroke="var(--c3)" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M12,7 C7,15 -6,16 -12,9 C-15,6 -15,2 -14,0" fill="none" stroke="var(--c3)" stroke-width="4.0" stroke-linecap="round"/>
+        <circle cx="14.5" cy="2" r="2.7" fill="var(--c3)"/>
+        <circle cx="-2" cy="14.5" r="2.3" fill="var(--c3)"/>
+      </g><g transform="translate(104 142) rotate(155) scale(1.3)">
+        <path d="M-9,-4 C-4,-11 8,-9 10,0 C11,8 1,12 -7,8 C-12,5 -12,-1 -9,-4 Z" fill="var(--c2)"/>
+        <path d="M-12,-3 C-14,-13 -3,-18 7,-13 C12,-10 14,-5 12,0" fill="none" stroke="var(--c3)" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M12,7 C7,15 -6,16 -12,9 C-15,6 -15,2 -14,0" fill="none" stroke="var(--c3)" stroke-width="4.0" stroke-linecap="round"/>
+        <circle cx="14.5" cy="2" r="2.7" fill="var(--c3)"/>
+        <circle cx="-2" cy="14.5" r="2.3" fill="var(--c3)"/>
+      </g><ellipse cx="74" cy="20" rx="6.5" ry="4.5" transform="rotate(25 74 20)" fill="var(--c3)"/><ellipse cx="74" cy="180" rx="6.5" ry="4.5" transform="rotate(25 74 180)" fill="var(--c3)"/><ellipse cx="-10" cy="60" rx="5.5" ry="4.2" transform="rotate(-20 -10 60)" fill="var(--c3)"/><ellipse cx="150" cy="60" rx="5.5" ry="4.2" transform="rotate(-20 150 60)" fill="var(--c3)"/><ellipse cx="14" cy="80" rx="6.8" ry="4.6" transform="rotate(40 14 80)" fill="var(--c3)"/><ellipse cx="174" cy="80" rx="6.8" ry="4.6" transform="rotate(40 174 80)" fill="var(--c3)"/><ellipse cx="114" cy="80" rx="5.2" ry="3.8" transform="rotate(10 114 80)" fill="var(--c3)"/><ellipse cx="62" cy="-20" rx="6" ry="4" transform="rotate(-35 62 -20)" fill="var(--c3)"/><ellipse cx="62" cy="140" rx="6" ry="4" transform="rotate(-35 62 140)" fill="var(--c3)"/></svg>

@@ -1,0 +1,13 @@
+{
+  "name": "odzzi-e2e",
+  "private": true,
+  "version": "1.0.0",
+  "description": "E2E functional tests for the Ödzzi prototype (needs a static server on http://127.0.0.1:8080/)",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1"
+  }
+}

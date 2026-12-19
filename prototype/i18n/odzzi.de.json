@@ -1,0 +1,172 @@
+{
+  "config": {
+    "preview_label": "Folienvorschau",
+    "preview_note_later": "Maße reichst du per E-Mail nach.",
+    "type": {
+      "legend": "Skiform",
+      "guide_html": "{{ link }}",
+      "guide_link": "Unsicher? Zum Skiform-Guide",
+      "eg": "z. B. {{ models }}"
+    },
+    "types": {
+      "ski_classic": {
+        "name": "Classic",
+        "desc": "Runde Spitze, flaches Ende"
+      },
+      "ski_round_twin": {
+        "name": "Round Twin",
+        "desc": "Runde Spitze und Ende"
+      },
+      "ski_tapered": {
+        "name": "Tapered",
+        "desc": "Zulaufende Spitze, flaches Ende"
+      },
+      "ski_freeride_twin": {
+        "name": "Freeride Twin",
+        "desc": "Zulaufende Spitze und Ende"
+      },
+      "ski_pin_tail": {
+        "name": "Pin Tail",
+        "desc": "Zulaufende Spitze, spitzes Ende"
+      },
+      "ski_touring": {
+        "name": "Touring",
+        "desc": "Kerbe an Spitze und Ende"
+      },
+      "ski_unknown": {
+        "name": "Weiß nicht",
+        "desc": "Wir prüfen dein Foto"
+      },
+      "sb_twin": {
+        "name": "Twin",
+        "desc": "Symmetrisch"
+      },
+      "sb_directional_twin": {
+        "name": "Directional Twin",
+        "desc": "Fast symmetrisch"
+      },
+      "sb_directional": {
+        "name": "Directional",
+        "desc": "Längere, breitere Schaufel"
+      },
+      "sb_swallowtail": {
+        "name": "Swallowtail",
+        "desc": "Geteiltes Ende, für Powder"
+      },
+      "sb_splitboard": {
+        "name": "Splitboard",
+        "desc": "Längs geteilt"
+      },
+      "sb_unknown": {
+        "name": "Weiß nicht",
+        "desc": "Wir prüfen dein Foto"
+      }
+    },
+    "ski": {
+      "legend": "Deine Ski",
+      "brand": "Marke",
+      "model": "Modell",
+      "year": "Jahr",
+      "optional": "optional"
+    },
+    "dims": {
+      "legend": "Maße",
+      "length": "Länge (cm)",
+      "tip": "Schaufel (mm)",
+      "waist": "Taille (mm)",
+      "tail": "Ende (mm)",
+      "hint": "Meist am Skiende, z. B. 128-88-114.",
+      "later": "Maße per E-Mail nachreichen",
+      "later_value": "Per E-Mail nach Bestellung",
+      "placeholder": "z. B. {{ value }}",
+      "warn": "Schaufel oder Ende schmaler als Taille? Bitte prüfen."
+    },
+    "photo": {
+      "legend": "Foto von oben",
+      "hint": "Zur Formprüfung.",
+      "later": "Foto per E-Mail nachreichen",
+      "later_value": "Per E-Mail nach Bestellung",
+      "required": "Ohne Foto können wir den Typ nicht bestimmen."
+    },
+    "colours": {
+      "legend": "Farben",
+      "original": "Originalfarben",
+      "custom": "Eigene Farben",
+      "zone_1": "Hintergrund",
+      "zone_2": "Akzent",
+      "zone_3": "Muster",
+      "hex_placeholder": "Oder Farbe eingeben (#hex)"
+    },
+    "props": {
+      "type": "Typ",
+      "design": "Design",
+      "dims": "Maße",
+      "photo": "Foto",
+      "colours": "Farben",
+      "zone_1": "Zone 1",
+      "zone_2": "Zone 2",
+      "zone_3": "Zone 3"
+    },
+    "errors": {
+      "type": "Typ wählen.",
+      "photo": "Foto hochladen oder per E-Mail nachreichen.",
+      "photo_req": "Foto hinzufügen.",
+      "photo_bad": "Bilddatei, max. 10 MB.",
+      "length": "Länge: 70–200 cm.",
+      "width": "Breite: 60–160 mm.",
+      "tip": "Schaufel > Taille.",
+      "tail": "Ende > Taille.",
+      "required": "Maß eingeben oder per E-Mail nachreichen.",
+      "year": "Jahr: 1980–{{ max }}."
+    },
+    "info": {
+      "print_title": "Druck + Laminat.",
+      "print_text": "Beim Tragen auf die Kanten achten.",
+      "made_title": "Maßanfertigung",
+      "made_text": "— kein 14-tägiges Widerrufsrecht. Unser Fehler? Wir regeln das."
+    },
+    "preview_example": "Maße eingeben, um deine Form zu sehen.",
+    "preview_badge": "Beispiel",
+    "summary": "Markierte Felder korrigieren.",
+    "sb": {
+      "legend": "Dein Snowboard",
+      "type_legend": "Boardform",
+      "preview_label": "Folienvorschau",
+      "dims_hint": "Auf dem Belag oder in den Herstellerangaben.",
+      "photo_legend": "Foto von oben",
+      "errors": {
+        "length": "Länge: 90–190 cm.",
+        "width": "Breite: 180–350 mm."
+      },
+      "preview_hover": "Für ganzes Board drüberfahren"
+    },
+    "trust": {
+      "time": "Lieferzeit: {{ time }}",
+      "how_to": "Anleitung",
+      "shape_guide": "Formen"
+    },
+    "preview_hover": "Für ganze Ski drüberfahren",
+    "preview_expand": "Vollansicht umschalten",
+    "not_chosen": "Nicht gewählt",
+    "optional_short": "Optional",
+    "tier_standard": "Standard",
+    "tier_premium": "Aufpreis"
+  },
+  "designs": {
+    "red-line": "Red Line",
+    "kropka-nad-o": "Umlaut Club",
+    "lesny-duch": "Waldgeist",
+    "szachownica": "Tempo-Karo",
+    "apres-sunset": "Après-Sonne",
+    "rys-sniezny": "Schneeluchs",
+    "prad-zmienny": "Tigerwelle",
+    "izohipsa": "Höhenlinie",
+    "krysztal-lodu": "Eiskristall",
+    "karbon-hexa": "Karbon-Wabe",
+    "dziki-kwiat": "Alpenblüte",
+    "szczyt-formy": "Gipfel-Retro",
+    "sloj-deski": "Holzmaser",
+    "pajecza-siec": "Frostnetz",
+    "fala-puchu": "Powder-Welle"
+  }
+}

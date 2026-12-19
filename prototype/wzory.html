@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wzory · Ödzzi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="wrap">
+  <p class="crumbs"><a href="index.html" data-t="site.nav.home">Start</a> / <span data-t="site.nav.designs">Wzory</span></p>
+  <h1 class="page-title" data-t="site.nav.designs">Wzory</h1>
+  <ul class="dgrid" id="dgrid"></ul>
+</main>
+
+<div id="site-footer"></div>
+<script src="layout.js"></script>
+<script>
+// every design → its product page; ?typ=snowboard is passed on
+i18nReady.then(() => {
+  document.title = `${t('site.nav.designs')} · Ödzzi`;
+  const typ = new URLSearchParams(location.search).get('typ');
+  document.getElementById('dgrid').innerHTML = DESIGNS.map((d) =>
+    `<li><a class="dcard" href="${designHref(d.id, typ)}"><span class="dcard__tile tile-bg" data-design="${d.id}"></span><span class="dcard__name">${escHtml(designName(d))}</span></a></li>`).join('');
+  applyDesigns();
+  localizeLinks();
+});
+</script>
+</body>
+</html>

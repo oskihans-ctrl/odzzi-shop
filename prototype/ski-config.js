@@ -1,0 +1,665 @@
+// Ödzzi configurator (skis + snowboards): shape picker, validation and live SVG preview.
+// Field names use Shopify's properties[...] convention so this ports to the theme as-is.
+// The pure block (its first line starts with <pure> in a comment) is identical in theme/assets/odzzi-ski-config.js: keep both in sync.
+
+// <pure> No DOM access: `node` extracts this block and runs the asserts at its end.
+const DIMS = ['length', 'tip', 'waist', 'tail'];
+const LIMITS = {
+  ski: { length: [70, 200], width: [60, 160] }, // cm, mm; 70 cm = smallest junior ski
+  snowboard: { length: [90, 190], width: [180, 350] }, // 350 mm = widest powder boards
+};
+const YEAR_MIN = 1980;
+const MAX_PHOTO = 10 * 1024 * 1024;
+
+// Customer-facing shapes (geometry-first, matching Downhill Designs 6-shape picker + unknown photo fallback).
+// pl = line item property value: never translated, production reads it.
+// tip/tail = outline kinds for halfOutline; tp/wp/ap = widest tip, waist, widest tail as a share of the length.
+// dims = [length cm, tip, waist, tail mm] of a typical model: drawn in the preview until the customer types their own.
+// soft = tip/tail > waist is only a warning; photo = a photo is mandatory; split = two halves with a centre gap.
+const TYPES = {
+  ski: [
+    { id: 'ski_classic', pl: 'Classic', tip: 'round', tail: 'flat', tp: .10, wp: .53, ap: .95, dims: [170, 122, 76, 106] },
+    { id: 'ski_round_twin', pl: 'Round twin', tip: 'twin', tail: 'twin', tp: .12, wp: .51, ap: .88, dims: [176, 124, 92, 118] },
+    { id: 'ski_tapered', pl: 'Tapered', tip: 'tapered', tail: 'flat', tp: .16, wp: .54, ap: .94, dims: [178, 134, 98, 118] },
+    { id: 'ski_freeride_twin', pl: 'Freeride twin', tip: 'tapered', tail: 'tapered', tp: .16, wp: .53, ap: .86, dims: [180, 138, 108, 128] },
+    { id: 'ski_pin_tail', pl: 'Pin tail', tip: 'tapered', tail: 'pin', tp: .18, wp: .56, ap: .85, dims: [182, 146, 120, 116], soft: true },
+    { id: 'ski_touring', pl: 'Touring', tip: 'notched', tail: 'notched', tp: .13, wp: .53, ap: .91, dims: [172, 122, 87, 110] },
+    { id: 'ski_unknown', pl: 'Nie wiem', tip: 'round', tail: 'round', tp: .13, wp: .52, ap: .92, dims: [170, 126, 88, 110], soft: true, photo: true },
+  ],
+  snowboard: [
+    { id: 'sb_twin', pl: 'Twin', tip: 'twin', tail: 'twin', tp: .12, wp: .50, ap: .88, dims: [154, 295, 250, 295] },
+    { id: 'sb_directional_twin', pl: 'Directional twin', tip: 'blunt', tail: 'blunt', tp: .13, wp: .51, ap: .87, dims: [156, 294, 252, 294] },
+    { id: 'sb_directional', pl: 'Directional', tip: 'round', tail: 'flat', tp: .18, wp: .55, ap: .89, dims: [158, 300, 252, 285] },
+    { id: 'sb_swallowtail', pl: 'Swallowtail', tip: 'round', tail: 'swallow', tp: .21, wp: .58, ap: .91, dims: [152, 320, 275, 300] },
+    { id: 'sb_splitboard', pl: 'Splitboard', tip: 'round', tail: 'flat', tp: .18, wp: .55, ap: .89, dims: [158, 300, 252, 288], split: true },
+    { id: 'sb_unknown', pl: 'Nie wiem', tip: 'round', tail: 'round', tp: .13, wp: .51, ap: .87, dims: [156, 296, 252, 290], soft: true, photo: true },
+  ],
+};
+const typeById = (equipment, id) => TYPES[equipment].find((t) => t.id === id);
+const dimsOf = (type) => Object.fromEntries(DIMS.map((f, i) => [f, type.dims[i]]));
+
+// tip/tail not wider than the waist (only judged when those fields are otherwise valid)
+function narrow(d, e) {
+  const r = {};
+  if (!e.tip && !e.waist && d.tip <= d.waist) r.tip = 'tip';
+  if (!e.tail && !e.waist && d.tail <= d.waist) r.tail = 'tail';
+  return r;
+}
+// Returns { field: errorKey } for every offending field; {} = valid. soft: the waist rule is skipped (see warnDims).
+function validateDims(d, lim, soft = false) {
+  const e = {};
+  const inRange = (v, [min, max]) => v >= min && v <= max; // NaN is never in range
+  for (const f of DIMS) if (Number.isNaN(d[f])) e[f] = 'required';
+  if (!e.length && !inRange(d.length, lim.length)) e.length = 'length';
+  for (const f of ['tip', 'waist', 'tail']) if (!e[f] && !inRange(d[f], lim.width)) e[f] = 'width';
+  return soft ? e : { ...e, ...narrow(d, e) };
+}
+// Soft types (pin tail, "unknown"): the same waist rule, but only a warning.
+function warnDims(d, lim, soft) {
+  return soft ? narrow(d, validateDims(d, lim, true)) : {};
+}
+
+// Optional field: '' is fine, otherwise exactly 4 digits from YEAR_MIN to max (next year).
+function validateYear(value, max) {
+  const v = String(value).trim();
+  return v === '' || (/^\d{4}$/.test(v) && +v >= YEAR_MIN && +v <= max) ? '' : 'year';
+}
+
+// Dimension text → number. Comma or dot as the decimal separator ("12,5" = 12.5); empty or anything else → NaN.
+function parseNum(text) {
+  const s = String(text).trim();
+  return /^\d+[.,]?\d*$/.test(s) ? parseFloat(s.replace(',', '.')) : NaN;
+}
+
+// '' | 'photo' (missing) | 'photo_req' (missing, emailing it later not allowed) | 'photo_bad' (not an image / too big).
+// file = { type, size } or null; later = "I'll email the photo" ticked. The "unknown" types always need a photo.
+function photoError(type, file, later) {
+  if (later && !type?.photo) return '';
+  if (!file) return type?.photo ? 'photo_req' : 'photo';
+  return file.type.startsWith('image/') && file.size <= MAX_PHOTO ? '' : 'photo_bad';
+}
+
+// Design tiles (content/designs): seamless SVG that paints with var(--c1) base, var(--c2) accent, var(--c3) pattern.
+// The three colour zones replace those variables; the tile becomes a <pattern> that fills the ski or board.
+const HEX = /^#[0-9a-f]{6}$/i;
+const TILE_SCALE = .58; // preview units per tile unit
+function designTile(svg, colours) { // inner markup of the tile with the zone colours filled in (anything but #rrggbb → black)
+  const c = colours.map((x) => (HEX.test(x) ? x : '#000000'));
+  return svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/var\(--c([123])\)/g, (m, n) => c[n - 1]);
+}
+function designPattern(id, svg, tile, colours) { // tile = { w, h } from designs.json
+  return `<pattern id="${id}" width="${tile.w * TILE_SCALE}" height="${tile.h * TILE_SCALE}" viewBox="0 0 ${tile.w} ${tile.h}" patternUnits="userSpaceOnUse">${designTile(svg, colours)}</pattern>`;
+}
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Top half of the outline, open path from tip centre to tail centre (y grows down).
+function halfOutline(type, x0, cy, len, hTip, hWaist, hTail) {
+  const t = x0 + len * type.tp, w = x0 + len * type.wp, a = x0 + len * type.ap, E = x0 + len, d = E - a;
+  const f = (n) => n.toFixed(1);
+  const notchDepth = Math.max(len * .022, 4); // skin-clip notch depth for touring skis
+  const tips = {
+    round: `M${f(x0)} ${f(cy)} C${f(x0)} ${f(cy - hTip * .85)} ${f(x0 + (t - x0) * .35)} ${f(cy - hTip)} ${f(t)} ${f(cy - hTip)}`,
+    twin: `M${f(x0)} ${f(cy)} C${f(x0)} ${f(cy - hTip * .97)} ${f(x0 + (t - x0) * .5)} ${f(cy - hTip)} ${f(t)} ${f(cy - hTip)}`,
+    tapered: `M${f(x0)} ${f(cy)} C${f(x0)} ${f(cy - hTip * .42)} ${f(x0 + (t - x0) * .42)} ${f(cy - hTip)} ${f(t)} ${f(cy - hTip)}`,
+    blunt: `M${f(x0)} ${f(cy)} L${f(x0)} ${f(cy - hTip * .6)} C${f(x0)} ${f(cy - hTip * .92)} ${f(x0 + (t - x0) * .3)} ${f(cy - hTip)} ${f(t)} ${f(cy - hTip)}`,
+    notched: `M${f(x0 + notchDepth)} ${f(cy)} L${f(x0)} ${f(cy - hTip * .24)} L${f(x0)} ${f(cy - hTip * .58)} C${f(x0)} ${f(cy - hTip * .95)} ${f(x0 + (t - x0) * .32)} ${f(cy - hTip)} ${f(t)} ${f(cy - hTip)}`,
+  };
+  const side = `C${f(t + (w - t) * .4)} ${f(cy - hTip)} ${f(t + (w - t) * .6)} ${f(cy - hWaist)} ${f(w)} ${f(cy - hWaist)} ` +
+               `C${f(w + (a - w) * .4)} ${f(cy - hWaist)} ${f(w + (a - w) * .6)} ${f(cy - hTail)} ${f(a)} ${f(cy - hTail)}`;
+  const tails = {
+    round: `C${f(a + d * .65)} ${f(cy - hTail)} ${f(E)} ${f(cy - hTail * .85)} ${f(E)} ${f(cy)}`,
+    twin: `C${f(a + d * .5)} ${f(cy - hTail)} ${f(E)} ${f(cy - hTail * .97)} ${f(E)} ${f(cy)}`,
+    tapered: `C${f(a + d * .58)} ${f(cy - hTail)} ${f(E)} ${f(cy - hTail * .42)} ${f(E)} ${f(cy)}`,
+    flat: `C${f(a + d * .7)} ${f(cy - hTail)} ${f(E)} ${f(cy - hTail)} ${f(E)} ${f(cy - hTail * .7)} L${f(E)} ${f(cy)}`,
+    blunt: `C${f(a + d * .85)} ${f(cy - hTail)} ${f(E)} ${f(cy - hTail)} ${f(E)} ${f(cy - hTail * .8)} L${f(E)} ${f(cy)}`,
+    pin: `C${f(a + d * .45)} ${f(cy - hTail)} ${f(E)} ${f(cy - hTail * .25)} ${f(E)} ${f(cy)}`,
+    notched: `C${f(a + d * .68)} ${f(cy - hTail)} ${f(E)} ${f(cy - hTail * .95)} ${f(E)} ${f(cy - hTail * .58)} L${f(E)} ${f(cy - hTail * .24)} L${f(E - notchDepth)} ${f(cy)}`,
+    swallow: `C${f(a + d * .5)} ${f(cy - hTail)} ${f(E)} ${f(cy - hTail * .9)} ${f(E)} ${f(cy - hTail * .5)} L${f(E - d * .8)} ${f(cy)}`,
+  };
+  return `${tips[type.tip]} ${side} ${tails[type.tail]}`;
+}
+
+// The paths of one ski or board: top half plus its mirror; a splitboard is two closed halves with a gap between them.
+function pieces(type, x0, cy, len, hTip, hWaist, hTail, gap) {
+  const half = halfOutline(type, x0, cy, len, hTip, hWaist, hTail);
+  return type.split
+    ? [{ d: half + ' Z', t: `translate(0 ${-gap})` }, { d: half + ' Z', t: `translate(0 ${2 * cy + gap}) scale(1 -1)` }]
+    : [{ d: half, t: 'translate(0 0)' }, { d: half, t: `translate(0 ${2 * cy}) scale(1 -1)` }];
+}
+
+// Vertical solid silhouette icon for the shape picker cards (exaggerated slightly so tip/tail geometry reads immediately).
+function iconSvg(equipment, type) {
+  const isBoard = equipment === 'snowboard';
+  const W = isBoard ? 30 : 22, H = 64, len = 56, x0 = 4;
+  const [, tip, waist, tail] = type.dims;
+  const maxW = isBoard ? 330 : 155;
+  const halfMax = (W - 6) / 2;
+  const scaleW = (mm) => Math.max(2.6, (mm / maxW) * halfMax);
+  const ps = pieces(type, x0, W / 2, len, scaleW(tip), scaleW(waist), scaleW(tail), 1.4);
+  const fill = type.photo ? 'none' : '#0f172a';
+  const stroke = type.photo ? 'stroke="#64748b" stroke-width="1.4" stroke-dasharray="2.5 2"' : 'stroke="#0f172a" stroke-width=".6" stroke-linejoin="round"';
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false"><g transform="translate(${W} 0) rotate(90)">` +
+    ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="${fill}" ${stroke}/>`).join('') + '</g></svg>';
+}
+
+// Preview mock-up helpers (pure: shared between prototype and Shopify theme).
+const PREVIEW_GAP = 5; // centre gap of a splitboard, in preview units
+
+// WCAG relative luminance (0..1) of #rrggbb; picks dark or white ink by contrast against the base zone.
+function hexLum(hex) {
+  if (!HEX.test(hex)) return 0;
+  const c = [1, 3, 5].map((i) => {
+    const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+  });
+  return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+}
+const contrastInk = (colours) => (hexLum(colours[0]) > .216 ? '#1e293b' : '#ffffff');
+
+// Normalised material/finish flags matched by keyword so translated variant values behave identically.
+function finishSpec(material, finish) {
+  const m = String(material || ''), f = String(finish || '');
+  const matte = /^mat/i.test(f);
+  const chrome = /chrome/i.test(m);
+  const metal = /holo/i.test(m) ? 'holo' : /gold/i.test(m) ? 'gold' : chrome ? 'silver' : 'none';
+  const glitter = /glitter/i.test(f) ? (/gold/i.test(f) ? 'gold' : /red/i.test(f) ? 'red' : /cosmic/i.test(f) ? 'cosmic' : 'silver') : 'none';
+  return { matte, chrome, metal, glitter, prizm: /prizm/i.test(f) };
+}
+
+// Tail wordmark placement in local ski coordinates (x = tip → tail, y = across width).
+function wordmarkSpec(type, x0, cy, len, hTail, gap, portrait) {
+  const xFrac = type.tail === 'swallow' ? type.ap - .035 : type.tail === 'notched' ? Math.min(type.ap - .03, .88) : Math.min(type.ap - .015, .90);
+  const x = x0 + len * xFrac;
+  const y = type.split ? cy - gap - hTail * .48 : cy;
+  const size = Math.min(13.5, Math.max(8.5, hTail * .44));
+  const rot = portrait ? ' rotate(180)' : '';
+  return { x, y, size, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})${rot}` };
+}
+
+// Portrait or horizontal preview layout geometry for skis (pair) or snowboard/splitboard (single).
+function previewLayout(equipment, lim, type, d, portrait) {
+  const scale = 960 / (lim.length[1] * 10);
+  const len = d.length * 10 * scale, h = (mm) => (mm * scale) / 2;
+  const padLen = 14, x0 = padLen, totalLen = len + 2 * padLen;
+  const hTip = h(d.tip), hWaist = h(d.waist), hTail = h(d.tail);
+  const hMax = Math.max(hTip, hWaist, hTail), pad = 10, skiGap = 14, splitPad = type.split ? PREVIEW_GAP : 0;
+  const cys = equipment === 'ski' ? [pad + hMax, pad + 3 * hMax + skiGap] : [pad + hMax + splitPad];
+  const span = cys[cys.length - 1] + hMax + splitPad + pad;
+  const viewBox = portrait ? `0 0 ${span.toFixed(1)} ${totalLen.toFixed(1)}` : `0 0 ${totalLen.toFixed(1)} ${span.toFixed(1)}`;
+  const transform = portrait ? `translate(${span.toFixed(1)} 0) rotate(90)` : '';
+  return { scale, len, x0, totalLen, hTip, hWaist, hTail, cys, span, viewBox, transform };
+}
+
+function previewFinishDefs(uid, spec) {
+  const { matte, chrome, metal, glitter, prizm } = spec;
+  const camber = matte
+    ? `<linearGradient id="${uid}-camber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".07"/><stop offset=".16" stop-color="#000" stop-opacity="0"/><stop offset=".84" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".09"/></linearGradient>`
+    : `<linearGradient id="${uid}-camber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".10"/><stop offset=".18" stop-color="#fff" stop-opacity="${chrome ? '.18' : '.09'}"/><stop offset=".34" stop-color="#fff" stop-opacity="${chrome ? '.36' : '.22'}"/><stop offset=".52" stop-color="#fff" stop-opacity=".02"/><stop offset=".84" stop-color="#000" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>`;
+  const length = matte
+    ? `<linearGradient id="${uid}-length" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".70" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>`
+    : `<linearGradient id="${uid}-length" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="${chrome ? '.24' : '.14'}"/><stop offset=".26" stop-color="#fff" stop-opacity=".03"/><stop offset=".60" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".09"/></linearGradient>`;
+  const sheen = matte ? '' : `<linearGradient id="${uid}-sheen" x1=".12" y1=".9" x2=".88" y2=".1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".36" stop-color="#fff" stop-opacity="0"/><stop offset=".46" stop-color="#fff" stop-opacity="${chrome ? '.30' : '.16'}"/><stop offset=".54" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
+  let metalGrad = '';
+  if (metal === 'gold') {
+    metalGrad = matte
+      ? `<linearGradient id="${uid}-metal" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#e6b848" stop-opacity=".22"/><stop offset=".5" stop-color="#b8861d" stop-opacity=".16"/><stop offset="1" stop-color="#d49b27" stop-opacity=".22"/></linearGradient>`
+      : `<linearGradient id="${uid}-metal" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#fff4bd" stop-opacity=".44"/><stop offset=".22" stop-color="#f2c14e" stop-opacity=".36"/><stop offset=".45" stop-color="#a6740e" stop-opacity=".20"/><stop offset=".68" stop-color="#ffe896" stop-opacity=".36"/><stop offset=".85" stop-color="#8a5d07" stop-opacity=".16"/><stop offset="1" stop-color="#f2c14e" stop-opacity=".28"/></linearGradient>`;
+  } else if (metal === 'holo' || prizm) {
+    const o = matte ? '.20' : '.32';
+    metalGrad = `<linearGradient id="${uid}-metal" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#ff7eb3" stop-opacity="${o}"/><stop offset=".22" stop-color="#7afcff" stop-opacity="${o}"/><stop offset=".44" stop-color="#fef08a" stop-opacity="${o}"/><stop offset=".66" stop-color="#c084fc" stop-opacity="${o}"/><stop offset=".84" stop-color="#38bdf8" stop-opacity="${o}"/><stop offset="1" stop-color="#ff9a76" stop-opacity="${o}"/></linearGradient>`;
+  } else if (metal === 'silver') {
+    metalGrad = matte
+      ? `<linearGradient id="${uid}-metal" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#cfd6de" stop-opacity=".18"/><stop offset=".5" stop-color="#6c7784" stop-opacity=".14"/><stop offset="1" stop-color="#cfd6de" stop-opacity=".18"/></linearGradient>`
+      : `<linearGradient id="${uid}-metal" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#ffffff" stop-opacity=".40"/><stop offset=".22" stop-color="#c2cbd4" stop-opacity=".24"/><stop offset=".42" stop-color="#182028" stop-opacity=".12"/><stop offset=".64" stop-color="#eef2f7" stop-opacity=".34"/><stop offset=".84" stop-color="#6c7784" stop-opacity=".14"/><stop offset="1" stop-color="#ffffff" stop-opacity=".26"/></linearGradient>`;
+  }
+  const gc = { gold: ['#fff8d6', '#ffd24c', '#ffffff'], red: ['#ffffff', '#ff8080', '#ffd6d6'], cosmic: ['#ffffff', '#c4b5fd', '#7dd3fc'], silver: ['#ffffff', '#e2e8f0', '#ffffff'] }[glitter];
+  const glitterPat = gc
+    ? `<pattern id="${uid}-glitter" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r=".7" fill="${gc[0]}" opacity=".85"/><circle cx="14" cy="3" r=".45" fill="${gc[1]}" opacity=".7"/><circle cx="20" cy="9" r=".9" fill="${gc[2]}" opacity=".8"/><circle cx="8" cy="13" r=".55" fill="${gc[1]}" opacity=".75"/><circle cx="17" cy="17" r=".6" fill="${gc[0]}" opacity=".7"/><circle cx="4" cy="20" r=".85" fill="${gc[2]}" opacity=".85"/><circle cx="21" cy="21" r=".45" fill="${gc[1]}" opacity=".65"/><path d="M11 8.6L11.4 9.6L12.4 10L11.4 10.4L11 11.4L10.6 10.4L9.6 10L10.6 9.6Z" fill="${gc[0]}" opacity=".9"/><path d="M18 13.8L18.3 14.5L19 14.8L18.3 15.1L18 15.8L17.7 15.1L17 14.8L17.7 14.5Z" fill="${gc[1]}" opacity=".8"/></pattern>`
+    : '';
+  return camber + length + sheen + metalGrad + glitterPat;
+}
+
+function previewBoardSvg(uid, id, type, x0, cy, len, hTip, hWaist, hTail, ink, spec, portrait) {
+  const ps = pieces(type, x0, cy, len, hTip, hWaist, hTail, PREVIEW_GAP);
+  const hLocal = Math.max(hTip, hWaist, hTail) + (type.split ? PREVIEW_GAP : 0);
+  const box = `x="${(x0 - 1).toFixed(1)}" y="${(cy - hLocal - 1).toFixed(1)}" width="${(len + 2).toFixed(1)}" height="${(2 * hLocal + 2).toFixed(1)}"`;
+  const wm = wordmarkSpec(type, x0, cy, len, hTail, PREVIEW_GAP, portrait);
+  const halo = ink === '#ffffff' ? '#000000' : '#ffffff';
+  const bevelOp = spec.matte ? '.08' : spec.chrome ? '.36' : '.26';
+  const layers = [
+    `<rect ${box} fill="url(#${uid}-design)"/>`,
+    spec.metal !== 'none' || spec.prizm ? `<rect ${box} fill="url(#${uid}-metal)"/>` : '',
+    `<rect ${box} fill="url(#${uid}-camber)"/>`,
+    `<rect ${box} fill="url(#${uid}-length)"/>`,
+    spec.matte ? '' : `<rect ${box} fill="url(#${uid}-sheen)"/>`,
+    spec.glitter !== 'none' ? `<rect ${box} fill="url(#${uid}-glitter)"/>` : '',
+    ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="none" stroke="#ffffff" stroke-opacity="${bevelOp}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`).join(''),
+    `<text transform="${wm.transform}" fill="${ink}" fill-opacity=".92" stroke="${halo}" stroke-opacity=".22" stroke-width="1.4" paint-order="stroke" font-family="'Montserrat', sans-serif" font-weight="800" font-size="${wm.size.toFixed(1)}" letter-spacing=".4" text-anchor="middle" dominant-baseline="central">Ödzzi.</text>`,
+  ].join('');
+  return `<clipPath id="${id}">${ps.map((p) => `<path d="${p.d}" transform="${p.t}"/>`).join('')}</clipPath>` +
+    `<g clip-path="url(#${id})">${layers}</g>` +
+    ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>`).join('');
+}
+
+function previewMarkup(uid, equipment, lim, type, d, colours, material, finish, tileSvg, tile, portrait) {
+  const layout = previewLayout(equipment, lim, type, d, portrait);
+  const spec = finishSpec(material, finish);
+  const ink = contrastInk(colours);
+  const defs = `<defs>${designPattern(`${uid}-design`, tileSvg, tile, colours)}${previewFinishDefs(uid, spec)}</defs>`;
+  const boards = layout.cys.map((cy, i) =>
+    previewBoardSvg(uid, `${uid}-board${i}`, type, layout.x0, cy, layout.len, layout.hTip, layout.hWaist, layout.hTail, ink, spec, portrait),
+  ).join('');
+  const body = layout.transform ? `<g transform="${layout.transform}">${boards}</g>` : boards;
+  return { viewBox: layout.viewBox, html: defs + body };
+}
+
+// ---- self-checks ----
+const same = (a, b, msg) => console.assert(JSON.stringify(a) === JSON.stringify(b), msg);
+{
+  const SKI = LIMITS.ski, SB = LIMITS.snowboard;
+  const ok = { length: 170, tip: 128, waist: 88, tail: 114 };
+  same(validateDims(ok, SKI), {}, 'valid ski rejected');
+  same(validateDims({ ...ok, length: 90 }, SKI), {}, 'junior ski 90 cm rejected');
+  same(validateDims({ ...ok, length: 70, tip: 84, waist: 63, tail: 69.5 }, SKI), {}, 'smallest junior ski (70 cm) rejected');
+  same(validateDims({ ...ok, length: 69 }, SKI), { length: 'length' }, 'ski 69 cm accepted');
+  same(validateDims({ ...ok, length: 201 }, SKI), { length: 'length' }, 'ski 201 cm accepted');
+  same(validateDims({ ...ok, tip: 80 }, SKI), { tip: 'tip' }, 'tip<waist accepted');
+  same(validateDims({ ...ok, tail: 88 }, SKI), { tail: 'tail' }, 'tail=waist accepted');
+  same(validateDims({ ...ok, waist: 40 }, SKI), { waist: 'width' }, 'narrow waist: only waist is wrong');
+  same(validateDims({ length: NaN, tip: NaN, waist: NaN, tail: NaN }, SKI),
+    { length: 'required', tip: 'required', waist: 'required', tail: 'required' }, 'empty fields accepted');
+  same(validateDims({ ...ok, tip: NaN }, SKI), { tip: 'required' }, 'one empty field: only that one');
+  // soft types (pin tail, unknown): narrow tail / reverse sidecut are warnings, range errors stay errors
+  const pon2oon = { length: 179, tip: 157, waist: 132, tail: 112 }, arg = { length: 187, tip: 125, waist: 135, tail: 120 };
+  same(validateDims(pon2oon, SKI, false), { tail: 'tail' }, 'pintail must fail the hard rule');
+  same(validateDims(pon2oon, SKI, true), {}, 'pintail blocked despite soft rule');
+  same(warnDims(pon2oon, SKI, true), { tail: 'tail' }, 'pintail: no warning');
+  same(validateDims(arg, SKI, true), {}, 'reverse sidecut blocked');
+  same(warnDims(arg, SKI, true), { tip: 'tip', tail: 'tail' }, 'reverse sidecut: no warnings');
+  same(warnDims(pon2oon, SKI, false), {}, 'hard types must not warn');
+  same(warnDims({ ...pon2oon, tail: 3000 }, SKI, true), {}, 'out-of-range width must not also warn');
+  same(validateDims({ ...pon2oon, tail: 3000 }, SKI, true), { tail: 'width' }, 'soft types must still range-check widths');
+  same(warnDims({ ...ok, tip: NaN }, SKI, true), {}, 'empty field must not warn');
+  // snowboard: length 90-190 cm, widths 180-350 mm
+  same(validateDims(dimsOf(typeById('snowboard', 'sb_twin')), SB), {}, 'twin sample rejected');
+  same(validateDims({ length: 90, tip: 180.5, waist: 180, tail: 320 }, SB), {}, 'snowboard lower/upper bounds rejected');
+  same(validateDims({ length: 157, tip: 333, waist: 287, tail: 311 }, SB), {}, 'wide powder board (333 mm) rejected');
+  same(validateDims({ length: 157, tip: 350, waist: 287, tail: 311 }, SB), {}, 'snowboard 350 mm rejected');
+  same(validateDims({ length: 157, tip: 351, waist: 287, tail: 311 }, SB), { tip: 'width' }, 'snowboard 351 mm accepted');
+  same(validateDims({ length: 190, tip: 320, waist: 250, tail: 300 }, SB), {}, 'snowboard 190 cm rejected');
+  same(validateDims({ length: 89, tip: 300, waist: 250, tail: 295 }, SB), { length: 'length' }, 'snowboard 89 cm accepted');
+  same(validateDims({ length: 191, tip: 300, waist: 250, tail: 295 }, SB), { length: 'length' }, 'snowboard 191 cm accepted');
+  same(validateDims({ length: 156, tip: 300, waist: 179, tail: 295 }, SB), { waist: 'width' }, 'snowboard waist 179 accepted');
+  same(validateDims({ length: 156, tip: 240, waist: 250, tail: 295 }, SB), { tip: 'tip' }, 'snowboard tip<waist accepted');
+  same(validateDims({ length: 156, tip: 300, waist: 250, tail: 250 }, SB), { tail: 'tail' }, 'snowboard tail=waist accepted');
+  same(validateDims({ length: 156, tip: 240, waist: 250, tail: 295 }, SB, true), {}, 'soft board type: waist rule must not block');
+  same(validateDims(ok, SB), { tip: 'width', waist: 'width', tail: 'width' }, 'ski dimensions accepted for a snowboard');
+  same(validateDims({ length: 156, tip: 300, waist: 250, tail: 295 }, SKI), { tip: 'width', waist: 'width', tail: 'width' }, 'snowboard dimensions accepted for skis');
+  // year: optional, 4 digits, YEAR_MIN..max
+  for (const y of ['', '   ', '1980', '2005', '2027']) console.assert(validateYear(y, 2027) === '', `year "${y}" rejected`);
+  for (const y of ['1979', '2028', 'abcd', '20a6', '-999', '199', '20245', '2o25', '19 80', '1e3', '0000'])
+    console.assert(validateYear(y, 2027) === 'year', `year "${y}" accepted`);
+  // decimal comma: "12,5" is 12.5, never 125
+  for (const [text, n] of [['12,5', 12.5], ['12.5', 12.5], [' 170 ', 170], ['88,5', 88.5], ['0', 0], ['170,', 170]]) console.assert(parseNum(text) === n, `parseNum("${text}") !== ${n}`);
+  for (const text of ['', '  ', 'abc', '1,2,3', '1.2.3', '12 5', '-5', ',5', '1e3', '12mm']) console.assert(Number.isNaN(parseNum(text)), `parseNum("${text}") accepted`);
+  same(validateDims({ ...ok, length: parseNum('12,5') }, SKI), { length: 'length' }, '12,5 cm must be a length error, not 125 cm');
+  same(validateDims({ ...ok, tip: parseNum('127,5'), waist: parseNum('88,5') }, SKI), {}, 'decimal widths rejected');
+  // photo: required unless emailed later; "unknown" types must always send it
+  const img = { type: 'image/jpeg', size: 1e6 }, known = typeById('ski', 'ski_classic'), unknown = typeById('ski', 'ski_unknown');
+  console.assert(photoError(known, img, false) === '', 'valid photo rejected');
+  console.assert(photoError(known, null, false) === 'photo', 'missing photo accepted');
+  console.assert(photoError(known, null, true) === '', 'emailing the photo later rejected');
+  console.assert(photoError(undefined, null, true) === '', 'emailing the photo later rejected without a type');
+  console.assert(photoError(unknown, null, true) === 'photo_req', 'unknown type may skip the photo');
+  console.assert(photoError(unknown, null, false) === 'photo_req', 'unknown type without photo accepted');
+  console.assert(photoError(typeById('snowboard', 'sb_unknown'), null, true) === 'photo_req', 'unknown board may skip the photo');
+  console.assert(photoError(unknown, img, true) === '', 'unknown type with photo rejected');
+  console.assert(photoError(known, { type: 'application/pdf', size: 1e5 }, false) === 'photo_bad', 'PDF accepted as photo');
+  console.assert(photoError(known, { type: 'image/png', size: MAX_PHOTO + 1 }, false) === 'photo_bad', 'huge photo accepted');
+  // types: unique ids, plausible data, only pin tail & unknown are soft
+  for (const [eq, list] of Object.entries(TYPES)) {
+    console.assert(new Set(list.map((t) => t.id)).size === list.length, `${eq}: duplicate type ids`);
+    console.assert(list.at(-1).id.endsWith('_unknown') && list.at(-1).photo, `${eq}: last type must be the photo-required "unknown"`);
+    for (const t of list) {
+      const d = dimsOf(t), tag = `${eq}/${t.id}`;
+      console.assert(t.tp < t.wp && t.wp < t.ap, `${tag}: tp < wp < ap`);
+      console.assert(t.pl && !!t.photo === t.id.endsWith('_unknown'), `${tag}: name / photo flag`);
+      console.assert(t.soft === undefined || t.id.endsWith('_unknown') || t.id === 'ski_pin_tail', `${tag}: unexpected soft type`);
+      console.assert(Object.keys(validateDims(d, LIMITS[eq], t.soft)).length === 0, `${tag}: own sample invalid`);
+      const half = halfOutline(t, 20, 100, 800, 20, 15, 18);
+      console.assert(!/undefined|NaN/.test(half) && half.startsWith('M'), `${tag}: broken outline`);
+      console.assert(/ L[\d.]+ [\d.]+$/.test(half) === (t.tail === 'notched' || t.tail === 'swallow' || t.tail === 'flat' || t.tail === 'blunt'), `${tag}: tail path`);
+      console.assert(iconSvg(eq, t).split('<path').length - 1 === 2, `${tag}: icon needs two paths`);
+    }
+  }
+  const sbIds = TYPES.snowboard.map((t) => t.id).join();
+  console.assert(sbIds === 'sb_twin,sb_directional_twin,sb_directional,sb_swallowtail,sb_splitboard,sb_unknown', 'snowboard type list changed');
+  console.assert(TYPES.ski.map((t) => t.id).join() === 'ski_classic,ski_round_twin,ski_tapered,ski_freeride_twin,ski_pin_tail,ski_touring,ski_unknown', 'ski type list changed');
+  console.assert(TYPES.ski.filter((t) => t.tail === 'notched' && t.tip === 'notched').map((t) => t.id).join() === 'ski_touring', 'touring must have notched tip and tail');
+  // splitboard = two closed halves with a visible centre gap; others = one open outline mirrored
+  const sp = pieces(typeById('snowboard', 'sb_splitboard'), 0, 50, 500, 40, 30, 36, 4), one = pieces(typeById('snowboard', 'sb_twin'), 0, 50, 500, 40, 30, 36, 4);
+  console.assert(sp.length === 2 && sp.every((p) => p.d.endsWith(' Z')) && sp[0].t !== sp[1].t && sp[0].t === 'translate(0 -4)', 'split board pieces');
+  console.assert(one.length === 2 && one.every((p) => !p.d.includes('Z')) && one[1].t === 'translate(0 100) scale(1 -1)', 'normal board pieces');
+  // boards are visibly wider than skis, pin tail is wider than classic
+  const wid = (eq, id) => typeById(eq, id).dims[2];
+  console.assert(wid('snowboard', 'sb_twin') > 2 * wid('ski', 'ski_classic') && wid('ski', 'ski_pin_tail') > wid('ski', 'ski_classic'), 'type proportions');
+  console.assert(esc('a"b<c>&\'') === 'a&quot;b&lt;c&gt;&amp;&#39;', 'esc');
+  // design tiles: zones replace the variables, the outer <svg> is dropped, a bad colour can't break out of the attribute
+  const tile = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" style="--c1:#111111"><rect fill="var(--c1)"/><path stroke="var(--c3)" fill="var(--c2)"/><circle fill="var(--c1)"/></svg>\n';
+  same(designTile(tile, ['#aaaaaa', '#bbbbbb', '#cccccc']), '<rect fill="#aaaaaa"/><path stroke="#cccccc" fill="#bbbbbb"/><circle fill="#aaaaaa"/>', 'designTile recolour');
+  console.assert(!/var\(|<svg|style=/.test(designTile(tile, ['#aaaaaa', '#bbbbbb', '#cccccc'])), 'designTile leaves a variable or the outer svg');
+  console.assert(!designTile(tile, ['"/><script>', '#bbb', 'red']).includes('<script'), 'designTile accepts a non-hex colour');
+  const pat = designPattern('p', tile, { w: 120, h: 80 }, ['#aaaaaa', '#bbbbbb', '#cccccc']);
+  console.assert(pat.startsWith(`<pattern id="p" width="${120 * TILE_SCALE}" height="${80 * TILE_SCALE}" viewBox="0 0 120 80" patternUnits="userSpaceOnUse">`) && pat.endsWith('</pattern>'), 'designPattern');
+  // contrast ink picks dark on light bases and white on dark bases
+  console.assert(contrastInk(['#f6f5f5', '#be0405', '#252525']) === '#1e293b', 'contrastInk light');
+  console.assert(contrastInk(['#1f4e79', '#f2b134', '#f6f5f5']) === '#ffffff', 'contrastInk dark blue');
+  console.assert(contrastInk(['#c68b59', '#8c5530', '#4a2c18']) === '#1e293b', 'contrastInk cedar');
+  console.assert(contrastInk(['#0e1b2c', '#38bdf8', '#f8fafc']) === '#ffffff', 'contrastInk deep navy');
+  console.assert(contrastInk(['bad', '#fff', '#fff']) === '#ffffff', 'contrastInk invalid hex');
+  // finishSpec normalises keywords across Polish and English option values
+  same(finishSpec('Zwykły nadruk', 'Połysk'), { matte: false, chrome: false, metal: 'none', glitter: 'none', prizm: false }, 'gloss spec');
+  same(finishSpec('Zwykły nadruk', 'Mat'), { matte: true, chrome: false, metal: 'none', glitter: 'none', prizm: false }, 'matte spec');
+  same(finishSpec('Gold Chrome', 'Matte'), { matte: true, chrome: true, metal: 'gold', glitter: 'none', prizm: false }, 'gold matte spec');
+  same(finishSpec('Holo Chrome', 'Cosmic Glitter'), { matte: false, chrome: true, metal: 'holo', glitter: 'cosmic', prizm: false }, 'holo glitter spec');
+  // portrait vs horizontal layout & wordmark placement (swallowtail clears cutout, splitboard avoids centre gap)
+  const skiType = typeById('ski', 'ski_classic'), sbSwallow = typeById('snowboard', 'sb_swallowtail'), sbSplit = typeById('snowboard', 'sb_splitboard');
+  const pSki = previewLayout('ski', LIMITS.ski, skiType, dimsOf(skiType), true);
+  const hSki = previewLayout('ski', LIMITS.ski, skiType, dimsOf(skiType), false);
+  console.assert(pSki.cys.length === 2 && pSki.viewBox.endsWith(` ${pSki.totalLen.toFixed(1)}`) && pSki.transform.includes('rotate(90)'), 'portrait ski layout');
+  console.assert(hSki.cys.length === 2 && hSki.viewBox.startsWith(`0 0 ${hSki.totalLen.toFixed(1)} `) && hSki.transform === '', 'horizontal ski layout');
+  const pSb = previewLayout('snowboard', LIMITS.snowboard, sbSplit, dimsOf(sbSplit), true);
+  console.assert(pSb.cys.length === 1 && pSb.viewBox.endsWith(` ${pSb.totalLen.toFixed(1)}`), 'portrait splitboard layout');
+  const wmSw = wordmarkSpec(sbSwallow, pSb.x0, pSb.cys[0], pSb.len, pSb.hTail, PREVIEW_GAP, true);
+  const swallowCutX = pSb.x0 + pSb.len * (1 - (1 - sbSwallow.ap) * .8);
+  console.assert(wmSw.x < swallowCutX && wmSw.transform.includes('rotate(180)'), 'swallowtail wordmark clears cutout');
+  const wmSp = wordmarkSpec(sbSplit, pSb.x0, pSb.cys[0], pSb.len, pSb.hTail, PREVIEW_GAP, true);
+  console.assert(Math.abs(wmSp.y - pSb.cys[0]) > PREVIEW_GAP, 'splitboard wordmark sits off centre gap');
+  // previewMarkup: matte has no sheen gradient, glitter adds glitter pattern, wordmark present, no NaN
+  const mkMat = previewMarkup('t', 'ski', LIMITS.ski, skiType, dimsOf(skiType), ['#f6f5f5', '#be0405', '#252525'], 'Zwykły nadruk', 'Mat', tile, { w: 120, h: 80 }, true);
+  console.assert(!mkMat.html.includes('t-sheen') && mkMat.html.includes('Ödzzi.') && !/NaN|undefined/.test(mkMat.html), 'matte preview');
+  const mkGlit = previewMarkup('t', 'snowboard', LIMITS.snowboard, sbSplit, dimsOf(sbSplit), ['#0e1b2c', '#38bdf8', '#f8fafc'], 'Gold Chrome', 'Cosmic Glitter', tile, { w: 120, h: 80 }, true);
+  console.assert(mkGlit.html.includes('t-glitter') && mkGlit.html.includes('t-metal') && mkGlit.html.includes('t-sheen') && mkGlit.html.includes('#ffffff'), 'gold cosmic preview');
+}
+// </pure>
+
+// ---- prototype page (all copy comes from i18n/*.json through layout.js: t(), the theme uses its locales the same way) ----
+// Material / finish values are the canonical (Polish) option names, like product option values in the shop; labels are translated where they are words.
+const MATERIALS = ['Zwykły nadruk', 'Chrome', 'Gold Chrome', 'Holo Chrome'];
+const FINISHES = ['Połysk', 'Mat', 'Cosmic Glitter', 'Gold Glitter', 'Silver Glitter', 'Red Glitter', 'Rigid', 'Prizm', 'Bloom'];
+const OPT = { 'Zwykły nadruk': 'plain', 'Połysk': 'gloss', 'Mat': 'matte' };
+const STANDARD_VALS = new Set(['Zwykły nadruk', 'Połysk', 'Mat']);
+const COLOUR_PRESETS = ['#ffffff', '#0ea5e9', '#93c5fd', '#0f172a', '#475569', '#be0405', '#f97316', '#facc15', '#15803d', '#9333ea', '#ec4899', '#d6c7a9'];
+
+const EQUIP = {
+  ski: {
+    pair: true, example: { length: 170, tip: 128, waist: 88, tail: 114 },
+    k: { type: 'config.type.legend', gear: 'config.ski.legend', hint: 'config.dims.hint', preview: 'config.preview_label', hover: 'config.preview_hover', photo: 'config.photo.legend', length: 'config.errors.length', width: 'config.errors.width', nav: 'skis' },
+  },
+  snowboard: {
+    pair: false, example: { length: 156, tip: 292, waist: 250, tail: 292 },
+    k: { type: 'config.sb.type_legend', gear: 'config.sb.legend', hint: 'config.sb.dims_hint', preview: 'config.sb.preview_label', hover: 'config.sb.preview_hover', photo: 'config.sb.photo_legend', length: 'config.sb.errors.length', width: 'config.sb.errors.width', nav: 'snowboard' },
+  },
+};
+const TYPE = new URLSearchParams(location.search).get('typ') === 'snowboard' ? 'snowboard' : 'ski';
+const EQ = EQUIP[TYPE], LIM = LIMITS[TYPE], KINDS = TYPES[TYPE];
+const YEAR_MAX = new Date().getFullYear() + 1;
+const PHOTO_KEY = { photo: 'config.errors.photo', photo_req: 'config.errors.photo_req', photo_bad: 'config.errors.photo_bad' };
+
+// ---- wiring (after the strings are loaded) ----
+const $ = (s) => document.querySelector(s);
+const mobileQuery = window.matchMedia('(max-width: 900px)');
+const tileCache = new Map(); // design id → Promise<svg text>
+const loadTile = (d) => {
+  if (!tileCache.has(d.id)) tileCache.set(d.id, fetch(`content/designs/${d.file}`).then((r) => { if (!r.ok) throw new Error(`${d.file}: ${r.status}`); return r.text(); }));
+  return tileCache.get(d.id);
+};
+
+i18nReady.then(async () => {
+  const form = $('#config');
+  let design, tileSvg, wanted; // the design on show, its tile markup
+  const prop = (key) => `properties[${t(key)}]`; // property names follow the page language, like in the theme
+  const optLabel = (v) => (OPT[v] ? t('site.opt.' + OPT[v]) : v);
+  const catName = t('site.nav.' + EQ.k.nav);
+
+  $('#crumb-cat').textContent = catName;
+  $('#crumb-cat').href = TYPE === 'ski' ? 'produkt.html' : 'produkt.html?typ=snowboard';
+  $(TYPE === 'ski' ? '#sw-ski' : '#sw-board').setAttribute('aria-current', 'page');
+  $('#kit-b').textContent = t('site.product.specs.kitb_' + TYPE);
+  $('#shape-legend').textContent = t(EQ.k.type);
+  $('#gear-legend').textContent = t(EQ.k.gear);
+  $('#dims-hint').textContent = t(EQ.k.hint);
+  $('#photo-legend').textContent = $('#photo-label').textContent = t(EQ.k.photo);
+  $('#preview-hint').textContent = t(EQ.k.hover);
+  $('#preview-expand').setAttribute('aria-label', t('config.preview_expand'));
+  $('#preview-expand').title = t('config.preview_expand');
+  $('#trust-time').innerHTML = t('config.trust.time', { time: `<mark>${t('site.product.tbd')}</mark>` });
+  $('#brand').placeholder = t('config.dims.placeholder', { value: t('site.product.brand_eg.' + TYPE) });
+  $('#model').placeholder = t('config.dims.placeholder', { value: t('site.product.model_eg.' + TYPE) });
+  $('#year').placeholder = t('config.dims.placeholder', { value: t('site.product.year_eg') });
+  $('#brand').name = prop('config.ski.brand');
+  $('#model').name = prop('config.ski.model');
+  $('#year').name = prop('config.ski.year');
+  DIMS.forEach((id) => {
+    $('#' + id).name = prop('config.dims.' + id);
+    $('#' + id).placeholder = t('config.dims.placeholder', { value: EQ.example[id] });
+  });
+  Object.assign($('#later'), { name: prop('config.props.dims'), value: t('config.dims.later_value') });
+  Object.assign($('#photo'), { name: prop('config.props.photo') });
+  $('#design-prop').name = prop('config.props.design');
+  Object.assign($('#photo-later'), { name: prop('config.props.photo'), value: t('config.photo.later_value') });
+  [1, 2, 3].forEach((n) => {
+    $('#z' + n).name = prop('config.props.zone_' + n);
+    $('#z' + n + '-hex').placeholder = t('config.colours.hex_placeholder');
+  });
+  $('#preview').setAttribute('aria-label', t(EQ.k.preview));
+
+  // Expand / lock full-ski view toggle button (mirrors Downhill Designs corner button + works on touch)
+  $('#preview-expand').addEventListener('click', () => {
+    const full = $('#preview-card').classList.toggle('is-full');
+    $('#preview-expand').setAttribute('aria-pressed', String(full));
+  });
+
+  function pills(name, field, values, label = (v) => v, withTier = false) {
+    const std = t('config.tier_standard'), prem = t('config.tier_premium');
+    form.querySelector(`.pills[data-name="${name}"]`).innerHTML = values.map((v, i) => {
+      const tier = withTier ? `<span class="opt-tier">${esc(STANDARD_VALS.has(v) ? std : prem)}</span>` : '';
+      const nameHtml = withTier ? `<span class="opt-name">${esc(label(v))}</span>${tier}` : esc(label(v));
+      return `<input type="radio" id="${name}-${i}" name="${esc(field)}" value="${esc(v)}"${i ? '' : ' checked'}><label for="${name}-${i}">${nameHtml}</label>`;
+    }).join('');
+  }
+  pills('material', prop('site.product.material'), MATERIALS, optLabel, true);
+  pills('finish', prop('site.product.finish'), FINISHES, optLabel, true);
+  $('#swatches').innerHTML = DESIGNS.map((d) =>
+    `<input type="radio" name="design-sw" id="sw-${d.id}" value="${d.id}"><label for="sw-${d.id}" class="tile-bg" data-design="${d.id}" title="${escHtml(designName(d))}"><span class="sr-only">${escHtml(designName(d))}</span></label>`).join('');
+  applyDesigns($('#swatches'));
+  pills('colours', prop('config.props.colours'), [t('config.colours.original'), t('config.colours.custom')]);
+
+  // Preset colour circles per zone (Base / Accent / Pattern)
+  [1, 2, 3].forEach((n) => {
+    const id = `z${n}`;
+    const box = form.querySelector(`[data-presets="${id}"]`);
+    box.innerHTML = COLOUR_PRESETS.map((hex) =>
+      `<button type="button" class="zone__dot" data-target="${id}" data-hex="${hex}" style="background:${hex}" aria-label="${hex}"></button>`).join('');
+  });
+  form.querySelectorAll('.zone__dot').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = $('#' + btn.dataset.target);
+      target.value = btn.dataset.hex;
+      $('#' + btn.dataset.target + '-hex').value = btn.dataset.hex;
+      render();
+    });
+  });
+  [1, 2, 3].forEach((n) => {
+    const picker = $('#z' + n), hexIn = $('#z' + n + '-hex');
+    picker.addEventListener('input', () => { hexIn.value = picker.value; });
+    hexIn.addEventListener('input', () => {
+      const v = hexIn.value.trim();
+      const full = v.startsWith('#') ? v : '#' + v;
+      if (HEX.test(full)) { picker.value = full.toLowerCase(); render(); }
+    });
+  });
+
+  // Shape cards: vertical silhouette icon + title + concise geometry description (matching Image 3)
+  $('#shapes').innerHTML = KINDS.map((k) =>
+    `<input type="radio" id="shape-${k.id}" name="${esc(prop('config.props.type'))}" value="${esc(k.pl)}" data-shape="${k.id}">
+    <label for="shape-${k.id}" class="${k.photo ? 'shape--unknown' : ''}">${iconSvg(TYPE, k)}<span class="type__text"><span class="type__name">${esc(t(`config.types.${k.id}.name`))}</span><span class="type__desc">${esc(t(`config.types.${k.id}.desc`))}</span></span></label>`).join('');
+
+  const checkedValue = (name) => form.querySelector(`.pills[data-name="${name}"] input:checked`)?.value;
+  const text = (id) => $('#' + id).value;
+  const num = (id) => parseNum(text(id));
+  const dims = () => ({ length: num('length'), tip: num('tip'), waist: num('waist'), tail: num('tail') });
+  const allEmpty = () => DIMS.every((id) => text(id).trim() === '');
+  const selectedType = () => typeById(TYPE, form.querySelector('input[data-shape]:checked')?.dataset.shape);
+
+  // one message for the dims block: range errors first (in field order), then tip/tail vs waist
+  function dimMessage(errs) {
+    const field = DIMS.find((f) => errs[f] && errs[f] !== 'tip' && errs[f] !== 'tail') || DIMS.find((f) => errs[f]);
+    if (!field) return null;
+    const kind = errs[field] === 'required' && !allEmpty() ? (field === 'length' ? 'length' : 'width') : errs[field];
+    const key = kind === 'length' || kind === 'width' ? EQ.k[kind] : `config.errors.${kind}`;
+    return { field, msg: t(key) };
+  }
+
+  let attempted = false; // after a failed "add to cart" the type / photo errors and the toast follow the user's fixes live
+
+  function render() {
+    const later = $('#later').checked;
+    const type = selectedType();
+    DIMS.forEach((id) => ($('#' + id).disabled = later));
+    // "Nie wiem": the photo is the only way to find the outline, so it can't be sent later
+    if (type?.photo) $('#photo-later').checked = false;
+    $('#photo-later-wrap').hidden = !!type?.photo;
+    $('#photo-req').hidden = !type?.photo;
+    $('#photo').disabled = $('#photo-later').checked;
+    const own = $('#colours-1').checked;
+    $('#zones').hidden = !own;
+    $('#zones').querySelectorAll('input[type="color"]').forEach((i) => (i.disabled = !own)); // hidden zones must not reach the order
+    [1, 2, 3].forEach((n) => {
+      const val = $('#z' + n).value.toLowerCase();
+      form.querySelectorAll(`[data-presets="z${n}"] .zone__dot`).forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.hex.toLowerCase() === val);
+      });
+    });
+
+    const soft = !!type?.soft;
+    const skip = later || (allEmpty() && !attempted);
+    const errs = skip ? {} : validateDims(dims(), LIM, soft);
+    const dimErr = dimMessage(errs);
+    const warn = skip || dimErr ? {} : warnDims(dims(), LIM, soft);
+    DIMS.forEach((id) => $('#' + id).setAttribute('aria-invalid', String(dimErr?.field === id)));
+    $('#err-dims').textContent = dimErr?.msg || '';
+    $('#warn-dims').textContent = !dimErr && (warn.tip || warn.tail) ? t('config.dims.warn') : '';
+
+    const yearErr = validateYear(text('year'), YEAR_MAX);
+    $('#year').setAttribute('aria-invalid', String(!!yearErr));
+    $('#err-year').textContent = yearErr ? t('config.errors.year', { max: YEAR_MAX }) : '';
+
+    const photoErr = photoError(type, $('#photo').files[0] || null, $('#photo-later').checked);
+    const shown = { type: attempted && !type, photo: attempted && !!photoErr };
+    $('#err-shape').textContent = shown.type ? t('config.errors.type') : '';
+    $('#shapes').setAttribute('aria-invalid', String(shown.type));
+    $('#err-photo').textContent = shown.photo ? t(PHOTO_KEY[photoErr]) : '';
+    $('#photo').setAttribute('aria-invalid', String(shown.photo));
+
+    const problems = [];
+    if (!type) problems.push('#f-shape');
+    if (yearErr) problems.push('#year');
+    if (dimErr) problems.push('#' + dimErr.field);
+    if (photoErr) problems.push('#f-photo');
+    if (attempted && !problems.length && $('#toast').classList.contains('toast--error')) { // everything fixed: the warning goes away
+      $('#toast').className = 'toast';
+      $('#toast').textContent = '';
+    }
+
+    // Update step header summaries & checkmarks
+    const matVal = checkedValue('material'), finVal = checkedValue('finish');
+    $('#val-colours').textContent = checkedValue('colours') || '';
+    $('#val-material').textContent = optLabel(matVal);
+    $('#val-finish').textContent = optLabel(finVal);
+    $('#val-shape').textContent = type ? t(`config.types.${type.id}.name`) : t('config.not_chosen');
+    $('#step-shape').classList.toggle('is-done', !!type);
+    const gearText = [text('brand').trim(), text('model').trim(), text('year').trim()].filter(Boolean).join(' ');
+    $('#val-gear').textContent = gearText || t('config.optional_short');
+    $('#step-gear').classList.toggle('is-done', !!gearText && !yearErr);
+    const dimsDone = later || (!allEmpty() && !dimErr);
+    const fmt = (n) => String(n).replace('.', LANG === 'en' ? '.' : ','); // 170.5 → "170,5" in pl/de
+    const dCur = dims();
+    $('#val-dims').textContent = later ? t('config.dims.later_value') : (dimsDone ? `${fmt(dCur.length)} cm` : t('config.not_chosen'));
+    $('#step-dims').classList.toggle('is-done', dimsDone);
+    const photoFile = $('#photo').files[0];
+    $('#val-photo').textContent = $('#photo-later').checked && !type?.photo
+      ? t('config.photo.later_value')
+      : (photoFile && !photoErr ? photoFile.name : t('config.not_chosen'));
+    $('#step-photo').classList.toggle('is-done', !photoErr);
+
+    const example = skip || !!dimErr;
+    const shape = type || KINDS[0]; // default to Classic / Twin silhouette until chosen
+    const d = example ? dimsOf(shape) : dCur;
+    const colours = own ? ['#z1', '#z2', '#z3'].map((s) => $(s).value) : Object.values(design.palette); // palette = c1, c2, c3
+    const portrait = !mobileQuery.matches;
+    const svg = previewMarkup('p', TYPE, LIM, shape, d, colours, matVal, finVal, tileSvg, design.tile, portrait);
+
+    $('#preview').setAttribute('viewBox', svg.viewBox);
+    $('#preview').innerHTML = svg.html;
+    $('#preview-badge').hidden = !example;
+    $('#preview-badge').textContent = t('config.preview_badge');
+    const note = example
+      ? t(later ? 'config.preview_note_later' : 'config.preview_example')
+      : [`${fmt(d.length)} cm`, `${fmt(d.tip)}-${fmt(d.waist)}-${fmt(d.tail)} mm`, type && t(`config.types.${type.id}.name`)].filter(Boolean).join(' · ');
+    $('#preview-note').textContent = note;
+    $('#preview').setAttribute('aria-label', `${t(EQ.k.preview)}: ${note}`);
+    return problems;
+  }
+  mobileQuery.addEventListener('change', () => { if (tileSvg) render(); });
+
+  // Title, link, property and zone pickers follow the design; the tile is fetched once per design.
+  async function setDesign(d) {
+    wanted = d;
+    const svg = await loadTile(d);
+    if (wanted !== d) return; // a later pick won while this tile was loading
+    design = d;
+    tileSvg = svg;
+    const name = designName(d);
+    $('#title').textContent = $('#crumb-design').textContent = name;
+    document.title = `${name} · ${catName} · Ödzzi`;
+    $('#design-prop').value = `${d.id} · ${d.name.pl}`;
+    $(`#sw-${d.id}`).checked = true;
+    ['c1', 'c2', 'c3'].forEach((c, i) => {
+      $(`#z${i + 1}`).value = d.palette[c];
+      $(`#z${i + 1}-hex`).value = d.palette[c];
+    });
+    const u = new URL(location.href);
+    u.searchParams.set('wzor', d.id);
+    history.replaceState(null, '', u);
+    render();
+  }
+  $('#swatches').addEventListener('change', (e) => setDesign(designById(e.target.value)));
+
+  form.addEventListener('input', render);
+  form.addEventListener('change', render);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    attempted = true;
+    const problems = render();
+    if (problems.length) {
+      const first = $(problems[0]);
+      const det = first.closest('details.step');
+      if (det) det.open = true;
+      first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      first.focus({ preventScroll: true });
+      $('#toast').className = 'toast toast--error';
+      $('#toast').textContent = t('config.summary');
+      return;
+    }
+    $('#toast').className = 'toast toast--ok';
+    $('#toast').textContent = t('site.product.added');
+  });
+
+  document.querySelectorAll('[data-page]').forEach((el) => {
+    el.closest('details').addEventListener('toggle', () => el.childElementCount || loadPage(el.dataset.page, el), { once: true });
+  });
+  localizeLinks();
+  await setDesign(designById(params.get('wzor')));
+});

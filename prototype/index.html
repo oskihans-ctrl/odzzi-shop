@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="site.home.title">Ödzzi · Okleiny na narty i snowboardy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <section class="hero">
+    <h1>Ödzzi</h1>
+    <p data-th="site.home.hero1">Jeździsz przeciętnie, <strong>wyglądasz jak pro.</strong></p>
+    <p data-th="site.home.hero2">Chroni? Jasne. Bawi? <strong>Jeszcze jak.</strong></p>
+    <a class="btn btn--ghost" href="#sklep" data-t="site.home.shop">Do sklepu</a>
+  </section>
+
+  <section class="usp">
+    <div class="wrap">
+      <div><strong data-t="site.home.usp1">Na wymiar</strong><span data-t="site.home.usp1b">Pod Twój model</span></div>
+      <div><strong data-t="site.home.usp2">Druk + laminat</strong><span data-t="site.home.usp2b">Śnieg, słońce, mróz</span></div>
+      <div><strong data-t="site.home.usp3">Naklejasz sam</strong><span><a href="strona.html?p=jak-nakleic" data-t="site.home.usp3b">Tutorial</a></span></div>
+    </div>
+  </section>
+
+  <section class="section" id="sklep">
+    <div class="wrap">
+      <h2 class="section__title" data-t="site.home.categories">Kategorie</h2>
+      <div class="cats">
+        <a class="cat tile-bg" data-design="red-line" href="produkt.html"><span><span data-t="site.nav.skis">Narty</span><small data-t="site.home.designs">Wzory</small></span></a>
+        <a class="cat tile-bg" data-design="fala-puchu" href="produkt.html?typ=snowboard"><span><span data-t="site.nav.snowboard">Snowboard</span><small data-t="site.home.designs">Wzory</small></span></a>
+        <a class="cat tile-bg" data-design="szczyt-formy" href="produkt.html"><span><span data-t="site.footer.custom">Własny projekt</span><small data-t="site.home.artwork">Twoja grafika</small></span></a>
+        <span class="cat tile-bg cat--soon" data-design="karbon-hexa" data-ta="data-soon:site.home.soon" aria-disabled="true"><span><span data-t="site.home.bikes">Rowery</span></span></span>
+      </div>
+    </div>
+  </section>
+
+  <div id="banners"></div>
+
+  <section class="section center">
+    <a class="btn" href="wzory.html" data-t="site.home.all">Zobacz wszystkie wzory</a>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="layout.js"></script>
+<script>
+// full-width banners: the design tile (default palette) + its name in the current language
+const BANNERS = [['red-line'], ['kropka-nad-o'], ['lesny-duch'], ['szachownica'], ['apres-sunset', 'snowboard'], ['prad-zmienny']];
+i18nReady.then(() => {
+  document.getElementById('banners').innerHTML = BANNERS.map(([id, typ]) =>
+    `<a class="banner tile-bg" data-design="${id}" href="${designHref(id, typ)}"><h2>${escHtml(designName(designById(id)))}</h2><span class="btn btn--accent">${t('site.home.buy')}</span></a>`).join('');
+  applyDesigns();
+  localizeLinks();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" style="--c1:#f7f4eb;--c2:#e63946;--c3:#1d3557"><rect x="-2" y="-2" width="144" height="144" fill="var(--c1)"/><g transform="translate(-140 -140)">
+      <polygon points="4,68 46,6 88,68" fill="var(--c3)"/>
+      <polygon points="46,6 64,34 46,26 28,34" fill="var(--c1)"/>
+      <polygon points="50,68 86,18 122,68" fill="var(--c2)"/>
+    </g><g transform="translate(-140 0)">
+      <polygon points="4,68 46,6 88,68" fill="var(--c3)"/>
+      <polygon points="46,6 64,34 46,26 28,34" fill="var(--c1)"/>
+      <polygon points="50,68 86,18 122,68" fill="var(--c2)"/>
+    </g><g transform="translate(-140 140)">
+      <polygon points="4,68 46,6 88,68" fill="var(--c3)"/>
+      <polygon points="46,6 64,34 46,26 28,34" fill="var(--c1)"/>
+      <polygon points="50,68 86,18 122,68" fill="var(--c2)"/>
+    </g><g transform="translate(0 -140)">
+      <polygon points="4,68 46,6 88,68" fill="var(--c3)"/>
+      <polygon points="46,6 64,34 46,26 28,34" fill="var(--c1)"/>
+      <polygon points="50,68 86,18 122,68" fill="var(--c2)"/>
+    </g><g transform="translate(0 0)">
+      <polygon points="4,68 46,6 88,68" fill="var(--c3)"/>
+      <polygon points="46,6 64,34 46,26 28,34" fill="var(--c1)"/>
+      <polygon points="50,68 86,18 122,68" fill="var(--c2)"/>
+    </g><g transform="translate(0 140)">
+      <polygon points="4,68 46,6 88,68" fill="var(--c3)"/>
+      <polygon points="46,6 64,34 46,26 28,34" fill="var(--c1)"/>
+      <polygon points="50,68 86,18 122,68" fill="var(--c2)"/>
+    </g><g transform="translate(140 -140)">
+      <polygon points="4,68 46,6 88,68" fill="var(--c3)"/>
+      <polygon points="46,6 64,34 46,26 28,34" fill="var(--c1)"/>
+      <polygon points="50,68 86,18 122,68" fill="var(--c2)"/>
+    </g><g transform="translate(140 0)">
+      <polygon points="4,68 46,6 88,68" fill="var(--c3)"/>
+      <polygon points="46,6 64,34 46,26 28,34" fill="var(--c1)"/>
+      <polygon points="50,68 86,18 122,68" fill="var(--c2)"/>
+    </g><g transform="translate(140 140)">
+      <polygon points="4,68 46,6 88,68" fill="var(--c3)"/>
+      <polygon points="46,6 64,34 46,26 28,34" fill="var(--c1)"/>
+      <polygon points="50,68 86,18 122,68" fill="var(--c2)"/>
+    </g><g transform="translate(-140 -140)">
+      <polyline points="72,96 90,78 108,96 126,78 144,96" fill="none" stroke="var(--c3)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <polyline points="-4,116 14,98 32,116 50,98 68,116" fill="none" stroke="var(--c2)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="M104,36 A22,22 0 0,1 148,36 Z" fill="var(--c3)"/>
+      <rect x="64" y="112" width="48" height="14" rx="7" transform="rotate(-18 88 119)" fill="var(--c3)"/>
+      <circle cx="126" cy="122" r="10" fill="var(--c2)"/>
+      <circle cx="18" cy="24" r="9" fill="var(--c2)"/>
+    </g><g transform="translate(-140 0)">
+      <polyline points="72,96 90,78 108,96 126,78 144,96" fill="none" stroke="var(--c3)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <polyline points="-4,116 14,98 32,116 50,98 68,116" fill="none" stroke="var(--c2)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="M104,36 A22,22 0 0,1 148,36 Z" fill="var(--c3)"/>
+      <rect x="64" y="112" width="48" height="14" rx="7" transform="rotate(-18 88 119)" fill="var(--c3)"/>
+      <circle cx="126" cy="122" r="10" fill="var(--c2)"/>
+      <circle cx="18" cy="24" r="9" fill="var(--c2)"/>
+    </g><g transform="translate(-140 140)">
+      <polyline points="72,96 90,78 108,96 126,78 144,96" fill="none" stroke="var(--c3)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <polyline points="-4,116 14,98 32,116 50,98 68,116" fill="none" stroke="var(--c2)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="M104,36 A22,22 0 0,1 148,36 Z" fill="var(--c3)"/>
+      <rect x="64" y="112" width="48" height="14" rx="7" transform="rotate(-18 88 119)" fill="var(--c3)"/>
+      <circle cx="126" cy="122" r="10" fill="var(--c2)"/>
+      <circle cx="18" cy="24" r="9" fill="var(--c2)"/>
+    </g><g transform="translate(0 -140)">
+      <polyline points="72,96 90,78 108,96 126,78 144,96" fill="none" stroke="var(--c3)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <polyline points="-4,116 14,98 32,116 50,98 68,116" fill="none" stroke="var(--c2)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="M104,36 A22,22 0 0,1 148,36 Z" fill="var(--c3)"/>
+      <rect x="64" y="112" width="48" height="14" rx="7" transform="rotate(-18 88 119)" fill="var(--c3)"/>
+      <circle cx="126" cy="122" r="10" fill="var(--c2)"/>
+      <circle cx="18" cy="24" r="9" fill="var(--c2)"/>
+    </g><g transform="translate(0 0)">
+      <polyline points="72,96 90,78 108,96 126,78 144,96" fill="none" stroke="var(--c3)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <polyline points="-4,116 14,98 32,116 50,98 68,116" fill="none" stroke="var(--c2)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="M104,36 A22,22 0 0,1 148,36 Z" fill="var(--c3)"/>
+      <rect x="64" y="112" width="48" height="14" rx="7" transform="rotate(-18 88 119)" fill="var(--c3)"/>
+      <circle cx="126" cy="122" r="10" fill="var(--c2)"/>
+      <circle cx="18" cy="24" r="9" fill="var(--c2)"/>
+    </g><g transform="translate(0 140)">
+      <polyline points="72,96 90,78 108,96 126,78 144,96" fill="none" stroke="var(--c3)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <polyline points="-4,116 14,98 32,116 50,98 68,116" fill="none" stroke="var(--c2)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="M104,36 A22,22 0 0,1 148,36 Z" fill="var(--c3)"/>
+      <rect x="64" y="112" width="48" height="14" rx="7" transform="rotate(-18 88 119)" fill="var(--c3)"/>
+      <circle cx="126" cy="122" r="10" fill="var(--c2)"/>
+      <circle cx="18" cy="24" r="9" fill="var(--c2)"/>
+    </g><g transform="translate(140 -140)">
+      <polyline points="72,96 90,78 108,96 126,78 144,96" fill="none" stroke="var(--c3)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <polyline points="-4,116 14,98 32,116 50,98 68,116" fill="none" stroke="var(--c2)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="M104,36 A22,22 0 0,1 148,36 Z" fill="var(--c3)"/>
+      <rect x="64" y="112" width="48" height="14" rx="7" transform="rotate(-18 88 119)" fill="var(--c3)"/>
+      <circle cx="126" cy="122" r="10" fill="var(--c2)"/>
+      <circle cx="18" cy="24" r="9" fill="var(--c2)"/>
+    </g><g transform="translate(140 0)">
+      <polyline points="72,96 90,78 108,96 126,78 144,96" fill="none" stroke="var(--c3)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <polyline points="-4,116 14,98 32,116 50,98 68,116" fill="none" stroke="var(--c2)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="M104,36 A22,22 0 0,1 148,36 Z" fill="var(--c3)"/>
+      <rect x="64" y="112" width="48" height="14" rx="7" transform="rotate(-18 88 119)" fill="var(--c3)"/>
+      <circle cx="126" cy="122" r="10" fill="var(--c2)"/>
+      <circle cx="18" cy="24" r="9" fill="var(--c2)"/>
+    </g><g transform="translate(140 140)">
+      <polyline points="72,96 90,78 108,96 126,78 144,96" fill="none" stroke="var(--c3)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <polyline points="-4,116 14,98 32,116 50,98 68,116" fill="none" stroke="var(--c2)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="M104,36 A22,22 0 0,1 148,36 Z" fill="var(--c3)"/>
+      <rect x="64" y="112" width="48" height="14" rx="7" transform="rotate(-18 88 119)" fill="var(--c3)"/>
+      <circle cx="126" cy="122" r="10" fill="var(--c2)"/>
+      <circle cx="18" cy="24" r="9" fill="var(--c2)"/>
+    </g></svg>

@@ -1,0 +1,102 @@
+{{ 'odzzi.css' | asset_url | stylesheet_tag }}
+
+<div class="odzzi-hero color-{{ section.settings.color_scheme }} gradient">
+  {%- if section.settings.image != blank -%}
+    {{
+      section.settings.image
+      | image_url: width: 2000
+      | image_tag: class: 'odzzi-media', widths: '750, 1100, 1500, 2000', sizes: '100vw', loading: 'eager', alt: ''
+    }}
+    <div class="odzzi-hero__overlay" style="opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }}"></div>
+  {%- endif -%}
+  <div class="odzzi-hero__inner page-width">
+    {%- if section.settings.heading != blank -%}
+      <h1 class="odzzi-hero__title">{{ section.settings.heading | escape }}</h1>
+    {%- endif -%}
+    {%- if section.settings.line_1 != blank -%}
+      <p class="odzzi-hero__line">{{ section.settings.line_1 }}</p>
+    {%- endif -%}
+    {%- if section.settings.line_2 != blank -%}
+      <p class="odzzi-hero__line">{{ section.settings.line_2 }}</p>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a
+        class="button button--secondary"
+        {% if section.settings.button_link != blank %}
+          href="{{ section.settings.button_link }}"
+        {% else %}
+          role="link"
+          aria-disabled="true"
+        {% endif %}
+      >
+        {{- section.settings.button_label | escape -}}
+      </a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Ödzzi hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image (optional)",
+      "info": "Without an image a striped pattern is shown."
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "label": "Image overlay opacity",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ödzzi"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "line_1",
+      "label": "Line 1",
+      "default": "Jeździsz przeciętnie, <strong>wyglądasz jak pro.</strong>"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "line_2",
+      "label": "Line 2",
+      "default": "Chroni? Jasne. Bawi? <strong>Jeszcze jak.</strong>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Odpicuj swoje deski"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ödzzi hero"
+    }
+  ]
+}
+{% endschema %}

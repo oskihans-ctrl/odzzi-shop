@@ -1,0 +1,122 @@
+{
+  "pl": {
+    "announce": "Darmowa wysyłka od 299 zł · Druk na wymiar",
+    "nav": { "home": "Start", "designs": "Wzory", "skis": "Narty", "snowboard": "Snowboard", "howto": "Naklejanie", "faq": "FAQ", "about": "O nas" },
+    "aria": { "menu": "Menu", "main": "Główne menu", "mobile": "Menu mobilne", "lang": "Język", "equipment": "Rodzaj sprzętu", "specs": "Cechy okleiny" },
+    "cart": "Koszyk (0)",
+    "footer": {
+      "tagline": "Okleiny na narty i snowboardy. Na wymiar.",
+      "shop": "Sklep", "help": "Pomoc", "custom": "Własny projekt", "copy": "© 2026 Ödzzi · Prototyp"
+    },
+    "pages": { "jak-nakleic": "Naklejanie", "przewodnik-po-ksztaltach": "Kształty", "faq": "FAQ", "o-nas": "O nas", "wysylka-i-platnosci": "Dostawa", "co-w-paczce": "Zestaw", "zwroty": "Zwroty", "default": "Strona" },
+    "page": { "start": "Start", "loading": "Wczytywanie…", "missing": "Nie ma takiej strony.", "failed": "Nie udało się wczytać." },
+    "home": {
+      "title": "Ödzzi · Okleiny na narty i snowboardy",
+      "hero1": "Jeździsz przeciętnie, <strong>wyglądasz jak pro.</strong>",
+      "hero2": "Chroni? Jasne. Bawi? <strong>Jeszcze jak.</strong>",
+      "shop": "Do sklepu",
+      "usp1": "Na wymiar", "usp1b": "Pod Twój model",
+      "usp2": "Druk + laminat", "usp2b": "Śnieg, słońce, mróz",
+      "usp3": "Naklejasz sam", "usp3b": "Tutorial",
+      "categories": "Kategorie", "designs": "Wzory", "artwork": "Twoja grafika", "bikes": "Rowery", "soon": "Wkrótce",
+      "buy": "Kupuję", "upload": "Wgraj grafikę", "all": "Wszystkie wzory"
+    },
+    "product": {
+      "design": "Wzór",
+      "price": "Cena: wkrótce",
+      "material": "Materiał", "finish": "Wykończenie",
+      "add": "Dodaj do koszyka",
+      "added": "Dodano (prototyp).",
+      "payments": "Płatności:", "tbd": "[do uzupełnienia]",
+      "specs": {
+        "uv": "Laminat UV", "uvb": "Mróz i słońce",
+        "fit": "Na wymiar", "fitb": "Pod Twój model",
+        "kit": "W zestawie", "kitb_ski": "Para + rakla", "kitb_snowboard": "Deska + rakla"
+      },
+      "brand_eg": { "ski": "Atomic", "snowboard": "Burton" },
+      "model_eg": { "ski": "Bent 100", "snowboard": "Custom" },
+      "year_eg": "2024"
+    },
+    "opt": { "plain": "Zwykły nadruk", "gloss": "Połysk", "matte": "Mat" }
+  },
+  "en": {
+    "announce": "Free shipping over 299 PLN · Made to measure",
+    "nav": { "home": "Home", "designs": "Designs", "skis": "Skis", "snowboard": "Snowboards", "howto": "How-to", "faq": "FAQ", "about": "About" },
+    "aria": { "menu": "Menu", "main": "Main menu", "mobile": "Mobile menu", "lang": "Language", "equipment": "Equipment", "specs": "Wrap features" },
+    "cart": "Cart (0)",
+    "footer": {
+      "tagline": "Wraps for skis and snowboards. Made to measure.",
+      "shop": "Shop", "help": "Help", "custom": "Custom design", "copy": "© 2026 Ödzzi · Prototype"
+    },
+    "pages": { "jak-nakleic": "How-to", "przewodnik-po-ksztaltach": "Shapes", "faq": "FAQ", "o-nas": "About", "wysylka-i-platnosci": "Shipping", "co-w-paczce": "In the box", "zwroty": "Returns", "default": "Page" },
+    "page": { "start": "Home", "loading": "Loading…", "missing": "Page not found.", "failed": "Couldn’t load page." },
+    "home": {
+      "title": "Ödzzi · Wraps for skis and snowboards",
+      "hero1": "Ride average. <strong>Look pro.</strong>",
+      "hero2": "Protection? Sure. Fun? <strong>Loads.</strong>",
+      "shop": "Shop now",
+      "usp1": "Custom fit", "usp1b": "For your model",
+      "usp2": "Print + laminate", "usp2b": "Snow, sun, frost",
+      "usp3": "Apply it yourself", "usp3b": "Tutorial",
+      "categories": "Categories", "designs": "Designs", "artwork": "Your artwork", "bikes": "Bikes", "soon": "Coming soon",
+      "buy": "Buy", "upload": "Upload artwork", "all": "All designs"
+    },
+    "product": {
+      "design": "Design",
+      "price": "Price coming soon",
+      "material": "Material", "finish": "Finish",
+      "add": "Add to cart",
+      "added": "Added (prototype).",
+      "payments": "Payment:", "tbd": "[to be added]",
+      "specs": {
+        "uv": "UV laminate", "uvb": "Frost and sun",
+        "fit": "Custom fit", "fitb": "For your model",
+        "kit": "Included", "kitb_ski": "Pair + squeegee", "kitb_snowboard": "Board + squeegee"
+      },
+      "brand_eg": { "ski": "Atomic", "snowboard": "Burton" },
+      "model_eg": { "ski": "Bent 100", "snowboard": "Custom" },
+      "year_eg": "2024"
+    },
+    "opt": { "plain": "Standard print", "gloss": "Gloss", "matte": "Matte" }
+  },
+  "de": {
+    "announce": "Versandkostenfrei ab 299 PLN · Nach Maß",
+    "nav": { "home": "Start", "designs": "Designs", "skis": "Ski", "snowboard": "Snowboard", "howto": "Anleitung", "faq": "FAQ", "about": "Über uns" },
+    "aria": { "menu": "Menü", "main": "Hauptmenü", "mobile": "Mobiles Menü", "lang": "Sprache", "equipment": "Ausrüstung", "specs": "Folienmerkmale" },
+    "cart": "Warenkorb (0)",
+    "footer": {
+      "tagline": "Folien für Ski und Snowboards. Nach Maß.",
+      "shop": "Shop", "help": "Hilfe", "custom": "Eigenes Design", "copy": "© 2026 Ödzzi · Prototyp"
+    },
+    "pages": { "jak-nakleic": "Anleitung", "przewodnik-po-ksztaltach": "Formen", "faq": "FAQ", "o-nas": "Über uns", "wysylka-i-platnosci": "Versand", "co-w-paczce": "Lieferumfang", "zwroty": "Rückgabe", "default": "Seite" },
+    "page": { "start": "Start", "loading": "Lädt…", "missing": "Seite nicht gefunden.", "failed": "Laden fehlgeschlagen." },
+    "home": {
+      "title": "Ödzzi · Folien für Ski und Snowboards",
+      "hero1": "Fahren wie immer, <strong>aussehen wie ein Profi.</strong>",
+      "hero2": "Schützt? Klar. Macht Spaß? <strong>Und wie.</strong>",
+      "shop": "Zum Shop",
+      "usp1": "Passgenau", "usp1b": "Für dein Modell",
+      "usp2": "Druck + Laminat", "usp2b": "Schnee, Sonne, Frost",
+      "usp3": "Selbst aufkleben", "usp3b": "Anleitung",
+      "categories": "Kategorien", "designs": "Designs", "artwork": "Dein Motiv", "bikes": "Bikes", "soon": "Demnächst",
+      "buy": "Kaufen", "upload": "Motiv hochladen", "all": "Alle Designs"
+    },
+    "product": {
+      "design": "Design",
+      "price": "Preis folgt",
+      "material": "Material", "finish": "Oberfläche",
+      "add": "In den Warenkorb",
+      "added": "Hinzugefügt (Prototyp).",
+      "payments": "Zahlung:", "tbd": "[folgt]",
+      "specs": {
+        "uv": "UV-Laminat", "uvb": "Frost und Sonne",
+        "fit": "Passgenau", "fitb": "Für dein Modell",
+        "kit": "Lieferumfang", "kitb_ski": "Paar + Rakel", "kitb_snowboard": "Board + Rakel"
+      },
+      "brand_eg": { "ski": "Atomic", "snowboard": "Burton" },
+      "model_eg": { "ski": "Bent 100", "snowboard": "Custom" },
+      "year_eg": "2024"
+    },
+    "opt": { "plain": "Standarddruck", "gloss": "Glänzend", "matte": "Matt" }
+  }
+}

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ödzzi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="wrap">
+  <p class="crumbs"><a href="index.html" data-t="site.nav.home">Start</a> / <a href="#" id="crumb-cat">Narty</a> / <span id="crumb-design"></span></p>
+  <div class="product">
+    <div class="product__media">
+      <div class="preview" id="preview-card">
+        <div class="preview__stage">
+          <svg id="preview" role="img" aria-label="Podgląd okleiny"></svg>
+        </div>
+        <span class="preview__badge" id="preview-badge" hidden></span>
+        <span class="preview__hint" id="preview-hint" aria-hidden="true"></span>
+        <button type="button" class="preview__expand" id="preview-expand" aria-pressed="false" aria-label="Pokaż całość / zbliż">
+          <svg class="ic-expand" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 3.5h4v4M16.5 3.5l-5 5M7.5 16.5h-4v-4M3.5 16.5l5-5"/></svg>
+          <svg class="ic-collapse" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 7.5h-4v-4M12.5 7.5l4-4M3.5 12.5h4v4M7.5 12.5l-4 4"/></svg>
+        </button>
+      </div>
+      <p class="preview__note" id="preview-note"></p>
+      <div class="switch" role="group" aria-label="Rodzaj sprzętu" data-ta="aria-label:site.aria.equipment">
+        <a href="produkt.html" id="sw-ski" data-t="site.nav.skis">Narty</a>
+        <a href="produkt.html?typ=snowboard" id="sw-board" data-t="site.nav.snowboard">Snowboard</a>
+      </div>
+      <ul class="media-specs" aria-label="Cechy okleiny" data-ta="aria-label:site.aria.specs">
+        <li><strong data-t="site.product.specs.uv">Laminat UV</strong><span data-t="site.product.specs.uvb">Mróz i słońce</span></li>
+        <li><strong data-t="site.product.specs.fit">Na wymiar</strong><span data-t="site.product.specs.fitb">Pod Twój model</span></li>
+        <li><strong data-t="site.product.specs.kit">W zestawie</strong><span id="kit-b"></span></li>
+      </ul>
+    </div>
+
+    <form class="product__form" id="config" novalidate>
+      <h1 id="title"></h1>
+      <p class="price" id="price"><span data-t="site.product.price">Cena: wkrótce</span></p>
+
+      <fieldset class="field field--design">
+        <legend id="design-legend" data-t="site.product.design">Wzór</legend>
+        <div class="swatches" id="swatches" role="radiogroup" aria-labelledby="design-legend"></div>
+        <input type="hidden" id="design-prop">
+      </fieldset>
+
+      <details class="step is-done" id="step-colours" open>
+        <summary class="step__head">
+          <span class="step__num" data-n="1">1</span>
+          <span class="step__title" data-t="config.colours.legend">Kolory</span>
+          <span class="step__val" id="val-colours"></span>
+          <span class="step__chev" aria-hidden="true"></span>
+        </summary>
+        <div class="step__body">
+          <fieldset class="field">
+            <legend class="sr-only" data-t="config.colours.legend">Kolory</legend>
+            <div class="pills pills--seg" data-name="colours"></div>
+            <div class="zones" id="zones" hidden>
+              <div class="zone" data-zone="1">
+                <label class="zone__label" for="z1" data-t="config.colours.zone_1">Tło</label>
+                <div class="zone__presets" data-presets="z1"></div>
+                <div class="zone__custom">
+                  <input type="color" id="z1" value="#f6f5f5" aria-label="Tło">
+                  <input type="text" class="zone__hex" id="z1-hex" value="#f6f5f5" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Tło hex">
+                </div>
+              </div>
+              <div class="zone" data-zone="2">
+                <label class="zone__label" for="z2" data-t="config.colours.zone_2">Akcent</label>
+                <div class="zone__presets" data-presets="z2"></div>
+                <div class="zone__custom">
+                  <input type="color" id="z2" value="#be0405" aria-label="Akcent">
+                  <input type="text" class="zone__hex" id="z2-hex" value="#be0405" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Akcent hex">
+                </div>
+              </div>
+              <div class="zone" data-zone="3">
+                <label class="zone__label" for="z3" data-t="config.colours.zone_3">Wzór</label>
+                <div class="zone__presets" data-presets="z3"></div>
+                <div class="zone__custom">
+                  <input type="color" id="z3" value="#252525" aria-label="Wzór">
+                  <input type="text" class="zone__hex" id="z3-hex" value="#252525" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Wzór hex">
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </details>
+
+      <details class="step is-done" id="step-material" open>
+        <summary class="step__head">
+          <span class="step__num" data-n="2">2</span>
+          <span class="step__title" data-t="site.product.material">Materiał</span>
+          <span class="step__val" id="val-material"></span>
+          <span class="step__chev" aria-hidden="true"></span>
+        </summary>
+        <div class="step__body">
+          <fieldset class="field">
+            <legend class="sr-only" data-t="site.product.material">Materiał</legend>
+            <div class="pills pills--rows" data-name="material"></div>
+          </fieldset>
+        </div>
+      </details>
+
+      <details class="step is-done" id="step-finish" open>
+        <summary class="step__head">
+          <span class="step__num" data-n="3">3</span>
+          <span class="step__title" data-t="site.product.finish">Wykończenie</span>
+          <span class="step__val" id="val-finish"></span>
+          <span class="step__chev" aria-hidden="true"></span>
+        </summary>
+        <div class="step__body">
+          <fieldset class="field">
+            <legend class="sr-only" data-t="site.product.finish">Wykończenie</legend>
+            <div class="pills pills--rows" data-name="finish"></div>
+          </fieldset>
+        </div>
+      </details>
+
+      <details class="step" id="step-shape" open>
+        <summary class="step__head">
+          <span class="step__num" data-n="4">4</span>
+          <span class="step__title" id="shape-legend">Kształt nart</span>
+          <span class="step__val" id="val-shape"></span>
+          <span class="step__chev" aria-hidden="true"></span>
+        </summary>
+        <div class="step__body">
+          <fieldset class="field" id="f-shape" tabindex="-1">
+            <div class="shapes" id="shapes" role="radiogroup" aria-labelledby="shape-legend" aria-describedby="err-shape"></div>
+            <p class="hint hint--guide"><a href="strona.html?p=przewodnik-po-ksztaltach" target="_blank" data-t="config.type.guide_link">Nie jesteś pewien? Zobacz przewodnik po kształtach</a></p>
+            <p class="error" id="err-shape" role="alert"></p>
+          </fieldset>
+        </div>
+      </details>
+
+      <details class="step" id="step-gear" open>
+        <summary class="step__head">
+          <span class="step__num" data-n="5">5</span>
+          <span class="step__title" id="gear-legend">Twoje narty</span>
+          <span class="step__val" id="val-gear"></span>
+          <span class="step__chev" aria-hidden="true"></span>
+        </summary>
+        <div class="step__body">
+          <fieldset class="field">
+            <div class="grid3">
+              <div class="input"><label for="brand" data-t="config.ski.brand">Marka</label><input id="brand" autocomplete="off"></div>
+              <div class="input"><label for="model" data-t="config.ski.model">Model</label><input id="model" autocomplete="off"></div>
+              <div class="input"><label for="year"><span data-t="config.ski.year">Rok</span> <small>(<span data-t="config.ski.optional">opcj.</span>)</small></label><input id="year" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="err-year"></div>
+            </div>
+            <p class="error" id="err-year" role="alert"></p>
+          </fieldset>
+        </div>
+      </details>
+
+      <details class="step" id="step-dims" open>
+        <summary class="step__head">
+          <span class="step__num" data-n="6">6</span>
+          <span class="step__title" data-t="config.dims.legend">Wymiary</span>
+          <span class="step__val" id="val-dims"></span>
+          <span class="step__chev" aria-hidden="true"></span>
+        </summary>
+        <div class="step__body">
+          <fieldset class="field" id="dims">
+            <div class="grid2">
+              <div class="input"><label for="length" data-t="config.dims.length">Długość (cm)</label><input id="length" type="text" inputmode="decimal" autocomplete="off" aria-describedby="err-dims"></div>
+              <div class="input"><label for="tip" data-t="config.dims.tip">Przód (mm)</label><input id="tip" type="text" inputmode="decimal" autocomplete="off" aria-describedby="err-dims"></div>
+              <div class="input"><label for="waist" data-t="config.dims.waist">Środek (mm)</label><input id="waist" type="text" inputmode="decimal" autocomplete="off" aria-describedby="err-dims"></div>
+              <div class="input"><label for="tail" data-t="config.dims.tail">Tył (mm)</label><input id="tail" type="text" inputmode="decimal" autocomplete="off" aria-describedby="err-dims"></div>
+            </div>
+            <p class="hint" id="dims-hint"></p>
+            <p class="error" id="err-dims" role="alert"></p>
+            <p class="hint hint--warn" id="warn-dims" role="status"></p>
+            <label class="check"><input type="checkbox" id="later" value=""> <span data-t="config.dims.later">Wymiary wyślę mailem</span></label>
+          </fieldset>
+        </div>
+      </details>
+
+      <details class="step" id="step-photo" open>
+        <summary class="step__head">
+          <span class="step__num" data-n="7">7</span>
+          <span class="step__title" id="photo-legend">Zdjęcie z góry</span>
+          <span class="step__val" id="val-photo"></span>
+          <span class="step__chev" aria-hidden="true"></span>
+        </summary>
+        <div class="step__body">
+          <fieldset class="field" id="f-photo" tabindex="-1">
+            <div class="input">
+              <label class="sr-only" for="photo" id="photo-label">Zdjęcie z góry</label>
+              <input id="photo" type="file" accept="image/*" aria-describedby="photo-hint err-photo">
+            </div>
+            <p class="hint" id="photo-hint" data-t="config.photo.hint">Do sprawdzenia kształtu.</p>
+            <p class="hint" id="photo-req" data-t="config.photo.required" hidden>Bez zdjęcia nie dopasujemy typu.</p>
+            <p class="error" id="err-photo" role="alert"></p>
+            <label class="check" id="photo-later-wrap"><input type="checkbox" id="photo-later" value=""> <span data-t="config.photo.later">Zdjęcie wyślę mailem</span></label>
+          </fieldset>
+        </div>
+      </details>
+
+      <button class="btn btn--accent btn--block btn--cta" type="submit" data-t="site.product.add">Dodaj do koszyka</button>
+      <p class="toast" id="toast" role="alert"></p>
+
+      <ul class="trust">
+        <li><strong data-t="site.product.payments">Płatności:</strong> BLIK · Przelewy24 · Visa · Mastercard</li>
+        <li id="trust-time"></li>
+        <li><a href="strona.html?p=jak-nakleic" target="_blank" data-t="config.trust.how_to">Naklejanie</a> · <a href="strona.html?p=przewodnik-po-ksztaltach" target="_blank" data-t="config.trust.shape_guide">Kształty</a></li>
+      </ul>
+
+      <div class="acc">
+        <details><summary data-t="site.pages.co-w-paczce">Zestaw</summary><div class="rte" data-page="co-w-paczce"></div></details>
+        <details><summary data-t="site.pages.jak-nakleic">Naklejanie</summary><div class="rte" data-page="jak-nakleic"></div></details>
+        <details><summary data-t="site.pages.wysylka-i-platnosci">Dostawa</summary><div class="rte" data-page="wysylka-i-platnosci"></div></details>
+        <details><summary data-t="site.pages.zwroty">Zwroty</summary><div class="rte"><p><strong data-t="config.info.made_title">Robione na wymiar</strong> <span data-t="config.info.made_text">— bez zwrotu w 14 dni. Nasz błąd? Naprawimy.</span></p></div></details>
+      </div>
+    </form>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="layout.js"></script>
+<script src="ski-config.js"></script>
+</body>
+</html>

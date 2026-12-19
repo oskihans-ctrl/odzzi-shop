@@ -1,0 +1,956 @@
+[
+  {
+    "equipment": "ski",
+    "id": "ski_race",
+    "name_pl": "Race / Slalom i Gigant (SL / GS)",
+    "desc_pl": "Masz wąskie, sztywne narty do szybkiej jazdy ciętym łukiem po przygotowanym, twardym stoku (często z napisem SL, GS, Worldcup, Redster S9/G9, RC4, Hero).",
+    "recognise_pl": "Patrząc z góry: narta jest wyraźnie wąska w środku (pod wiązaniem 65–71 mm), ma płynnie zaokrąglony dziób i niemal prosto ścięty, płaski tył z ostrymi lub lekko zaoblonymi narożnikami.",
+    "examples": [
+      {
+        "model": "Atomic Redster S9 Revoshock S",
+        "year": 2026,
+        "length_cm": 165,
+        "tip": 118,
+        "waist": 68,
+        "tail": 104,
+        "source": "https://www.atomic.com/en-ca/products/redster-s9-revoshock-s-i-12-gw-aa7218-202600"
+      },
+      {
+        "model": "Head Worldcup Rebels e-SL",
+        "year": 2024,
+        "length_cm": 160,
+        "tip": 122,
+        "waist": 68,
+        "tail": 107,
+        "source": "https://www.snowcountry.eu/24-head-worldcup-rebels-e-sl.html"
+      },
+      {
+        "model": "Völkl Racetiger GS",
+        "year": 2025,
+        "length_cm": 178,
+        "tip": 115,
+        "waist": 67,
+        "tail": 98,
+        "source": "https://www.pick-a-ski.com/en/reviews/volklracetigergs"
+      },
+      {
+        "model": "Rossignol Hero Elite LT Ti",
+        "year": 2026,
+        "length_cm": 177,
+        "tip": 120,
+        "waist": 71,
+        "tail": 102,
+        "source": "https://www.rossignol.com/gb-en/hero-lt-ti-skis-RAPSE01000.html"
+      }
+    ],
+    "tip": "round",
+    "tail": "flat",
+    "tp": 0.08,
+    "wp": 0.53,
+    "ap": 0.96,
+    "estimated": true,
+    "typical": {
+      "length": [
+        150,
+        185
+      ],
+      "tip": [
+        108,
+        126
+      ],
+      "waist": [
+        65,
+        71
+      ],
+      "tail": [
+        93,
+        107
+      ]
+    }
+  },
+  {
+    "equipment": "ski",
+    "id": "ski_piste",
+    "name_pl": "Na trasę / Carving rekreacyjny",
+    "desc_pl": "Masz klasyczne narty na przygotowane stoki, przyjaźniejsze niż modele sportowe (np. Head Supershape, Rossignol Forza/Nova, Atomic Cloud, Salomon S/Max).",
+    "recognise_pl": "Patrząc z góry: wąska talia (ok. 68–77 mm), wyraźnie szerszy zaokrąglony dziób ułatwiający skręt i płaski lub lekko zaokrąglony na rogach tył.",
+    "examples": [
+      {
+        "model": "Rossignol Forza 70° V-Ti / Master",
+        "year": 2026,
+        "length_cm": 173,
+        "tip": 134,
+        "waist": 77,
+        "tail": 110,
+        "source": "https://www.rossignol.com/pl-en/rossignol-forza-70-ti--master-r22-skis-RAOPR01000.html"
+      },
+      {
+        "model": "Head Supershape e-Speed",
+        "year": 2025,
+        "length_cm": 170,
+        "tip": 119,
+        "waist": 68,
+        "tail": 102,
+        "source": "https://www.pick-a-ski.com/en/reviews/headsupershapeespeed"
+      },
+      {
+        "model": "Salomon S/Max 12",
+        "year": 2025,
+        "length_cm": 170,
+        "tip": 121,
+        "waist": 72,
+        "tail": 106,
+        "source": "https://www.snowcountry.eu/25-salomon-s-max-12-plus-mi-12-gw.html"
+      },
+      {
+        "model": "Atomic Cloud C12 Revoshock C",
+        "year": 2026,
+        "length_cm": 160,
+        "tip": 111.5,
+        "waist": 69,
+        "tail": 99.5,
+        "source": "https://www.atomic.com/en-int/products/cloud-c12-revoshock-c-m-10-gw-aa7186-202600"
+      }
+    ],
+    "tip": "round",
+    "tail": "flat",
+    "tp": 0.1,
+    "wp": 0.53,
+    "ap": 0.95,
+    "estimated": true,
+    "typical": {
+      "length": [
+        146,
+        184
+      ],
+      "tip": [
+        108,
+        136
+      ],
+      "waist": [
+        68,
+        77
+      ],
+      "tail": [
+        96,
+        112
+      ]
+    }
+  },
+  {
+    "equipment": "ski",
+    "id": "ski_allmountain",
+    "name_pl": "All-Mountain (trasa i miękki śnieg)",
+    "desc_pl": "Masz uniwersalne narty na cały dzień i zmienne warunki na stoku — ani całkiem wąskie na lód, ani bardzo szerokie do głębokiego puchu (talia ok. 78–92 mm).",
+    "recognise_pl": "Patrząc z góry: wyraźnie szerszy przód i średnio szeroki środek (ok. 80–90 mm); przód jest zaokrąglony i delikatnie uniesiony, a tył łagodnie zaokrąglony lub lekko ścięty.",
+    "examples": [
+      {
+        "model": "Blizzard Anomaly 88",
+        "year": 2026,
+        "length_cm": 176,
+        "tip": 127.5,
+        "waist": 88,
+        "tail": 109.5,
+        "source": "https://www.blizzard-tecnica.com/pl/en/collection/men/skis/anomaly/anomaly-88-2"
+      },
+      {
+        "model": "Atomic Maverick 88 Ti",
+        "year": 2025,
+        "length_cm": 176,
+        "tip": 124.5,
+        "waist": 88,
+        "tail": 109.5,
+        "source": "https://www.buchika.com/product/atomic-maverick-88-ti-418932-1.htm"
+      },
+      {
+        "model": "Elan Wingman 86 Ti",
+        "year": 2025,
+        "length_cm": 174,
+        "tip": 132,
+        "waist": 86,
+        "tail": 112,
+        "source": "https://elansports.com/en-pl/products/wingman-86-ti"
+      },
+      {
+        "model": "Blizzard Black Pearl 88",
+        "year": 2026,
+        "length_cm": 164,
+        "tip": 126.5,
+        "waist": 88,
+        "tail": 108.5,
+        "source": "https://www.blizzard-tecnica.com/cs/en/collection/women/skis/black-pearl/black-pearl-88-2"
+      }
+    ],
+    "tip": "round",
+    "tail": "round",
+    "tp": 0.12,
+    "wp": 0.53,
+    "ap": 0.93,
+    "estimated": true,
+    "typical": {
+      "length": [
+        146,
+        188
+      ],
+      "tip": [
+        121,
+        137
+      ],
+      "waist": [
+        78,
+        92
+      ],
+      "tail": [
+        104,
+        120
+      ]
+    }
+  },
+  {
+    "equipment": "ski",
+    "id": "ski_park",
+    "name_pl": "Park / Freestyle (Twin Tip)",
+    "desc_pl": "Masz narty do snowparku, skoków, jazdy tyłem i zabawy na stoku — przód i tył są podniesione do góry i mają bardzo zbliżoną szerokość.",
+    "recognise_pl": "Patrząc z góry i z boku: zarówno dziób, jak i piętka są mocno zaokrąglone i wyraźnie podgięte ku górze, a tył narty jest prawie tak samo szeroki jak przód (różnica zwykle tylko 4–9 mm).",
+    "examples": [
+      {
+        "model": "Armada ARV 94",
+        "year": 2026,
+        "length_cm": 178,
+        "tip": 123,
+        "waist": 94,
+        "tail": 118,
+        "source": "https://www.armadaskis.com/en-ca/shop/product/arv-94-ra0654.html"
+      },
+      {
+        "model": "Line Chronic 94",
+        "year": 2026,
+        "length_cm": 178,
+        "tip": 123,
+        "waist": 94,
+        "tail": 117,
+        "source": "https://lineskis.com/en-us/p/chronic-94-skis-ln261773"
+      },
+      {
+        "model": "Faction Prodigy 1",
+        "year": 2026,
+        "length_cm": 171,
+        "tip": 120,
+        "waist": 88,
+        "tail": 112,
+        "source": "https://factionskis.com/en-ch/products/prodigy-1-capsule-ski"
+      },
+      {
+        "model": "Völkl Revolt 96",
+        "year": 2026,
+        "length_cm": 173,
+        "tip": 126,
+        "waist": 96,
+        "tail": 117,
+        "source": "https://volkl.com/en-us/p/revolt-96-skis-v2610156"
+      }
+    ],
+    "tip": "twin",
+    "tail": "twin",
+    "tp": 0.12,
+    "wp": 0.51,
+    "ap": 0.88,
+    "estimated": true,
+    "typical": {
+      "length": [
+        150,
+        189
+      ],
+      "tip": [
+        116,
+        132
+      ],
+      "waist": [
+        84,
+        102
+      ],
+      "tail": [
+        110,
+        127
+      ]
+    }
+  },
+  {
+    "equipment": "ski",
+    "id": "ski_freeride",
+    "name_pl": "Freeride / Szerokie All-Mountain (94–115 mm)",
+    "desc_pl": "Masz szerokie narty do jazdy poza trasami, w rozjeżdżonym śniegu i w świeżym opadzie — szersze w środku niż zwykłe narty trasowe.",
+    "recognise_pl": "Patrząc z góry: narta jest szeroka pod butem (94–115 mm), jej dziób zaczyna się wcześniej zwężać ku czubkowi (taper), a tył jest zaokrąglony lub lekko podniesiony (często węższy od przodu o 10–18 mm).",
+    "examples": [
+      {
+        "model": "Nordica Enforcer 94",
+        "year": 2025,
+        "length_cm": 179,
+        "tip": 128,
+        "waist": 94,
+        "tail": 116,
+        "source": "https://www.evo.com/blogs/reviews/nordica-enforcer-94-skis"
+      },
+      {
+        "model": "Völkl M6 Mantra",
+        "year": 2024,
+        "length_cm": 177,
+        "tip": 135,
+        "waist": 96,
+        "tail": 119,
+        "source": "https://www.snowcountry.eu/24-volkl-m6-mantra.html"
+      },
+      {
+        "model": "Black Crows Atris",
+        "year": 2025,
+        "length_cm": 178,
+        "tip": 138,
+        "waist": 105,
+        "tail": 122,
+        "source": "https://www.xspo.com/black-crows-atris-176711"
+      },
+      {
+        "model": "Blizzard Rustler 11",
+        "year": 2026,
+        "length_cm": 180,
+        "tip": 140,
+        "waist": 112,
+        "tail": 130,
+        "source": "https://www.skiessentials.com/2026-ski-test/skis/2026-blizzard-rustler-11"
+      }
+    ],
+    "tip": "tapered",
+    "tail": "round",
+    "tp": 0.15,
+    "wp": 0.54,
+    "ap": 0.9,
+    "estimated": true,
+    "typical": {
+      "length": [
+        159,
+        192
+      ],
+      "tip": [
+        126,
+        144
+      ],
+      "waist": [
+        94,
+        115
+      ],
+      "tail": [
+        116,
+        134
+      ]
+    }
+  },
+  {
+    "equipment": "ski",
+    "id": "ski_powder",
+    "name_pl": "Powder / Głęboki puch (Pin / Swallowtail)",
+    "desc_pl": "Masz bardzo szerokie narty typowo do głębokiego puchu (od 115 mm pod butem w górę) — często z mocno zwężanym dziobem i ostrym (pintail) albo rozciętym (jaskółczym) tyłem.",
+    "recognise_pl": "Patrząc z góry: narta jest bardzo masywna i szeroka, najszersze miejsce dziobu leży wyraźnie cofnięte od szpica, a piętka zwęża się mocno w szpic (pintail), ma głębokie wycięcie V (swallowtail) albo bardzo długi rocker.",
+    "examples": [
+      {
+        "model": "Line Pescado",
+        "year": 2026,
+        "length_cm": 180,
+        "tip": 158,
+        "waist": 125,
+        "tail": 144,
+        "source": "https://www.skiessentials.com/2026-ski-test/skis/2026-line-pescado"
+      },
+      {
+        "model": "Black Crows Nocta",
+        "year": 2025,
+        "length_cm": 185,
+        "tip": 145,
+        "waist": 122,
+        "tail": 136,
+        "source": "https://www.evo.com/blogs/reviews/black-crows-nocta-skis"
+      },
+      {
+        "model": "Armada ARV 116 JJ UL",
+        "year": 2025,
+        "length_cm": 185,
+        "tip": 139,
+        "waist": 116,
+        "tail": 135,
+        "source": "https://www.xspo.com/armada-arv-116-jj-ul-143445"
+      },
+      {
+        "model": "K2 Pon2oon",
+        "year": 2023,
+        "length_cm": 179,
+        "tip": 157,
+        "waist": 132,
+        "tail": 112,
+        "source": "https://k2snow.com/en-ca/p/pon2oon-mens-skis-2023"
+      }
+    ],
+    "tip": "tapered",
+    "tail": "pin",
+    "tp": 0.18,
+    "wp": 0.56,
+    "ap": 0.87,
+    "estimated": true,
+    "typical": {
+      "length": [
+        174,
+        193
+      ],
+      "tip": [
+        137,
+        160
+      ],
+      "waist": [
+        115,
+        138
+      ],
+      "tail": [
+        112,
+        145
+      ]
+    }
+  },
+  {
+    "equipment": "ski",
+    "id": "ski_touring",
+    "name_pl": "Skitour / Skimo (wycięcie pod foki)",
+    "desc_pl": "Masz lekkie narty do podchodzenia na fokach (skitour / freetour / skialpinizm), z charakterystycznym wcięciem lub zaczepem pod foki na piętce (a czasem także na dziobie).",
+    "recognise_pl": "Patrząc z góry: na samym końcu piętki widać małe wycięcie (notch) lub plastikową nakładkę z rowkiem na klamrę foki; w części modeli (np. Atomic Backland, Dynafit, Fischer Transalp) na dziobie jest też wąska szczelina albo otwór na gumkę foki.",
+    "examples": [
+      {
+        "model": "Atomic Backland 85",
+        "year": 2025,
+        "length_cm": 172,
+        "tip": 120,
+        "waist": 85.5,
+        "tail": 108,
+        "source": "https://www.xspo.com/atomic-backland-85-177691"
+      },
+      {
+        "model": "Blizzard Zero G 95",
+        "year": 2025,
+        "length_cm": 178,
+        "tip": 127,
+        "waist": 94,
+        "tail": 111,
+        "source": "https://www.xspo.com/blizzard-zero-g-95-orange-75791"
+      },
+      {
+        "model": "Dynafit Blacklight 88",
+        "year": 2025,
+        "length_cm": 172,
+        "tip": 123,
+        "waist": 88,
+        "tail": 111,
+        "source": "https://www.dynafit.com/blacklight-88-touring-ski-men-08-0000048492"
+      },
+      {
+        "model": "Black Crows Orb Freebird",
+        "year": 2025,
+        "length_cm": 173,
+        "tip": 126,
+        "waist": 90,
+        "tail": 111,
+        "source": "https://skitourguru.com/en/equipment/detail/21854-black-crows-orb-freebird"
+      }
+    ],
+    "tip": "round",
+    "tail": "notched",
+    "tp": 0.13,
+    "wp": 0.54,
+    "ap": 0.95,
+    "estimated": true,
+    "typical": {
+      "length": [
+        148,
+        185
+      ],
+      "tip": [
+        94,
+        130
+      ],
+      "waist": [
+        64,
+        100
+      ],
+      "tail": [
+        78,
+        115
+      ]
+    }
+  },
+  {
+    "equipment": "ski",
+    "id": "ski_junior",
+    "name_pl": "Narty dziecięce / juniorskie",
+    "desc_pl": "Masz krótkie narty dla dziecka lub nastolatka (zwykle 70–150 cm długości), wyraźnie węższe i krótsze niż narty dorosłych.",
+    "recognise_pl": "Patrząc z góry: mała długość (poniżej 150–160 cm), smukły obrys z zaokrąglonym dziobem i zaokrąglonym lub płaskim tyłem (w modelach parkowych dla młodzieży tył bywa podniesiony jak w twin-tipie).",
+    "examples": [
+      {
+        "model": "Atomic Redster J2",
+        "year": 2026,
+        "length_cm": 120,
+        "tip": 108,
+        "waist": 68,
+        "tail": 89,
+        "source": "https://www.atomic.com/en-int/products/redster-j2-100-120-c-5-gw-aa7233-202600"
+      },
+      {
+        "model": "Rossignol Hero Junior",
+        "year": 2025,
+        "length_cm": 130,
+        "tip": 108,
+        "waist": 68,
+        "tail": 94,
+        "source": "https://www.pick-a-ski.com/en/reviews/rossignolherojr"
+      },
+      {
+        "model": "Völkl Racetiger Jr",
+        "year": 2025,
+        "length_cm": 130,
+        "tip": 109,
+        "waist": 69,
+        "tail": 88,
+        "source": "https://volkl.com/en-at/p/racetiger-jr-red-vmotion-skis-2025"
+      },
+      {
+        "model": "Armada ARV 84",
+        "year": 2025,
+        "length_cm": 150,
+        "tip": 117,
+        "waist": 84,
+        "tail": 109,
+        "source": "https://www.xspo.com/armada-arv-84-143833"
+      }
+    ],
+    "tip": "round",
+    "tail": "round",
+    "tp": 0.09,
+    "wp": 0.53,
+    "ap": 0.95,
+    "estimated": true,
+    "typical": {
+      "length": [
+        70,
+        160
+      ],
+      "tip": [
+        84,
+        117
+      ],
+      "waist": [
+        63,
+        85
+      ],
+      "tail": [
+        69,
+        109
+      ]
+    }
+  },
+  {
+    "equipment": "ski",
+    "id": "ski_unknown",
+    "name_pl": "Nie wiem — dopasujcie ze zdjęcia",
+    "desc_pl": "Nie jesteś pewien, do jakiego typu należą Twoje narty? Wybierz tę opcję i wgraj zdjęcie nart z góry (albo podeślij je mailem) — dobierzemy właściwy obrys przed wycięciem.",
+    "recognise_pl": "Połóż obie narty płasko na podłodze, stań centralnie nad nimi i zrób wyraźne zdjęcie z góry tak, aby było widać cały dziób i piętkę.",
+    "examples": [],
+    "tip": "round",
+    "tail": "round",
+    "tp": 0.13,
+    "wp": 0.52,
+    "ap": 0.92,
+    "estimated": true,
+    "is_fallback": true,
+    "typical": {
+      "length": [
+        70,
+        200
+      ],
+      "tip": [
+        84,
+        160
+      ],
+      "waist": [
+        60,
+        148
+      ],
+      "tail": [
+        69,
+        151
+      ]
+    }
+  },
+  {
+    "equipment": "snowboard",
+    "id": "sb_twin",
+    "name_pl": "Twin / Freestyle (symetryczna)",
+    "desc_pl": "Masz deskę w 100% symetryczną do jazdy w obie strony, skoków i snowparku — wiązania są zamocowane dokładnie na środku (setback 0 mm).",
+    "recognise_pl": "Patrząc z góry: przód (nose) i tył (tail) mają identyczny kształt, długość i szerokość; złożona w myślach na pół deska jest idealnym lustrzanym odbiciem.",
+    "examples": [
+      {
+        "model": "CAPiTA D.O.A. (Defenders of Awesome)",
+        "year": 2027,
+        "length_cm": 154,
+        "tip": 295,
+        "waist": 250,
+        "tail": 295,
+        "source": "https://eu.capitasnowboarding.com/products/capita-d-o-a-mens-snowboard-2027"
+      },
+      {
+        "model": "Salomon Huck Knife",
+        "year": 2026,
+        "length_cm": 156,
+        "tip": 295,
+        "waist": 255,
+        "tail": 295,
+        "source": "https://www.salomon.com/en-us/product/huck-knife-li1304"
+      },
+      {
+        "model": "Burton Good Company",
+        "year": 2026,
+        "length_cm": 155,
+        "tip": 293.7,
+        "waist": 252,
+        "tail": 293.7,
+        "source": "https://eu.burton.com/en-gr/products/burton-good-company-camber-snowboard-235951"
+      },
+      {
+        "model": "Lib Tech Skate Banana",
+        "year": 2025,
+        "length_cm": 156,
+        "tip": 295,
+        "waist": 255,
+        "tail": 295,
+        "source": "https://www.lib-tech.com/skate-banana"
+      }
+    ],
+    "tip": "twin",
+    "tail": "twin",
+    "tp": 0.12,
+    "wp": 0.5,
+    "ap": 0.88,
+    "estimated": true,
+    "typical": {
+      "length": [
+        144,
+        162
+      ],
+      "tip": [
+        283,
+        312
+      ],
+      "waist": [
+        242,
+        268
+      ],
+      "tail": [
+        283,
+        312
+      ]
+    }
+  },
+  {
+    "equipment": "snowboard",
+    "id": "sb_directional_twin",
+    "name_pl": "Directional Twin (wszechstronna all-mountain)",
+    "desc_pl": "Masz najpopularniejszy typ jednej deski do wszystkiego — wygląda niemal symetrycznie, ale przód bywa lekko dłuższy lub inserty pod wiązania są przesunięte o 1–2 cm do tyłu.",
+    "recognise_pl": "Patrząc z góry: szerokość przodu i tyłu jest identyczna (lub różni się o max 1–3 mm), końce są zaokrąglone lub lekko ścięte (blunt), ale przód od wiązań do czubka bywa o ok. 1–2 cm dłuższy niż tył.",
+    "examples": [
+      {
+        "model": "Burton Custom Camber",
+        "year": 2026,
+        "length_cm": 156,
+        "tip": 294.3,
+        "waist": 252,
+        "tail": 294.3,
+        "source": "https://www.burton.com/en-us/products/mens-burton-custom-camber-snowboard-106881"
+      },
+      {
+        "model": "Salomon Assassin",
+        "year": 2025,
+        "length_cm": 156,
+        "tip": 293,
+        "waist": 253,
+        "tail": 293,
+        "source": "https://www.sportsbasement.com/products/assassin-5"
+      },
+      {
+        "model": "Jones Mountain Twin",
+        "year": 2026,
+        "length_cm": 157,
+        "tip": 295.9,
+        "waist": 254,
+        "tail": 295.9,
+        "source": "https://www.jonessnowboards.com/products/mens-mountain-twin-snowboard"
+      },
+      {
+        "model": "Nitro Team",
+        "year": 2026,
+        "length_cm": 155,
+        "tip": 297,
+        "waist": 254,
+        "tail": 297,
+        "source": "https://www.nitrosnowboards.com/products/team-snowboard-1"
+      }
+    ],
+    "tip": "round",
+    "tail": "round",
+    "tp": 0.13,
+    "wp": 0.51,
+    "ap": 0.87,
+    "estimated": true,
+    "typical": {
+      "length": [
+        149,
+        166
+      ],
+      "tip": [
+        288,
+        315
+      ],
+      "waist": [
+        244,
+        267
+      ],
+      "tail": [
+        288,
+        315
+      ]
+    }
+  },
+  {
+    "equipment": "snowboard",
+    "id": "sb_directional",
+    "name_pl": "Directional / Freeride i Carving (kierunkowa / zwężana)",
+    "desc_pl": "Masz deskę do szybkiej jazdy na krawędzi, poza trasami lub krótką i szeroką deskę volume-shifted (np. Flagship, Orca, Excavator, Dancehaul) — ma wyraźnie dłuższy i szerszy przód niż tył.",
+    "recognise_pl": "Patrząc z góry: przód (nose) jest wyraźnie dłuższy i szerszy o ok. 8–22 mm niż krótszy, węższy lub mocniej ścięty tył (tail); wiązania są zauważalnie przesunięte ku tyłowi.",
+    "examples": [
+      {
+        "model": "Jones Flagship",
+        "year": 2026,
+        "length_cm": 158,
+        "tip": 294,
+        "waist": 249,
+        "tail": 281,
+        "source": "https://www.jonessnowboards.com/products/mens-flagship-snowboard"
+      },
+      {
+        "model": "Burton Family Tree Hometown Hero",
+        "year": 2026,
+        "length_cm": 156,
+        "tip": 300.2,
+        "waist": 252,
+        "tail": 288.2,
+        "source": "https://www.burton.com/en-au/products/burton-family-tree-hometown-hero-camber-snowboard-222451"
+      },
+      {
+        "model": "Lib Tech T.Rice Orca",
+        "year": 2026,
+        "length_cm": 153,
+        "tip": 316,
+        "waist": 267,
+        "tail": 305,
+        "source": "https://www.lib-tech.com/orca"
+      },
+      {
+        "model": "K2 Excavator",
+        "year": 2026,
+        "length_cm": 154,
+        "tip": 318,
+        "waist": 264,
+        "tail": 298,
+        "source": "https://www.melbournesnowboard.com.au/pages/k2-excavator-size-chart"
+      }
+    ],
+    "tip": "tapered",
+    "tail": "flat",
+    "tp": 0.18,
+    "wp": 0.55,
+    "ap": 0.89,
+    "estimated": true,
+    "typical": {
+      "length": [
+        139,
+        169
+      ],
+      "tip": [
+        285,
+        327
+      ],
+      "waist": [
+        240,
+        270
+      ],
+      "tail": [
+        277,
+        310
+      ]
+    }
+  },
+  {
+    "equipment": "snowboard",
+    "id": "sb_swallowtail",
+    "name_pl": "Swallowtail / Powder (jaskółczy ogon)",
+    "desc_pl": "Masz deskę do głębokiego puchu lub carvingu w stylu surf — z długim, szerokim przodem i charakterystycznym głębokim wycięciem w kształcie litery V (jaskółczy ogon) z tyłu.",
+    "recognise_pl": "Patrząc z góry: nie sposób pomylić — na samym końcu ogona widać głębokie rozcięcie tworzące dwa wystające rogi (jaskółczy lub rybi ogon), a przód jest wyraźnie długi i szeroki.",
+    "examples": [
+      {
+        "model": "Jones Storm Chaser",
+        "year": 2026,
+        "length_cm": 152,
+        "tip": 322.4,
+        "waist": 275,
+        "tail": 302.4,
+        "source": "https://boardom.co/library/snowboards/jones/storm-chaser/2025-2026"
+      },
+      {
+        "model": "Nitro Squash",
+        "year": 2026,
+        "length_cm": 156,
+        "tip": 299,
+        "waist": 253,
+        "tail": 293,
+        "source": "https://www.melbournesnowboard.com.au/pages/nitro-squash-size-chart"
+      },
+      {
+        "model": "Salomon HPS Wolle Nyvelt Fish",
+        "year": 2026,
+        "length_cm": 157,
+        "tip": 316,
+        "waist": 264,
+        "tail": 296,
+        "source": "https://www.salomon.com/en-us/product/hps-wolle-nyvelt-fish-li1569"
+      }
+    ],
+    "tip": "tapered",
+    "tail": "swallow",
+    "tp": 0.21,
+    "wp": 0.58,
+    "ap": 0.91,
+    "estimated": true,
+    "typical": {
+      "length": [
+        138,
+        165
+      ],
+      "tip": [
+        284,
+        333
+      ],
+      "waist": [
+        240,
+        287
+      ],
+      "tail": [
+        273,
+        311
+      ]
+    }
+  },
+  {
+    "equipment": "snowboard",
+    "id": "sb_splitboard",
+    "name_pl": "Splitboard (deska dzielona wzdłuż na pół)",
+    "desc_pl": "Masz deskę skiturową rozciętą wzdłuż osi na dwie osobne połówki do podchodzenia — okleinę musimy dociąć jako dwa osobne elementy z zapasem na wewnętrzną krawędź stalową i klipsy.",
+    "recognise_pl": "Patrząc z góry: przez sam środek całej długości deski biegnie szczelina z dwiema stalowymi krawędziami wewnętrznymi, a na nosie, ogonie i środku zamontowane są metalowe klipsy oraz haki spinające połówki.",
+    "examples": [
+      {
+        "model": "Jones Solution Splitboard",
+        "year": 2026,
+        "length_cm": 158,
+        "tip": 294,
+        "waist": 249,
+        "tail": 281,
+        "source": "https://www.jonessnowboards.com/products/mens-solution-splitboard"
+      },
+      {
+        "model": "Burton Family Tree Hometown Hero Split",
+        "year": 2025,
+        "length_cm": 158,
+        "tip": 304.9,
+        "waist": 256,
+        "tail": 292.9,
+        "source": "https://www.backcountryskiingcanada.com/Burton-Family-Tree-Hometown-Hero-Camber-Splitboard"
+      },
+      {
+        "model": "CAPiTA Neo Slasher Split",
+        "year": 2023,
+        "length_cm": 158,
+        "tip": 305,
+        "waist": 256,
+        "tail": 283,
+        "source": "https://www.splitboards.eu/english/splitboards/capita/976/capita-neo-slasher-splitboard-22/23"
+      },
+      {
+        "model": "K2 Marauder Split",
+        "year": 2025,
+        "length_cm": 159,
+        "tip": 299,
+        "waist": 250,
+        "tail": 295,
+        "source": "https://k2snow.com/en-us/p/marauder-unisex-splitboard-package-b2302002"
+      }
+    ],
+    "tip": "tapered",
+    "tail": "split",
+    "tp": 0.18,
+    "wp": 0.55,
+    "ap": 0.89,
+    "estimated": true,
+    "typical": {
+      "length": [
+        146,
+        168
+      ],
+      "tip": [
+        280,
+        323
+      ],
+      "waist": [
+        238,
+        270
+      ],
+      "tail": [
+        274,
+        317
+      ]
+    }
+  },
+  {
+    "equipment": "snowboard",
+    "id": "sb_unknown",
+    "name_pl": "Nie wiem — dopasujcie ze zdjęcia",
+    "desc_pl": "Nie wiesz, jaki kształt ma Twoja deska snowboardowa? Wybierz tę opcję i prześlij zdjęcie deski prosto z góry — nasz zespół dobierze odpowiedni obrys przed cięciem.",
+    "recognise_pl": "Połóż deskę płasko na podłodze, stań centralnie nad nią i zrób zdjęcie z góry obejmujące cały nos i ogon deski.",
+    "examples": [],
+    "tip": "round",
+    "tail": "round",
+    "tp": 0.13,
+    "wp": 0.51,
+    "ap": 0.87,
+    "estimated": true,
+    "is_fallback": true,
+    "typical": {
+      "length": [
+        90,
+        190
+      ],
+      "tip": [
+        240,
+        340
+      ],
+      "waist": [
+        210,
+        290
+      ],
+      "tail": [
+        240,
+        330
+      ]
+    }
+  }
+]

@@ -1,0 +1,172 @@
+{
+  "config": {
+    "preview_label": "Wrap preview",
+    "preview_note_later": "You’ll email your dimensions.",
+    "type": {
+      "legend": "Ski shape",
+      "guide_html": "{{ link }}",
+      "guide_link": "Not sure? See the ski shapes guide",
+      "eg": "e.g. {{ models }}"
+    },
+    "types": {
+      "ski_classic": {
+        "name": "Classic",
+        "desc": "Round tip, flat tail"
+      },
+      "ski_round_twin": {
+        "name": "Round twin",
+        "desc": "Round tip and tail"
+      },
+      "ski_tapered": {
+        "name": "Tapered",
+        "desc": "Tapered tip, flat tail"
+      },
+      "ski_freeride_twin": {
+        "name": "Freeride twin",
+        "desc": "Tapered tip and tail"
+      },
+      "ski_pin_tail": {
+        "name": "Pin tail",
+        "desc": "Tapered tip, pin tail"
+      },
+      "ski_touring": {
+        "name": "Touring",
+        "desc": "Notched tip and tail"
+      },
+      "ski_unknown": {
+        "name": "Not sure",
+        "desc": "We’ll check your photo"
+      },
+      "sb_twin": {
+        "name": "Twin",
+        "desc": "Fully symmetrical"
+      },
+      "sb_directional_twin": {
+        "name": "Directional twin",
+        "desc": "Nearly symmetrical"
+      },
+      "sb_directional": {
+        "name": "Directional",
+        "desc": "Longer, wider nose"
+      },
+      "sb_swallowtail": {
+        "name": "Swallowtail",
+        "desc": "Split tail, for powder"
+      },
+      "sb_splitboard": {
+        "name": "Splitboard",
+        "desc": "Splits lengthwise"
+      },
+      "sb_unknown": {
+        "name": "Not sure",
+        "desc": "We’ll check your photo"
+      }
+    },
+    "ski": {
+      "legend": "Your skis",
+      "brand": "Brand",
+      "model": "Model",
+      "year": "Year",
+      "optional": "optional"
+    },
+    "dims": {
+      "legend": "Dimensions",
+      "length": "Length (cm)",
+      "tip": "Tip (mm)",
+      "waist": "Waist (mm)",
+      "tail": "Tail (mm)",
+      "hint": "Usually on the tail, e.g. 128-88-114.",
+      "later": "I’ll email my dimensions",
+      "later_value": "By email after ordering",
+      "placeholder": "e.g. {{ value }}",
+      "warn": "Tip or tail narrower than waist? Double-check."
+    },
+    "photo": {
+      "legend": "Top-down photo",
+      "hint": "To check the shape.",
+      "later": "I’ll email the photo",
+      "later_value": "By email after ordering",
+      "required": "We need a photo to match the type."
+    },
+    "colours": {
+      "legend": "Colours",
+      "original": "Original colours",
+      "custom": "Custom colours",
+      "zone_1": "Background",
+      "zone_2": "Accent",
+      "zone_3": "Pattern",
+      "hex_placeholder": "Or type a colour (#hex)"
+    },
+    "props": {
+      "type": "Type",
+      "design": "Design",
+      "dims": "Dimensions",
+      "photo": "Photo",
+      "colours": "Colours",
+      "zone_1": "Zone 1",
+      "zone_2": "Zone 2",
+      "zone_3": "Zone 3"
+    },
+    "errors": {
+      "type": "Pick a type.",
+      "photo": "Add a photo or email it.",
+      "photo_req": "Add a photo.",
+      "photo_bad": "Image file, 10 MB max.",
+      "length": "Length: 70–200 cm.",
+      "width": "Width: 60–160 mm.",
+      "tip": "Tip > waist.",
+      "tail": "Tail > waist.",
+      "required": "Enter a value or email it.",
+      "year": "Year: 1980–{{ max }}."
+    },
+    "info": {
+      "print_title": "Print + laminate.",
+      "print_text": "Mind the edges when carrying.",
+      "made_title": "Made to order",
+      "made_text": "— no 14-day returns. Our mistake? We’ll fix it."
+    },
+    "preview_example": "Enter dimensions to see your shape.",
+    "preview_badge": "Example",
+    "summary": "Fix the highlighted fields.",
+    "sb": {
+      "legend": "Your snowboard",
+      "type_legend": "Board shape",
+      "preview_label": "Wrap preview",
+      "dims_hint": "On the base or in the specs.",
+      "photo_legend": "Top-down photo",
+      "errors": {
+        "length": "Length: 90–190 cm.",
+        "width": "Width: 180–350 mm."
+      },
+      "preview_hover": "Hover to reveal full board"
+    },
+    "trust": {
+      "time": "Dispatched in {{ time }}",
+      "how_to": "How-to",
+      "shape_guide": "Shapes"
+    },
+    "preview_hover": "Hover to reveal full skis",
+    "preview_expand": "Toggle full view",
+    "not_chosen": "Not chosen",
+    "optional_short": "Optional",
+    "tier_standard": "Standard",
+    "tier_premium": "Upgrade"
+  },
+  "designs": {
+    "red-line": "Red Line",
+    "kropka-nad-o": "Double Dot",
+    "lesny-duch": "Timber Ghost",
+    "szachownica": "Warp Check",
+    "apres-sunset": "Après Sunset",
+    "rys-sniezny": "Snow Lynx",
+    "prad-zmienny": "Tiger Surge",
+    "izohipsa": "Topo Lines",
+    "krysztal-lodu": "Glacier Shard",
+    "karbon-hexa": "Carbon Hex",
+    "dziki-kwiat": "Alpine Bloom",
+    "szczyt-formy": "Peak Nineties",
+    "sloj-deski": "Cedar Grain",
+    "pajecza-siec": "Frost Web",
+    "fala-puchu": "Powder Swell"
+  }
+}

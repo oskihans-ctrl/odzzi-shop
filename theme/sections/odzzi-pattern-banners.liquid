@@ -1,0 +1,149 @@
+{{ 'odzzi.css' | asset_url | stylesheet_tag }}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign design_id = block.settings.design_id
+      capture design_style
+        render 'odzzi-design-bg', id: design_id
+      endcapture
+      assign title = block.settings.title
+      if title == blank and design_style != blank
+        assign name_key = 'odzzi.designs.' | append: design_id
+        assign title = name_key | t
+      endif
+      assign link = block.settings.link
+      if link == blank and design_style != blank
+        assign link = routes.root_url | append: 'products/' | append: design_id
+      endif
+    -%}
+    {%- capture banner_inner -%}
+      {%- if block.settings.image != blank -%}
+        {{
+          block.settings.image
+          | image_url: width: 2000
+          | image_tag: class: 'odzzi-media', widths: '750, 1100, 1500, 2000', sizes: '100vw', loading: 'lazy', alt: ''
+        }}
+      {%- elsif design_style != blank -%}
+        <span class="odzzi-media odzzi-bg" style="{{ design_style }}"></span>
+      {%- else -%}
+        <span class="odzzi-media odzzi-ph--{{ forloop.index0 | modulo: 6 }}"></span>
+      {%- endif -%}
+      <h2 class="odzzi-banner__title">{{ title | escape }}</h2>
+      {%- if block.settings.button_label != blank -%}
+        <span class="odzzi-banner__btn">{{ block.settings.button_label | escape }}</span>
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- if link != blank -%}
+      <a class="odzzi-banner" href="{{ link }}" {{ block.shopify_attributes }}>{{ banner_inner }}</a>
+    {%- else -%}
+      <div class="odzzi-banner" {{ block.shopify_attributes }}>{{ banner_inner }}</div>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- if section.settings.button_label != blank -%}
+    <div class="odzzi-banners__more">
+      <a class="button button--primary" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+        {{- section.settings.button_label | escape -}}
+      </a>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Ödzzi pattern banners",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "\"See all\" button label",
+      "default": "Zobacz wszystkie wzory"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "\"See all\" button link",
+      "info": "Defaults to the all-products page."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Shown at about 2.4:1. Without an image the design below is shown."
+        },
+        {
+          "type": "select",
+          "id": "design_id",
+          "label": "Design",
+          "info": "Background when no image is picked. The title and link default to the design's name and product (handle = design id).",
+          "options": [
+            { "value": "none", "label": "— none —" },
+            { "value": "red-line", "label": "Red Line" },
+            { "value": "kropka-nad-o", "label": "Double Dot" },
+            { "value": "lesny-duch", "label": "Timber Ghost" },
+            { "value": "szachownica", "label": "Warp Check" },
+            { "value": "apres-sunset", "label": "Après Sunset" },
+            { "value": "rys-sniezny", "label": "Snow Lynx" },
+            { "value": "prad-zmienny", "label": "Tiger Surge" },
+            { "value": "izohipsa", "label": "Topo Lines" },
+            { "value": "krysztal-lodu", "label": "Glacier Shard" },
+            { "value": "karbon-hexa", "label": "Carbon Hex" },
+            { "value": "dziki-kwiat", "label": "Alpine Bloom" },
+            { "value": "szczyt-formy", "label": "Peak Nineties" },
+            { "value": "sloj-deski", "label": "Cedar Grain" },
+            { "value": "pajecza-siec", "label": "Frost Web" },
+            { "value": "fala-puchu", "label": "Powder Swell" }
+          ],
+          "default": "red-line"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "info": "Empty = design name in the shop language."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Kupuję"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Empty = the design's product."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ödzzi pattern banners",
+      "blocks": [
+        { "type": "banner", "settings": { "design_id": "red-line", "button_label": "Kupuję" } },
+        { "type": "banner", "settings": { "design_id": "kropka-nad-o", "button_label": "Kupuję" } },
+        { "type": "banner", "settings": { "design_id": "lesny-duch", "button_label": "Kupuję" } },
+        { "type": "banner", "settings": { "design_id": "szachownica", "button_label": "Kupuję" } },
+        { "type": "banner", "settings": { "design_id": "apres-sunset", "button_label": "Kupuję" } },
+        { "type": "banner", "settings": { "design_id": "prad-zmienny", "button_label": "Kupuję" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

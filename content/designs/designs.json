@@ -1,0 +1,437 @@
+[
+  {
+    "id": "red-line",
+    "file": "red-line.svg",
+    "name": {
+      "pl": "Red Line",
+      "en": "Red Line",
+      "de": "Red Line"
+    },
+    "theme": "retro-stripes",
+    "tags": [
+      "retro",
+      "race",
+      "stripes",
+      "minimal"
+    ],
+    "palette": {
+      "c1": "#f6f5f5",
+      "c2": "#be0405",
+      "c3": "#252525"
+    },
+    "tile": {
+      "w": 120,
+      "h": 120
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "kropka-nad-o",
+    "file": "kropka-nad-o.svg",
+    "name": {
+      "pl": "Kropka nad Ö",
+      "en": "Double Dot",
+      "de": "Umlaut Club"
+    },
+    "theme": "playful-geometric",
+    "tags": [
+      "odzzi",
+      "playful",
+      "geometric",
+      "retro"
+    ],
+    "palette": {
+      "c1": "#1f4e79",
+      "c2": "#f2b134",
+      "c3": "#f6f5f5"
+    },
+    "tile": {
+      "w": 120,
+      "h": 120
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "lesny-duch",
+    "file": "lesny-duch.svg",
+    "name": {
+      "pl": "Leśny Duch",
+      "en": "Timber Ghost",
+      "de": "Waldgeist"
+    },
+    "theme": "camo",
+    "tags": [
+      "camo",
+      "freeride",
+      "forest",
+      "splinter"
+    ],
+    "palette": {
+      "c1": "#dfe5dc",
+      "c2": "#4b5d42",
+      "c3": "#1e281c"
+    },
+    "tile": {
+      "w": 180,
+      "h": 180
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "szachownica",
+    "file": "szachownica.svg",
+    "name": {
+      "pl": "Szachownica",
+      "en": "Warp Check",
+      "de": "Tempo-Karo"
+    },
+    "theme": "checkerboard",
+    "tags": [
+      "checkerboard",
+      "race",
+      "park",
+      "retro"
+    ],
+    "palette": {
+      "c1": "#f4f1ea",
+      "c2": "#be0405",
+      "c3": "#1c1c1e"
+    },
+    "tile": {
+      "w": 120,
+      "h": 120
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "apres-sunset",
+    "file": "apres-sunset.svg",
+    "name": {
+      "pl": "Après Sunset",
+      "en": "Après Sunset",
+      "de": "Après-Sonne"
+    },
+    "theme": "retro-gradient",
+    "tags": [
+      "sunset",
+      "retro",
+      "80s",
+      "alpine"
+    ],
+    "palette": {
+      "c1": "#2b193d",
+      "c2": "#ff6b35",
+      "c3": "#ffbe0b"
+    },
+    "tile": {
+      "w": 160,
+      "h": 120
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "rys-sniezny",
+    "file": "rys-sniezny.svg",
+    "name": {
+      "pl": "Ryś Śnieżny",
+      "en": "Snow Lynx",
+      "de": "Schneeluchs"
+    },
+    "theme": "animal-print",
+    "tags": [
+      "animal-print",
+      "leopard",
+      "freeride",
+      "wild"
+    ],
+    "palette": {
+      "c1": "#eceae4",
+      "c2": "#c98a4b",
+      "c3": "#232220"
+    },
+    "tile": {
+      "w": 160,
+      "h": 160
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "prad-zmienny",
+    "file": "prad-zmienny.svg",
+    "name": {
+      "pl": "Prąd Zmienny",
+      "en": "Tiger Surge",
+      "de": "Tigerwelle"
+    },
+    "theme": "animal-stripes",
+    "tags": [
+      "tiger",
+      "zebra",
+      "bold",
+      "park"
+    ],
+    "palette": {
+      "c1": "#f5c518",
+      "c2": "#ff5722",
+      "c3": "#18181b"
+    },
+    "tile": {
+      "w": 140,
+      "h": 140
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "izohipsa",
+    "file": "izohipsa.svg",
+    "name": {
+      "pl": "Izohipsa",
+      "en": "Topo Lines",
+      "de": "Höhenlinie"
+    },
+    "theme": "topographic",
+    "tags": [
+      "topo",
+      "alpine",
+      "touring",
+      "minimal"
+    ],
+    "palette": {
+      "c1": "#132226",
+      "c2": "#4ea8de",
+      "c3": "#8ecae6"
+    },
+    "tile": {
+      "w": 160,
+      "h": 160
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "krysztal-lodu",
+    "file": "krysztal-lodu.svg",
+    "name": {
+      "pl": "Kryształ Lodu",
+      "en": "Glacier Shard",
+      "de": "Eiskristall"
+    },
+    "theme": "geometric-crystal",
+    "tags": [
+      "ice",
+      "glacier",
+      "geometric",
+      "crystal"
+    ],
+    "palette": {
+      "c1": "#dff3fb",
+      "c2": "#52b2cf",
+      "c3": "#0f3554"
+    },
+    "tile": {
+      "w": 150,
+      "h": 150
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "karbon-hexa",
+    "file": "karbon-hexa.svg",
+    "name": {
+      "pl": "Karbon Hexa",
+      "en": "Carbon Hex",
+      "de": "Karbon-Wabe"
+    },
+    "theme": "tech-carbon",
+    "tags": [
+      "carbon",
+      "tech",
+      "dark",
+      "race"
+    ],
+    "palette": {
+      "c1": "#1b1d21",
+      "c2": "#be0405",
+      "c3": "#363b42"
+    },
+    "tile": {
+      "w": 96,
+      "h": 84
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "dziki-kwiat",
+    "file": "dziki-kwiat.svg",
+    "name": {
+      "pl": "Dziki Kwiat",
+      "en": "Alpine Bloom",
+      "de": "Alpenblüte"
+    },
+    "theme": "botanical",
+    "tags": [
+      "flowers",
+      "bloom",
+      "spring",
+      "playful"
+    ],
+    "palette": {
+      "c1": "#1d3557",
+      "c2": "#f4a261",
+      "c3": "#f1faee"
+    },
+    "tile": {
+      "w": 160,
+      "h": 160
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "szczyt-formy",
+    "file": "szczyt-formy.svg",
+    "name": {
+      "pl": "Szczyt Formy",
+      "en": "Peak Nineties",
+      "de": "Gipfel-Retro"
+    },
+    "theme": "abstract-peaks",
+    "tags": [
+      "retro",
+      "90s",
+      "abstract",
+      "peaks"
+    ],
+    "palette": {
+      "c1": "#f7f4eb",
+      "c2": "#e63946",
+      "c3": "#1d3557"
+    },
+    "tile": {
+      "w": 140,
+      "h": 140
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "sloj-deski",
+    "file": "sloj-deski.svg",
+    "name": {
+      "pl": "Słój Deski",
+      "en": "Cedar Grain",
+      "de": "Holzmaser"
+    },
+    "theme": "wood-grain",
+    "tags": [
+      "wood",
+      "organic",
+      "freeride",
+      "powder"
+    ],
+    "palette": {
+      "c1": "#c68b59",
+      "c2": "#8c5530",
+      "c3": "#4a2c18"
+    },
+    "tile": {
+      "w": 180,
+      "h": 120
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "pajecza-siec",
+    "file": "pajecza-siec.svg",
+    "name": {
+      "pl": "Pajęcza Sieć",
+      "en": "Frost Web",
+      "de": "Frostnetz"
+    },
+    "theme": "dark-ornament",
+    "tags": [
+      "dark",
+      "web",
+      "gothic",
+      "park"
+    ],
+    "palette": {
+      "c1": "#16161a",
+      "c2": "#9d4edd",
+      "c3": "#e0e0e6"
+    },
+    "tile": {
+      "w": 120,
+      "h": 120
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "fala-puchu",
+    "file": "fala-puchu.svg",
+    "name": {
+      "pl": "Fala Puchu",
+      "en": "Powder Swell",
+      "de": "Powder-Welle"
+    },
+    "theme": "waves",
+    "tags": [
+      "waves",
+      "powder",
+      "japan",
+      "surf"
+    ],
+    "palette": {
+      "c1": "#0e1b2c",
+      "c2": "#38bdf8",
+      "c3": "#f8fafc"
+    },
+    "tile": {
+      "w": 120,
+      "h": 80
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  }
+]

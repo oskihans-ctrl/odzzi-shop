@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ödzzi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap page">
+  <p class="crumbs"><a href="index.html" data-t="site.page.start">Start</a> / <span id="crumb"></span></p>
+  <h1 id="page-title"></h1>
+  <article class="rte" id="page-body" data-t="site.page.loading">Wczytywanie…</article>
+</main>
+<div id="site-footer"></div>
+<script src="layout.js"></script>
+<script>
+  i18nReady.then(() => {
+    const slug = params.get('p') || 'faq';
+    const title = pageTitle(slug);
+    document.title = `${title} · Ödzzi`;
+    document.getElementById('page-title').textContent = title;
+    document.getElementById('crumb').textContent = title;
+    loadPage(slug, document.getElementById('page-body'));
+  });
+</script>
+</body>
+</html>

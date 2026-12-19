@@ -1,0 +1,172 @@
+{
+  "config": {
+    "preview_label": "Podgląd okleiny",
+    "preview_note_later": "Wymiary wyślesz mailem.",
+    "type": {
+      "legend": "Kształt nart",
+      "guide_html": "{{ link }}",
+      "guide_link": "Nie jesteś pewien? Zobacz przewodnik po kształtach",
+      "eg": "np. {{ models }}"
+    },
+    "types": {
+      "ski_classic": {
+        "name": "Classic",
+        "desc": "Zaokrąglony przód, płaski tył"
+      },
+      "ski_round_twin": {
+        "name": "Round twin",
+        "desc": "Zaokrąglony przód i tył"
+      },
+      "ski_tapered": {
+        "name": "Tapered",
+        "desc": "Zwężany przód, płaski tył"
+      },
+      "ski_freeride_twin": {
+        "name": "Freeride twin",
+        "desc": "Zwężany przód i tył"
+      },
+      "ski_pin_tail": {
+        "name": "Pin tail",
+        "desc": "Zwężany przód, szpiczasty tył"
+      },
+      "ski_touring": {
+        "name": "Touring",
+        "desc": "Wycięcie na foki z przodu i z tyłu"
+      },
+      "ski_unknown": {
+        "name": "Nie wiem",
+        "desc": "Dopasujemy kształt po zdjęciu"
+      },
+      "sb_twin": {
+        "name": "Twin",
+        "desc": "Symetryczna"
+      },
+      "sb_directional_twin": {
+        "name": "Directional twin",
+        "desc": "Prawie symetryczna"
+      },
+      "sb_directional": {
+        "name": "Directional",
+        "desc": "Dłuższy, szerszy przód"
+      },
+      "sb_swallowtail": {
+        "name": "Swallowtail",
+        "desc": "Rozcięty tył, puch"
+      },
+      "sb_splitboard": {
+        "name": "Splitboard",
+        "desc": "Dzielona wzdłuż"
+      },
+      "sb_unknown": {
+        "name": "Nie wiem",
+        "desc": "Dopasujemy po zdjęciu"
+      }
+    },
+    "ski": {
+      "legend": "Twoje narty",
+      "brand": "Marka",
+      "model": "Model",
+      "year": "Rok",
+      "optional": "opcj."
+    },
+    "dims": {
+      "legend": "Wymiary",
+      "length": "Długość (cm)",
+      "tip": "Przód (mm)",
+      "waist": "Środek (mm)",
+      "tail": "Tył (mm)",
+      "hint": "Zwykle na tyle narty, np. 128-88-114.",
+      "later": "Wymiary wyślę mailem",
+      "later_value": "Mailem po zamówieniu",
+      "placeholder": "np. {{ value }}",
+      "warn": "Przód lub tył węższy niż środek? Sprawdź."
+    },
+    "photo": {
+      "legend": "Zdjęcie z góry",
+      "hint": "Do sprawdzenia kształtu.",
+      "later": "Zdjęcie wyślę mailem",
+      "later_value": "Mailem po zamówieniu",
+      "required": "Bez zdjęcia nie dopasujemy typu."
+    },
+    "colours": {
+      "legend": "Kolory",
+      "original": "Oryginalne kolory",
+      "custom": "Własne kolory",
+      "zone_1": "Tło",
+      "zone_2": "Akcent",
+      "zone_3": "Wzór",
+      "hex_placeholder": "Lub wpisz kolor (#hex)"
+    },
+    "props": {
+      "type": "Typ",
+      "design": "Wzór",
+      "dims": "Wymiary",
+      "photo": "Zdjęcie",
+      "colours": "Kolory",
+      "zone_1": "Strefa 1",
+      "zone_2": "Strefa 2",
+      "zone_3": "Strefa 3"
+    },
+    "errors": {
+      "type": "Wybierz typ.",
+      "photo": "Dodaj zdjęcie lub wyślij je mailem.",
+      "photo_req": "Dodaj zdjęcie.",
+      "photo_bad": "Plik graficzny, maks. 10 MB.",
+      "length": "Długość: 70–200 cm.",
+      "width": "Szerokość: 60–160 mm.",
+      "tip": "Przód > środek.",
+      "tail": "Tył > środek.",
+      "required": "Wpisz wymiar lub wyślij mailem.",
+      "year": "Rok: 1980–{{ max }}."
+    },
+    "info": {
+      "print_title": "Druk + laminat.",
+      "print_text": "Uważaj na krawędzie przy noszeniu.",
+      "made_title": "Robione na wymiar",
+      "made_text": "— bez zwrotu w 14 dni. Nasz błąd? Naprawimy."
+    },
+    "preview_example": "Wpisz wymiary, narysujemy Twój kształt.",
+    "preview_badge": "Przykład",
+    "summary": "Popraw zaznaczone pola.",
+    "sb": {
+      "legend": "Twoja deska",
+      "type_legend": "Kształt deski",
+      "preview_label": "Podgląd okleiny",
+      "dims_hint": "Na spodzie deski lub w specyfikacji.",
+      "photo_legend": "Zdjęcie z góry",
+      "errors": {
+        "length": "Długość: 90–190 cm.",
+        "width": "Szerokość: 180–350 mm."
+      },
+      "preview_hover": "Najedź, aby zobaczyć całą deskę"
+    },
+    "trust": {
+      "time": "Realizacja: {{ time }}",
+      "how_to": "Naklejanie",
+      "shape_guide": "Kształty"
+    },
+    "preview_hover": "Najedź, aby zobaczyć całe narty",
+    "preview_expand": "Pokaż całość / zbliż",
+    "not_chosen": "Nie wybrano",
+    "optional_short": "Opcjonalnie",
+    "tier_standard": "Standard",
+    "tier_premium": "Dopłata"
+  },
+  "designs": {
+    "red-line": "Red Line",
+    "kropka-nad-o": "Kropka nad Ö",
+    "lesny-duch": "Leśny Duch",
+    "szachownica": "Szachownica",
+    "apres-sunset": "Après Sunset",
+    "rys-sniezny": "Ryś Śnieżny",
+    "prad-zmienny": "Prąd Zmienny",
+    "izohipsa": "Izohipsa",
+    "krysztal-lodu": "Kryształ Lodu",
+    "karbon-hexa": "Karbon Hexa",
+    "dziki-kwiat": "Dziki Kwiat",
+    "szczyt-formy": "Szczyt Formy",
+    "sloj-deski": "Słój Deski",
+    "pajecza-siec": "Pajęcza Sieć",
+    "fala-puchu": "Fala Puchu"
+  }
+}
