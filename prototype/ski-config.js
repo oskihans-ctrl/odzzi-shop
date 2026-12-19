@@ -461,6 +461,57 @@ i18nReady.then(async () => {
     $('#preview-expand').setAttribute('aria-pressed', String(full));
   });
 
+  // 2D / 3D interactive preview switcher (lazy-loads Three.js module only when user activates 3D)
+  let is3D = false, viewer3D = null, loading3D = false, last3DState = null;
+  async function sync3D() {
+    if (!is3D || !last3DState) return;
+    if (!viewer3D && !loading3D) {
+      loading3D = true;
+      $('#preview-3d-loading').hidden = false;
+      try {
+        const mod = await import('./ski-3d.js');
+        viewer3D = await mod.createSki3DViewer($('#preview-3d-canvas'));
+        $('#preview-3d-canvas').addEventListener('odzzi3d:spin', (e) => {
+          $('#btn-spin').classList.toggle('is-spinning', !!e.detail?.spinning);
+          $('#btn-spin').setAttribute('aria-pressed', String(!!e.detail?.spinning));
+        });
+      } catch (err) {
+        console.error('3D preview error:', err);
+        $('#preview-3d-loading').textContent = 'WebGL unavailable';
+        loading3D = false;
+        return;
+      }
+      loading3D = false;
+    }
+    if (viewer3D) {
+      await viewer3D.update(last3DState);
+      $('#preview-3d-loading').hidden = true;
+    }
+  }
+  function setMode(mode) {
+    is3D = mode === '3d';
+    $('#preview-card').classList.toggle('is-3d', is3D);
+    $('#preview-3d').hidden = !is3D;
+    $('#mode-2d').classList.toggle('is-active', !is3D);
+    $('#mode-2d').setAttribute('aria-pressed', String(!is3D));
+    $('#mode-3d').classList.toggle('is-active', is3D);
+    $('#mode-3d').setAttribute('aria-pressed', String(is3D));
+    if (viewer3D) viewer3D.setActive(is3D);
+    if (is3D) sync3D();
+  }
+  $('#mode-2d').addEventListener('click', () => setMode('2d'));
+  $('#mode-3d').addEventListener('click', () => setMode('3d'));
+  $('#preview-3d-bar').addEventListener('click', (e) => {
+    const cam = e.target.closest('[data-cam]');
+    if (cam && viewer3D) viewer3D.setView(cam.dataset.cam);
+  });
+  $('#btn-spin').addEventListener('click', () => {
+    if (!viewer3D) return;
+    const on = viewer3D.toggleSpin();
+    $('#btn-spin').classList.toggle('is-spinning', on);
+    $('#btn-spin').setAttribute('aria-pressed', String(on));
+  });
+
   function pills(name, field, values, label = (v) => v, withTier = false) {
     const std = t('config.tier_standard'), prem = t('config.tier_premium');
     form.querySelector(`.pills[data-name="${name}"]`).innerHTML = values.map((v, i) => {
@@ -603,6 +654,8 @@ i18nReady.then(async () => {
 
     $('#preview').setAttribute('viewBox', svg.viewBox);
     $('#preview').innerHTML = svg.html;
+    last3DState = { equipment: TYPE, type: shape, dims: d, colours, material: matVal, finish: finVal, designId: design.id, tileSvg, tile: design.tile };
+    if (is3D) sync3D();
     $('#preview-badge').hidden = !example;
     $('#preview-badge').textContent = t('config.preview_badge');
     const note = example

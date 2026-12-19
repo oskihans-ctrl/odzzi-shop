@@ -684,7 +684,15 @@
       "not_chosen": "Not chosen",
       "optional_short": "Optional",
       "tier_standard": "Standard",
-      "tier_premium": "Upgrade"
+      "tier_premium": "Upgrade",
+      "view_2d": "2D",
+      "view_3d": "3D",
+      "drag_3d": "Drag to rotate 360° · scroll to zoom",
+      "loading_3d": "Loading 3D model…",
+      "cam_front": "Front",
+      "cam_side": "Profile",
+      "cam_back": "Base",
+      "cam_spin": "Auto-spin"
     },
     "designs": {
       "red-line": "Red Line",

@@ -16,8 +16,23 @@
   <div class="product">
     <div class="product__media">
       <div class="preview" id="preview-card">
+        <div class="preview__mode" role="group" aria-label="Tryb podglądu">
+          <button type="button" class="is-active" id="mode-2d" aria-pressed="true" data-t="config.view_2d">2D</button>
+          <button type="button" id="mode-3d" aria-pressed="false" data-t="config.view_3d">3D</button>
+        </div>
         <div class="preview__stage">
           <svg id="preview" role="img" aria-label="Podgląd okleiny"></svg>
+        </div>
+        <div class="preview__3d" id="preview-3d" hidden>
+          <div class="preview__3d-canvas" id="preview-3d-canvas"></div>
+          <span class="preview__3d-loading" id="preview-3d-loading" data-t="config.loading_3d">Ładowanie modelu 3D…</span>
+          <div class="preview__3d-bar" id="preview-3d-bar">
+            <button type="button" data-cam="front" data-t="config.cam_front">Przód</button>
+            <button type="button" data-cam="side" data-t="config.cam_side">Profil</button>
+            <button type="button" data-cam="back" data-t="config.cam_back">Spód</button>
+            <button type="button" class="is-spinning" id="btn-spin" aria-pressed="true" data-t="config.cam_spin">Auto-obrót</button>
+          </div>
+          <span class="preview__3d-drag" id="preview-3d-drag" data-t="config.drag_3d">Przeciągnij, aby obrócić 360° · scroll = zoom</span>
         </div>
         <span class="preview__badge" id="preview-badge" hidden></span>
         <span class="preview__hint" id="preview-hint" aria-hidden="true"></span>

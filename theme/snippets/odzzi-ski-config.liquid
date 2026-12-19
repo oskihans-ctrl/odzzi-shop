@@ -66,6 +66,7 @@
   data-material-index="{{ block.settings.material_option | default: 1 | minus: 1 }}"
   data-finish-index="{{ block.settings.finish_option | default: 2 | minus: 1 }}"
   data-type-name="properties[{{ 'odzzi.config.props.type' | t | escape }}]"
+  data-script-3d="{{ 'odzzi-ski-3d.js' | asset_url }}"
   {{ block.shopify_attributes }}
 >
   <script type="application/json" data-i18n>
@@ -105,8 +106,23 @@
 
   <div class="odzzi-config__preview-wrap" data-preview-wrap>
     <div class="odzzi-config__preview" data-preview-card>
+      <div class="odzzi-config__mode" role="group" aria-label="{{ k_preview | t | escape }}">
+        <button type="button" class="is-active" data-mode-btn="2d" aria-pressed="true">{{ 'odzzi.config.view_2d' | t }}</button>
+        <button type="button" data-mode-btn="3d" aria-pressed="false">{{ 'odzzi.config.view_3d' | t }}</button>
+      </div>
       <div class="odzzi-config__stage">
         <svg data-preview role="img" aria-label="{{ k_preview | t | escape }}"></svg>
+      </div>
+      <div class="odzzi-config__3d" data-preview-3d hidden>
+        <div class="odzzi-config__3d-canvas" data-preview-3d-canvas></div>
+        <span class="odzzi-config__3d-loading" data-preview-3d-loading>{{ 'odzzi.config.loading_3d' | t }}</span>
+        <div class="odzzi-config__3d-bar" data-preview-3d-bar>
+          <button type="button" data-cam="front">{{ 'odzzi.config.cam_front' | t }}</button>
+          <button type="button" data-cam="side">{{ 'odzzi.config.cam_side' | t }}</button>
+          <button type="button" data-cam="back">{{ 'odzzi.config.cam_back' | t }}</button>
+          <button type="button" class="is-spinning" data-spin aria-pressed="true">{{ 'odzzi.config.cam_spin' | t }}</button>
+        </div>
+        <span class="odzzi-config__3d-drag">{{ 'odzzi.config.drag_3d' | t }}</span>
       </div>
       <span class="odzzi-config__badge" data-badge hidden>{{ 'odzzi.config.preview_badge' | t }}</span>
       <span class="odzzi-config__hint" aria-hidden="true">{{ k_hover | t }}</span>

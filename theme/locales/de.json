@@ -684,7 +684,15 @@
       "not_chosen": "Nicht gewählt",
       "optional_short": "Optional",
       "tier_standard": "Standard",
-      "tier_premium": "Aufpreis"
+      "tier_premium": "Aufpreis",
+      "view_2d": "2D",
+      "view_3d": "3D",
+      "drag_3d": "Ziehen zum Drehen (360°) · Scroll = Zoom",
+      "loading_3d": "3D-Modell wird geladen…",
+      "cam_front": "Vorne",
+      "cam_side": "Profil",
+      "cam_back": "Belag",
+      "cam_spin": "Auto-Drehung"
     },
     "designs": {
       "red-line": "Red Line",

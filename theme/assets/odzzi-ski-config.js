@@ -428,6 +428,25 @@
       };
       this.previewWrap.querySelector('[data-expand]')?.addEventListener('click', this.onExpand);
 
+      // 2D / 3D interactive preview wiring
+      this.is3D = false;
+      this.viewer3D = null;
+      this.loading3D = false;
+      this.last3DState = null;
+      this.onModeClick = (e) => {
+        const btn = e.target.closest('[data-mode-btn]');
+        if (btn) this.setViewMode(btn.dataset.modeBtn);
+        const cam = e.target.closest('[data-cam]');
+        if (cam && this.viewer3D) this.viewer3D.setView(cam.dataset.cam);
+        if (e.target.closest('[data-spin]') && this.viewer3D) {
+          const on = this.viewer3D.toggleSpin();
+          const sb = this.previewWrap.querySelector('[data-spin]');
+          sb?.classList.toggle('is-spinning', on);
+          sb?.setAttribute('aria-pressed', String(on));
+        }
+      };
+      this.previewWrap.addEventListener('click', this.onModeClick);
+
       this.onMediaChange = () => { this.placePreview(); this.render(); };
       this.mobileQuery.addEventListener('change', this.onMediaChange);
       this.placePreview();
@@ -458,9 +477,54 @@
       this.removeEventListener('input', this.onInput);
       this.removeEventListener('change', this.onChange);
       this.previewWrap?.querySelector('[data-expand]')?.removeEventListener('click', this.onExpand);
+      this.previewWrap?.removeEventListener('click', this.onModeClick);
+      this.viewer3D?.dispose();
       this.mobileQuery?.removeEventListener('change', this.onMediaChange);
       document.removeEventListener('submit', this.onSubmit, true);
       this.unsubscribe?.();
+    }
+
+    setViewMode(mode) {
+      this.is3D = mode === '3d';
+      this.previewCard.classList.toggle('is-3d', this.is3D);
+      const box3d = this.previewWrap.querySelector('[data-preview-3d]');
+      if (box3d) box3d.hidden = !this.is3D;
+      this.previewWrap.querySelectorAll('[data-mode-btn]').forEach((b) => {
+        const active = b.dataset.modeBtn === mode;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      if (this.viewer3D) this.viewer3D.setActive(this.is3D);
+      if (this.is3D) this.sync3D();
+    }
+
+    async sync3D() {
+      if (!this.is3D || !this.last3DState) return;
+      const loadingEl = this.previewWrap.querySelector('[data-preview-3d-loading]');
+      const canvasBox = this.previewWrap.querySelector('[data-preview-3d-canvas]');
+      if (!this.viewer3D && !this.loading3D) {
+        this.loading3D = true;
+        if (loadingEl) loadingEl.hidden = false;
+        try {
+          const mod = await import(this.dataset.script3d);
+          this.viewer3D = await mod.createSki3DViewer(canvasBox);
+          canvasBox.addEventListener('odzzi3d:spin', (e) => {
+            const sb = this.previewWrap.querySelector('[data-spin]');
+            sb?.classList.toggle('is-spinning', !!e.detail?.spinning);
+            sb?.setAttribute('aria-pressed', String(!!e.detail?.spinning));
+          });
+        } catch (err) {
+          console.error('3D preview error:', err);
+          if (loadingEl) loadingEl.textContent = 'WebGL unavailable';
+          this.loading3D = false;
+          return;
+        }
+        this.loading3D = false;
+      }
+      if (this.viewer3D) {
+        await this.viewer3D.update(this.last3DState);
+        if (loadingEl) loadingEl.hidden = true;
+      }
     }
 
     placePreview() {
@@ -594,6 +658,8 @@
 
       this.previewSvg.setAttribute('viewBox', svg.viewBox);
       this.previewSvg.innerHTML = svg.html;
+      this.last3DState = { equipment: this.equipment, type: shape, dims: d, colours, material, finish, designId: this.design.id, tileSvg: this.design.svg, tile: this.design.tile };
+      if (this.is3D) this.sync3D();
       this.previewBadge.hidden = !sample;
       const note = sample
         ? (later ? this.i18n.later : this.i18n.example)

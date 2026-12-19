@@ -131,12 +131,59 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
 .odzzi-config__expand .ic-collapse { display: none; }
 .odzzi-config__preview.is-full .odzzi-config__expand .ic-expand { display: none; }
 .odzzi-config__preview.is-full .odzzi-config__expand .ic-collapse { display: block; }
+
+/* 2D / 3D switcher & interactive 3D stage */
+.odzzi-config__mode {
+  position: absolute; top: 14px; right: 14px; z-index: 4;
+  display: inline-flex; padding: 3px; border-radius: 999px;
+  background: rgba(255, 255, 255, .92); border: 1px solid #dce3ec;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, .08);
+}
+.odzzi-config__mode button {
+  border: 0; background: transparent; color: #475569; font: inherit;
+  font-size: 1.1rem; font-weight: 800; letter-spacing: .06em;
+  padding: .5rem 1.2rem; border-radius: 999px; cursor: pointer;
+}
+.odzzi-config__mode button.is-active { background: #0f172a; color: #fff; }
+.odzzi-config__preview.is-3d .odzzi-config__stage,
+.odzzi-config__preview.is-3d .odzzi-config__hint,
+.odzzi-config__preview.is-3d .odzzi-config__expand { display: none; }
+.odzzi-config__3d { position: relative; width: 100%; height: 100%; }
+.odzzi-config__3d[hidden] { display: none; }
+.odzzi-config__3d-canvas { width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.odzzi-config__3d-canvas:active { cursor: grabbing; }
+.odzzi-config__3d-loading {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  padding: .8rem 1.6rem; border-radius: 999px; background: rgba(255, 255, 255, .92);
+  color: #334155; font-size: 1.2rem; font-weight: 600; pointer-events: none;
+}
+.odzzi-config__3d-loading[hidden] { display: none; }
+.odzzi-config__3d-bar {
+  position: absolute; left: 50%; bottom: 38px; transform: translateX(-50%); z-index: 3;
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px;
+  border-radius: 999px; background: rgba(255, 255, 255, .92); border: 1px solid #dce3ec;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .10);
+}
+.odzzi-config__3d-bar button {
+  border: 0; background: transparent; color: #334155; font: inherit;
+  font-size: 1.1rem; font-weight: 700; padding: .5rem 1rem; border-radius: 999px;
+  cursor: pointer; white-space: nowrap;
+}
+.odzzi-config__3d-bar button:hover { background: #e2e8f0; color: #0f172a; }
+.odzzi-config__3d-bar button.is-spinning { background: var(--odzzi-blue); color: #fff; }
+.odzzi-config__3d-drag {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 2;
+  font-size: 1.1rem; color: #64748b; white-space: nowrap; pointer-events: none;
+}
 .odzzi-config__note { font-size: 1.2rem; color: var(--odzzi-muted); text-align: center; margin: 10px 0 0; min-height: 1.6em; }
 
 /* < 900px: compact sticky horizontal strip under the header */
 @media (max-width: 899px) {
   .odzzi-config__preview-wrap { position: sticky; top: var(--header-height, 0px); z-index: 4; margin-bottom: 1.8rem; }
-  .odzzi-config__preview { height: auto; padding: 28px 12px 10px; border-radius: 12px; box-shadow: 0 6px 16px rgba(15, 23, 42, .08); display: block; }
+  .odzzi-config__preview { height: auto; padding: 34px 12px 10px; border-radius: 12px; box-shadow: 0 6px 16px rgba(15, 23, 42, .08); display: block; }
+  .odzzi-config__preview.is-3d { padding: 0; height: 380px; }
+  .odzzi-config__mode { top: 6px; right: 6px; }
+  .odzzi-config__mode button { padding: .3rem .9rem; font-size: 1rem; }
   .odzzi-config__stage { height: auto; cursor: default; }
   .odzzi-config__stage::after, .odzzi-config__hint, .odzzi-config__expand { display: none; }
   .odzzi-config__preview svg[data-preview],

@@ -708,7 +708,15 @@
       "not_chosen": "Nie wybrano",
       "optional_short": "Opcjonalnie",
       "tier_standard": "Standard",
-      "tier_premium": "Dopłata"
+      "tier_premium": "Dopłata",
+      "view_2d": "2D",
+      "view_3d": "3D",
+      "drag_3d": "Przeciągnij, aby obrócić 360° · scroll = zoom",
+      "loading_3d": "Ładowanie modelu 3D…",
+      "cam_front": "Przód",
+      "cam_side": "Profil",
+      "cam_back": "Spód",
+      "cam_spin": "Auto-obrót"
     },
     "designs": {
       "red-line": "Red Line",
