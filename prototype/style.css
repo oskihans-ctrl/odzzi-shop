@@ -678,6 +678,14 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
 .switch a { flex: 1; text-align: center; padding: 10px; text-decoration: none; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--dark); background: #fff; transition: background .15s; }
 .switch a:not([aria-current]):hover { background: var(--bg-alt); }
 .switch a[aria-current] { background: var(--dark); color: #fff; }
+@media (max-width: 900px) {
+  .switch {
+    order: -1; margin: 0 auto 10px; width: 100%; max-width: 300px;
+    padding: 3px; border-radius: 999px; background: #e8eef6; border: 1px solid #dbe3ee;
+  }
+  .switch a { padding: 8px 14px; font-size: 12px; border-radius: 999px; background: transparent; color: #475569; transition: none; }
+  .switch a[aria-current] { background: #0f172a; color: #fff; box-shadow: 0 2px 6px rgba(15, 23, 42, .16); }
+}
 .input small { color: var(--muted); font-weight: 400; }
 .field:focus { outline: none; }
 .trust { list-style: none; padding: 14px 16px; margin: 16px 0 0; background: var(--bg-alt); border-left: 3px solid var(--dark); border-radius: var(--radius); font-size: 13px; display: grid; gap: 6px; }
