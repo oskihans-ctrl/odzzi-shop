@@ -242,11 +242,14 @@ function previewBoardSvg(uid, id, type, x0, cy, len, hTip, hWaist, hTail, ink, s
     ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>`).join('');
 }
 
-function previewMarkup(uid, equipment, lim, type, d, colours, material, finish, tileSvg, tile, portrait) {
+function previewMarkup(uid, equipment, lim, type, d, colours, material, finish, tileSvg, tile, portrait, customImgUrl = '') {
   const layout = previewLayout(equipment, lim, type, d, portrait);
   const spec = finishSpec(material, finish);
   const ink = contrastInk(colours);
-  const defs = `<defs>${designPattern(`${uid}-design`, tileSvg, tile, colours)}${previewFinishDefs(uid, spec)}</defs>`;
+  const imgPat = customImgUrl
+    ? `<pattern id="${uid}-design" patternUnits="objectBoundingBox" width="1" height="1"><image href="${esc(customImgUrl)}" width="${layout.len.toFixed(1)}" height="${(2 * Math.max(layout.hTip, layout.hWaist, layout.hTail)).toFixed(1)}" preserveAspectRatio="xMidYMid slice"/></pattern>`
+    : designPattern(`${uid}-design`, tileSvg, tile, colours);
+  const defs = `<defs>${imgPat}${previewFinishDefs(uid, spec)}</defs>`;
   const boards = layout.cys.map((cy, i) =>
     previewBoardSvg(uid, `${uid}-board${i}`, type, layout.x0, cy, layout.len, layout.hTip, layout.hWaist, layout.hTail, ink, spec, portrait),
   ).join('');
@@ -395,11 +398,11 @@ const COLOUR_PRESETS = ['#ffffff', '#0ea5e9', '#93c5fd', '#0f172a', '#475569', '
 const EQUIP = {
   ski: {
     pair: true, example: { length: 170, tip: 128, waist: 88, tail: 114 },
-    k: { type: 'config.type.legend', gear: 'config.ski.legend', hint: 'config.dims.hint', preview: 'config.preview_label', hover: 'config.preview_hover', photo: 'config.photo.legend', length: 'config.errors.length', width: 'config.errors.width', nav: 'skis' },
+    k: { type: 'config.type.legend', gear: 'config.ski.legend', hint: 'config.dims.hint', preview: 'config.preview_label', hover: 'config.preview_hover', fullBtn: 'config.preview_full_btn', photo: 'config.photo.legend', length: 'config.errors.length', width: 'config.errors.width', nav: 'skis' },
   },
   snowboard: {
     pair: false, example: { length: 156, tip: 292, waist: 250, tail: 292 },
-    k: { type: 'config.sb.type_legend', gear: 'config.sb.legend', hint: 'config.sb.dims_hint', preview: 'config.sb.preview_label', hover: 'config.sb.preview_hover', photo: 'config.sb.photo_legend', length: 'config.sb.errors.length', width: 'config.sb.errors.width', nav: 'snowboard' },
+    k: { type: 'config.sb.type_legend', gear: 'config.sb.legend', hint: 'config.sb.dims_hint', preview: 'config.sb.preview_label', hover: 'config.sb.preview_hover', fullBtn: 'config.sb.preview_full_btn', photo: 'config.sb.photo_legend', length: 'config.sb.errors.length', width: 'config.sb.errors.width', nav: 'snowboard' },
   },
 };
 const TYPE = new URLSearchParams(location.search).get('typ') === 'snowboard' ? 'snowboard' : 'ski';
@@ -431,9 +434,15 @@ i18nReady.then(async () => {
   $('#gear-legend').textContent = t(EQ.k.gear);
   $('#dims-hint').textContent = t(EQ.k.hint);
   $('#photo-legend').textContent = $('#photo-label').textContent = t(EQ.k.photo);
-  $('#preview-hint').textContent = t(EQ.k.hover);
   $('#preview-expand').setAttribute('aria-label', t('config.preview_expand'));
   $('#preview-expand').title = t('config.preview_expand');
+  const syncFullBtn = () => {
+    const full = $('#preview-card').classList.contains('is-full');
+    $('#preview-expand').setAttribute('aria-pressed', String(full));
+    $('#preview-fullbtn').setAttribute('aria-pressed', String(full));
+    $('#preview-fullbtn-txt').textContent = full ? t('config.preview_zoom_btn') : t(EQ.k.fullBtn);
+  };
+  syncFullBtn();
   $('#trust-time').innerHTML = t('config.trust.time', { time: `<mark>${t('site.product.tbd')}</mark>` });
   $('#brand').placeholder = t('config.dims.placeholder', { value: t('site.product.brand_eg.' + TYPE) });
   $('#model').placeholder = t('config.dims.placeholder', { value: t('site.product.model_eg.' + TYPE) });
@@ -455,11 +464,60 @@ i18nReady.then(async () => {
   });
   $('#preview').setAttribute('aria-label', t(EQ.k.preview));
 
-  // Expand / lock full-ski view toggle button (mirrors Downhill Designs corner button + works on touch)
-  $('#preview-expand').addEventListener('click', () => {
-    const full = $('#preview-card').classList.toggle('is-full');
-    $('#preview-expand').setAttribute('aria-pressed', String(full));
+  // Expand / lock full-ski view toggle (works on mobile tap AND desktop click)
+  const toggleFullView = () => {
+    $('#preview-card').classList.toggle('is-full');
+    syncFullBtn();
+  };
+  $('#preview-expand').addEventListener('click', toggleFullView);
+  $('#preview-fullbtn').addEventListener('click', toggleFullView);
+
+  // Live Custom Artwork upload (wraps onto BOTH 2D and 3D skis immediately!)
+  let customArtUrl = '';
+  $('#custom-art-file').addEventListener('change', (e) => {
+    const f = e.target.files?.[0];
+    if (!f || !f.type.startsWith('image/')) return;
+    if (customArtUrl) URL.revokeObjectURL(customArtUrl);
+    customArtUrl = URL.createObjectURL(f);
+    $('#custom-art-clear').hidden = false;
+    $('#title').textContent = $('#crumb-design').textContent = t('config.custom_art_name');
+    $('#design-prop').value = `wlasny-projekt · ${f.name}`;
+    render();
   });
+  $('#custom-art-clear').addEventListener('click', () => {
+    if (customArtUrl) { URL.revokeObjectURL(customArtUrl); customArtUrl = ''; }
+    $('#custom-art-file').value = '';
+    $('#custom-art-clear').hidden = true;
+    if (design) {
+      const name = designName(design);
+      $('#title').textContent = $('#crumb-design').textContent = name;
+      $('#design-prop').value = `${design.id} · ${design.name.pl}`;
+    }
+    render();
+  });
+
+  // Share / Save configuration link (encodes full build in URL for mobile recovery & sharing)
+  $('#btn-share').addEventListener('click', async () => {
+    const u = new URL(location.href);
+    if (design) u.searchParams.set('wzor', design.id);
+    if (TYPE === 'snowboard') u.searchParams.set('typ', 'snowboard');
+    const matIdx = MATERIALS.indexOf(checkedValue('material'));
+    const finIdx = FINISHES.indexOf(checkedValue('finish'));
+    if (matIdx > 0) u.searchParams.set('mat', String(matIdx)); else u.searchParams.delete('mat');
+    if (finIdx > 0) u.searchParams.set('fin', String(finIdx)); else u.searchParams.delete('fin');
+    const st = selectedType();
+    if (st) u.searchParams.set('ksztalt', st.id); else u.searchParams.delete('ksztalt');
+    if ($('#colours-1').checked) u.searchParams.set('c', ['#z1', '#z2', '#z3'].map((s) => $(s).value.slice(1)).join(','));
+    else u.searchParams.delete('c');
+    try { await navigator.clipboard.writeText(u.toString()); } catch { /* fallback below */ }
+    history.replaceState(null, '', u);
+    const txt = $('#btn-share-txt');
+    txt.textContent = t('config.share_copied');
+    setTimeout(() => { txt.textContent = t('config.share_design'); }, 2200);
+  });
+
+  // Mobile sticky bottom CTA submits the main configurator form
+  $('#mcta-btn').addEventListener('click', () => form.requestSubmit());
 
   // 2D / 3D interactive preview switcher (lazy-loads Three.js module only when user activates 3D)
   let is3D = false, viewer3D = null, loading3D = false, last3DState = null;
@@ -504,6 +562,12 @@ i18nReady.then(async () => {
   $('#preview-3d-bar').addEventListener('click', (e) => {
     const cam = e.target.closest('[data-cam]');
     if (cam && viewer3D) viewer3D.setView(cam.dataset.cam);
+  });
+  $('#btn-bindings').addEventListener('click', () => {
+    if (!viewer3D) return;
+    const on = viewer3D.toggleBindings();
+    $('#btn-bindings').classList.toggle('is-active', on);
+    $('#btn-bindings').setAttribute('aria-pressed', String(on));
   });
   $('#btn-spin').addEventListener('click', () => {
     if (!viewer3D) return;
@@ -649,15 +713,27 @@ i18nReady.then(async () => {
     const shape = type || KINDS[0]; // default to Classic / Twin silhouette until chosen
     const d = example ? dimsOf(shape) : dCur;
     const colours = own ? ['#z1', '#z2', '#z3'].map((s) => $(s).value) : Object.values(design.palette); // palette = c1, c2, c3
-    const portrait = !mobileQuery.matches;
-    const svg = previewMarkup('p', TYPE, LIM, shape, d, colours, matVal, finVal, tileSvg, design.tile, portrait);
+    // Portrait vertical skis on BOTH desktop AND mobile (zoomed in from bindings up, smoothly zooms out on hover/button)
+    const svg = previewMarkup('p', TYPE, LIM, shape, d, colours, matVal, finVal, tileSvg, design.tile, true, customArtUrl);
 
     $('#preview').setAttribute('viewBox', svg.viewBox);
     $('#preview').innerHTML = svg.html;
-    last3DState = { equipment: TYPE, type: shape, dims: d, colours, material: matVal, finish: finVal, designId: design.id, tileSvg, tile: design.tile };
+    last3DState = { equipment: TYPE, type: shape, dims: d, colours, material: matVal, finish: finVal, designId: design.id, tileSvg, tile: design.tile, customImageUrl: customArtUrl };
     if (is3D) sync3D();
     $('#preview-badge').hidden = !example;
     $('#preview-badge').textContent = t('config.preview_badge');
+
+    // Update configuration progress bar & sticky mobile CTA bar
+    const requiredDone = 3 + (type ? 1 : 0) + (dimsDone ? 1 : 0) + (!photoErr ? 1 : 0);
+    const totalReq = 6;
+    const pct = Math.round((requiredDone / totalReq) * 100);
+    $('#progress-bar').style.width = `${pct}%`;
+    $('#progress-pct').textContent = `${pct}%`;
+    $('#progress-label').textContent = requiredDone === totalReq
+      ? t('config.progress_done')
+      : t('config.progress_steps', { done: requiredDone, total: totalReq });
+    $('#mcta-title').textContent = customArtUrl ? t('config.custom_art_name') : designName(design);
+    $('#mcta-sub').textContent = `${optLabel(matVal)} · ${optLabel(finVal)} · ${requiredDone}/${totalReq}`;
     const note = example
       ? t(later ? 'config.preview_note_later' : 'config.preview_example')
       : [`${fmt(d.length)} cm`, `${fmt(d.tip)}-${fmt(d.waist)}-${fmt(d.tail)} mm`, type && t(`config.types.${type.id}.name`)].filter(Boolean).join(' · ');
@@ -679,16 +755,39 @@ i18nReady.then(async () => {
     document.title = `${name} · ${catName} · Ödzzi`;
     $('#design-prop').value = `${d.id} · ${d.name.pl}`;
     $(`#sw-${d.id}`).checked = true;
-    ['c1', 'c2', 'c3'].forEach((c, i) => {
-      $(`#z${i + 1}`).value = d.palette[c];
-      $(`#z${i + 1}-hex`).value = d.palette[c];
-    });
+    if (!$('#colours-1').checked) {
+      ['c1', 'c2', 'c3'].forEach((c, i) => {
+        $(`#z${i + 1}`).value = d.palette[c];
+        $(`#z${i + 1}-hex`).value = d.palette[c];
+      });
+    }
     const u = new URL(location.href);
     u.searchParams.set('wzor', d.id);
     history.replaceState(null, '', u);
     render();
   }
-  $('#swatches').addEventListener('change', (e) => setDesign(designById(e.target.value)));
+  $('#swatches').addEventListener('change', (e) => {
+    if (customArtUrl) {
+      URL.revokeObjectURL(customArtUrl);
+      customArtUrl = '';
+      $('#custom-art-file').value = '';
+      $('#custom-art-clear').hidden = true;
+    }
+    setDesign(designById(e.target.value));
+  });
+
+  // Restore shared configuration state from URL query params (mat, fin, ksztalt, c)
+  const qMat = parseInt(params.get('mat'), 10);
+  if (qMat >= 0 && qMat < MATERIALS.length) $(`#material-${qMat}`).checked = true;
+  const qFin = parseInt(params.get('fin'), 10);
+  if (qFin >= 0 && qFin < FINISHES.length) $(`#finish-${qFin}`).checked = true;
+  const qShape = params.get('ksztalt');
+  if (qShape && $(`#shape-${qShape}`)) $(`#shape-${qShape}`).checked = true;
+  const qCols = (params.get('c') || '').split(',').map((h) => '#' + h.trim()).filter((h) => HEX.test(h));
+  if (qCols.length === 3) {
+    $('#colours-1').checked = true;
+    qCols.forEach((hex, i) => { $(`#z${i + 1}`).value = hex; $(`#z${i + 1}-hex`).value = hex; });
+  }
 
   form.addEventListener('input', render);
   form.addEventListener('change', render);

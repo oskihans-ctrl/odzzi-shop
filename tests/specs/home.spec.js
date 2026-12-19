@@ -41,7 +41,7 @@ test.describe('Strona główna', () => {
       await expect(page, `Kafel „${label}” prowadzi w złe miejsce`).toHaveURL(urlRe);
       const legend = type === 'snowboard' ? /deski/i : /nart/i;
       await expect(page.locator('#shape-legend'), `Po kliknięciu kafla „${label}” użytkownik widzi konfigurator innego typu sprzętu niż oczekiwał`).toHaveText(legend);
-      await expect(page.locator('#shapes input'), `Konfigurator po kliknięciu kafla „${label}” ma złą liczbę typów.`).toHaveCount(type === 'snowboard' ? 6 : 9);
+      await expect(page.locator('#shapes input'), `Konfigurator po kliknięciu kafla „${label}” ma złą liczbę typów.`).toHaveCount(type === 'snowboard' ? 6 : 7);
       expect(await page.$$eval('#shapes input', (els) => [...new Set(els.map((e) => e.name))]), 'Pola typu w konfiguratorze nie mają nazwy properties[Typ].').toEqual(['properties[Typ]']);
     }
   });

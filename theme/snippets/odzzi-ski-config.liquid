@@ -18,6 +18,7 @@
     assign placeholders = '156,300,250,295' | split: ','
     assign k_preview = 'odzzi.config.sb.preview_label'
     assign k_hover = 'odzzi.config.sb.preview_hover'
+    assign k_full_btn = 'odzzi.config.sb.preview_full_btn'
     assign k_type_legend = 'odzzi.config.sb.type_legend'
     assign k_gear_legend = 'odzzi.config.sb.legend'
     assign k_dims_hint = 'odzzi.config.sb.dims_hint'
@@ -29,6 +30,7 @@
     assign placeholders = '170,128,88,114' | split: ','
     assign k_preview = 'odzzi.config.preview_label'
     assign k_hover = 'odzzi.config.preview_hover'
+    assign k_full_btn = 'odzzi.config.preview_full_btn'
     assign k_type_legend = 'odzzi.config.type.legend'
     assign k_gear_legend = 'odzzi.config.ski.legend'
     assign k_dims_hint = 'odzzi.config.dims.hint'
@@ -77,6 +79,8 @@
       "example": {{ 'odzzi.config.preview_example' | t | json }},
       "summary": {{ 'odzzi.config.summary' | t | json }},
       "previewLabel": {{ k_preview | t | json }},
+      "fullBtn": {{ k_full_btn | t | json }},
+      "zoomBtn": {{ 'odzzi.config.preview_zoom_btn' | t | json }},
       "notChosen": {{ 'odzzi.config.not_chosen' | t | json }},
       "optionalShort": {{ 'odzzi.config.optional_short' | t | json }},
       "warn": {{ 'odzzi.config.dims.warn' | t | json }},
@@ -120,12 +124,16 @@
           <button type="button" data-cam="front">{{ 'odzzi.config.cam_front' | t }}</button>
           <button type="button" data-cam="side">{{ 'odzzi.config.cam_side' | t }}</button>
           <button type="button" data-cam="back">{{ 'odzzi.config.cam_back' | t }}</button>
+          <button type="button" data-bindings aria-pressed="false">{{ 'odzzi.config.cam_bindings' | t }}</button>
           <button type="button" class="is-spinning" data-spin aria-pressed="true">{{ 'odzzi.config.cam_spin' | t }}</button>
         </div>
         <span class="odzzi-config__3d-drag">{{ 'odzzi.config.drag_3d' | t }}</span>
       </div>
       <span class="odzzi-config__badge" data-badge hidden>{{ 'odzzi.config.preview_badge' | t }}</span>
-      <span class="odzzi-config__hint" aria-hidden="true">{{ k_hover | t }}</span>
+      <button type="button" class="odzzi-config__fullbtn" data-fullbtn aria-pressed="false">
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 3.5h4v4M16.5 3.5l-5 5M7.5 16.5h-4v-4M3.5 16.5l5-5"/></svg>
+        <span data-fullbtn-txt>{{ k_full_btn | t }}</span>
+      </button>
       <button type="button" class="odzzi-config__expand" data-expand aria-pressed="false" aria-label="{{ 'odzzi.config.preview_expand' | t | escape }}" title="{{ 'odzzi.config.preview_expand' | t | escape }}">
         <svg class="ic-expand" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 3.5h4v4M16.5 3.5l-5 5M7.5 16.5h-4v-4M3.5 16.5l5-5"/></svg>
         <svg class="ic-collapse" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 7.5h-4v-4M12.5 7.5l4-4M3.5 12.5h4v4M7.5 12.5l-4 4"/></svg>

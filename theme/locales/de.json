@@ -672,7 +672,8 @@
           "length": "Länge: 90–190 cm.",
           "width": "Breite: 180–350 mm."
         },
-        "preview_hover": "Für ganzes Board drüberfahren"
+        "preview_hover": "Für ganzes Board drüberfahren",
+        "preview_full_btn": "Ganzes Board ansehen"
       },
       "trust": {
         "time": "Lieferzeit: {{ time }}",
@@ -692,7 +693,21 @@
       "cam_front": "Vorne",
       "cam_side": "Profil",
       "cam_back": "Belag",
-      "cam_spin": "Auto-Drehung"
+      "cam_spin": "Auto-Drehung",
+      "cam_bindings": "Bindung",
+      "share_design": "Link kopieren",
+      "share_copied": "Link kopiert!",
+      "custom_art_btn": "Eigenes Motiv laden",
+      "custom_art_clear": "Zurück zu Designs",
+      "custom_art_name": "Eigenes Motiv",
+      "progress_done": "Konfiguration bereit ✓",
+      "progress_steps": "Fortschritt: {{ done }} von {{ total }}",
+      "popular_badge": "Beliebt",
+      "risk_1": "Frost- & wetterfestes UV-Laminat",
+      "risk_2": "Rakel & Anleitung inklusive",
+      "risk_3": "Rückstandsfrei abziehbar",
+      "preview_full_btn": "Ganze Ski ansehen",
+      "preview_zoom_btn": "Oben zoomen"
     },
     "designs": {
       "red-line": "Red Line",

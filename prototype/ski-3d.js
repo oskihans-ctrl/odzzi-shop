@@ -356,9 +356,132 @@ function createShadowTexture(THREE) {
   return new THREE.CanvasTexture(c);
 }
 
-// Rasterises the recoloured SVG design tile into a high-resolution topsheet CanvasTexture + wordmark + optional glitter/rigid grain.
+// Builds realistic low-profile 3D alpine ski binding (toe piece, plate, heel tower, brake arms) mounted at wp.
+function buildSkiBinding(THREE, equipment, type, dims) {
+  const len = dims.length / 100;
+  const group = new THREE.Group();
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x16191f, roughness: 0.36, metalness: 0.22 });
+  const accentMat = new THREE.MeshStandardMaterial({ color: 0xbe0405, roughness: 0.32, metalness: 0.18 });
+  const metalMat = new THREE.MeshStandardMaterial({ color: 0xdbe3ec, roughness: 0.24, metalness: 0.88 });
+
+  const mountU = type.wp;
+  const surfaceZ = (u) => evalProfileZ(equipment, type, u) + evalThickness(equipment, u);
+  const yAt = (u) => (0.5 - u) * len;
+
+  // Low-profile riser track / mounting plate
+  const plateLen = 0.34;
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(0.056, plateLen, 0.008), darkMat);
+  plate.position.set(0, yAt(mountU), surfaceZ(mountU) + 0.004);
+  group.add(plate);
+
+  // Toe piece (~11cm forward of mount center)
+  const toeU = clamp(mountU - 0.115 / len, 0.15, 0.8);
+  const toeY = yAt(toeU), toeZ = surfaceZ(toeU) + 0.007;
+  const toeBase = new THREE.Mesh(new THREE.BoxGeometry(0.062, 0.082, 0.022), darkMat);
+  toeBase.position.set(0, toeY, toeZ + 0.011);
+  group.add(toeBase);
+
+  const toeCap = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.052, 0.014), accentMat);
+  toeCap.position.set(0, toeY + 0.012, toeZ + 0.024);
+  group.add(toeCap);
+
+  // Toe jaws / metal wings
+  for (const s of [-1, 1]) {
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.044, 0.016), metalMat);
+    wing.position.set(s * 0.032, toeY - 0.014, toeZ + 0.015);
+    wing.rotation.z = s * 0.22;
+    group.add(wing);
+  }
+
+  // Heel piece (~14cm behind mount center)
+  const heelU = clamp(mountU + 0.145 / len, 0.2, 0.86);
+  const heelY = yAt(heelU), heelZ = surfaceZ(heelU) + 0.007;
+  const heelBase = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.105, 0.024), darkMat);
+  heelBase.position.set(0, heelY, heelZ + 0.012);
+  group.add(heelBase);
+
+  // Angled step-in heel tower
+  const tower = new THREE.Mesh(new THREE.BoxGeometry(0.046, 0.072, 0.032), darkMat);
+  tower.position.set(0, heelY - 0.014, heelZ + 0.032);
+  tower.rotation.x = 0.28;
+  group.add(tower);
+
+  const lever = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.038, 0.009), accentMat);
+  lever.position.set(0, heelY - 0.042, heelZ + 0.044);
+  lever.rotation.x = 0.45;
+  group.add(lever);
+
+  // Twin steel brake arms tucked cleanly beside the waist
+  const brakeX = Math.max(0.042, (dims.waist / 2000) + 0.006);
+  for (const s of [-1, 1]) {
+    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.0024, 0.0024, 0.095, 8), metalMat);
+    arm.position.set(s * brakeX, heelY + 0.048, heelZ + 0.014);
+    arm.rotation.z = s * 0.08;
+    group.add(arm);
+    const tip = new THREE.Mesh(new THREE.BoxGeometry(0.009, 0.022, 0.007), darkMat);
+    tip.position.set(s * (brakeX + 0.004), heelY + 0.092, heelZ + 0.016);
+    group.add(tip);
+  }
+
+  return group;
+}
+
+// Builds clean low-profile 3D snowboard bindings (base discs + heelcups + subtle straps) at front/rear stance.
+function buildSnowboardBindings(THREE, equipment, type, dims) {
+  const len = dims.length / 100;
+  const group = new THREE.Group();
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x16191f, roughness: 0.4, metalness: 0.18 });
+  const accentMat = new THREE.MeshStandardMaterial({ color: 0xbe0405, roughness: 0.32, metalness: 0.16 });
+  const metalMat = new THREE.MeshStandardMaterial({ color: 0xdbe3ec, roughness: 0.24, metalness: 0.88 });
+
+  const stanceHalf = Math.min(0.28, len * 0.175);
+  const centerU = type.wp;
+  const stances = [
+    { u: clamp(centerU - stanceHalf / len, 0.22, 0.45), angle: 0.24 }, // front foot (+14 deg)
+    { u: clamp(centerU + stanceHalf / len, 0.55, 0.78), angle: -0.14 }, // back foot (-8 deg)
+  ];
+
+  for (const st of stances) {
+    const fg = new THREE.Group();
+    const y = (0.5 - st.u) * len;
+    const z = evalProfileZ(equipment, type, st.u) + evalThickness(equipment, st.u);
+    fg.position.set(0, y, z + 0.004);
+    fg.rotation.z = st.angle;
+
+    // Baseplate tray
+    const base = new THREE.Mesh(new THREE.BoxGeometry(0.225, 0.125, 0.012), darkMat);
+    fg.add(base);
+    // Centre mounting disc + 4 steel screws
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.014, 24), metalMat);
+    disc.rotation.x = Math.PI / 2;
+    disc.position.z = 0.002;
+    fg.add(disc);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.015, 24), darkMat);
+    cap.rotation.x = Math.PI / 2;
+    cap.position.z = 0.0025;
+    fg.add(cap);
+    // Low-profile heelcup & angled highback
+    const hb = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.118, 0.115), darkMat);
+    hb.position.set(-0.106, 0, 0.06);
+    hb.rotation.y = -0.18;
+    fg.add(hb);
+    const trim = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.09, 0.014), accentMat);
+    trim.position.set(-0.114, 0, 0.108);
+    fg.add(trim);
+    // Ankle strap arch
+    const strap = new THREE.Mesh(new THREE.TorusGeometry(0.056, 0.011, 10, 24, Math.PI), darkMat);
+    strap.rotation.y = Math.PI / 2;
+    strap.position.set(0.015, 0, 0.012);
+    fg.add(strap);
+
+    group.add(fg);
+  }
+  return group;
+}
+
+// Rasterises the recoloured SVG design tile (or user's uploaded artwork) into a high-res topsheet CanvasTexture.
 function renderTopsheetCanvas(state) {
-  const { tileSvg, tile, colours, equipment, dims, spec } = state;
+  const { tileSvg, tile, colours, equipment, dims, spec, customImageUrl } = state;
   const W = equipment === 'snowboard' ? 640 : 384;
   const H = 1536;
   const c = document.createElement('canvas');
@@ -375,28 +498,35 @@ function renderTopsheetCanvas(state) {
 
   return new Promise((resolve) => {
     const img = new Image();
-    const blob = new Blob([fullSvg], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
+    const isCustom = !!customImageUrl;
+    const url = isCustom ? customImageUrl : URL.createObjectURL(new Blob([fullSvg], { type: 'image/svg+xml;charset=utf-8' }));
     img.onload = () => {
-      URL.revokeObjectURL(url);
-      // Match the visual tile density from the 2D preview
-      const maxWmm = Math.max(dims.tip, dims.waist, dims.tail);
-      const lenMm = dims.length * 10;
-      const pxPerMmY = H / lenMm;
-      const pxPerMmX = W / maxWmm;
-      const tileScale = 0.58;
-      const previewScale = 960 / (equipment === 'snowboard' ? 1900 : 2000);
-      const tileMmW = (tile.w * tileScale) / previewScale;
-      const tileMmH = (tile.h * tileScale) / previewScale;
-      const drawW = Math.max(24, tileMmW * pxPerMmX);
-      const drawH = Math.max(24, tileMmH * pxPerMmY);
+      if (!isCustom) URL.revokeObjectURL(url);
+      if (isCustom) {
+        // Cover-crop uploaded artwork cleanly across the full ski/board surface
+        const scale = Math.max(W / img.width, H / img.height);
+        const dw = img.width * scale, dh = img.height * scale;
+        ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      } else {
+        // Match the visual tile density from the 2D preview
+        const maxWmm = Math.max(dims.tip, dims.waist, dims.tail);
+        const lenMm = dims.length * 10;
+        const pxPerMmY = H / lenMm;
+        const pxPerMmX = W / maxWmm;
+        const tileScale = 0.58;
+        const previewScale = 960 / (equipment === 'snowboard' ? 1900 : 2000);
+        const tileMmW = (tile.w * tileScale) / previewScale;
+        const tileMmH = (tile.h * tileScale) / previewScale;
+        const drawW = Math.max(24, tileMmW * pxPerMmX);
+        const drawH = Math.max(24, tileMmH * pxPerMmY);
 
-      ctx.fillStyle = safeCols[0];
-      ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = safeCols[0];
+        ctx.fillRect(0, 0, W, H);
 
-      for (let y = 0; y < H + drawH; y += drawH) {
-        for (let x = 0; x < W + drawW; x += drawW) {
-          ctx.drawImage(img, x, y, drawW, drawH);
+        for (let y = 0; y < H + drawH; y += drawH) {
+          for (let x = 0; x < W + drawW; x += drawW) {
+            ctx.drawImage(img, x, y, drawW, drawH);
+          }
         }
       }
 
@@ -458,7 +588,7 @@ function renderTopsheetCanvas(state) {
       resolve(c);
     };
     img.onerror = () => {
-      URL.revokeObjectURL(url);
+      if (!isCustom) URL.revokeObjectURL(url);
       ctx.fillStyle = safeCols[0];
       ctx.fillRect(0, 0, W, H);
       resolve(c);
@@ -549,6 +679,10 @@ export async function createSki3DViewer(container) {
   rootGroup.rotation.x = -0.04;
   scene.add(rootGroup);
 
+  const bindingsGroup = new THREE.Group();
+  bindingsGroup.visible = false;
+  rootGroup.add(bindingsGroup);
+
   let geoKey = '';
   let texKey = '';
   let topTex = null;
@@ -556,6 +690,7 @@ export async function createSki3DViewer(container) {
   let active = true;
   let rafId = 0;
   let targetCamPos = null;
+  let showBindings = false;
 
   function resize() {
     const w = Math.max(10, container.clientWidth);
@@ -619,9 +754,15 @@ export async function createSki3DViewer(container) {
   }
 
   function rebuildGeometry(equipment, type, dims) {
-    while (rootGroup.children.length) {
-      const m = rootGroup.children.pop();
-      m.geometry.dispose();
+    for (let i = rootGroup.children.length - 1; i >= 0; i--) {
+      const m = rootGroup.children[i];
+      if (m === bindingsGroup) continue;
+      rootGroup.remove(m);
+      m.geometry?.dispose();
+    }
+    while (bindingsGroup.children.length) {
+      const b = bindingsGroup.children.pop();
+      b.traverse((o) => { o.geometry?.dispose(); });
     }
     const maxHalfW = Math.max(dims.tip, dims.waist, dims.tail) / 2000;
     const len = dims.length / 100;
@@ -633,13 +774,21 @@ export async function createSki3DViewer(container) {
       const right = new THREE.Mesh(geo.clone(), materials);
       right.position.x = offset;
       rootGroup.add(left, right);
+
+      const bL = buildSkiBinding(THREE, equipment, type, dims);
+      bL.position.x = -offset;
+      const bR = buildSkiBinding(THREE, equipment, type, dims);
+      bR.position.x = offset;
+      bindingsGroup.add(bL, bR);
     } else if (type.split) {
       const gL = buildBoardGeometry(THREE, equipment, type, dims, -1);
       const gR = buildBoardGeometry(THREE, equipment, type, dims, 1);
       rootGroup.add(new THREE.Mesh(gL, materials), new THREE.Mesh(gR, materials));
+      bindingsGroup.add(buildSnowboardBindings(THREE, equipment, type, dims));
     } else {
       const geo = buildBoardGeometry(THREE, equipment, type, dims, 0);
       rootGroup.add(new THREE.Mesh(geo, materials));
+      bindingsGroup.add(buildSnowboardBindings(THREE, equipment, type, dims));
     }
     shadowPlane.position.y = -len * 0.5 - 0.08;
   }
@@ -654,7 +803,7 @@ export async function createSki3DViewer(container) {
       rebuildGeometry(state.equipment, state.type, state.dims);
     }
 
-    const nextTexKey = `${state.designId}|${state.colours.join(',')}|${spec.glitter}|${spec.rigid}|${state.equipment}|${state.type.tail}|${state.dims.length}|${state.dims.tip}`;
+    const nextTexKey = `${state.designId}|${state.customImageUrl || ''}|${state.colours.join(',')}|${spec.glitter}|${spec.rigid}|${state.equipment}|${state.type.tail}|${state.dims.length}|${state.dims.tip}`;
     if (nextTexKey !== texKey) {
       texKey = nextTexKey;
       const mySeq = ++texSeq;
@@ -669,6 +818,12 @@ export async function createSki3DViewer(container) {
       topMat.map = topTex;
       topMat.needsUpdate = true;
     }
+  }
+
+  function toggleBindings() {
+    showBindings = !showBindings;
+    bindingsGroup.visible = showBindings;
+    return showBindings;
   }
 
   function setView(preset) {
@@ -711,5 +866,5 @@ export async function createSki3DViewer(container) {
     renderer.dispose();
   }
 
-  return { update, setView, toggleSpin, setActive, resize, dispose };
+  return { update, setView, toggleSpin, toggleBindings, setActive, resize, dispose };
 }

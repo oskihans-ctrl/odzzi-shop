@@ -3,7 +3,7 @@
 :root {
   --odzzi-accent: #be0405;
   --odzzi-accent-dark: #960304;
-  --odzzi-blue: #0284c7;
+  --odzzi-blue: #0369a1;
   --odzzi-dark: #252525;
   --odzzi-alt: #f6f5f5;
   --odzzi-line: #e2e8f0;
@@ -85,7 +85,6 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
   background: linear-gradient(to top, rgba(234, 239, 246, .94) 0%, rgba(234, 239, 246, 0) 100%);
   pointer-events: none; transition: opacity .45s ease;
 }
-.odzzi-config__preview:hover .odzzi-config__stage::after,
 .odzzi-config__preview.is-full .odzzi-config__stage::after { opacity: 0; }
 .odzzi-config__preview svg[data-preview] {
   display: block; width: auto; max-width: 90%; height: 94%;
@@ -95,9 +94,13 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
   transition: transform .68s cubic-bezier(.22, 1, .36, 1);
   will-change: transform;
 }
-.odzzi-config__preview:hover svg[data-preview],
 .odzzi-config__preview.is-full svg[data-preview] {
   transform: scale(1) translateY(0%);
+}
+@media (hover: hover) {
+  .odzzi-config__preview:hover .odzzi-config__stage::after { opacity: 0; }
+  .odzzi-config__preview:hover svg[data-preview] { transform: scale(1) translateY(0%); }
+  .odzzi-config__preview:hover .odzzi-config__fullbtn { opacity: 0; transform: translate(-50%, 6px); pointer-events: none; }
 }
 .odzzi-config__preview.is-full .odzzi-config__stage { cursor: zoom-in; }
 .odzzi-config__badge {
@@ -107,18 +110,19 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
   font-size: 1rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
 }
 .odzzi-config__badge[hidden] { display: none; }
-.odzzi-config__hint {
-  position: absolute; left: 50%; bottom: 16px; z-index: 2;
+.odzzi-config__fullbtn {
+  position: absolute; left: 50%; bottom: 16px; z-index: 3;
   transform: translateX(-50%);
-  padding: .6rem 1.4rem; border-radius: 999px;
-  background: rgba(255, 255, 255, .92); color: #334155;
-  border: 1px solid rgba(15, 23, 42, .08);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, .08);
-  font-size: 1.1rem; font-weight: 600; white-space: nowrap;
-  pointer-events: none; transition: opacity .3s ease, transform .3s ease;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: .9rem 1.8rem; border-radius: 999px;
+  background: rgba(15, 23, 42, .9); color: #fff;
+  border: 1px solid rgba(255, 255, 255, .16);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, .22);
+  font: inherit; font-size: 1.2rem; font-weight: 700; white-space: nowrap;
+  cursor: pointer; transition: opacity .28s ease, transform .28s ease;
 }
-.odzzi-config__preview:hover .odzzi-config__hint,
-.odzzi-config__preview.is-full .odzzi-config__hint { opacity: 0; transform: translate(-50%, 6px); }
+.odzzi-config__preview.is-full .odzzi-config__fullbtn { background: rgba(255, 255, 255, .94); color: #0f172a; border-color: #cbd5e1; }
+.odzzi-config__preview.is-3d .odzzi-config__fullbtn { display: none; }
 .odzzi-config__expand {
   position: absolute; right: 16px; bottom: 16px; z-index: 3;
   width: 38px; height: 38px; border-radius: 50%;
@@ -170,31 +174,25 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
   cursor: pointer; white-space: nowrap;
 }
 .odzzi-config__3d-bar button:hover { background: #e2e8f0; color: #0f172a; }
+.odzzi-config__3d-bar button.is-active { background: #0f172a; color: #fff; }
 .odzzi-config__3d-bar button.is-spinning { background: var(--odzzi-blue); color: #fff; }
 .odzzi-config__3d-drag {
   position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 2;
-  font-size: 1.1rem; color: #64748b; white-space: nowrap; pointer-events: none;
+  font-size: 1.1rem; color: #475569; white-space: nowrap; pointer-events: none;
 }
 .odzzi-config__note { font-size: 1.2rem; color: var(--odzzi-muted); text-align: center; margin: 10px 0 0; min-height: 1.6em; }
 
-/* < 900px: compact sticky horizontal strip under the header */
+/* < 900px: BIG vertical hero skis (zoomed to top half + "Podgląd całych nart" smooth toggle button) */
 @media (max-width: 899px) {
-  .odzzi-config__preview-wrap { position: sticky; top: var(--header-height, 0px); z-index: 4; margin-bottom: 1.8rem; }
-  .odzzi-config__preview { height: auto; padding: 34px 12px 10px; border-radius: 12px; box-shadow: 0 6px 16px rgba(15, 23, 42, .08); display: block; }
-  .odzzi-config__preview.is-3d { padding: 0; height: 380px; }
-  .odzzi-config__mode { top: 6px; right: 6px; }
-  .odzzi-config__mode button { padding: .3rem .9rem; font-size: 1rem; }
-  .odzzi-config__stage { height: auto; cursor: default; }
-  .odzzi-config__stage::after, .odzzi-config__hint, .odzzi-config__expand { display: none; }
-  .odzzi-config__preview svg[data-preview],
-  .odzzi-config__preview:hover svg[data-preview],
-  .odzzi-config__preview.is-full svg[data-preview] {
-    width: 100%; max-width: 100%; height: auto; max-height: 92px;
-    transform: none; transition: none;
-    filter: drop-shadow(0 6px 10px rgba(15, 23, 42, .14));
-  }
-  .odzzi-config__note { margin-top: 4px; font-size: 1.1rem; min-height: 0; }
-  .odzzi-config__badge { top: 6px; left: 6px; }
+  .odzzi-config__preview-wrap { position: relative; top: auto; z-index: 2; margin-bottom: 1.8rem; }
+  .odzzi-config__preview { height: clamp(430px, 60vh, 520px); padding: 0; border-radius: 16px; box-shadow: 0 8px 24px rgba(15, 23, 42, .08); display: flex; }
+  .odzzi-config__preview.is-3d { padding: 0; height: clamp(430px, 60vh, 520px); }
+  .odzzi-config__preview.is-full svg[data-preview] { height: 82%; transform: scale(1) translateY(-5%); }
+  .odzzi-config__expand { display: none; }
+  .odzzi-config__mode { top: 12px; right: 12px; }
+  .odzzi-config__mode button { padding: .6rem 1.3rem; font-size: 1.2rem; }
+  .odzzi-config__note { margin-top: 8px; font-size: 1.2rem; }
+  .odzzi-config__badge { top: 12px; left: 12px; }
 }
 
 /* step-by-step configurator accordions */

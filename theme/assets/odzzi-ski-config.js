@@ -243,11 +243,14 @@
       ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>`).join('');
   }
 
-  function previewMarkup(uid, equipment, lim, type, d, colours, material, finish, tileSvg, tile, portrait) {
+  function previewMarkup(uid, equipment, lim, type, d, colours, material, finish, tileSvg, tile, portrait, customImgUrl = '') {
     const layout = previewLayout(equipment, lim, type, d, portrait);
     const spec = finishSpec(material, finish);
     const ink = contrastInk(colours);
-    const defs = `<defs>${designPattern(`${uid}-design`, tileSvg, tile, colours)}${previewFinishDefs(uid, spec)}</defs>`;
+    const imgPat = customImgUrl
+      ? `<pattern id="${uid}-design" patternUnits="objectBoundingBox" width="1" height="1"><image href="${esc(customImgUrl)}" width="${layout.len.toFixed(1)}" height="${(2 * Math.max(layout.hTip, layout.hWaist, layout.hTail)).toFixed(1)}" preserveAspectRatio="xMidYMid slice"/></pattern>`
+      : designPattern(`${uid}-design`, tileSvg, tile, colours);
+    const defs = `<defs>${imgPat}${previewFinishDefs(uid, spec)}</defs>`;
     const boards = layout.cys.map((cy, i) =>
       previewBoardSvg(uid, `${uid}-board${i}`, type, layout.x0, cy, layout.len, layout.hTip, layout.hWaist, layout.hTail, ink, spec, portrait),
     ).join('');
@@ -425,8 +428,13 @@
       this.onExpand = () => {
         const full = this.previewCard.classList.toggle('is-full');
         this.previewWrap.querySelector('[data-expand]')?.setAttribute('aria-pressed', String(full));
+        const fb = this.previewWrap.querySelector('[data-fullbtn]');
+        const ft = this.previewWrap.querySelector('[data-fullbtn-txt]');
+        fb?.setAttribute('aria-pressed', String(full));
+        if (ft) ft.textContent = full ? this.i18n.zoomBtn : this.i18n.fullBtn;
       };
       this.previewWrap.querySelector('[data-expand]')?.addEventListener('click', this.onExpand);
+      this.previewWrap.querySelector('[data-fullbtn]')?.addEventListener('click', this.onExpand);
 
       // 2D / 3D interactive preview wiring
       this.is3D = false;
@@ -438,6 +446,12 @@
         if (btn) this.setViewMode(btn.dataset.modeBtn);
         const cam = e.target.closest('[data-cam]');
         if (cam && this.viewer3D) this.viewer3D.setView(cam.dataset.cam);
+        if (e.target.closest('[data-bindings]') && this.viewer3D) {
+          const on = this.viewer3D.toggleBindings();
+          const bb = this.previewWrap.querySelector('[data-bindings]');
+          bb?.classList.toggle('is-active', on);
+          bb?.setAttribute('aria-pressed', String(on));
+        }
         if (e.target.closest('[data-spin]') && this.viewer3D) {
           const on = this.viewer3D.toggleSpin();
           const sb = this.previewWrap.querySelector('[data-spin]');
@@ -653,8 +667,7 @@
 
       const colours = this.custom ? ['z1', 'z2', 'z3'].map((s) => this.input(s).value) : this.design.palette;
       const material = this.option('materialIndex'), finish = this.option('finishIndex');
-      const portrait = !this.mobileQuery.matches;
-      const svg = previewMarkup(this.uid, this.equipment, this.limits, shape, d, colours, material, finish, this.design.svg, this.design.tile, portrait);
+      const svg = previewMarkup(this.uid, this.equipment, this.limits, shape, d, colours, material, finish, this.design.svg, this.design.tile, true);
 
       this.previewSvg.setAttribute('viewBox', svg.viewBox);
       this.previewSvg.innerHTML = svg.html;

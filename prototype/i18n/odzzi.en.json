@@ -138,7 +138,8 @@
         "length": "Length: 90–190 cm.",
         "width": "Width: 180–350 mm."
       },
-      "preview_hover": "Hover to reveal full board"
+      "preview_hover": "Hover to reveal full board",
+      "preview_full_btn": "Full board preview"
     },
     "trust": {
       "time": "Dispatched in {{ time }}",
@@ -158,7 +159,21 @@
     "cam_front": "Front",
     "cam_side": "Profile",
     "cam_back": "Base",
-    "cam_spin": "Auto-spin"
+    "cam_spin": "Auto-spin",
+    "cam_bindings": "Bindings",
+    "share_design": "Copy link",
+    "share_copied": "Link copied!",
+    "custom_art_btn": "Upload own artwork",
+    "custom_art_clear": "Back to designs",
+    "custom_art_name": "Custom artwork",
+    "progress_done": "Configuration ready ✓",
+    "progress_steps": "Progress: {{ done }} of {{ total }}",
+    "popular_badge": "Popular",
+    "risk_1": "Frost & moisture UV laminate",
+    "risk_2": "Squeegee & guide included",
+    "risk_3": "Clean removal, safe for topsheet",
+    "preview_full_btn": "Full ski preview",
+    "preview_zoom_btn": "Zoom top"
   },
   "designs": {
     "red-line": "Red Line",

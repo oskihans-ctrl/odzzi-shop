@@ -138,7 +138,8 @@
         "length": "Długość: 90–190 cm.",
         "width": "Szerokość: 180–350 mm."
       },
-      "preview_hover": "Najedź, aby zobaczyć całą deskę"
+      "preview_hover": "Najedź, aby zobaczyć całą deskę",
+      "preview_full_btn": "Podgląd całej deski"
     },
     "trust": {
       "time": "Realizacja: {{ time }}",
@@ -158,7 +159,21 @@
     "cam_front": "Przód",
     "cam_side": "Profil",
     "cam_back": "Spód",
-    "cam_spin": "Auto-obrót"
+    "cam_spin": "Auto-obrót",
+    "cam_bindings": "Wiązania",
+    "share_design": "Kopiuj link",
+    "share_copied": "Skopiowano link!",
+    "custom_art_btn": "Wgraj własną grafikę",
+    "custom_art_clear": "Wróć do wzorów",
+    "custom_art_name": "Własna grafika",
+    "progress_done": "Konfiguracja gotowa ✓",
+    "progress_steps": "Postęp: {{ done }} z {{ total }}",
+    "popular_badge": "Polecany",
+    "risk_1": "Laminat UV na mróz i wilgoć",
+    "risk_2": "Rakla i instrukcja w zestawie",
+    "risk_3": "Zdejmujesz bez śladu na nartach",
+    "preview_full_btn": "Podgląd całych nart",
+    "preview_zoom_btn": "Zbliż górę"
   },
   "designs": {
     "red-line": "Red Line",
