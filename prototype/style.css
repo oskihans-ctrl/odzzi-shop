@@ -189,10 +189,10 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
 .preview.is-full .preview__expand .ic-expand { display: none; }
 .preview.is-full .preview__expand .ic-collapse { display: block; }
 
-/* 2D / 3D mode switcher & interactive 3D stage */
+/* 2D / 3D mode switcher & distinct standalone Wiązania hardware toggle chip */
 .preview__mode {
   position: absolute; top: 14px; right: 14px; z-index: 4;
-  display: inline-flex; padding: 3px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px; border-radius: 999px;
   background: rgba(255, 255, 255, .92); border: 1px solid #dce3ec;
   box-shadow: 0 3px 10px rgba(15, 23, 42, .08);
   backdrop-filter: blur(6px);
@@ -200,13 +200,17 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
 .preview__mode button {
   border: 0; background: transparent; color: #475569;
   font-family: inherit; font-size: 11px; font-weight: 800; letter-spacing: .06em;
-  padding: 5px 12px; border-radius: 999px; cursor: pointer;
+  padding: 5px 11px; border-radius: 999px; cursor: pointer;
   transition: background .18s ease, color .18s ease;
 }
 .preview__mode button:hover { color: #0f172a; }
 .preview__mode button.is-active { background: #0f172a; color: #fff; }
-.preview__mode .preview__bindbtn { margin-left: 3px; border-left: 1px solid #e2e8f0; border-radius: 999px; color: #334155; }
-.preview__mode .preview__bindbtn.is-active { background: #0369a1; color: #fff; border-left-color: transparent; }
+.preview__mode .preview__bindbtn {
+  margin-left: 4px; padding-left: 11px;
+  background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 999px; color: #334155;
+  font-weight: 700; letter-spacing: .03em;
+}
+.preview__mode .preview__bindbtn.is-active { background: #0369a1; border-color: #0369a1; color: #fff; }
 .preview.is-3d .preview__bindbtn { display: none; }
 .preview.is-3d .preview__stage,
 .preview.is-3d .preview__expand { display: none; }

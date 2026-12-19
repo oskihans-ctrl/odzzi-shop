@@ -135,21 +135,25 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
 .odzzi-config__preview.is-full .odzzi-config__expand .ic-expand { display: none; }
 .odzzi-config__preview.is-full .odzzi-config__expand .ic-collapse { display: block; }
 
-/* 2D / 3D switcher & interactive 3D stage */
+/* 2D / 3D switcher & distinct standalone Wiązania hardware toggle chip */
 .odzzi-config__mode {
   position: absolute; top: 14px; right: 14px; z-index: 4;
-  display: inline-flex; padding: 3px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px; border-radius: 999px;
   background: rgba(255, 255, 255, .92); border: 1px solid #dce3ec;
   box-shadow: 0 3px 10px rgba(15, 23, 42, .08);
 }
 .odzzi-config__mode button {
   border: 0; background: transparent; color: #475569; font: inherit;
   font-size: 1.1rem; font-weight: 800; letter-spacing: .06em;
-  padding: .5rem 1.2rem; border-radius: 999px; cursor: pointer;
+  padding: .5rem 1.1rem; border-radius: 999px; cursor: pointer;
 }
 .odzzi-config__mode button.is-active { background: #0f172a; color: #fff; }
-.odzzi-config__mode .odzzi-config__bindbtn { margin-left: 3px; border-left: 1px solid #e2e8f0; border-radius: 999px; color: #334155; }
-.odzzi-config__mode .odzzi-config__bindbtn.is-active { background: var(--odzzi-blue); color: #fff; border-left-color: transparent; }
+.odzzi-config__mode .odzzi-config__bindbtn {
+  margin-left: 4px; padding-left: 1.1rem;
+  background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 999px; color: #334155;
+  font-weight: 700; letter-spacing: .03em;
+}
+.odzzi-config__mode .odzzi-config__bindbtn.is-active { background: var(--odzzi-blue); border-color: var(--odzzi-blue); color: #fff; }
 .odzzi-config__preview.is-3d .odzzi-config__bindbtn { display: none; }
 .odzzi-config__preview.is-3d .odzzi-config__stage,
 .odzzi-config__preview.is-3d .odzzi-config__hint,
