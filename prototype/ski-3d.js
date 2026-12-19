@@ -1005,7 +1005,6 @@ export async function createSki3DViewer(container) {
   key.position.set(2.2, 3.8, 3.3);
   key.castShadow = true;
   key.shadow.mapSize.set(512, 512);
-  key.shadow.radius = 5.5;
   key.shadow.camera.left = -1.8;
   key.shadow.camera.right = 1.8;
   key.shadow.camera.top = 2.2;
