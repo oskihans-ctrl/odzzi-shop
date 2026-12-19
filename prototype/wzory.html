@@ -28,6 +28,7 @@ const FILTER_GROUPS = [
   { id: 'freeride', label: { pl: 'Freeride & Natura', en: 'Freeride & Nature', de: 'Freeride & Natur', fr: 'Freeride & Nature', it: 'Freeride & Natura' }, match: (d) => d.tags.some((g) => ['freeride', 'powder', 'forest', 'wood', 'alpine', 'touring', 'waves', 'ice', 'flowers', 'wild'].includes(g)) },
   { id: 'dark', label: { pl: 'Ciemne & Park', en: 'Dark & Park', de: 'Dark & Park', fr: 'Sombre & Park', it: 'Dark & Park' }, match: (d) => d.tags.some((g) => ['dark', 'carbon', 'tech', 'park', 'gothic', 'bold'].includes(g)) },
 ];
+const CARD_CTA = { pl: 'Konfiguruj 2D/3D →', en: 'Configure 2D/3D →', de: '2D/3D konfigurieren →', fr: 'Configurer 2D/3D →', it: 'Configura 2D/3D →' };
 i18nReady.then(() => {
   document.title = `${t('site.nav.designs')} · Ödzzi`;
   const typ = new URLSearchParams(location.search).get('typ');
@@ -44,8 +45,9 @@ i18nReady.then(() => {
   function renderGrid() {
     const grp = FILTER_GROUPS.find((g) => g.id === active) || FILTER_GROUPS[0];
     const items = DESIGNS.filter(grp.match);
+    const sub = CARD_CTA[LANG] || CARD_CTA.pl;
     gridEl.innerHTML = items.map((d) =>
-      `<li><a class="dcard" href="${designHref(d.id, typ)}"><span class="dcard__tile tile-bg" data-design="${d.id}"></span><span class="dcard__name">${escHtml(designName(d))}</span></a></li>`).join('');
+      `<li><a class="dcard" href="${designHref(d.id, typ)}"><span class="dcard__tile tile-bg" data-design="${d.id}"></span><span class="dcard__name">${escHtml(designName(d))}</span><span class="dcard__sub">${escHtml(sub)}</span></a></li>`).join('');
     applyDesigns(gridEl);
     localizeLinks(gridEl);
   }

@@ -63,6 +63,8 @@ a:focus-visible, summary:focus-visible, .btn:focus-visible, button:focus-visible
 .hero h1 { color: #fff; font-size: clamp(56px, 11vw, 140px); font-weight: 800; letter-spacing: -.03em; margin: 0; }
 .hero p { font-size: clamp(15px, 2vw, 20px); text-transform: uppercase; letter-spacing: .1em; margin: 10px 0; font-weight: 400; color: rgba(255, 255, 255, .86); }
 .hero p strong { font-weight: 800; color: #fff; }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+.hero__actions .btn { margin-top: 0; }
 .hero .btn { margin-top: 32px; }
 
 /* categories (tiles from MTO shop page) */
@@ -507,12 +509,13 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
   .lang { padding: 5px 6px; font-size: 12px; }
   body:has(.mobile-cta) .crumbs { display: none; }
   body:has(.mobile-cta) main.wrap { padding-top: 10px; }
-  .hero { padding: 60px 16px 64px; }
-  .hero .btn { margin-top: 24px; padding: 13px 24px; }
-  .section { padding: 40px 0; }
-  .section__title { margin-bottom: 20px; }
+  .hero { padding: 36px 16px 40px; }
+  .hero__actions { margin-top: 20px; gap: 10px; }
+  .hero .btn { margin-top: 0; padding: 12px 20px; font-size: 12px; }
+  .section { padding: 28px 0; }
+  .section__title { margin-bottom: 14px; font-size: 20px; }
   .cats { gap: 10px; }
-  .cat { padding: 12px; border-radius: 10px; }
+  .cat { padding: 12px; border-radius: 10px; aspect-ratio: 4 / 3; }
   .cat span { font-size: 13px; letter-spacing: .07em; }
   .cat small { font-size: 11px; }
   .product { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-bottom: 28px; }
@@ -752,7 +755,11 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
 .dchip.is-active { background: #0f172a; border-color: #0f172a; color: #fff; }
 .dgrid { list-style: none; margin: 0; padding: 0 0 64px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; }
 @media (max-width: 1000px) { .dgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .dgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; } }
+@media (max-width: 640px) {
+  .dfilters { flex-wrap: wrap; overflow-x: visible; gap: 6px; padding-bottom: 14px; }
+  .dchip { padding: 6px 12px; font-size: 11.5px; min-height: 34px; }
+  .dgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+}
 .dcard { display: block; text-decoration: none; color: var(--dark); }
 .dcard__tile {
   --tk: .9; position: relative; display: block; aspect-ratio: 1; border-radius: 10px;
@@ -767,6 +774,7 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
 }
 .dcard:hover .dcard__tile { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(15, 23, 42, .15); }
 .dcard__name { display: block; margin-top: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 12.5px; }
+.dcard__sub { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; color: #0369a1; }
 
 /* design switcher on the product page: small tile thumbnails */
 .swatches { display: flex; flex-wrap: wrap; gap: 6px; }
