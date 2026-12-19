@@ -497,7 +497,7 @@ function buildSkiBinding(THREE, equipment, type, dims, aoTex) {
   dinNeedle.position.set(0, 0.014, 0.0348);
   toeGrp.add(dinNeedle);
 
-  // Articulated curved brushed-titanium toe wings clamping inward
+  // Authentic dark satin glass-filled nylon Triple Pivot Elite toe wings + machined stainless steel boot-glide roller tips
   for (const s of [-1, 1]) {
     const jawShape = new THREE.Shape();
     jawShape.moveTo(0, 0.012);
@@ -506,9 +506,13 @@ function buildSkiBinding(THREE, equipment, type, dims, aoTex) {
     jawShape.quadraticCurveTo(s * 0.005, -0.004, -s * 0.002, 0.006);
     jawShape.closePath();
     const jawGeo = new THREE.ExtrudeGeometry(jawShape, { depth: 0.014, bevelEnabled: true, bevelThickness: 0.0018, bevelSize: 0.0015, bevelSegments: 2 });
-    const jaw = new THREE.Mesh(jawGeo, titaniumMat);
+    const jaw = new THREE.Mesh(jawGeo, nylonMat);
     jaw.position.set(s * 0.021, 0.004, 0.012);
     toeGrp.add(jaw);
+    const roller = new THREE.Mesh(new THREE.CylinderGeometry(0.0028, 0.0028, 0.013, 10), titaniumMat);
+    roller.rotation.x = Math.PI / 2;
+    roller.position.set(s * 0.027, -0.021, 0.020);
+    toeGrp.add(roller);
   }
 
   // Iconic Marker Griffon machined front nose DIN adjustment bolt collar
@@ -670,7 +674,7 @@ function buildSnowboardBindings(THREE, equipment, type, dims, aoTex) {
   const len = dims.length / 100;
   const group = new THREE.Group();
   const nylonMat = new THREE.MeshPhysicalMaterial({ color: 0x28313f, roughness: 0.36, metalness: 0.14, clearcoat: 0.28, clearcoatRoughness: 0.34 });
-  const gunmetalMat = new THREE.MeshStandardMaterial({ color: 0x525d6d, roughness: 0.44, metalness: 0.78 });
+  const gunmetalMat = new THREE.MeshStandardMaterial({ color: 0x7b8798, roughness: 0.32, metalness: 0.86 });
   const rubberMat = new THREE.MeshStandardMaterial({ color: 0x151a23, roughness: 0.84, metalness: 0.04 });
   const metalMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.14, metalness: 0.95 });
   const redAccent = new THREE.MeshStandardMaterial({ color: 0xc81e1e, roughness: 0.30, metalness: 0.15 });
@@ -684,7 +688,7 @@ function buildSnowboardBindings(THREE, equipment, type, dims, aoTex) {
   const centerU = type.wp;
   const stances = [
     { u: clamp(centerU - stanceHalf / len, 0.22, 0.45), angle: 0.26 }, // front foot (+15 deg)
-    { u: clamp(centerU + stanceHalf / len, 0.55, 0.78), angle: -0.15 }, // back foot (-9 deg)
+    { u: clamp(centerU + stanceHalf / len, 0.55, 0.78), angle: -0.21 }, // back foot (-12 deg duck stance)
   ];
 
   // Shared solid 6 mm thick curved crescent highback shell geometry (extruded upward along +Z, beveled edges!)
