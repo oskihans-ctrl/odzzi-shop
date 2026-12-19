@@ -106,8 +106,8 @@
       blunt: `M${f(x0)} ${f(cy)} L${f(x0)} ${f(cy - hTip * .6)} C${f(x0)} ${f(cy - hTip * .92)} ${f(x0 + (t - x0) * .3)} ${f(cy - hTip)} ${f(t)} ${f(cy - hTip)}`,
       notched: `M${f(x0 + notchDepth)} ${f(cy)} L${f(x0)} ${f(cy - hTip * .24)} L${f(x0)} ${f(cy - hTip * .58)} C${f(x0)} ${f(cy - hTip * .95)} ${f(x0 + (t - x0) * .32)} ${f(cy - hTip)} ${f(t)} ${f(cy - hTip)}`,
     };
-    const side = `C${f(t + (w - t) * .4)} ${f(cy - hTip)} ${f(t + (w - t) * .6)} ${f(cy - hWaist)} ${f(w)} ${f(cy - hWaist)} ` +
-                 `C${f(w + (a - w) * .4)} ${f(cy - hWaist)} ${f(w + (a - w) * .6)} ${f(cy - hTail)} ${f(a)} ${f(cy - hTail)}`;
+    const side = `C${f(t + (w - t) * .34)} ${f(cy - (hTip * .64 + hWaist * .36))} ${f(t + (w - t) * .66)} ${f(cy - hWaist)} ${f(w)} ${f(cy - hWaist)} ` +
+                 `C${f(w + (a - w) * .34)} ${f(cy - hWaist)} ${f(w + (a - w) * .66)} ${f(cy - (hTail * .64 + hWaist * .36))} ${f(a)} ${f(cy - hTail)}`;
     const tails = {
       round: `C${f(a + d * .65)} ${f(cy - hTail)} ${f(E)} ${f(cy - hTail * .85)} ${f(E)} ${f(cy)}`,
       twin: `C${f(a + d * .5)} ${f(cy - hTail)} ${f(E)} ${f(cy - hTail * .97)} ${f(E)} ${f(cy)}`,
