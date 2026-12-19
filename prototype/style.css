@@ -536,23 +536,29 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
     box-shadow: 0 10px 28px rgba(15, 23, 42, .08);
     display: flex;
   }
-  .preview__stage { padding-top: 44px; }
+  .preview__stage { padding-top: 56px; }
   .preview svg#preview {
-    height: 94%;
+    height: 92%;
     transform-origin: 50% 2%;
-    transform: scale(1.86) translateY(0%);
+    transform: scale(1.72) translateY(0%);
     transition: transform .65s cubic-bezier(.22, 1, .36, 1);
   }
   .preview.is-full svg#preview {
-    height: 84%;
-    transform: scale(1) translateY(-5%);
+    height: 82%;
+    transform: scale(1) translateY(-4%);
   }
   .preview.is-3d { height: clamp(410px, 56svh, 480px); }
   .preview__expand { display: none; }
   .preview__mode { top: 10px; right: 10px; max-width: calc(100% - 20px); }
   .preview__mode button { padding: 6px 10px; font-size: 11px; }
   .preview__badge { top: 10px; left: 10px; font-size: 9.5px; padding: 4px 9px; }
-  .preview__fullbtn { bottom: 14px; padding: 10px 18px; font-size: 12.5px; min-height: 40px; max-width: calc(100% - 24px); }
+  .preview__fullbtn {
+    bottom: 10px; padding: 8px 15px; font-size: 12px; min-height: 36px; max-width: calc(100% - 24px);
+    background: rgba(255, 255, 255, .90); color: #0f172a;
+    border: 1px solid rgba(15, 23, 42, .14);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .12);
+    backdrop-filter: blur(8px);
+  }
   .preview__3d-bar { bottom: 34px; gap: 2px; padding: 3px; max-width: calc(100% - 14px); overflow-x: auto; scrollbar-width: none; }
   .preview__3d-bar::-webkit-scrollbar { display: none; }
   .preview__3d-bar button { padding: 6px 8px; font-size: 10.5px; }
