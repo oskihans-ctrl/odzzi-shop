@@ -435,6 +435,7 @@
       };
       this.previewWrap.querySelector('[data-expand]')?.addEventListener('click', this.onExpand);
       this.previewWrap.querySelector('[data-fullbtn]')?.addEventListener('click', this.onExpand);
+      this.previewWrap.querySelector('.odzzi-config__stage')?.addEventListener('click', this.onExpand);
 
       // 2D / 3D interactive preview wiring
       this.is3D = false;

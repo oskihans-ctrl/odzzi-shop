@@ -1,7 +1,9 @@
 // Builds the static Vercel deployment bundle in dist/ (prototype/ + content/designs + content/pages-html).
-// Resolves the local Windows junction prototype/content so Vercel (Linux) serves every asset cleanly at "/".
+// Resolves the local Windows junction prototype/content and adds a content hash (?v=...) to CSS/JS assets
+// so mobile browsers never get stuck on cached styles or scripts after a deploy.
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const root = path.join(__dirname, '..');
 const dist = path.join(root, 'dist');
@@ -28,4 +30,26 @@ copyDir(proto, dist, new Set(['content']));
 copyDir(path.join(root, 'content', 'designs'), path.join(dist, 'content', 'designs'));
 copyDir(path.join(root, 'content', 'pages-html'), path.join(dist, 'content', 'pages-html'));
 
-console.log('ok: dist/ built for Vercel');
+// Compute short content hash across CSS/JS assets for cache-busting on Vercel
+const hash = crypto.createHash('sha256');
+for (const f of ['style.css', 'layout.js', 'ski-config.js', 'ski-3d.js']) {
+  const p = path.join(dist, f);
+  if (fs.existsSync(p)) hash.update(fs.readFileSync(p));
+}
+const v = hash.digest('hex').slice(0, 8);
+
+for (const f of fs.readdirSync(dist)) {
+  if (f.endsWith('.html')) {
+    const p = path.join(dist, f);
+    let s = fs.readFileSync(p, 'utf8');
+    s = s.replace(/(href|src)="(style\.css|layout\.js|ski-config\.js)"/g, `$1="$2?v=${v}"`);
+    fs.writeFileSync(p, s, 'utf8');
+  }
+}
+const cfgPath = path.join(dist, 'ski-config.js');
+if (fs.existsSync(cfgPath)) {
+  const s = fs.readFileSync(cfgPath, 'utf8').replace(/import\('\.\/ski-3d\.js'\)/g, `import('./ski-3d.js?v=${v}')`);
+  fs.writeFileSync(cfgPath, s, 'utf8');
+}
+
+console.log(`ok: dist/ built for Vercel (assets v=${v})`);

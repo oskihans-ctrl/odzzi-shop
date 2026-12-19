@@ -182,15 +182,18 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
 }
 .odzzi-config__note { font-size: 1.2rem; color: var(--odzzi-muted); text-align: center; margin: 10px 0 0; min-height: 1.6em; }
 
-/* < 900px: BIG vertical hero skis (zoomed to top half + "Podgląd całych nart" smooth toggle button) */
+/* < 900px: BIG vertical hero skis (ONLY bindings-up visible first; smooth full reveal on tap/button) */
 @media (max-width: 899px) {
-  .odzzi-config__preview-wrap { position: relative; top: auto; z-index: 2; margin-bottom: 1.8rem; }
-  .odzzi-config__preview { height: clamp(430px, 60vh, 520px); padding: 0; border-radius: 16px; box-shadow: 0 8px 24px rgba(15, 23, 42, .08); display: flex; }
-  .odzzi-config__preview.is-3d { padding: 0; height: clamp(430px, 60vh, 520px); }
+  .odzzi-config__preview-wrap { position: relative; top: auto; z-index: 2; margin-bottom: 1.6rem; }
+  .odzzi-config__preview { height: clamp(390px, 55svh, 470px); padding: 0; border-radius: 18px; box-shadow: 0 10px 28px rgba(15, 23, 42, .08); display: flex; }
+  .odzzi-config__preview svg[data-preview] { height: 94%; transform-origin: 50% 2%; transform: scale(1.88) translateY(0%); transition: transform .65s cubic-bezier(.22, 1, .36, 1); }
   .odzzi-config__preview.is-full svg[data-preview] { height: 82%; transform: scale(1) translateY(-5%); }
+  .odzzi-config__preview.is-3d { padding: 0; height: clamp(410px, 56svh, 480px); }
   .odzzi-config__expand { display: none; }
   .odzzi-config__mode { top: 12px; right: 12px; }
   .odzzi-config__mode button { padding: .6rem 1.3rem; font-size: 1.2rem; }
+  .odzzi-config__3d-bar { bottom: 34px; gap: 2px; padding: 3px; max-width: calc(100% - 14px); overflow-x: auto; }
+  .odzzi-config__3d-bar button { padding: .6rem .8rem; font-size: 1.05rem; }
   .odzzi-config__note { margin-top: 8px; font-size: 1.2rem; }
   .odzzi-config__badge { top: 12px; left: 12px; }
 }

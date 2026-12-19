@@ -464,13 +464,14 @@ i18nReady.then(async () => {
   });
   $('#preview').setAttribute('aria-label', t(EQ.k.preview));
 
-  // Expand / lock full-ski view toggle (works on mobile tap AND desktop click)
+  // Expand / lock full-ski view toggle (works by tapping the skis directly OR the "Podgląd całych nart" button)
   const toggleFullView = () => {
     $('#preview-card').classList.toggle('is-full');
     syncFullBtn();
   };
   $('#preview-expand').addEventListener('click', toggleFullView);
   $('#preview-fullbtn').addEventListener('click', toggleFullView);
+  $('.preview__stage').addEventListener('click', toggleFullView);
 
   // Live Custom Artwork upload (wraps onto BOTH 2D and 3D skis immediately!)
   let customArtUrl = '';
