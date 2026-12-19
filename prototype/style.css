@@ -137,7 +137,7 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
 .preview svg#preview {
   width: auto;
   max-width: 92%;
-  height: 94%;
+  height: 96%;
   display: block;
   transform-origin: 50% 2%;
   transform: scale(1.74) translateY(0%);
@@ -145,11 +145,11 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
   will-change: transform;
 }
 .preview.is-full svg#preview {
-  transform: scale(1) translateY(0%);
+  transform: scale(1.04) translateY(0%);
 }
 @media (hover: hover) and (min-width: 901px) {
   .preview:hover .preview__stage::after { opacity: 0; }
-  .preview:hover svg#preview { transform: scale(1) translateY(0%); }
+  .preview:hover svg#preview { transform: scale(1.04) translateY(0%); }
   .preview:hover .preview__fullbtn { opacity: 0; transform: translate(-50%, 6px); pointer-events: none; }
 }
 .preview.is-full .preview__stage { cursor: zoom-in; }
@@ -539,21 +539,21 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
     box-shadow: 0 10px 28px rgba(15, 23, 42, .08);
     display: flex;
   }
-  .preview__stage { padding: 50px 0 12px; }
+  .preview__stage { padding: 46px 0 10px; }
   .preview__stage::after {
-    height: 82px;
-    background: linear-gradient(to top, rgba(235, 240, 246, 1) 0%, rgba(235, 240, 246, .98) 44%, rgba(235, 240, 246, 0) 100%);
+    height: 76px;
+    background: linear-gradient(to top, rgba(235, 240, 246, 1) 0%, rgba(235, 240, 246, .98) 46%, rgba(235, 240, 246, 0) 100%);
   }
-  .preview.is-full .preview__stage { padding: 36px 0 44px; }
+  .preview.is-full .preview__stage { padding: 34px 0 42px; }
   .preview svg#preview {
-    height: 94%;
+    height: 96%;
     transform-origin: 50% 0%;
-    transform: scale(1.90) translateY(-1%);
+    transform: scale(1.70) translateY(-1%);
     transition: transform .65s cubic-bezier(.22, 1, .36, 1);
   }
   .preview.is-full svg#preview {
-    height: 94%;
-    transform: scale(1.06) translateY(-1%);
+    height: 96%;
+    transform: scale(1.08) translateY(-1%);
   }
   .preview.is-3d { height: clamp(390px, 53svh, 460px); }
   .preview__expand { display: none; }
