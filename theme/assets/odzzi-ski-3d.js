@@ -109,10 +109,10 @@ function evalProfileZ(equipment, type, u) {
     const k = 1 - u / tipZone;
     z += tipLift * k * k * (0.55 + 0.45 * k);
   }
-  // Subtle underfoot camber arch
-  if (u > 0.18 && u < 0.86) {
-    const c = Math.sin(((u - 0.18) / 0.68) * Math.PI);
-    z += (isBoard ? 0.006 : 0.008) * c;
+  // Lively authentic underfoot camber arch (visibly sculpted in 3D Profil view!)
+  if (u > 0.16 && u < 0.86) {
+    const c = Math.sin(((u - 0.16) / 0.70) * Math.PI);
+    z += (isBoard ? 0.011 : 0.015) * c;
   }
   // Tail kick
   const twinTail = type.tail === 'twin' || type.tail === 'tapered' || type.tail === 'blunt';
@@ -181,7 +181,7 @@ function buildBoardGeometry(THREE, equipment, type, dims, splitHalf = 0) {
     const hw = Math.max(0.0018, evalHalfWidth(type, dims, u));
     const zBase = evalProfileZ(equipment, type, u);
     const thick = evalThickness(equipment, u);
-    const edgeH = Math.min(thick * 0.24, 0.0024);
+    const edgeH = Math.min(thick * 0.30, 0.0032);
 
     const xMin = splitHalf === 1 ? 0.0025 : -hw;
     const xMax = splitHalf === -1 ? -0.0025 : hw;
@@ -363,16 +363,16 @@ function createBaseTextures(THREE) {
   return { map, roughnessMap };
 }
 
-// Tight dark ambient-occlusion contact ellipse directly under the standing ski/board tail edges
+// Tight dark ambient-occlusion contact seam directly under the standing ski/board tail edges
 function createShadowTexture(THREE) {
   const c = document.createElement('canvas');
   c.width = 256;
   c.height = 256;
   const ctx = c.getContext('2d');
-  const g = ctx.createRadialGradient(128, 128, 4, 128, 128, 120);
-  g.addColorStop(0, 'rgba(15, 23, 42, 0.44)');
-  g.addColorStop(0.28, 'rgba(15, 23, 42, 0.22)');
-  g.addColorStop(0.62, 'rgba(15, 23, 42, 0.06)');
+  const g = ctx.createRadialGradient(128, 128, 3, 128, 128, 120);
+  g.addColorStop(0, 'rgba(15, 23, 42, 0.62)');
+  g.addColorStop(0.22, 'rgba(15, 23, 42, 0.34)');
+  g.addColorStop(0.55, 'rgba(15, 23, 42, 0.10)');
   g.addColorStop(1, 'rgba(15, 23, 42, 0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 256, 256);
@@ -628,26 +628,26 @@ function buildSkiBinding(THREE, equipment, type, dims, aoTex) {
   hDin.position.set(0, -0.010, 0.056);
   heelGrp.add(hDin);
 
-  // True curved tubular stainless steel brake arms clearing the ski steel edges + stepped pivot collars & sculpted rectangular brake pads!
-  const brakeX = Math.max(0.046, dims.waist / 2000 + 0.011);
+  // Protruding curved tubular stainless steel brake arms clearing the ski steel edges + stepped pivot collars & sculpted rectangular brake pads!
+  const brakeX = Math.max(0.052, dims.waist / 2000 + 0.016);
   for (const s of [-1, 1]) {
-    const pivot = new THREE.Mesh(new THREE.BoxGeometry(0.010, 0.014, 0.010), anodizedMat);
-    pivot.position.set(s * 0.025, 0.032, 0.016);
+    const pivot = new THREE.Mesh(new THREE.BoxGeometry(0.011, 0.015, 0.011), anodizedMat);
+    pivot.position.set(s * 0.025, 0.032, 0.017);
     heelGrp.add(pivot);
 
     const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(s * 0.020, 0.034, 0.016),
-      new THREE.Vector3(s * brakeX, 0.022, 0.018),
-      new THREE.Vector3(s * (brakeX + 0.002), -0.032, 0.024),
-      new THREE.Vector3(s * (brakeX - 0.003), -0.068, 0.030),
+      new THREE.Vector3(s * 0.020, 0.034, 0.017),
+      new THREE.Vector3(s * brakeX, 0.022, 0.022),
+      new THREE.Vector3(s * (brakeX + 0.004), -0.032, 0.033),
+      new THREE.Vector3(s * (brakeX - 0.002), -0.070, 0.044),
     ]);
-    const arm = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.0028, 8, false), titaniumMat);
+    const arm = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.0031, 8, false), titaniumMat);
     heelGrp.add(arm);
 
-    const spoon = new THREE.Mesh(new THREE.BoxGeometry(0.013, 0.032, 0.007), rubberMat);
-    spoon.position.set(s * (brakeX - 0.004), -0.072, 0.031);
+    const spoon = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.034, 0.008), rubberMat);
+    spoon.position.set(s * (brakeX - 0.003), -0.074, 0.045);
     spoon.rotation.z = s * 0.14;
-    spoon.rotation.x = 0.2;
+    spoon.rotation.x = 0.24;
     heelGrp.add(spoon);
   }
 
@@ -657,14 +657,14 @@ function buildSkiBinding(THREE, equipment, type, dims, aoTex) {
 
 // Builds full adult-scale sculpted 3D Union Force snowboard strap bindings aligned to local camber slope
 // (edge-to-edge baseplate, baked topsheet AO footprint, sandblasted gunmetal aluminum heelcup tucked flush beneath highback,
-// SOLID 6.5mm thick beveled crescent highback with EVA top lip, 3D curved padded ankle & toe straps with toothed ladder tongues + beveled ratchets, 4-screw mini-disc).
+// SOLID 6.5mm thick beveled crescent highback with EVA top lip, 3D curved padded ankle & toe straps with toothed ladder tongues + gleaming aluminum ratchets, 4-screw mini-disc).
 function buildSnowboardBindings(THREE, equipment, type, dims, aoTex) {
   const len = dims.length / 100;
   const group = new THREE.Group();
   const nylonMat = new THREE.MeshPhysicalMaterial({ color: 0x28313f, roughness: 0.36, metalness: 0.14, clearcoat: 0.28, clearcoatRoughness: 0.34 });
   const gunmetalMat = new THREE.MeshStandardMaterial({ color: 0x525d6d, roughness: 0.44, metalness: 0.78 });
   const rubberMat = new THREE.MeshStandardMaterial({ color: 0x151a23, roughness: 0.84, metalness: 0.04 });
-  const metalMat = new THREE.MeshStandardMaterial({ color: 0xdbe3ec, roughness: 0.22, metalness: 0.90 });
+  const metalMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.14, metalness: 0.95 });
   const redAccent = new THREE.MeshStandardMaterial({ color: 0xc81e1e, roughness: 0.30, metalness: 0.15 });
   const aoMat = aoTex ? new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }) : null;
 
@@ -1052,8 +1052,8 @@ export async function createSki3DViewer(container) {
     clearcoatRoughness: 0.035,
     envMapIntensity: 1.45,
   });
-  const sidewallMat = new THREE.MeshStandardMaterial({ color: 0x1e2532, roughness: 0.38, metalness: 0.12 });
-  const edgeMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.12, metalness: 0.96 });
+  const sidewallMat = new THREE.MeshStandardMaterial({ color: 0x2a3444, roughness: 0.32, metalness: 0.14 });
+  const edgeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.08, metalness: 0.98 });
   const baseTex = createBaseTextures(THREE);
   const baseMat = new THREE.MeshStandardMaterial({
     map: baseTex.map,

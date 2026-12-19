@@ -347,6 +347,10 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
   .odzzi-config__preview-wrap { position: relative; top: auto; z-index: 2; margin-bottom: 1.6rem; }
   .odzzi-config__preview { height: clamp(370px, 50svh, 435px); padding: 0; border-radius: 18px; box-shadow: 0 10px 28px rgba(15, 23, 42, .08); display: flex; }
   .odzzi-config__stage { padding: 54px 0 12px; }
+  .odzzi-config__stage::after {
+    height: 86px;
+    background: linear-gradient(to top, rgba(235, 240, 246, 1) 0%, rgba(235, 240, 246, .98) 38%, rgba(235, 240, 246, 0) 100%);
+  }
   .odzzi-config__preview.is-full .odzzi-config__stage { padding: 38px 0 42px; }
   .odzzi-config__preview svg[data-preview] { height: 94%; transform-origin: 50% 2%; transform: scale(1.78) translateY(0%); transition: transform .65s cubic-bezier(.22, 1, .36, 1); }
   .odzzi-config__preview.is-full svg[data-preview] { height: 94%; transform: scale(1.06) translateY(-1%); }

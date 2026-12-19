@@ -540,6 +540,10 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
     display: flex;
   }
   .preview__stage { padding: 54px 0 12px; }
+  .preview__stage::after {
+    height: 86px;
+    background: linear-gradient(to top, rgba(235, 240, 246, 1) 0%, rgba(235, 240, 246, .98) 38%, rgba(235, 240, 246, 0) 100%);
+  }
   .preview.is-full .preview__stage { padding: 38px 0 42px; }
   .preview svg#preview {
     height: 94%;
