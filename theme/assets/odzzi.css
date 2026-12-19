@@ -66,7 +66,7 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
 }
 .odzzi-config__preview {
   position: relative;
-  background: linear-gradient(180deg, #f3f6fa 0%, #eaeff6 100%);
+  background: radial-gradient(ellipse 84% 72% at 50% 34%, #ffffff 0%, #f4f6fa 56%, #e7ecf3 100%);
   border: 1px solid #e2e8f0;
   border-radius: 16px;
   height: clamp(540px, calc(100vh - 150px), 780px);
@@ -82,13 +82,12 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
 }
 .odzzi-config__stage::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56px;
-  background: linear-gradient(to top, rgba(234, 239, 246, .94) 0%, rgba(234, 239, 246, 0) 100%);
+  background: linear-gradient(to top, rgba(231, 236, 243, .95) 0%, rgba(231, 236, 243, 0) 100%);
   pointer-events: none; transition: opacity .45s ease;
 }
 .odzzi-config__preview.is-full .odzzi-config__stage::after { opacity: 0; }
 .odzzi-config__preview svg[data-preview] {
-  display: block; width: auto; max-width: 90%; height: 94%;
-  filter: drop-shadow(0 14px 26px rgba(15, 23, 42, .16)) drop-shadow(0 2px 6px rgba(15, 23, 42, .08));
+  display: block; width: auto; max-width: 92%; height: 94%;
   transform-origin: 50% 2%;
   transform: scale(1.74) translateY(0%);
   transition: transform .68s cubic-bezier(.22, 1, .36, 1);
@@ -97,7 +96,7 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
 .odzzi-config__preview.is-full svg[data-preview] {
   transform: scale(1) translateY(0%);
 }
-@media (hover: hover) {
+@media (hover: hover) and (min-width: 900px) {
   .odzzi-config__preview:hover .odzzi-config__stage::after { opacity: 0; }
   .odzzi-config__preview:hover svg[data-preview] { transform: scale(1) translateY(0%); }
   .odzzi-config__preview:hover .odzzi-config__fullbtn { opacity: 0; transform: translate(-50%, 6px); pointer-events: none; }
@@ -149,6 +148,9 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
   padding: .5rem 1.2rem; border-radius: 999px; cursor: pointer;
 }
 .odzzi-config__mode button.is-active { background: #0f172a; color: #fff; }
+.odzzi-config__mode .odzzi-config__bindbtn { margin-left: 3px; border-left: 1px solid #e2e8f0; border-radius: 999px; color: #334155; }
+.odzzi-config__mode .odzzi-config__bindbtn.is-active { background: var(--odzzi-blue); color: #fff; border-left-color: transparent; }
+.odzzi-config__preview.is-3d .odzzi-config__bindbtn { display: none; }
 .odzzi-config__preview.is-3d .odzzi-config__stage,
 .odzzi-config__preview.is-3d .odzzi-config__hint,
 .odzzi-config__preview.is-3d .odzzi-config__expand { display: none; }
@@ -182,22 +184,6 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
 }
 .odzzi-config__note { font-size: 1.2rem; color: var(--odzzi-muted); text-align: center; margin: 10px 0 0; min-height: 1.6em; }
 
-/* < 900px: BIG vertical hero skis (ONLY bindings-up visible first; smooth full reveal on tap/button) */
-@media (max-width: 899px) {
-  .odzzi-config__preview-wrap { position: relative; top: auto; z-index: 2; margin-bottom: 1.6rem; }
-  .odzzi-config__preview { height: clamp(390px, 55svh, 470px); padding: 0; border-radius: 18px; box-shadow: 0 10px 28px rgba(15, 23, 42, .08); display: flex; }
-  .odzzi-config__preview svg[data-preview] { height: 94%; transform-origin: 50% 2%; transform: scale(1.88) translateY(0%); transition: transform .65s cubic-bezier(.22, 1, .36, 1); }
-  .odzzi-config__preview.is-full svg[data-preview] { height: 82%; transform: scale(1) translateY(-5%); }
-  .odzzi-config__preview.is-3d { padding: 0; height: clamp(410px, 56svh, 480px); }
-  .odzzi-config__expand { display: none; }
-  .odzzi-config__mode { top: 12px; right: 12px; }
-  .odzzi-config__mode button { padding: .6rem 1.3rem; font-size: 1.2rem; }
-  .odzzi-config__3d-bar { bottom: 34px; gap: 2px; padding: 3px; max-width: calc(100% - 14px); overflow-x: auto; }
-  .odzzi-config__3d-bar button { padding: .6rem .8rem; font-size: 1.05rem; }
-  .odzzi-config__note { margin-top: 8px; font-size: 1.2rem; }
-  .odzzi-config__badge { top: 12px; left: 12px; }
-}
-
 /* step-by-step configurator accordions */
 .odzzi-step { border-top: 1px solid #e6ebf2; padding: 1.4rem 0; }
 .odzzi-step:last-of-type { border-bottom: 1px solid #e6ebf2; margin-bottom: 1.6rem; }
@@ -229,6 +215,9 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
 .odzzi-pills input:checked + label { border-color: var(--odzzi-blue); background: #eef7ff; color: #0f172a; box-shadow: inset 0 0 0 1px var(--odzzi-blue); }
 
 /* Dawn's variant picker (Material / Finish): styled as Downhill Designs visual row cards with 46x30 texture swatches */
+.product--odzzi .product-form__input {
+  min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box;
+}
 .product--odzzi .product-form__input--pill {
   max-width: 100%;
   display: flex; flex-direction: column; gap: 6px;
@@ -250,7 +239,8 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
   box-shadow: inset 0 0 0 1px var(--odzzi-blue);
 }
 .product--odzzi .product-form__input--pill input[type="radio"] + label::before {
-  content: ""; order: -2; width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
+  content: ""; position: static; inset: auto; z-index: auto; box-shadow: none;
+  order: -2; width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
   border: 1.5px solid #cbd5e1; background: #fff; box-sizing: border-box;
 }
 .product--odzzi .product-form__input--pill input[type="radio"]:checked + label::before {
@@ -345,6 +335,62 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
 .odzzi-trust .list-payment { justify-content: flex-start; margin: -.5rem; padding-top: 0; }
 .odzzi-trust__time { font-size: 1.3rem; margin: 1rem 0 0; }
 .odzzi-trust__links { display: flex; flex-wrap: wrap; gap: .4rem 2rem; list-style: none; margin: 1rem 0 0; padding: 0; font-size: 1.3rem; }
+
+/* < 900px: Mobile-first Shopify parity — vertical hero skis from bindings up, white step cards, 2-col finish grid */
+@media (max-width: 899px) {
+  .odzzi-hero { padding: 60px 16px 64px; }
+  .odzzi-hero .button { margin-top: 24px; }
+  .odzzi-tiles__title { margin-bottom: 20px; }
+  .odzzi-tiles__grid { gap: 10px; }
+  .odzzi-tile { padding: 12px; border-radius: 10px; }
+  .odzzi-banners__more { padding: 40px 16px; }
+  .odzzi-config__preview-wrap { position: relative; top: auto; z-index: 2; margin-bottom: 1.6rem; }
+  .odzzi-config__preview { height: clamp(410px, 56svh, 485px); padding: 0; border-radius: 18px; box-shadow: 0 10px 28px rgba(15, 23, 42, .08); display: flex; }
+  .odzzi-config__stage { padding-top: 44px; }
+  .odzzi-config__preview svg[data-preview] { height: 94%; transform-origin: 50% 2%; transform: scale(1.86) translateY(0%); transition: transform .65s cubic-bezier(.22, 1, .36, 1); }
+  .odzzi-config__preview.is-full svg[data-preview] { height: 84%; transform: scale(1) translateY(-5%); }
+  .odzzi-config__preview.is-3d { padding: 0; height: clamp(410px, 56svh, 480px); }
+  .odzzi-config__expand { display: none; }
+  .odzzi-config__mode { top: 10px; right: 10px; max-width: calc(100% - 20px); }
+  .odzzi-config__mode button { padding: .6rem 1rem; font-size: 1.1rem; }
+  .odzzi-config__fullbtn { bottom: 14px; padding: 1rem 1.8rem; font-size: 1.25rem; min-height: 40px; max-width: calc(100% - 24px); }
+  .odzzi-config__3d-bar { bottom: 34px; gap: 2px; padding: 3px; max-width: calc(100% - 14px); overflow-x: auto; scrollbar-width: none; }
+  .odzzi-config__3d-bar::-webkit-scrollbar { display: none; }
+  .odzzi-config__3d-bar button { padding: .6rem .8rem; font-size: 1.05rem; }
+  .odzzi-config__3d-drag { font-size: 1rem; bottom: 10px; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
+  .odzzi-config__note { margin-top: 8px; font-size: 1.2rem; }
+  .odzzi-config__badge { top: 10px; left: 10px; }
+
+  .odzzi-step { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.3rem 1.4rem; margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(15, 23, 42, .03); }
+  .odzzi-step:last-of-type { border-bottom: 1px solid #e2e8f0; margin-bottom: 1.6rem; }
+  .odzzi-step__title { font-size: 1.45rem; }
+  .odzzi-step__val { font-size: 1.2rem; max-width: 42%; }
+  .odzzi-input input, .odzzi-zone__hex { font-size: 1.6rem; }
+  .odzzi-input input[type="file"] { font-size: 1.3rem; max-width: 100%; }
+
+  /* Dawn Finish picker becomes a sleek 2-column visual swatch grid on mobile */
+  .product--odzzi .product-form__input--pill { padding: 8px; border-radius: 12px; gap: 6px; }
+  .product--odzzi .product-form__input--pill:nth-of-type(2) {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+  }
+  .product--odzzi .product-form__input--pill:nth-of-type(2) .form__label { grid-column: 1 / -1; }
+  .product--odzzi .product-form__input--pill:nth-of-type(2) input[type="radio"] + label {
+    flex-direction: column; align-items: flex-start; gap: 6px; padding: 1rem; min-height: 82px;
+    position: relative; font-size: 1.15rem;
+  }
+  .product--odzzi .product-form__input--pill:nth-of-type(2) input[type="radio"] + label::before {
+    position: absolute; top: 9px; right: 9px; bottom: auto; left: auto; z-index: 1; width: 16px; height: 16px;
+  }
+  .product--odzzi .product-form__input--pill:nth-of-type(2) input[type="radio"] + label::after { width: 44px; height: 24px; }
+
+  .odzzi-shapes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .odzzi-shapes label { padding: 1rem; gap: 9px; border-radius: 11px; min-width: 0; }
+  .odzzi-shapes svg { width: 19px; height: 48px; }
+}
+@media (max-width: 374px) {
+  .odzzi-shapes { grid-template-columns: minmax(0, 1fr); }
+  .product--odzzi .product-form__input--pill:nth-of-type(2) { grid-template-columns: minmax(0, 1fr); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .odzzi-config *, .odzzi-banner, .odzzi-banner *, .odzzi-tile { transition-duration: .01ms !important; animation-duration: .01ms !important; }

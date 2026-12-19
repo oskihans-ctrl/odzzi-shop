@@ -17,3 +17,6 @@ tests/_probe*.js
 Thumbs.db
 *.log
 .vercel
+
+# Private local production app (never published to public GitHub or Vercel)
+odzzi-studio/

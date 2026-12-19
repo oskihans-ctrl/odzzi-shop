@@ -53,16 +53,29 @@ function buildChrome() {
   const here = location.pathname.split('/').pop() || 'index.html';
   const q = new URLSearchParams(location.search);
   q.delete('lang');
-  const now = here + (q.toString() ? `?${q}` : '');
-  const navLinks = NAV.map(([href, key]) => `<a href="${href}"${href === now ? ' aria-current="page"' : ''}>${t('site.nav.' + key)}</a>`).join('');
+  const isNavActive = (href) => {
+    if (here === 'produkt.html') {
+      return q.get('typ') === 'snowboard' ? href === 'produkt.html?typ=snowboard' : href === 'produkt.html';
+    }
+    const now = here + (q.toString() ? `?${q}` : '');
+    return href === now;
+  };
+  const navLinks = NAV.map(([href, key]) => `<a href="${href}"${isNavActive(href) ? ' aria-current="page"' : ''}>${t('site.nav.' + key)}</a>`).join('');
 
   document.getElementById('site-header').outerHTML = `
 <div class="announce">${t('site.announce')}</div>
 <header class="header">
   <div class="wrap">
-    <details class="menu">
+    <details class="menu" id="mobile-menu">
       <summary aria-label="${t('site.aria.menu')}"><span></span><span></span><span></span></summary>
-      <nav class="menu__panel" aria-label="${t('site.aria.mobile')}">${navLinks}</nav>
+      <div class="menu__backdrop" data-menu-close aria-hidden="true"></div>
+      <div class="menu__drawer">
+        <div class="menu__top">
+          <a class="logo" href="index.html">Ödzzi<span>.</span></a>
+          <button type="button" class="menu__close" data-menu-close aria-label="×">×</button>
+        </div>
+        <nav class="menu__panel" aria-label="${t('site.aria.mobile')}">${navLinks}</nav>
+      </div>
     </details>
     <a class="logo" href="index.html">Ödzzi<span>.</span></a>
     <nav class="nav" aria-label="${t('site.aria.main')}">${navLinks}</nav>
@@ -72,6 +85,15 @@ function buildChrome() {
     </div>
   </div>
 </header>`;
+
+  const menu = document.getElementById('mobile-menu');
+  if (menu) {
+    const closeMenu = () => { menu.open = false; };
+    menu.addEventListener('click', (e) => {
+      if (e.target.closest('[data-menu-close], .menu__panel a')) closeMenu();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) closeMenu(); });
+  }
 
   const page = (slug, key = slug) => `<li><a href="strona.html?p=${slug}">${t('site.pages.' + key)}</a></li>`;
   document.getElementById('site-footer').outerHTML = `
@@ -132,6 +154,13 @@ async function loadPage(slug, el) {
     const r = await fetch(`content/pages-html/${slug}.${LANG}.html`);
     if (!r.ok) throw new Error(r.status);
     el.innerHTML = await r.text(); // our own generated files, not user input
+    el.querySelectorAll('table').forEach((tbl) => {
+      const box = document.createElement('div');
+      box.className = 'rte-table';
+      box.tabIndex = 0;
+      tbl.replaceWith(box);
+      box.appendChild(tbl);
+    });
     localizeLinks(el);
   } catch {
     el.textContent = t('site.page.failed');

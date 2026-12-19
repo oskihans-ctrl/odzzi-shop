@@ -14,6 +14,7 @@
 <main class="wrap">
   <p class="crumbs"><a href="index.html" data-t="site.nav.home">Start</a> / <span data-t="site.nav.designs">Wzory</span></p>
   <h1 class="page-title" data-t="site.nav.designs">Wzory</h1>
+  <div class="dfilters" id="dfilters" role="group" aria-label="Filtruj wzory"></div>
   <ul class="dgrid" id="dgrid"></ul>
 </main>
 
@@ -21,13 +22,42 @@
 <script src="layout.js"></script>
 <script>
 // every design → its product page; ?typ=snowboard is passed on
+const FILTER_GROUPS = [
+  { id: 'all', label: { pl: 'Wszystkie', en: 'All', de: 'Alle' }, match: () => true },
+  { id: 'retro', label: { pl: 'Retro & Race', en: 'Retro & Race', de: 'Retro & Race' }, match: (d) => d.tags.some((g) => ['retro', 'race', '80s', '90s', 'checkerboard', 'stripes', 'playful'].includes(g)) },
+  { id: 'freeride', label: { pl: 'Freeride & Natura', en: 'Freeride & Nature', de: 'Freeride & Natur' }, match: (d) => d.tags.some((g) => ['freeride', 'powder', 'forest', 'wood', 'alpine', 'touring', 'waves', 'ice', 'flowers', 'wild'].includes(g)) },
+  { id: 'dark', label: { pl: 'Ciemne & Park', en: 'Dark & Park', de: 'Dark & Park' }, match: (d) => d.tags.some((g) => ['dark', 'carbon', 'tech', 'park', 'gothic', 'bold'].includes(g)) },
+];
 i18nReady.then(() => {
   document.title = `${t('site.nav.designs')} · Ödzzi`;
   const typ = new URLSearchParams(location.search).get('typ');
-  document.getElementById('dgrid').innerHTML = DESIGNS.map((d) =>
-    `<li><a class="dcard" href="${designHref(d.id, typ)}"><span class="dcard__tile tile-bg" data-design="${d.id}"></span><span class="dcard__name">${escHtml(designName(d))}</span></a></li>`).join('');
-  applyDesigns();
-  localizeLinks();
+  let active = 'all';
+  const filtersEl = document.getElementById('dfilters');
+  const gridEl = document.getElementById('dgrid');
+  function renderFilters() {
+    filtersEl.innerHTML = FILTER_GROUPS.map((g) => {
+      const cnt = DESIGNS.filter(g.match).length;
+      const on = g.id === active;
+      return `<button type="button" class="dchip${on ? ' is-active' : ''}" data-filter="${g.id}" aria-pressed="${on}">${escHtml(g.label[LANG] || g.label.pl)} <span>${cnt}</span></button>`;
+    }).join('');
+  }
+  function renderGrid() {
+    const grp = FILTER_GROUPS.find((g) => g.id === active) || FILTER_GROUPS[0];
+    const items = DESIGNS.filter(grp.match);
+    gridEl.innerHTML = items.map((d) =>
+      `<li><a class="dcard" href="${designHref(d.id, typ)}"><span class="dcard__tile tile-bg" data-design="${d.id}"></span><span class="dcard__name">${escHtml(designName(d))}</span></a></li>`).join('');
+    applyDesigns(gridEl);
+    localizeLinks(gridEl);
+  }
+  filtersEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-filter]');
+    if (!btn) return;
+    active = btn.dataset.filter;
+    renderFilters();
+    renderGrid();
+  });
+  renderFilters();
+  renderGrid();
 });
 </script>
 </body>
