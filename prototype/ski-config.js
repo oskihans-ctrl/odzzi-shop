@@ -220,21 +220,21 @@ function previewFinishDefs(uid, spec, portrait, accent = '#be0405') {
   const specExp = matte ? '16' : chrome ? '48' : '36';
   const specConst = matte ? '0.14' : chrome ? '0.68' : '0.44';
   // Screen right-and-down shadow offsets (in rotated portrait local coords: +x = down, -y = right)
-  const sdx1 = portrait ? '1.6' : '1.2', sdy1 = portrait ? '-1.5' : '1.8';
-  const sdx2 = portrait ? '7.6' : '5.2', sdy2 = portrait ? '-9.2' : '9.4';
+  const sdx1 = portrait ? '2.3' : '1.9', sdy1 = portrait ? '-2.2' : '2.2';
+  const sdx2 = portrait ? '10.4' : '6.8', sdy2 = portrait ? '-11.6' : '11.4';
   const bdx1 = portrait ? '1.1' : '0.9', bdy1 = portrait ? '-1.1' : '1.3';
   const bdx2 = portrait ? '2.8' : '2.2', bdy2 = portrait ? '-3.0' : '3.2';
   // Key light coming from screen top-left: in local portrait coords = (-x, +y) => azimuth 135 deg
   const lightAz = portrait ? '135' : '225';
 
   const filters =
-    // 1. Tight contact-zone floor shadow (concentrated at forebody & aftbody contact points; masked off at rocker tips & lifted mid-camber)
+    // 1. Tight contact-zone floor shadow (clears sideExtrudeTx cleanly at forebody & aftbody contact points; masked off at lifted rocker/camber)
     `<filter id="${uid}-shadow-contact" x="-25%" y="-10%" width="150%" height="120%">` +
-      `<feDropShadow dx="${sdx1}" dy="${sdy1}" stdDeviation="1.65" flood-color="#0f172a" flood-opacity=".28"/>` +
+      `<feDropShadow dx="${sdx1}" dy="${sdy1}" stdDeviation="1.3" flood-color="#020617" flood-opacity=".36"/>` +
     '</filter>' +
-    // 2. Wide soft ambient floor shadow (visibly pulls away & diffuses under upturned tip/tail rocker and cambered waist)
+    // 2. Wide soft ambient floor shadow (visibly pulls away under upturned tip/tail rocker and arched camber so bright studio floor peeks through!)
     `<filter id="${uid}-shadow-far" x="-35%" y="-14%" width="170%" height="128%">` +
-      `<feDropShadow dx="${sdx2}" dy="${sdy2}" stdDeviation="8.2" flood-color="#0f172a" flood-opacity=".12"/>` +
+      `<feDropShadow dx="${sdx2}" dy="${sdy2}" stdDeviation="6.8" flood-color="#0f172a" flood-opacity=".13"/>` +
     '</filter>' +
     // 3. Unclipped snowboard binding overhang floor cast (overhanging Union Force heelcup/toe floating ~25 mm above white cyclorama)
     `<filter id="${uid}-sbfloor" x="-50%" y="-50%" width="200%" height="200%">` +
@@ -333,42 +333,41 @@ function previewFinishDefs(uid, spec, portrait, accent = '#be0405') {
       `<stop offset="1" stop-color="#020617" stop-opacity="${matte ? '.12' : '.14'}"/>` +
     '</linearGradient>';
 
-  // Localized TRANSVERSE/ANGLED studio softbox specular bands ONLY where the ski physically curves in 3D:
-  // 1) Tip rocker bend (~8..18% from tip) where shovel turns up toward overhead softbox
-  // 2) Broad diagonal studio panel glint across the cambered waist (~36..58%) + subtle tail rocker bend (~85..93%)
-  // Left ski (sheen) & right ski (sheen2) catch the studio panel at slightly different longitudinal angles — zero cylindrical pipe!
+  // Crisp studio strip-softbox reflections ONLY where the ski physically curves in 3D:
+  // 1) Tight curved shovel-rocker catchlight band (~9..15% from tip) where upturned shovel meets overhead softbox
+  // 2) Narrow crisp longitudinal flank strip (~10% width) shifting slightly across the camber crest + tail rocker kink
   const tipBend = matte
     ? ''
-    : `<linearGradient id="${uid}-tipbend" x1="0.06" y1="0.92" x2="0.21" y2="0.08">` +
+    : `<linearGradient id="${uid}-tipbend" x1="0.08" y1="0.94" x2="0.165" y2="0.06">` +
         '<stop offset="0" stop-color="#ffffff" stop-opacity="0"/>' +
-        `<stop offset=".28" stop-color="#ffffff" stop-opacity="${chrome ? '.18' : '.10'}"/>` +
-        `<stop offset=".48" stop-color="#ffffff" stop-opacity="${chrome ? '.62' : '.38'}"/>` +
-        `<stop offset=".68" stop-color="#ffffff" stop-opacity="${chrome ? '.16' : '.08'}"/>` +
+        `<stop offset=".26" stop-color="#ffffff" stop-opacity="${chrome ? '.20' : '.10'}"/>` +
+        `<stop offset=".48" stop-color="#ffffff" stop-opacity="${chrome ? '.74' : '.52'}"/>` +
+        `<stop offset=".66" stop-color="#ffffff" stop-opacity="${chrome ? '.18' : '.08'}"/>` +
         '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>' +
       '</linearGradient>';
 
   const sheen = matte
     ? ''
-    : `<linearGradient id="${uid}-sheen" x1="0.18" y1="1" x2="0.88" y2="0">` +
+    : `<linearGradient id="${uid}-sheen" x1="0.22" y1="1" x2="0.84" y2="0">` +
         '<stop offset="0" stop-color="#ffffff" stop-opacity="0"/>' +
-        '<stop offset=".24" stop-color="#ffffff" stop-opacity="0"/>' +
-        `<stop offset=".36" stop-color="#ffffff" stop-opacity="${chrome ? '.36' : '.18'}"/>` +
-        `<stop offset=".44" stop-color="#ffffff" stop-opacity="${chrome ? '.16' : '.06'}"/>` +
-        '<stop offset=".54" stop-color="#ffffff" stop-opacity="0"/>' +
-        '<stop offset=".78" stop-color="#ffffff" stop-opacity="0"/>' +
-        `<stop offset=".86" stop-color="#ffffff" stop-opacity="${chrome ? '.38' : '.22'}"/>` +
-        '<stop offset=".94" stop-color="#ffffff" stop-opacity="0"/>' +
+        '<stop offset=".30" stop-color="#ffffff" stop-opacity="0"/>' +
+        `<stop offset=".36" stop-color="#ffffff" stop-opacity="${chrome ? '.46' : '.30'}"/>` +
+        `<stop offset=".41" stop-color="#ffffff" stop-opacity="${chrome ? '.18' : '.08'}"/>` +
+        '<stop offset=".46" stop-color="#ffffff" stop-opacity="0"/>' +
+        '<stop offset=".80" stop-color="#ffffff" stop-opacity="0"/>' +
+        `<stop offset=".86" stop-color="#ffffff" stop-opacity="${chrome ? '.44' : '.28'}"/>` +
+        '<stop offset=".91" stop-color="#ffffff" stop-opacity="0"/>' +
         '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>' +
       '</linearGradient>' +
-      `<linearGradient id="${uid}-sheen2" x1="0.24" y1="1" x2="0.94" y2="0">` +
+      `<linearGradient id="${uid}-sheen2" x1="0.28" y1="1" x2="0.90" y2="0">` +
         '<stop offset="0" stop-color="#ffffff" stop-opacity="0"/>' +
-        '<stop offset=".28" stop-color="#ffffff" stop-opacity="0"/>' +
-        `<stop offset=".40" stop-color="#ffffff" stop-opacity="${chrome ? '.28' : '.13'}"/>` +
-        `<stop offset=".48" stop-color="#ffffff" stop-opacity="${chrome ? '.12' : '.04'}"/>` +
-        '<stop offset=".58" stop-color="#ffffff" stop-opacity="0"/>' +
-        '<stop offset=".80" stop-color="#ffffff" stop-opacity="0"/>' +
-        `<stop offset=".88" stop-color="#ffffff" stop-opacity="${chrome ? '.30' : '.16'}"/>` +
-        '<stop offset=".96" stop-color="#ffffff" stop-opacity="0"/>' +
+        '<stop offset=".34" stop-color="#ffffff" stop-opacity="0"/>' +
+        `<stop offset=".40" stop-color="#ffffff" stop-opacity="${chrome ? '.36' : '.22'}"/>` +
+        `<stop offset=".45" stop-color="#ffffff" stop-opacity="${chrome ? '.14' : '.06'}"/>` +
+        '<stop offset=".50" stop-color="#ffffff" stop-opacity="0"/>' +
+        '<stop offset=".82" stop-color="#ffffff" stop-opacity="0"/>' +
+        `<stop offset=".88" stop-color="#ffffff" stop-opacity="${chrome ? '.34' : '.20'}"/>` +
+        '<stop offset=".93" stop-color="#ffffff" stop-opacity="0"/>' +
         '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>' +
       '</linearGradient>';
 
@@ -482,180 +481,184 @@ function previewBindingsSvg(uid, equipment, x0, cy, len, hWaist, showBindings, p
       `<g transform="translate(${f(cx)} ${f(cy)}) ${floorShift} rotate(${ang})" filter="url(#${uid}-sbfloor)" opacity=".15">` +
         `<path d="M${f(-bw * .50)} ${f(-bh * .26)} C${f(-bw * .58)} ${f(-bh * .58)} ${f(-bw * .24)} ${f(-bh * .68)} ${f(bw * .04)} ${f(-bh * .66)} C${f(bw * .36)} ${f(-bh * .64)} ${f(bw * .56)} ${f(-bh * .50)} ${f(bw * .48)} ${f(-bh * .24)} L${f(bw * .45)} ${f(bh * .40)} C${f(bw * .43)} ${f(bh * .52)} ${f(-bw * .43)} ${f(bh * .52)} ${f(-bw * .45)} ${f(bh * .40)} Z" fill="#0f172a"/>` +
       '</g>';
-    const drawSbBinding = (cx, ang) =>
+    const drawSbBinding = (cx, ang, side = 1) =>
       `<g transform="translate(${f(cx)} ${f(cy)}) rotate(${ang})" filter="url(#${uid}-bshadow)">` +
         // Tight 1.5px dark ambient-occlusion contact crease where baseplate meets snowboard topsheet
         `<path d="M${f(-bw * .485)} ${f(-bh * .22)} C${f(-bw * .515)} ${f(-bh * .445)} ${f(bw * .515)} ${f(-bh * .445)} ${f(bw * .485)} ${f(-bh * .22)} L${f(bw * .465)} ${f(bh * .415)} C${f(bw * .445)} ${f(bh * .535)} ${f(-bw * .445)} ${f(bh * .535)} ${f(-bw * .465)} ${f(bh * .415)} Z" fill="#020617" fill-opacity=".72"/>` +
-        // Tall foreshortened cupped asymmetric highback extending rearward (-bh * .64) + structural vent slots & vertical spine rib
-        `<path d="M${f(-bw * .47)} ${f(-bh * .28)} C${f(-bw * .56)} ${f(-bh * .56)} ${f(-bw * .25)} ${f(-bh * .66)} ${f(bw * .04)} ${f(-bh * .64)} C${f(bw * .34)} ${f(-bh * .62)} ${f(bw * .54)} ${f(-bh * .50)} ${f(bw * .47)} ${f(-bh * .28)} Q0 ${f(-bh * .43)} ${f(-bw * .47)} ${f(-bh * .28)} Z" fill="url(#${uid}-bcap)" stroke="#64748b" stroke-width=".6"/>` +
-        `<path d="M${f(-bw * .39)} ${f(-bh * .30)} C${f(-bw * .43)} ${f(-bh * .49)} ${f(bw * .43)} ${f(-bh * .49)} ${f(bw * .39)} ${f(-bh * .30)} Q0 ${f(-bh * .39)} ${f(-bw * .39)} ${f(-bh * .30)} Z" fill="#020617" fill-opacity=".54"/>` +
-        `<rect x="${f(-bw * .25)}" y="${f(-bh * .53)}" width="${f(bw * .16)}" height="${f(bh * .06)}" rx="1.5" fill="#020617" stroke="#64748b" stroke-width=".45"/>` +
-        `<rect x="${f(bw * .09)}" y="${f(-bh * .53)}" width="${f(bw * .16)}" height="${f(bh * .06)}" rx="1.5" fill="#020617" stroke="#64748b" stroke-width=".45"/>` +
-        `<line x1="0" y1="${f(-bh * .58)}" x2="0" y2="${f(-bh * .37)}" stroke="${accent}" stroke-opacity=".90" stroke-width="1.8" stroke-linecap="round"/>` +
-        `<path d="M${f(-bw * .40)} ${f(-bh * .44)} C${f(-bw * .20)} ${f(-bh * .61)} ${f(bw * .22)} ${f(-bh * .60)} ${f(bw * .40)} ${f(-bh * .42)}" fill="none" stroke="#ffffff" stroke-opacity=".52" stroke-width="1.15" stroke-linecap="round"/>` +
-        // Color-matched anodized forward-lean adjuster (FLAD) block
-        `<rect x="${f(-bw * .115)}" y="${f(-bh * .63)}" width="${f(bw * .23)}" height="${f(bh * .065)}" rx="1.6" fill="url(#${uid}-baccent-h)" stroke="#334155" stroke-width=".45"/>` +
-        `<line x1="${f(-bw * .07)}" y1="${f(-bh * .612)}" x2="${f(bw * .07)}" y2="${f(-bh * .612)}" stroke="#ffffff" stroke-opacity=".72" stroke-width=".75"/>` +
         // Full molded Stage-9 Duraflex carbon baseplate + textured EVA footbed & adjustable gas-pedal toe ramp
         `<path d="M${f(-bw * .47)} ${f(-bh * .22)} C${f(-bw * .50)} ${f(-bh * .42)} ${f(bw * .50)} ${f(-bh * .42)} ${f(bw * .47)} ${f(-bh * .22)} L${f(bw * .45)} ${f(bh * .40)} C${f(bw * .43)} ${f(bh * .52)} ${f(-bw * .43)} ${f(bh * .52)} ${f(-bw * .45)} ${f(bh * .40)} Z" fill="url(#${uid}-bbody)" stroke="#64748b" stroke-width=".6"/>` +
         `<path d="M${f(-bw * .40)} ${f(-bh * .19)} C${f(-bw * .42)} ${f(-bh * .35)} ${f(bw * .42)} ${f(-bh * .35)} ${f(bw * .40)} ${f(-bh * .19)} L${f(bw * .39)} ${f(bh * .37)} C${f(bw * .37)} ${f(bh * .47)} ${f(-bw * .37)} ${f(bh * .47)} ${f(-bw * .39)} ${f(bh * .37)} Z" fill="#232a36" stroke="#475569" stroke-width=".55"/>` +
-        // Molded EVA footbed chevron traction grooves + raised gas-pedal toe ramp seam
-        `<line x1="${f(-bw * .30)}" y1="${f(bh * .25)}" x2="${f(bw * .30)}" y2="${f(bh * .25)}" stroke="#0f172a" stroke-opacity=".85" stroke-width="1.2" stroke-linecap="round"/>` +
-        `<line x1="${f(-bw * .29)}" y1="${f(bh * .27)}" x2="${f(bw * .29)}" y2="${f(bh * .27)}" stroke="#64748b" stroke-opacity=".70" stroke-width=".75" stroke-linecap="round"/>` +
-        `<line x1="${f(-bw * .28)}" y1="${f(bh * .41)}" x2="${f(bw * .28)}" y2="${f(bh * .41)}" stroke="#64748b" stroke-opacity=".75" stroke-width=".95" stroke-linecap="round"/>` +
-        `<line x1="${f(-bw * .23)}" y1="${f(bh * .455)}" x2="${f(bw * .23)}" y2="${f(bh * .455)}" stroke="#64748b" stroke-opacity=".68" stroke-width=".9" stroke-linecap="round"/>` +
-        // Iconic Union Force extruded brushed-aluminum outer heelcup hoop + color-matched side anchor bolts
-        `<path d="M${f(-bw * .475)} ${f(-bh * .18)} C${f(-bw * .525)} ${f(-bh * .47)} ${f(bw * .525)} ${f(-bh * .47)} ${f(bw * .475)} ${f(-bh * .18)}" fill="none" stroke="url(#${uid}-bmetal)" stroke-width="5.2" stroke-linecap="round"/>` +
-        `<path d="M${f(-bw * .46)} ${f(-bh * .20)} C${f(-bw * .49)} ${f(-bh * .44)} ${f(bw * .49)} ${f(-bh * .44)} ${f(bw * .46)} ${f(-bh * .20)}" fill="none" stroke="#ffffff" stroke-opacity=".82" stroke-width="1.15" stroke-linecap="round"/>` +
-        `<circle cx="${f(-bw * .465)}" cy="${f(-bh * .19)}" r="2.4" fill="url(#${uid}-baccent)" stroke="#1e293b" stroke-width=".42"/>` +
-        `<circle cx="${f(bw * .465)}" cy="${f(-bh * .19)}" r="2.4" fill="url(#${uid}-baccent)" stroke="#1e293b" stroke-width=".42"/>` +
-        // WIDE-OPEN recessed center 4x2 mini-disc cavity + anodized ring + 4 flanged washers & countersunk stainless bolts
-        `<circle cx="0" cy="${f(bh * .085)}" r="${f(bw * .29)}" fill="#070a0f" stroke="${accent}" stroke-opacity=".85" stroke-width="1.2"/>` +
-        `<circle cx="0" cy="${f(bh * .085)}" r="${f(bw * .245)}" fill="#2a3342" stroke="#94a3b8" stroke-width=".6"/>` +
-        `<circle cx="0" cy="${f(bh * .085)}" r="${f(bw * .185)}" fill="#121722" stroke="#475569" stroke-width=".45"/>` +
-        screw(-bw * .095, bh * .085 - bw * .092) + screw(bw * .095, bh * .085 - bw * .092) +
-        screw(-bw * .095, bh * .085 + bw * .092) + screw(bw * .095, bh * .085 + bw * .092) +
+        // Segmented thermoformed EVA footbed pads + micro-traction tread grooves & raised gas-pedal seam
+        `<path d="M${f(-bw * .34)} ${f(-bh * .06)} L${f(bw * .34)} ${f(-bh * .06)} M${f(-bw * .32)} ${f(bh * .23)} L${f(bw * .32)} ${f(bh * .23)}" stroke="#0f172a" stroke-opacity=".82" stroke-width="1.25" stroke-linecap="round"/>` +
+        `<line x1="${f(-bw * .29)}" y1="${f(bh * .255)}" x2="${f(bw * .29)}" y2="${f(bh * .255)}" stroke="#64748b" stroke-opacity=".68" stroke-width=".75" stroke-linecap="round"/>` +
+        `<line x1="${f(-bw * .27)}" y1="${f(bh * .32)}" x2="${f(bw * .27)}" y2="${f(bh * .32)}" stroke="#475569" stroke-opacity=".55" stroke-width=".75" stroke-dasharray="3.2 2.4"/>` +
+        `<line x1="${f(-bw * .26)}" y1="${f(bh * .42)}" x2="${f(bw * .26)}" y2="${f(bh * .42)}" stroke="#64748b" stroke-opacity=".75" stroke-width=".9" stroke-linecap="round"/>` +
+        // CORRECT Z-ORDER: Extruded brushed-aluminum Union Force outer heelcup collar drawn UNDER/OUTSIDE the highback!
+        `<path d="M${f(-bw * .475)} ${f(-bh * .19)} C${f(-bw * .54)} ${f(-bh * .49)} ${f(bw * .54)} ${f(-bh * .49)} ${f(bw * .475)} ${f(-bh * .19)}" fill="none" stroke="url(#${uid}-bmetal)" stroke-width="5.2" stroke-linecap="round"/>` +
+        `<path d="M${f(-bw * .46)} ${f(-bh * .21)} C${f(-bw * .51)} ${f(-bh * .46)} ${f(bw * .51)} ${f(-bh * .46)} ${f(bw * .46)} ${f(-bh * .21)}" fill="none" stroke="#ffffff" stroke-opacity=".82" stroke-width="1.15" stroke-linecap="round"/>` +
+        `<circle cx="${f(-bw * .465)}" cy="${f(-bh * .19)}" r="2.35" fill="url(#${uid}-baccent)" stroke="#1e293b" stroke-width=".42"/>` +
+        `<circle cx="${f(bw * .465)}" cy="${f(-bh * .19)}" r="2.35" fill="url(#${uid}-baccent)" stroke="#1e293b" stroke-width=".42"/>` +
+        // Tall cupped asymmetric highback rising cleanly INSIDE & ABOVE the aluminum heelcup collar + inner-well shadow + EVA top lip!
+        `<path d="M${f(-bw * .43)} ${f(-bh * .30)} C${f(-bw * .47)} ${f(-bh * .45)} ${f(bw * .47)} ${f(-bh * .45)} ${f(bw * .43)} ${f(-bh * .30)} Q0 ${f(-bh * .36)} ${f(-bw * .43)} ${f(-bh * .30)} Z" fill="#020617" fill-opacity=".48"/>` +
+        `<path d="M${f(-bw * .45)} ${f(-bh * .31)} C${f(-bw * .53)} ${f(-bh * .57)} ${f(-bw * .24)} ${f(-bh * .67)} ${f(bw * .04)} ${f(-bh * .65)} C${f(bw * .33)} ${f(-bh * .63)} ${f(bw * .52)} ${f(-bh * .52)} ${f(bw * .45)} ${f(-bh * .31)} Q0 ${f(-bh * .45)} ${f(-bw * .45)} ${f(-bh * .31)} Z" fill="url(#${uid}-bcap)" stroke="#64748b" stroke-width=".6"/>` +
+        `<path d="M${f(-bw * .37)} ${f(-bh * .34)} C${f(-bw * .41)} ${f(-bh * .51)} ${f(bw * .41)} ${f(-bh * .51)} ${f(bw * .37)} ${f(-bh * .34)} Q0 ${f(-bh * .42)} ${f(-bw * .37)} ${f(-bh * .34)} Z" fill="#020617" fill-opacity=".46"/>` +
+        `<rect x="${f(-bw * .24)}" y="${f(-bh * .55)}" width="${f(bw * .155)}" height="${f(bh * .058)}" rx="1.5" fill="#020617" stroke="#64748b" stroke-width=".42"/>` +
+        `<rect x="${f(bw * .085)}" y="${f(-bh * .55)}" width="${f(bw * .155)}" height="${f(bh * .058)}" rx="1.5" fill="#020617" stroke="#64748b" stroke-width=".42"/>` +
+        `<line x1="0" y1="${f(-bh * .60)}" x2="0" y2="${f(-bh * .41)}" stroke="${accent}" stroke-opacity=".90" stroke-width="1.8" stroke-linecap="round"/>` +
+        `<path d="M${f(-bw * .38)} ${f(-bh * .47)} C${f(-bw * .19)} ${f(-bh * .63)} ${f(bw * .21)} ${f(-bh * .62)} ${f(bw * .38)} ${f(-bh * .45)}" fill="none" stroke="#ffffff" stroke-opacity=".58" stroke-width="1.25" stroke-linecap="round"/>` +
+        // Color-matched anodized forward-lean adjuster (FLAD) block at highback crest
+        `<rect x="${f(-bw * .11)}" y="${f(-bh * .64)}" width="${f(bw * .22)}" height="${f(bh * .06)}" rx="1.6" fill="url(#${uid}-baccent-h)" stroke="#334155" stroke-width=".45"/>` +
+        `<line x1="${f(-bw * .065)}" y1="${f(-bh * .622)}" x2="${f(bw * .065)}" y2="${f(-bh * .622)}" stroke="#ffffff" stroke-opacity=".72" stroke-width=".75"/>` +
+        // Proportionate recessed center 4x2 mini-disc cavity (r = bw * .22 — zero oversized bullseye!) + 4 flanged washers & stainless bolts
+        `<circle cx="0" cy="${f(bh * .085)}" r="${f(bw * .225)}" fill="#070a0f" stroke="${accent}" stroke-opacity=".78" stroke-width="1.05"/>` +
+        `<circle cx="0" cy="${f(bh * .085)}" r="${f(bw * .19)}" fill="#2a3342" stroke="#94a3b8" stroke-width=".55"/>` +
+        `<circle cx="0" cy="${f(bh * .085)}" r="${f(bw * .14)}" fill="#121722" stroke="#475569" stroke-width=".4"/>` +
+        screw(-bw * .078, bh * .085 - bw * .074) + screw(bw * .078, bh * .085 - bw * .074) +
+        screw(-bw * .078, bh * .085 + bw * .074) + screw(bw * .078, bh * .085 + bw * .074) +
         // Strong directional cast shadows beneath BOTH distinctly separated straps onto the EVA footbed
-        `<path d="M${f(-bw * .48)} ${f(-bh * .17)} Q0 ${f(-bh * .21)} ${f(bw * .48)} ${f(-bh * .17)} L${f(bw * .48)} ${f(-bh * .05)} Q0 ${f(-bh * .09)} ${f(-bw * .48)} ${f(-bh * .05)} Z" fill="#020617" fill-opacity=".72"/>` +
-        `<path d="M${f(-bw * .45)} ${f(bh * .345)} Q0 ${f(bh * .305)} ${f(bw * .45)} ${f(bh * .345)} L${f(bw * .44)} ${f(bh * .445)} Q0 ${f(bh * .475)} ${f(-bw * .44)} ${f(bh * .445)} Z" fill="#020617" fill-opacity=".62"/>` +
-        // Prominent contoured Exoframe 6.0 ankle strap: sculpted ribs, honeycomb window, toothed TPU ladder & forged magnesium ratchet!
-        `<path d="M${f(-bw * .55)} ${f(-bh * .25)} Q${f(-bw * .20)} ${f(-bh * .305)} 0 ${f(-bh * .285)} Q${f(bw * .20)} ${f(-bh * .305)} ${f(bw * .55)} ${f(-bh * .24)} L${f(bw * .55)} ${f(-bh * .105)} Q${f(bw * .20)} ${f(-bh * .065)} 0 ${f(-bh * .088)} Q${f(-bw * .20)} ${f(-bh * .065)} ${f(-bw * .55)} ${f(-bh * .105)} Z" fill="url(#${uid}-bcap)" stroke="#94a3b8" stroke-width=".75"/>` +
-        `<rect x="${f(-bw * .26)}" y="${f(-bh * .23)}" width="${f(bw * .34)}" height="${f(bh * .072)}" rx="2.4" fill="#18202c" stroke="${accent}" stroke-opacity=".88" stroke-width="1.0"/>` +
-        `<line x1="${f(-bw * .16)}" y1="${f(-bh * .23)}" x2="${f(-bw * .16)}" y2="${f(-bh * .158)}" stroke="#475569" stroke-width="1.0"/>` +
-        `<line x1="${f(-bw * .04)}" y1="${f(-bh * .23)}" x2="${f(-bw * .04)}" y2="${f(-bh * .158)}" stroke="#475569" stroke-width="1.0"/>` +
-        `<path d="M${f(-bw * .42)} ${f(-bh * .248)} Q0 ${f(-bh * .285)} ${f(bw * .22)} ${f(-bh * .238)}" fill="none" stroke="#ffffff" stroke-opacity=".62" stroke-width="1.25" stroke-linecap="round"/>` +
-        `<line x1="${f(bw * .10)}" y1="${f(-bh * .178)}" x2="${f(bw * .53)}" y2="${f(-bh * .173)}" stroke="#020617" stroke-width="3.8" stroke-dasharray="1.8 1.3"/>` +
-        `<line x1="${f(bw * .10)}" y1="${f(-bh * .178)}" x2="${f(bw * .53)}" y2="${f(-bh * .173)}" stroke="#94a3b8" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="1.8 1.3"/>` +
-        `<rect x="${f(bw * .18)}" y="${f(-bh * .248)}" width="${f(bw * .34)}" height="${f(bh * .118)}" rx="2.4" fill="url(#${uid}-bmetal-h)" stroke="#475569" stroke-width=".58"/>` +
-        `<line x1="${f(bw * .22)}" y1="${f(-bh * .224)}" x2="${f(bw * .48)}" y2="${f(-bh * .224)}" stroke="#ffffff" stroke-opacity=".92" stroke-width="1.05" stroke-linecap="round"/>` +
-        `<rect x="${f(bw * .25)}" y="${f(-bh * .194)}" width="${f(bw * .18)}" height="${f(bh * .036)}" rx=".8" fill="url(#${uid}-baccent-h)"/>` +
-        // Separate narrower cupped TS 5.0 toe-cap strap crossing front gas-pedal + its own ladder tail & magnesium ratchet
-        `<path d="M${f(-bw * .49)} ${f(bh * .295)} Q0 ${f(bh * .25)} ${f(bw * .49)} ${f(bh * .295)} L${f(bw * .47)} ${f(bh * .398)} Q0 ${f(bh * .438)} ${f(-bw * .47)} ${f(bh * .398)} Z" fill="url(#${uid}-bcap)" stroke="#94a3b8" stroke-width=".68"/>` +
-        `<rect x="${f(-bw * .22)}" y="${f(bh * .316)}" width="${f(bw * .26)}" height="${f(bh * .048)}" rx="1.6" fill="#18202c" stroke="#64748b" stroke-width=".55"/>` +
-        `<path d="M${f(-bw * .34)} ${f(bh * .315)} Q0 ${f(bh * .288)} ${f(bw * .18)} ${f(bh * .315)}" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/>` +
-        `<line x1="${f(bw * .06)}" y1="${f(bh * .348)}" x2="${f(bw * .46)}" y2="${f(bh * .348)}" stroke="#020617" stroke-width="3.0" stroke-dasharray="1.5 1.2"/>` +
-        `<rect x="${f(bw * .18)}" y="${f(bh * .30)}" width="${f(bw * .275)}" height="${f(bh * .092)}" rx="2.0" fill="url(#${uid}-bmetal-h)" stroke="#475569" stroke-width=".52"/>` +
-        `<line x1="${f(bw * .21)}" y1="${f(bh * .32)}" x2="${f(bw * .425)}" y2="${f(bh * .32)}" stroke="#ffffff" stroke-opacity=".88" stroke-width=".9" stroke-linecap="round"/>` +
-        `<rect x="${f(bw * .24)}" y="${f(bh * .348)}" width="${f(bw * .14)}" height="${f(bh * .028)}" rx=".6" fill="url(#${uid}-baccent-h)"/>` +
+        `<path d="M${f(-bw * .44)} ${f(-bh * .16)} Q0 ${f(-bh * .22)} ${f(bw * .44)} ${f(-bh * .16)} L${f(bw * .44)} ${f(-bh * .06)} Q0 ${f(-bh * .11)} ${f(-bw * .44)} ${f(-bh * .06)} Z" fill="#020617" fill-opacity=".68"/>` +
+        `<path d="M${f(-bw * .42)} ${f(bh * .39)} Q0 ${f(bh * .35)} ${f(bw * .42)} ${f(bh * .39)} L${f(bw * .40)} ${f(bh * .47)} Q0 ${f(bh * .50)} ${f(-bw * .40)} ${f(bh * .47)} Z" fill="#020617" fill-opacity=".56"/>` +
+        // LATERALLY MIRRORED STRAP + RATCHET SUBGROUP (side=-1 front foot puts buckles on outer nose side; side=+1 back foot on outer tail side!)
+        `<g transform="scale(${side} 1)">` +
+          // Tapered contoured Exoframe 6.0 ankle strap anchored flush at ±bw * .48, arched rearward in 3D perspective + honeycomb ribs & forged ratchet
+          `<path d="M${f(-bw * .48)} ${f(-bh * .20)} Q${f(-bw * .18)} ${f(-bh * .31)} 0 ${f(-bh * .295)} Q${f(bw * .18)} ${f(-bh * .31)} ${f(bw * .48)} ${f(-bh * .19)} L${f(bw * .48)} ${f(-bh * .095)} Q${f(bw * .18)} ${f(-bh * .115)} 0 ${f(-bh * .125)} Q${f(-bw * .18)} ${f(-bh * .115)} ${f(-bw * .48)} ${f(-bh * .095)} Z" fill="url(#${uid}-bcap)" stroke="#94a3b8" stroke-width=".7"/>` +
+          `<rect x="${f(-bw * .24)}" y="${f(-bh * .245)}" width="${f(bw * .32)}" height="${f(bh * .072)}" rx="2.4" fill="#18202c" stroke="${accent}" stroke-opacity=".86" stroke-width=".95"/>` +
+          `<line x1="${f(-bw * .14)}" y1="${f(-bh * .245)}" x2="${f(-bw * .14)}" y2="${f(-bh * .173)}" stroke="#475569" stroke-width="1.0"/>` +
+          `<line x1="${f(-bw * .02)}" y1="${f(-bh * .245)}" x2="${f(-bw * .02)}" y2="${f(-bh * .173)}" stroke="#475569" stroke-width="1.0"/>` +
+          `<path d="M${f(-bw * .38)} ${f(-bh * .24)} Q0 ${f(-bh * .29)} ${f(bw * .22)} ${f(-bh * .235)}" fill="none" stroke="#ffffff" stroke-opacity=".62" stroke-width="1.2" stroke-linecap="round"/>` +
+          `<line x1="${f(bw * .10)}" y1="${f(-bh * .165)}" x2="${f(bw * .47)}" y2="${f(-bh * .155)}" stroke="#020617" stroke-width="3.6" stroke-dasharray="1.8 1.3"/>` +
+          `<line x1="${f(bw * .10)}" y1="${f(-bh * .165)}" x2="${f(bw * .47)}" y2="${f(-bh * .155)}" stroke="#94a3b8" stroke-opacity=".45" stroke-width="1.15" stroke-dasharray="1.8 1.3"/>` +
+          `<rect x="${f(bw * .17)}" y="${f(-bh * .235)}" width="${f(bw * .30)}" height="${f(bh * .11)}" rx="2.4" fill="url(#${uid}-bmetal-h)" stroke="#475569" stroke-width=".58"/>` +
+          `<line x1="${f(bw * .21)}" y1="${f(-bh * .212)}" x2="${f(bw * .43)}" y2="${f(-bh * .212)}" stroke="#ffffff" stroke-opacity=".92" stroke-width="1.0" stroke-linecap="round"/>` +
+          `<rect x="${f(bw * .23)}" y="${f(-bh * .184)}" width="${f(bw * .16)}" height="${f(bh * .034)}" rx=".8" fill="url(#${uid}-baccent-h)"/>` +
+          // Contoured cupped TS 5.0 toe-cap strap hugging the curved front gas-pedal contour (+bh*.36..+.47) + flush outer toe ratchet
+          `<path d="M${f(-bw * .44)} ${f(bh * .36)} Q0 ${f(bh * .315)} ${f(bw * .44)} ${f(bh * .36)} L${f(bw * .41)} ${f(bh * .45)} Q0 ${f(bh * .485)} ${f(-bw * .41)} ${f(bh * .45)} Z" fill="url(#${uid}-bcap)" stroke="#94a3b8" stroke-width=".65"/>` +
+          `<rect x="${f(-bw * .20)}" y="${f(bh * .378)}" width="${f(bw * .24)}" height="${f(bh * .045)}" rx="1.6" fill="#18202c" stroke="#64748b" stroke-width=".52"/>` +
+          `<path d="M${f(-bw * .30)} ${f(bh * .378)} Q0 ${f(bh * .352)} ${f(bw * .16)} ${f(bh * .378)}" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.05" stroke-linecap="round"/>` +
+          `<line x1="${f(bw * .08)}" y1="${f(bh * .405)}" x2="${f(bw * .42)}" y2="${f(bh * .405)}" stroke="#020617" stroke-width="2.8" stroke-dasharray="1.5 1.2"/>` +
+          `<rect x="${f(bw * .17)}" y="${f(bh * .362)}" width="${f(bw * .245)}" height="${f(bh * .082)}" rx="2.0" fill="url(#${uid}-bmetal-h)" stroke="#475569" stroke-width=".5"/>` +
+          `<line x1="${f(bw * .20)}" y1="${f(bh * .381)}" x2="${f(bw * .385)}" y2="${f(bh * .381)}" stroke="#ffffff" stroke-opacity=".88" stroke-width=".85" stroke-linecap="round"/>` +
+          `<rect x="${f(bw * .22)}" y="${f(bh * .406)}" width="${f(bw * .125)}" height="${f(bh * .025)}" rx=".6" fill="url(#${uid}-baccent-h)"/>` +
+        '</g>' +
       '</g>';
-    // Authentic natural duck stance (+15° front / -12° back)!
+    // Authentic natural duck stance (+15° front with outer nose-side ratchets, -12° back with outer tail-side ratchets)!
     return drawSbFloorCast(x0 + len * .33, 15) + drawSbFloorCast(x0 + len * .67, -12) +
-           drawSbBinding(x0 + len * .33, 15) + drawSbBinding(x0 + len * .67, -12);
+           drawSbBinding(x0 + len * .33, 15, -1) + drawSbBinding(x0 + len * .67, -12, 1);
   }
 
   if (!showBindings) return '';
 
   // TRUE-SCALE FLAT-MOUNTED TWO-PIECE MARKER GRIFFON 13 (NO rental demo track — bare customer wrap shines cleanly underfoot!)
-  // Real Triple Pivot Elite toe width (~72 mm wide) + adult 315 mm boot-sole span (toe 43.5%, heel 62.2%, boot center ~53%).
+  // Wide Triple Pivot Elite toe (~74 mm) vs narrower, longer Inter-Pivot heel turret + tightly tucked retracted brake arms!
   const w = Math.min(hWaist * .88, 20.5);
   const xToe = x0 + len * .435;
   const xHeel = x0 + len * .622;
-  // Real sprung anodized brake arms anchored into chunky pivot blocks & extending cleanly past steel edges!
-  const brakeY = Math.max(w * 1.36, hWaist + 7.2);
+  // Tightly tucked retracted ski brakes hugging the waist steel edges (just 2.6u clearance — zero wide handlebar flare!)
+  const brakeY = Math.max(w * 1.08, hWaist + 2.6);
   // Subtle recessed dark-anodized mounting screw sockets (real Marker 4-bolt baseplate pattern, never bright cartoon rivets!)
   const boltSocket = (bx, by) =>
     `<circle cx="${f(bx)}" cy="${f(by)}" r="1.45" fill="#05080d" stroke="#334155" stroke-width=".35"/>` +
     `<circle cx="${f(bx)}" cy="${f(by)}" r=".55" fill="#64748b" fill-opacity=".55"/>`;
   // Subtle left/right key-light variation so the ski pair's bindings never look pixel-cloned
-  const hiOp = boardIdx === 1 ? '.46' : '.68';
-  const rimOp = boardIdx === 1 ? '.30' : '.46';
+  const hiOp = boardIdx === 1 ? '.52' : '.74';
+  const rimOp = boardIdx === 1 ? '.38' : '.56';
 
   return `<g filter="url(#${uid}-bshadow)">` +
-    // ---- A. MARKER GRIFFON 13 TRIPLE-PIVOT ELITE TOE PIECE (dark satin glass-filled nylon wings + horizontal spring bar + flat matte-PTFE AFD with brushed steel lip!) ----
+    // ---- A. MARKER GRIFFON 13 TRIPLE-PIVOT ELITE TOE PIECE (wide T-bar barrel + explicit cast shadow + high-contrast ivory PTFE AFD!) ----
+    // Offset directional studio cast shadow thrown by the tall Triple-Pivot T-bar & wings across the topsheet (separates black bindings on dark carbon!)
+    `<path d="M${f(xToe - 14.5)} ${f(cy - w * 1.18)} L${f(xToe + 18.0)} ${f(cy - w * .98)} L${f(xToe + 27.5)} ${f(cy - w * .52)} L${f(xToe + 26.5)} ${f(cy + w * .38)} L${f(xToe - 14.0)} ${f(cy + w * .88)} Z" fill="#020617" fill-opacity=".40"/>` +
     // Tight dark ambient-occlusion contact gasket where toe chassis bolts flush onto the topsheet
-    `<path d="M${f(xToe - 20.2)} ${f(cy - w * .56)} L${f(xToe - 11.4)} ${f(cy - w * 1.02)} L${f(xToe + 12.6)} ${f(cy - w * .92)} L${f(xToe + 23.0)} ${f(cy - w * .68)} L${f(xToe + 24.6)} ${f(cy - w * .48)} L${f(xToe + 24.6)} ${f(cy + w * .48)} L${f(xToe + 23.0)} ${f(cy + w * .68)} L${f(xToe + 12.6)} ${f(cy + w * .92)} L${f(xToe - 11.4)} ${f(cy + w * 1.02)} L${f(xToe - 20.2)} ${f(cy + w * .56)} Z" fill="#020617" fill-opacity=".52"/>` +
+    `<path d="M${f(xToe - 20.2)} ${f(cy - w * .56)} L${f(xToe - 11.4)} ${f(cy - w * 1.04)} L${f(xToe + 12.6)} ${f(cy - w * .94)} L${f(xToe + 23.0)} ${f(cy - w * .68)} L${f(xToe + 24.6)} ${f(cy - w * .48)} L${f(xToe + 24.6)} ${f(cy + w * .48)} L${f(xToe + 23.0)} ${f(cy + w * .68)} L${f(xToe + 12.6)} ${f(cy + w * .94)} L${f(xToe - 11.4)} ${f(cy + w * 1.04)} L${f(xToe - 20.2)} ${f(cy + w * .56)} Z" fill="#020617" fill-opacity=".56"/>` +
     // Tapered composite base chassis + 4 recessed baseplate mounting bolt wells
-    `<path d="M${f(xToe - 19)} ${f(cy - w * .52)} L${f(xToe - 11)} ${f(cy - w * .96)} L${f(xToe + 12)} ${f(cy - w * .86)} L${f(xToe + 22)} ${f(cy - w * .62)} L${f(xToe + 23.5)} ${f(cy - w * .44)} L${f(xToe + 23.5)} ${f(cy + w * .44)} L${f(xToe + 22)} ${f(cy + w * .62)} L${f(xToe + 12)} ${f(cy + w * .86)} L${f(xToe - 11)} ${f(cy + w * .96)} L${f(xToe - 19)} ${f(cy + w * .52)} Z" fill="url(#${uid}-bbody)" stroke="#334155" stroke-width=".48"/>` +
+    `<path d="M${f(xToe - 19)} ${f(cy - w * .52)} L${f(xToe - 11)} ${f(cy - w * .96)} L${f(xToe + 12)} ${f(cy - w * .86)} L${f(xToe + 22)} ${f(cy - w * .62)} L${f(xToe + 23.5)} ${f(cy - w * .44)} L${f(xToe + 23.5)} ${f(cy + w * .44)} L${f(xToe + 22)} ${f(cy + w * .62)} L${f(xToe + 12)} ${f(cy + w * .86)} L${f(xToe - 11)} ${f(cy + w * .96)} L${f(xToe - 19)} ${f(cy + w * .52)} Z" fill="url(#${uid}-bbody)" stroke="#475569" stroke-width=".5"/>` +
     boltSocket(xToe - 15.6, cy - w * .42) + boltSocket(xToe - 15.6, cy + w * .42) +
     boltSocket(xToe + 19.6, cy - w * .50) + boltSocket(xToe + 19.6, cy + w * .50) +
     // Machined front nose DIN adjustment screw collar (iconic Marker Griffon front bolt!)
     `<rect x="${f(xToe - 21.8)}" y="${f(cy - 2.4)}" width="3.4" height="4.8" rx=".9" fill="url(#${uid}-bmetal)" stroke="#1e293b" stroke-width=".35"/>` +
     `<line x1="${f(xToe - 20.8)}" y1="${f(cy)}" x2="${f(xToe - 19.1)}" y2="${f(cy)}" stroke="#0f172a" stroke-width=".58"/>` +
-    // Directional cast shadow separating raised toe wings from topsheet
-    `<path d="M${f(xToe + 1)} ${f(cy - w * 1.08)} L${f(xToe + 19)} ${f(cy - w * .72)} L${f(xToe + 14)} ${f(cy - w * .42)} L${f(xToe - 2)} ${f(cy - w * .68)} Z" fill="#020617" fill-opacity=".48"/>` +
-    // Wide transverse horizontal Triple-Pivot spring barrel across the front (iconic Marker Griffon T-bar silhouette!)
-    `<rect x="${f(xToe - 15)}" y="${f(cy - w * 1.08)}" width="15.2" height="${f(w * 2.16)}" rx="3.2" fill="url(#${uid}-bcap)" stroke="#64748b" stroke-width=".52"/>` +
-    `<line x1="${f(xToe - 12.2)}" y1="${f(cy - w * .92)}" x2="${f(xToe - 12.2)}" y2="${f(cy + w * .92)}" stroke="#ffffff" stroke-opacity="${rimOp}" stroke-width=".95" stroke-linecap="round"/>` +
-    `<line x1="${f(xToe - 5.5)}" y1="${f(cy - w * .96)}" x2="${f(xToe - 5.5)}" y2="${f(cy + w * .96)}" stroke="#020617" stroke-opacity=".45" stroke-width=".75"/>` +
-    `<line x1="${f(xToe - 1.4)}" y1="${f(cy - w * .94)}" x2="${f(xToe - 1.4)}" y2="${f(cy + w * .94)}" stroke="#020617" stroke-opacity=".65" stroke-width=".85"/>` +
-    // Side anodized color-matched spring end-caps with crisp chamfer glint (pro-edition Marker colorway!)
-    `<rect x="${f(xToe - 12.6)}" y="${f(cy - w * 1.16)}" width="10.2" height="3.1" rx=".8" fill="url(#${uid}-baccent-h)" stroke="#334155" stroke-width=".35"/>` +
-    `<rect x="${f(xToe - 12.6)}" y="${f(cy + w * 1.16 - 3.1)}" width="10.2" height="3.1" rx=".8" fill="url(#${uid}-baccent-h)" stroke="#334155" stroke-width=".35"/>` +
-    // Authentic dark satin glass-filled nylon dual toe wings + anodized color-matched outer chamfer inlay & steel glide tips
-    `<path d="M${f(xToe - 0.8)} ${f(cy - w * 1.04)} L${f(xToe + 9.4)} ${f(cy - w * .94)} L${f(xToe + 18.6)} ${f(cy - w * .56)} L${f(xToe + 14.8)} ${f(cy - w * .34)} L${f(xToe + 8.2)} ${f(cy - w * .60)} L${f(xToe - 1.8)} ${f(cy - w * .64)} Z" fill="url(#${uid}-bcap)" stroke="#64748b" stroke-width=".48"/>` +
-    `<path d="M${f(xToe - 0.8)} ${f(cy + w * 1.04)} L${f(xToe + 9.4)} ${f(cy + w * .94)} L${f(xToe + 18.6)} ${f(cy + w * .56)} L${f(xToe + 14.8)} ${f(cy + w * .34)} L${f(xToe + 8.2)} ${f(cy + w * .60)} L${f(xToe - 1.8)} ${f(cy + w * .64)} Z" fill="url(#${uid}-bcap)" stroke="#64748b" stroke-width=".48"/>` +
-    `<path d="M${f(xToe + 1.2)} ${f(cy - w * .91)} L${f(xToe + 9.0)} ${f(cy - w * .82)} L${f(xToe + 14.5)} ${f(cy - w * .58)}" fill="none" stroke="${accent}" stroke-opacity=".86" stroke-width="1.2" stroke-linecap="round"/>` +
-    `<path d="M${f(xToe + 1.2)} ${f(cy + w * .91)} L${f(xToe + 9.0)} ${f(cy + w * .82)} L${f(xToe + 14.5)} ${f(cy + w * .58)}" fill="none" stroke="${accent}" stroke-opacity=".86" stroke-width="1.2" stroke-linecap="round"/>` +
+    // Wide transverse horizontal Triple-Pivot spring barrel across the front (unmistakable wide T-bar silhouette: w * 2.24!)
+    `<rect x="${f(xToe - 15.4)}" y="${f(cy - w * 1.12)}" width="15.8" height="${f(w * 2.24)}" rx="3.2" fill="url(#${uid}-bcap)" stroke="#94a3b8" stroke-opacity=".75" stroke-width=".55"/>` +
+    `<line x1="${f(xToe - 12.6)}" y1="${f(cy - w * .96)}" x2="${f(xToe - 12.6)}" y2="${f(cy + w * .96)}" stroke="#ffffff" stroke-opacity="${rimOp}" stroke-width="1.05" stroke-linecap="round"/>` +
+    `<line x1="${f(xToe - 5.5)}" y1="${f(cy - w * .98)}" x2="${f(xToe - 5.5)}" y2="${f(cy + w * .98)}" stroke="#020617" stroke-opacity=".48" stroke-width=".8"/>` +
+    `<line x1="${f(xToe - 1.2)}" y1="${f(cy - w * .96)}" x2="${f(xToe - 1.2)}" y2="${f(cy + w * .96)}" stroke="#020617" stroke-opacity=".68" stroke-width=".85"/>` +
+    // Side anodized color-matched cylindrical spring end-caps with crisp chamfer glint
+    `<rect x="${f(xToe - 13.0)}" y="${f(cy - w * 1.20)}" width="10.8" height="3.3" rx=".9" fill="url(#${uid}-baccent-h)" stroke="#334155" stroke-width=".35"/>` +
+    `<rect x="${f(xToe - 13.0)}" y="${f(cy + w * 1.20 - 3.3)}" width="10.8" height="3.3" rx=".9" fill="url(#${uid}-baccent-h)" stroke="#334155" stroke-width=".35"/>` +
+    // Authentic dark satin glass-filled nylon dual toe wings + crisp key-lit bevels & anodized outer chamfer inlay
+    `<path d="M${f(xToe - 0.8)} ${f(cy - w * 1.06)} L${f(xToe + 9.2)} ${f(cy - w * .95)} L${f(xToe + 18.0)} ${f(cy - w * .56)} L${f(xToe + 14.0)} ${f(cy - w * .34)} L${f(xToe + 8.0)} ${f(cy - w * .60)} L${f(xToe - 1.8)} ${f(cy - w * .64)} Z" fill="url(#${uid}-bcap)" stroke="#64748b" stroke-width=".52"/>` +
+    `<path d="M${f(xToe - 0.8)} ${f(cy + w * 1.06)} L${f(xToe + 9.2)} ${f(cy + w * .95)} L${f(xToe + 18.0)} ${f(cy + w * .56)} L${f(xToe + 14.0)} ${f(cy + w * .34)} L${f(xToe + 8.0)} ${f(cy + w * .60)} L${f(xToe - 1.8)} ${f(cy + w * .64)} Z" fill="url(#${uid}-bcap)" stroke="#64748b" stroke-width=".52"/>` +
+    `<path d="M${f(xToe + 1.2)} ${f(cy - w * .92)} L${f(xToe + 8.8)} ${f(cy - w * .83)} L${f(xToe + 14.0)} ${f(cy - w * .59)}" fill="none" stroke="${accent}" stroke-opacity=".88" stroke-width="1.25" stroke-linecap="round"/>` +
+    `<path d="M${f(xToe + 1.2)} ${f(cy + w * .92)} L${f(xToe + 8.8)} ${f(cy + w * .83)} L${f(xToe + 14.0)} ${f(cy + w * .59)}" fill="none" stroke="${accent}" stroke-opacity=".88" stroke-width="1.25" stroke-linecap="round"/>` +
     // Subtle machined steel inner boot-toe contact roller tips + wing pivot hex pins
-    `<line x1="${f(xToe + 15.2)}" y1="${f(cy - w * .40)}" x2="${f(xToe + 18.2)}" y2="${f(cy - w * .55)}" stroke="#e2e8f0" stroke-opacity="${hiOp}" stroke-width="1.25" stroke-linecap="round"/>` +
-    `<line x1="${f(xToe + 15.2)}" y1="${f(cy + w * .40)}" x2="${f(xToe + 18.2)}" y2="${f(cy + w * .55)}" stroke="#e2e8f0" stroke-opacity="${hiOp}" stroke-width="1.25" stroke-linecap="round"/>` +
+    `<line x1="${f(xToe + 14.6)}" y1="${f(cy - w * .40)}" x2="${f(xToe + 17.6)}" y2="${f(cy - w * .55)}" stroke="#e2e8f0" stroke-opacity="${hiOp}" stroke-width="1.25" stroke-linecap="round"/>` +
+    `<line x1="${f(xToe + 14.6)}" y1="${f(cy + w * .40)}" x2="${f(xToe + 17.6)}" y2="${f(cy + w * .55)}" stroke="#e2e8f0" stroke-opacity="${hiOp}" stroke-width="1.25" stroke-linecap="round"/>` +
     `<circle cx="${f(xToe + 4.4)}" cy="${f(cy - w * .80)}" r="1.25" fill="#05080d" stroke="#64748b" stroke-width=".35"/>` +
     `<circle cx="${f(xToe + 4.4)}" cy="${f(cy + w * .80)}" r="1.25" fill="#05080d" stroke="#64748b" stroke-width=".35"/>` +
-    `<path d="M${f(xToe + 0.5)} ${f(cy + w * .96)} L${f(xToe + 9.2)} ${f(cy + w * .86)} L${f(xToe + 17.4)} ${f(cy + w * .54)}" fill="none" stroke="#ffffff" stroke-opacity="${rimOp}" stroke-width=".75" stroke-linecap="round" stroke-linejoin="round"/>` +
-    // Central contoured nose bridge + color-matched front accent bar + crisp recessed clear DIN scale window
-    `<path d="M${f(xToe - 19.6)} ${f(cy - w * .38)} L${f(xToe + 8.4)} ${f(cy - w * .46)} L${f(xToe + 11.4)} ${f(cy - w * .30)} L${f(xToe + 11.4)} ${f(cy + w * .30)} L${f(xToe + 8.4)} ${f(cy + w * .46)} L${f(xToe - 19.6)} ${f(cy + w * .38)} Z" fill="url(#${uid}-bcap)" stroke="#475569" stroke-width=".48"/>` +
+    `<path d="M${f(xToe + 0.5)} ${f(cy + w * .98)} L${f(xToe + 9.0)} ${f(cy + w * .88)} L${f(xToe + 16.8)} ${f(cy + w * .55)}" fill="none" stroke="#ffffff" stroke-opacity="${rimOp}" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>` +
+    // Central contoured nose bridge with lifted top chamfer plane + color-matched accent bar + crisp recessed DIN scale window
+    `<path d="M${f(xToe - 19.6)} ${f(cy - w * .38)} L${f(xToe + 8.4)} ${f(cy - w * .46)} L${f(xToe + 11.4)} ${f(cy - w * .30)} L${f(xToe + 11.4)} ${f(cy + w * .30)} L${f(xToe + 8.4)} ${f(cy + w * .46)} L${f(xToe - 19.6)} ${f(cy + w * .38)} Z" fill="url(#${uid}-bcap)" stroke="#64748b" stroke-width=".5"/>` +
     `<rect x="${f(xToe - 18.4)}" y="${f(cy - w * .28)}" width="3.8" height="${f(w * .56)}" rx=".9" fill="url(#${uid}-baccent)"/>` +
-    `<line x1="${f(xToe - 16.8)}" y1="${f(cy + w * .33)}" x2="${f(xToe + 7.2)}" y2="${f(cy + w * .39)}" stroke="#ffffff" stroke-opacity="${rimOp}" stroke-width=".75" stroke-linecap="round"/>` +
-    `<rect x="${f(xToe - 11.8)}" y="${f(cy - w * .23)}" width="14.0" height="${f(w * .46)}" rx="1.1" fill="#05080d" stroke="#94a3b8" stroke-opacity=".55" stroke-width=".42"/>` +
-    `<line x1="${f(xToe - 9.4)}" y1="${f(cy - w * .16)}" x2="${f(xToe - 9.4)}" y2="${f(cy + w * .16)}" stroke="#cbd5e1" stroke-opacity=".75" stroke-width=".42" stroke-dasharray="1.0 0.9"/>` +
-    `<line x1="${f(xToe - 4.4)}" y1="${f(cy - w * .16)}" x2="${f(xToe - 4.4)}" y2="${f(cy + w * .16)}" stroke="#94a3b8" stroke-opacity=".50" stroke-width=".35" stroke-dasharray="1.0 0.9"/>` +
+    `<line x1="${f(xToe - 16.8)}" y1="${f(cy + w * .34)}" x2="${f(xToe + 7.2)}" y2="${f(cy + w * .40)}" stroke="#ffffff" stroke-opacity="${rimOp}" stroke-width=".9" stroke-linecap="round"/>` +
+    `<rect x="${f(xToe - 11.8)}" y="${f(cy - w * .23)}" width="14.0" height="${f(w * .46)}" rx="1.1" fill="#05080d" stroke="#94a3b8" stroke-opacity=".62" stroke-width=".45"/>` +
+    `<line x1="${f(xToe - 9.4)}" y1="${f(cy - w * .16)}" x2="${f(xToe - 9.4)}" y2="${f(cy + w * .16)}" stroke="#cbd5e1" stroke-opacity=".80" stroke-width=".45" stroke-dasharray="1.0 0.9"/>` +
+    `<line x1="${f(xToe - 4.4)}" y1="${f(cy - w * .16)}" x2="${f(xToe - 4.4)}" y2="${f(cy + w * .16)}" stroke="#94a3b8" stroke-opacity=".55" stroke-width=".38" stroke-dasharray="1.0 0.9"/>` +
     `<rect x="${f(xToe - 7.6)}" y="${f(cy - .55)}" width="6.2" height="1.1" rx=".35" fill="${accent}"/>` +
-    // Flat rectangular Marker Griffon AFD gliding pad: high-contrast satin-steel/ivory PTFE low-friction glide plate + stainless leading lip!
-    `<rect x="${f(xToe + 12.2)}" y="${f(cy - w * .68)}" width="11.2" height="${f(w * 1.36)}" rx="1.2" fill="#2b3340" stroke="#64748b" stroke-width=".48"/>` +
-    `<rect x="${f(xToe + 12.6)}" y="${f(cy - w * .63)}" width="2.8" height="${f(w * 1.26)}" rx=".5" fill="url(#${uid}-bmetal)"/>` +
-    `<rect x="${f(xToe + 15.8)}" y="${f(cy - w * .58)}" width="6.8" height="${f(w * 1.16)}" rx=".6" fill="#cbd5e1" fill-opacity=".22" stroke="#94a3b8" stroke-opacity=".45" stroke-width=".35"/>` +
-    `<line x1="${f(xToe + 13.6)}" y1="${f(cy - w * .56)}" x2="${f(xToe + 13.6)}" y2="${f(cy + w * .56)}" stroke="#ffffff" stroke-opacity="${hiOp}" stroke-width=".72"/>` +
-    `<line x1="${f(xToe + 18.0)}" y1="${f(cy - w * .50)}" x2="${f(xToe + 18.0)}" y2="${f(cy + w * .50)}" stroke="#0f172a" stroke-opacity=".55" stroke-width=".55"/>` +
-    `<line x1="${f(xToe + 20.6)}" y1="${f(cy - w * .50)}" x2="${f(xToe + 20.6)}" y2="${f(cy + w * .50)}" stroke="#0f172a" stroke-opacity=".55" stroke-width=".55"/>` +
+    // Undercut shadow gap separating AFD from wings + unmistakable high-contrast satin-ivory PTFE AFD gliding plate + brushed stainless leading lip!
+    `<line x1="${f(xToe + 12.6)}" y1="${f(cy - w * .68)}" x2="${f(xToe + 12.6)}" y2="${f(cy + w * .68)}" stroke="#020617" stroke-width="1.3"/>` +
+    `<rect x="${f(xToe + 13.5)}" y="${f(cy - w * .66)}" width="10.2" height="${f(w * 1.32)}" rx="1.1" fill="#2b3340" stroke="#64748b" stroke-width=".45"/>` +
+    `<rect x="${f(xToe + 13.8)}" y="${f(cy - w * .61)}" width="2.4" height="${f(w * 1.22)}" rx=".45" fill="url(#${uid}-bmetal)"/>` +
+    `<rect x="${f(xToe + 16.5)}" y="${f(cy - w * .56)}" width="6.6" height="${f(w * 1.12)}" rx=".55" fill="#e2e8f0" fill-opacity=".82" stroke="#94a3b8" stroke-width=".35"/>` +
+    `<line x1="${f(xToe + 14.7)}" y1="${f(cy - w * .54)}" x2="${f(xToe + 14.7)}" y2="${f(cy + w * .54)}" stroke="#ffffff" stroke-opacity="${hiOp}" stroke-width=".72"/>` +
+    `<line x1="${f(xToe + 18.6)}" y1="${f(cy - w * .48)}" x2="${f(xToe + 18.6)}" y2="${f(cy + w * .48)}" stroke="#64748b" stroke-opacity=".55" stroke-width=".48"/>` +
+    `<line x1="${f(xToe + 21.0)}" y1="${f(cy - w * .48)}" x2="${f(xToe + 21.0)}" y2="${f(cy + w * .48)}" stroke="#64748b" stroke-opacity=".55" stroke-width=".48"/>` +
 
-    // ---- B. FORWARD-HINGED MARKER BRAKE ARMS (TUCKED TIGHT ALONG SIDEWALLS) + RIBBED RUBBER STOMP PEDAL ----
+    // ---- B. TIGHTLY TUCKED RETRACTED MARKER BRAKES (HUGGING WAIST STEEL EDGES) + RIBBED RUBBER STOMP PEDAL ----
     // Pinned barrel hinge blocks bolted cleanly to the front edge of the stomp pedal carriage
-    `<rect x="${f(xHeel - 19.2)}" y="${f(cy - w * .86)}" width="8.6" height="4.0" rx="1.0" fill="url(#${uid}-bcap)" stroke="#64748b" stroke-width=".42"/>` +
-    `<rect x="${f(xHeel - 19.2)}" y="${f(cy + w * .86 - 4.0)}" width="8.6" height="4.0" rx="1.0" fill="url(#${uid}-bcap)" stroke="#64748b" stroke-width=".42"/>` +
-    // Dual steel brake rods exiting forward hinges, sweeping rearward tightly parallel along the ski sidewalls (zero 90-deg handlebar jut!)
-    `<path d="M${f(xHeel - 15.2)} ${f(cy - w * .72)} L${f(xHeel - 10.5)} ${f(cy - brakeY * .94)} L${f(xHeel + 22.5)} ${f(cy - brakeY * .95)} L${f(xHeel + 31.0)} ${f(cy - brakeY * .88)}" fill="none" stroke="#020617" stroke-opacity=".78" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="M${f(xHeel - 15.2)} ${f(cy + w * .72)} L${f(xHeel - 10.5)} ${f(cy + brakeY * .94)} L${f(xHeel + 22.5)} ${f(cy + brakeY * .95)} L${f(xHeel + 31.0)} ${f(cy + brakeY * .88)}" fill="none" stroke="#020617" stroke-opacity=".78" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="M${f(xHeel - 15.2)} ${f(cy - w * .72)} L${f(xHeel - 10.5)} ${f(cy - brakeY * .94)} L${f(xHeel + 22.5)} ${f(cy - brakeY * .95)} L${f(xHeel + 31.0)} ${f(cy - brakeY * .88)}" fill="none" stroke="url(#${uid}-bmetal)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="M${f(xHeel - 15.2)} ${f(cy + w * .72)} L${f(xHeel - 10.5)} ${f(cy + brakeY * .94)} L${f(xHeel + 22.5)} ${f(cy + brakeY * .95)} L${f(xHeel + 31.0)} ${f(cy + brakeY * .88)}" fill="none" stroke="url(#${uid}-bmetal)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>` +
-    // Machined stainless barrel hinge pins at front stomp pedal exit
-    `<circle cx="${f(xHeel - 14.8)}" cy="${f(cy - w * .73)}" r="1.5" fill="url(#${uid}-bmetal)" stroke="#1e293b" stroke-width=".35"/>` +
-    `<circle cx="${f(xHeel - 14.8)}" cy="${f(cy + w * .73)}" r="1.5" fill="url(#${uid}-bmetal)" stroke="#1e293b" stroke-width=".35"/>` +
-    // Angled matte-rubber sleeved brake spade tips peeking cleanly past the steel edges
-    `<rect x="${f(xHeel + 24.5)}" y="${f(cy - brakeY * .92 - 2.2)}" width="14.5" height="4.5" rx="1.4" transform="rotate(13 ${f(xHeel + 31)} ${f(cy - brakeY * .90)})" fill="url(#${uid}-brubber)" stroke="#64748b" stroke-width=".5"/>` +
-    `<rect x="${f(xHeel + 24.5)}" y="${f(cy + brakeY * .92 - 2.3)}" width="14.5" height="4.5" rx="1.4" transform="rotate(-13 ${f(xHeel + 31)} ${f(cy + brakeY * .90)})" fill="url(#${uid}-brubber)" stroke="#64748b" stroke-width=".5"/>` +
+    `<rect x="${f(xHeel - 19.2)}" y="${f(cy - w * .82)}" width="8.4" height="3.8" rx="1.0" fill="url(#${uid}-bcap)" stroke="#64748b" stroke-width=".42"/>` +
+    `<rect x="${f(xHeel - 19.2)}" y="${f(cy + w * .82 - 3.8)}" width="8.4" height="3.8" rx="1.0" fill="url(#${uid}-bcap)" stroke="#64748b" stroke-width=".42"/>` +
+    // Dual retracted steel brake arms hugging tightly alongside the heel track (no wide flaring past the tail!) + tight contact shadow beneath rods
+    `<path d="M${f(xHeel - 15.2)} ${f(cy - w * .68)} L${f(xHeel - 10.5)} ${f(cy - brakeY)} L${f(xHeel + 13.5)} ${f(cy - brakeY)} L${f(xHeel + 22.0)} ${f(cy - brakeY * .91)}" fill="none" stroke="#020617" stroke-opacity=".82" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M${f(xHeel - 15.2)} ${f(cy + w * .68)} L${f(xHeel - 10.5)} ${f(cy + brakeY)} L${f(xHeel + 13.5)} ${f(cy + brakeY)} L${f(xHeel + 22.0)} ${f(cy + brakeY * .91)}" fill="none" stroke="#020617" stroke-opacity=".82" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M${f(xHeel - 15.2)} ${f(cy - w * .68)} L${f(xHeel - 10.5)} ${f(cy - brakeY)} L${f(xHeel + 13.5)} ${f(cy - brakeY)} L${f(xHeel + 22.0)} ${f(cy - brakeY * .91)}" fill="none" stroke="url(#${uid}-bmetal)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M${f(xHeel - 15.2)} ${f(cy + w * .68)} L${f(xHeel - 10.5)} ${f(cy + brakeY)} L${f(xHeel + 13.5)} ${f(cy + brakeY)} L${f(xHeel + 22.0)} ${f(cy + brakeY * .91)}" fill="none" stroke="url(#${uid}-bmetal)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<circle cx="${f(xHeel - 14.8)}" cy="${f(cy - w * .69)}" r="1.4" fill="url(#${uid}-bmetal)" stroke="#1e293b" stroke-width=".35"/>` +
+    `<circle cx="${f(xHeel - 14.8)}" cy="${f(cy + w * .69)}" r="1.4" fill="url(#${uid}-bmetal)" stroke="#1e293b" stroke-width=".35"/>` +
+    // Sleek inward-tucked matte-rubber brake spade tips right beside the heel track (angled inward ∓7°)
+    `<rect x="${f(xHeel + 13.0)}" y="${f(cy - brakeY * .95 - 2.0)}" width="12.5" height="4.0" rx="1.2" transform="rotate(7 ${f(xHeel + 19)} ${f(cy - brakeY * .94)})" fill="url(#${uid}-brubber)" stroke="#64748b" stroke-width=".48"/>` +
+    `<rect x="${f(xHeel + 13.0)}" y="${f(cy + brakeY * .95 - 2.0)}" width="12.5" height="4.0" rx="1.2" transform="rotate(-7 ${f(xHeel + 19)} ${f(cy + brakeY * .94)})" fill="url(#${uid}-brubber)" stroke="#64748b" stroke-width=".48"/>` +
     // Prominent ribbed rubber stomp/brake pedal sitting cleanly forward of the Inter-Pivot heel tower
-    `<rect x="${f(xHeel - 20.5)}" y="${f(cy - w * .68)}" width="17.5" height="${f(w * 1.36)}" rx="2.2" fill="url(#${uid}-brubber)" stroke="#475569" stroke-width=".48"/>` +
-    `<line x1="${f(xHeel - 16.8)}" y1="${f(cy - w * .50)}" x2="${f(xHeel - 16.8)}" y2="${f(cy + w * .50)}" stroke="#64748b" stroke-width=".85" stroke-linecap="round"/>` +
-    `<line x1="${f(xHeel - 13.0)}" y1="${f(cy - w * .54)}" x2="${f(xHeel - 13.0)}" y2="${f(cy + w * .54)}" stroke="#64748b" stroke-width=".85" stroke-linecap="round"/>` +
-    `<line x1="${f(xHeel - 9.2)}" y1="${f(cy - w * .50)}" x2="${f(xHeel - 9.2)}" y2="${f(cy + w * .50)}" stroke="#64748b" stroke-width=".85" stroke-linecap="round"/>` +
+    `<rect x="${f(xHeel - 20.5)}" y="${f(cy - w * .66)}" width="17.5" height="${f(w * 1.32)}" rx="2.2" fill="url(#${uid}-brubber)" stroke="#475569" stroke-width=".48"/>` +
+    `<line x1="${f(xHeel - 16.8)}" y1="${f(cy - w * .48)}" x2="${f(xHeel - 16.8)}" y2="${f(cy + w * .48)}" stroke="#64748b" stroke-width=".85" stroke-linecap="round"/>` +
+    `<line x1="${f(xHeel - 13.0)}" y1="${f(cy - w * .52)}" x2="${f(xHeel - 13.0)}" y2="${f(cy + w * .52)}" stroke="#64748b" stroke-width=".85" stroke-linecap="round"/>` +
+    `<line x1="${f(xHeel - 9.2)}" y1="${f(cy - w * .48)}" x2="${f(xHeel - 9.2)}" y2="${f(cy + w * .48)}" stroke="#64748b" stroke-width=".85" stroke-linecap="round"/>` +
 
-    // ---- C. NARROWER, LONGER INTER-PIVOT STEP-IN HEEL TURRET + REAL ~70MM TOWER CAST SHADOW ----
-    // Offset directional studio cast shadow thrown by the tall ~70mm heel tower across the topsheet (sells real Z-height!)
-    `<path d="M${f(xHeel + 3.2)} ${f(cy - w * .88)} L${f(xHeel + 52.5)} ${f(cy - w * .76)} Q${f(xHeel + 57.5)} ${f(cy - w * .12)} ${f(xHeel + 51.0)} ${f(cy + w * .58)} L${f(xHeel + 2.0)} ${f(cy + w * .68)} Z" fill="#020617" fill-opacity=".36"/>` +
+    // ---- C. NARROWER, LONGER INTER-PIVOT STEP-IN HEEL TURRET + ELONGATED ~70MM TOWER CAST SHADOW ----
+    // Offset directional studio cast shadow thrown by the tall narrow heel tower + rear step-in lever (sells real Z-height!)
+    `<path d="M${f(xHeel + 3.0)} ${f(cy - w * .80)} L${f(xHeel + 62.0)} ${f(cy - w * .66)} Q${f(xHeel + 66.5)} ${f(cy - w * .08)} ${f(xHeel + 60.0)} ${f(cy + w * .50)} L${f(xHeel + 2.0)} ${f(cy + w * .62)} Z" fill="#020617" fill-opacity=".38"/>` +
     // Tight dark ambient-occlusion contact gasket where heel track bolts flush onto the topsheet
-    `<path d="M${f(xHeel - 5.2)} ${f(cy - w * .82)} L${f(xHeel + 47.0)} ${f(cy - w * .74)} Q${f(xHeel + 53.5)} ${f(cy)} ${f(xHeel + 47.0)} ${f(cy + w * .74)} L${f(xHeel - 5.2)} ${f(cy + w * .82)} Z" fill="#020617" fill-opacity=".56"/>` +
-    // Slotted track base + twin brushed-stainless slide rails + rear mounting bolt sockets
-    `<path d="M${f(xHeel - 4)} ${f(cy - w * .76)} L${f(xHeel + 46)} ${f(cy - w * .68)} Q${f(xHeel + 52)} ${f(cy)} ${f(xHeel + 46)} ${f(cy + w * .68)} L${f(xHeel - 4)} ${f(cy + w * .76)} Z" fill="url(#${uid}-bbody)" stroke="#334155" stroke-width=".48"/>` +
-    `<rect x="${f(xHeel + 1)}" y="${f(cy - w * .65)}" width="42" height="2.0" rx=".8" fill="url(#${uid}-bmetal-h)"/>` +
-    `<rect x="${f(xHeel + 1)}" y="${f(cy + w * .65 - 2.0)}" width="42" height="2.0" rx=".8" fill="url(#${uid}-bmetal-h)"/>` +
-    boltSocket(xHeel + 45.2, cy - w * .44) + boltSocket(xHeel + 45.2, cy + w * .44) +
-    // Tapered sculpted carbon-nylon heel tower shell + color-matched anodized side accent trim & key-lit bevel
-    `<path d="M${f(xHeel)} ${f(cy - w * .62)} L${f(xHeel + 30)} ${f(cy - w * .56)} L${f(xHeel + 37)} ${f(cy - w * .40)} L${f(xHeel + 37)} ${f(cy + w * .40)} L${f(xHeel + 30)} ${f(cy + w * .56)} L${f(xHeel)} ${f(cy + w * .62)} Z" fill="url(#${uid}-bcap)" stroke="#64748b" stroke-width=".48"/>` +
-    `<rect x="${f(xHeel + 8.5)}" y="${f(cy - w * .52)}" width="18" height="2.2" rx=".8" fill="url(#${uid}-baccent-h)"/>` +
-    `<rect x="${f(xHeel + 8.5)}" y="${f(cy + w * .52 - 2.2)}" width="18" height="2.2" rx=".8" fill="url(#${uid}-baccent-h)"/>` +
-    `<line x1="${f(xHeel + 2.5)}" y1="${f(cy + w * .52)}" x2="${f(xHeel + 29.5)}" y2="${f(cy + w * .47)}" stroke="#ffffff" stroke-opacity="${rimOp}" stroke-width=".9" stroke-linecap="round"/>` +
-    // Brushed-titanium front boot-heel hold-down jaw
-    `<path d="M${f(xHeel - 3)} ${f(cy - w * .52)} L${f(xHeel + 7)} ${f(cy - w * .58)} L${f(xHeel + 7)} ${f(cy + w * .58)} L${f(xHeel - 3)} ${f(cy + w * .52)} Z" fill="url(#${uid}-bmetal)" stroke="#334155" stroke-width=".45"/>` +
-    `<line x1="${f(xHeel + 0.8)}" y1="${f(cy - w * .46)}" x2="${f(xHeel + 0.8)}" y2="${f(cy + w * .46)}" stroke="#ffffff" stroke-opacity="${hiOp}" stroke-width=".78"/>` +
+    `<path d="M${f(xHeel - 5.2)} ${f(cy - w * .72)} L${f(xHeel + 55.0)} ${f(cy - w * .64)} Q${f(xHeel + 61.5)} ${f(cy)} ${f(xHeel + 55.0)} ${f(cy + w * .64)} L${f(xHeel - 5.2)} ${f(cy + w * .72)} Z" fill="#020617" fill-opacity=".56"/>` +
+    // Longer exposed serrated slide track base + twin brushed-stainless rails + rear mounting bolt sockets
+    `<path d="M${f(xHeel - 4)} ${f(cy - w * .66)} L${f(xHeel + 54)} ${f(cy - w * .58)} Q${f(xHeel + 60)} ${f(cy)} ${f(xHeel + 54)} ${f(cy + w * .58)} L${f(xHeel - 4)} ${f(cy + w * .66)} Z" fill="url(#${uid}-bbody)" stroke="#475569" stroke-width=".48"/>` +
+    `<rect x="${f(xHeel + 1)}" y="${f(cy - w * .56)}" width="50" height="1.9" rx=".75" fill="url(#${uid}-bmetal-h)"/>` +
+    `<rect x="${f(xHeel + 1)}" y="${f(cy + w * .56 - 1.9)}" width="50" height="1.9" rx=".75" fill="url(#${uid}-bmetal-h)"/>` +
+    boltSocket(xHeel + 52.8, cy - w * .38) + boltSocket(xHeel + 52.8, cy + w * .38) +
+    // Narrower sculpted carbon-nylon heel tower shell (w * .52 vs wide toe T-bar w * 2.24!) + color-matched side trim & lifted key-edge bevel
+    `<path d="M${f(xHeel)} ${f(cy - w * .52)} L${f(xHeel + 33)} ${f(cy - w * .48)} L${f(xHeel + 40)} ${f(cy - w * .34)} L${f(xHeel + 40)} ${f(cy + w * .34)} L${f(xHeel + 33)} ${f(cy + w * .48)} L${f(xHeel)} ${f(cy + w * .52)} Z" fill="url(#${uid}-bcap)" stroke="#94a3b8" stroke-opacity=".70" stroke-width=".5"/>` +
+    `<rect x="${f(xHeel + 9.0)}" y="${f(cy - w * .44)}" width="19" height="2.0" rx=".75" fill="url(#${uid}-baccent-h)"/>` +
+    `<rect x="${f(xHeel + 9.0)}" y="${f(cy + w * .44 - 2.0)}" width="19" height="2.0" rx=".75" fill="url(#${uid}-baccent-h)"/>` +
+    `<line x1="${f(xHeel + 2.5)}" y1="${f(cy + w * .44)}" x2="${f(xHeel + 32.5)}" y2="${f(cy + w * .40)}" stroke="#ffffff" stroke-opacity="${rimOp}" stroke-width=".95" stroke-linecap="round"/>` +
+    // Protruding brushed-titanium front boot-heel hold-down jaw overlapping rear of ribbed stomp pedal
+    `<path d="M${f(xHeel - 5.2)} ${f(cy - w * .46)} L${f(xHeel + 6.5)} ${f(cy - w * .52)} L${f(xHeel + 6.5)} ${f(cy + w * .52)} L${f(xHeel - 5.2)} ${f(cy + w * .46)} Z" fill="url(#${uid}-bmetal)" stroke="#334155" stroke-width=".45"/>` +
+    `<line x1="${f(xHeel - 1.2)}" y1="${f(cy - w * .40)}" x2="${f(xHeel - 1.2)}" y2="${f(cy + w * .40)}" stroke="#ffffff" stroke-opacity="${hiOp}" stroke-width=".8"/>` +
     // Crisp recessed center DIN spine + color-matched DIN indicator bar
-    `<rect x="${f(xHeel + 9.5)}" y="${f(cy - w * .22)}" width="16" height="${f(w * .44)}" rx="1.2" fill="#05080d" stroke="#94a3b8" stroke-opacity=".50" stroke-width=".4"/>` +
-    `<rect x="${f(xHeel + 12.2)}" y="${f(cy - .55)}" width="8.0" height="1.1" rx=".35" fill="${accent}"/>` +
-    // Flared sculpted rear step-in / pole-release lever with recessed pole-tip grip pocket
-    `<path d="M${f(xHeel + 26)} ${f(cy - w * .44)} L${f(xHeel + 46)} ${f(cy - w * .34)} Q${f(xHeel + 51)} ${f(cy)} ${f(xHeel + 46)} ${f(cy + w * .34)} L${f(xHeel + 26)} ${f(cy + w * .44)} Z" fill="url(#${uid}-bmetal)" stroke="#334155" stroke-width=".45"/>` +
-    `<rect x="${f(xHeel + 31)}" y="${f(cy - w * .24)}" width="13.5" height="${f(w * .48)}" rx="1.3" fill="#0f141d" stroke="#64748b" stroke-width=".38"/>` +
-    `<line x1="${f(xHeel + 34.5)}" y1="${f(cy - w * .17)}" x2="${f(xHeel + 34.5)}" y2="${f(cy + w * .17)}" stroke="#cbd5e1" stroke-width=".65"/>` +
-    `<line x1="${f(xHeel + 37.8)}" y1="${f(cy - w * .17)}" x2="${f(xHeel + 37.8)}" y2="${f(cy + w * .17)}" stroke="#cbd5e1" stroke-width=".65"/>` +
-    `<line x1="${f(xHeel + 41.1)}" y1="${f(cy - w * .17)}" x2="${f(xHeel + 41.1)}" y2="${f(cy + w * .17)}" stroke="#cbd5e1" stroke-width=".65"/>` +
+    `<rect x="${f(xHeel + 10.0)}" y="${f(cy - w * .20)}" width="16.5" height="${f(w * .40)}" rx="1.1" fill="#05080d" stroke="#94a3b8" stroke-opacity=".58" stroke-width=".42"/>` +
+    `<rect x="${f(xHeel + 13.0)}" y="${f(cy - .55)}" width="8.5" height="1.1" rx=".35" fill="${accent}"/>` +
+    // Elongated flared sculpted rear step-in / pole-release lever (extending cleanly out to xHeel + 58!)
+    `<path d="M${f(xHeel + 28)} ${f(cy - w * .38)} L${f(xHeel + 53)} ${f(cy - w * .29)} Q${f(xHeel + 58.5)} ${f(cy)} ${f(xHeel + 53)} ${f(cy + w * .29)} L${f(xHeel + 28)} ${f(cy + w * .38)} Z" fill="url(#${uid}-bmetal)" stroke="#334155" stroke-width=".45"/>` +
+    `<rect x="${f(xHeel + 35)}" y="${f(cy - w * .21)}" width="15.0" height="${f(w * .42)}" rx="1.2" fill="#0f141d" stroke="#64748b" stroke-width=".38"/>` +
+    `<line x1="${f(xHeel + 38.8)}" y1="${f(cy - w * .15)}" x2="${f(xHeel + 38.8)}" y2="${f(cy + w * .15)}" stroke="#cbd5e1" stroke-width=".65"/>` +
+    `<line x1="${f(xHeel + 42.4)}" y1="${f(cy - w * .15)}" x2="${f(xHeel + 42.4)}" y2="${f(cy + w * .15)}" stroke="#cbd5e1" stroke-width=".65"/>` +
+    `<line x1="${f(xHeel + 46.0)}" y1="${f(cy - w * .15)}" x2="${f(xHeel + 46.0)}" y2="${f(cy + w * .15)}" stroke="#cbd5e1" stroke-width=".65"/>` +
   '</g>';
 }
 
@@ -672,9 +675,9 @@ function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, 
   const stagger = portrait && equipment === 'ski' && boardIdx === 1 ? ' transform="translate(4 0)"' : '';
   const sheenId = !spec.matte && boardIdx % 2 === 1 ? `${uid}-sheen2` : `${uid}-sheen`;
   // Coherent screen top-left directional bevel shifts (local +x = down, local -y = right)
-  const rimLightTx = portrait ? 'translate(-0.7 0.7)' : 'translate(-0.7 -0.7)';
-  const rimDarkTx = portrait ? 'translate(0.9 -0.9)' : 'translate(0.9 0.9)';
-  const sideExtrudeTx = portrait ? 'translate(1.3 -1.2)' : 'translate(1.2 1.3)';
+  const rimLightTx = portrait ? 'translate(-0.6 0.6)' : 'translate(-0.6 -0.6)';
+  const rimDarkTx = portrait ? 'translate(0.7 -0.7)' : 'translate(0.7 0.7)';
+  const sideExtrudeTx = portrait ? 'translate(1.0 -0.9)' : 'translate(0.9 1.0)';
   // Snowboard tail wordmark upright across the tail (when not swallowtail); skis keep classic tail orientation
   const wmTx = equipment === 'snowboard' && portrait && type.tail !== 'swallow'
     ? `translate(${wm.x.toFixed(1)} ${wm.y.toFixed(1)}) rotate(-90)`
@@ -739,9 +742,9 @@ function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, 
     !spec.matte ? `<rect ${box} fill="url(#${sheenId})" style="mix-blend-mode:screen"/>` : '',
     // Sparse anisotropic glitter star pinpricks sit on top of camber/sheen so bright specular sparkles pop without confetti noise!
     spec.glitter !== 'none' ? `<rect ${box} fill="url(#${uid}-glitter)"/>` : '',
-    // Directional inner chamfer bevels + subtle dark ABS bevel inner rim
-    `<g transform="${rimDarkTx}">${ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="none" stroke="#020617" stroke-opacity="${spec.matte ? '.26' : '.34'}" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>`).join('')}</g>`,
-    `<g transform="${rimLightTx}">${ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="none" stroke="#ffffff" stroke-opacity="${spec.matte ? '.18' : spec.chrome ? '.72' : '.56'}" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>`).join('')}</g>`,
+    // Crisp ultra-clean inner chamfer bevels (no thick dark cartoon outline around light skis!)
+    `<g transform="${rimDarkTx}">${ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="none" stroke="#020617" stroke-opacity="${spec.matte ? '.18' : '.22'}" stroke-width=".75" stroke-linejoin="round" stroke-linecap="round"/>`).join('')}</g>`,
+    `<g transform="${rimLightTx}">${ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="none" stroke="#ffffff" stroke-opacity="${spec.matte ? '.16' : spec.chrome ? '.72' : '.54'}" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>`).join('')}</g>`,
   ].join('');
 
   return `<g${stagger}>` +
@@ -755,15 +758,15 @@ function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, 
     `<g mask="url(#${id}-cmask)" filter="url(#${uid}-shadow-contact)">` +
       ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="#0f172a"/>`).join('') +
     '</g>' +
-    // Coherent screen bottom-right ABS sidewall thickness extrusion (~12mm physical ski stack)
-    `<g transform="${sideExtrudeTx}" opacity=".90">` +
+    // Coherent screen bottom-right ABS sidewall thickness extrusion (crisp slim physical stack)
+    `<g transform="${sideExtrudeTx}" opacity=".82">` +
       ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="#141a24"/>`).join('') +
     '</g>' +
     `<g clip-path="url(#${id})">${layers}</g>` +
-    // Razor-crisp brushed stainless steel perimeter edge (~2mm machined metal rim with key-side glint!)
-    ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="none" stroke="url(#${uid}-steel)" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>`).join('') +
-    // Ultra-fine outer hairline contour separating pure-white topsheets cleanly from bright studio backdrop
-    ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="none" stroke="#0f172a" stroke-opacity=".16" stroke-width=".70" stroke-linejoin="round" stroke-linecap="round"/>`).join('') +
+    // Razor-fine brushed stainless steel perimeter edge (0.95px — never muddy on pure-white skis!)
+    ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="none" stroke="url(#${uid}-steel)" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round"/>`).join('') +
+    // Whisper-thin outer hairline contour separating pure-white topsheets cleanly from bright studio backdrop
+    ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="none" stroke="#0f172a" stroke-opacity=".14" stroke-width=".55" stroke-linejoin="round" stroke-linecap="round"/>`).join('') +
     previewBindingsSvg(uid, equipment, x0, cy, len, hWaist, showBindings, portrait, boardIdx, accent) +
   '</g>';
 }

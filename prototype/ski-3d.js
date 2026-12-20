@@ -292,10 +292,11 @@ function buildStudioEnv(THREE, renderer) {
     m.rotation.set(rx, ry, 0);
     envScene.add(m);
   };
-  // Tall narrow vertical strip softboxes angled to sweep a continuous specular highlight ribbon across camber & upturned shovel!
+  // Tall narrow vertical strip softboxes + angled overhead rocker strip to sweep a razor-crisp highlight down camber & tip bend!
   panel('#ffffff', 9.0, 9.0, 0, 5.2, 2.2, Math.PI / 2, 0);
-  panel('#ffffff', 1.65, 11.5, -0.85, 1.3, 4.9, 0.08, 0.16);
-  panel('#f8fafc', 1.5, 10.5, 1.75, 2.1, 4.4, 0.10, -0.32);
+  panel('#ffffff', 0.85, 11.5, -0.85, 1.3, 4.9, 0.08, 0.16);
+  panel('#ffffff', 2.4, 2.6, 0.0, 3.6, 3.8, 0.55, 0.0);
+  panel('#f8fafc', 1.3, 10.5, 1.75, 2.1, 4.4, 0.10, -0.32);
   panel('#ffffff', 2.2, 11.0, -4.0, 0.6, 3.0, 0, Math.PI / 3.1);
   panel('#e0f2fe', 1.9, 11.0, 4.3, 0.4, 2.8, 0, -Math.PI / 3.0);
   // Dark negative-fill flags flanking the strips so gloss contrast reads like studio photography
@@ -653,26 +654,26 @@ function buildSkiBinding(THREE, equipment, type, dims, aoTex, accentMat) {
   hDin.position.set(0, -0.010, 0.056);
   heelGrp.add(hDin);
 
-  // Protruding curved tubular stainless steel brake arms clearing the ski steel edges + stepped pivot collars & sculpted rectangular brake pads!
-  const brakeX = Math.max(0.052, dims.waist / 2000 + 0.016);
+  // Tightly tucked retracted stainless steel brake arms hugging the ski waist edges + sleek inward rubber brake pads!
+  const brakeX = Math.max(0.044, dims.waist / 2000 + 0.005);
   for (const s of [-1, 1]) {
-    const pivot = new THREE.Mesh(new THREE.BoxGeometry(0.011, 0.015, 0.011), anodizedMat);
-    pivot.position.set(s * 0.025, 0.032, 0.017);
+    const pivot = new THREE.Mesh(new THREE.BoxGeometry(0.010, 0.014, 0.010), anodizedMat);
+    pivot.position.set(s * 0.024, 0.032, 0.017);
     heelGrp.add(pivot);
 
     const curve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(s * 0.020, 0.034, 0.017),
-      new THREE.Vector3(s * brakeX, 0.022, 0.022),
-      new THREE.Vector3(s * (brakeX + 0.004), -0.032, 0.033),
-      new THREE.Vector3(s * (brakeX - 0.002), -0.070, 0.044),
+      new THREE.Vector3(s * brakeX, 0.020, 0.022),
+      new THREE.Vector3(s * (brakeX + 0.001), -0.024, 0.031),
+      new THREE.Vector3(s * (brakeX - 0.004), -0.054, 0.040),
     ]);
-    const arm = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.0031, 8, false), titaniumMat);
+    const arm = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.0028, 8, false), titaniumMat);
     heelGrp.add(arm);
 
-    const spoon = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.034, 0.008), rubberMat);
-    spoon.position.set(s * (brakeX - 0.003), -0.074, 0.045);
-    spoon.rotation.z = s * 0.14;
-    spoon.rotation.x = 0.24;
+    const spoon = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.030, 0.0075), rubberMat);
+    spoon.position.set(s * (brakeX - 0.005), -0.058, 0.041);
+    spoon.rotation.z = s * -0.10;
+    spoon.rotation.x = 0.22;
     heelGrp.add(spoon);
   }
 
@@ -700,8 +701,8 @@ function buildSnowboardBindings(THREE, equipment, type, dims, aoTex, accentMat) 
   const stanceHalf = Math.min(0.28, len * 0.175);
   const centerU = type.wp;
   const stances = [
-    { u: clamp(centerU - stanceHalf / len, 0.22, 0.45), angle: 0.26 }, // front foot (+15 deg)
-    { u: clamp(centerU + stanceHalf / len, 0.55, 0.78), angle: -0.21 }, // back foot (-12 deg duck stance)
+    { u: clamp(centerU - stanceHalf / len, 0.22, 0.45), angle: 0.26, side: 1 },  // front foot (+15 deg, outer nose-side ratchets)
+    { u: clamp(centerU + stanceHalf / len, 0.55, 0.78), angle: -0.21, side: -1 }, // back foot (-12 deg, outer tail-side ratchets)
   ];
 
   // Shared solid 6 mm thick curved crescent highback shell geometry (extruded upward along +Z, beveled edges!)
@@ -813,9 +814,9 @@ function buildSnowboardBindings(THREE, equipment, type, dims, aoTex, accentMat) 
     fg.add(ankleStrap);
 
     const aLadderCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.002, 0.036, 0.066),
-      new THREE.Vector3(0.000, 0.056, 0.044),
-      new THREE.Vector3(-0.008, 0.068, 0.018),
+      new THREE.Vector3(0.002, st.side * 0.036, 0.066),
+      new THREE.Vector3(0.000, st.side * 0.056, 0.044),
+      new THREE.Vector3(-0.008, st.side * 0.068, 0.018),
     ]);
     fg.add(new THREE.Mesh(new THREE.TubeGeometry(aLadderCurve, 10, 0.0042, 6, false), rubberMat));
 
@@ -823,15 +824,15 @@ function buildSnowboardBindings(THREE, equipment, type, dims, aoTex, accentMat) 
       new THREE.ExtrudeGeometry(ratchetShape, { depth: 0.011, bevelEnabled: true, bevelThickness: 0.0018, bevelSize: 0.0015, bevelSegments: 2 }),
       metalMat,
     );
-    aRatchet.position.set(0.002, 0.044, 0.054);
-    aRatchet.rotation.x = 0.55;
+    aRatchet.position.set(0.002, st.side * 0.044, 0.054);
+    aRatchet.rotation.x = st.side * 0.55;
     fg.add(aRatchet);
     const aLever = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.007, 0.005), redAccent);
-    aLever.position.set(0.004, 0.048, 0.064);
-    aLever.rotation.x = 0.55;
+    aLever.position.set(0.004, st.side * 0.048, 0.064);
+    aLever.rotation.x = st.side * 0.55;
     fg.add(aLever);
 
-    // 3D curved cap toe strap + ladder tongue + beveled aluminum toe ratchet
+    // 3D curved cap toe strap + ladder tongue + laterally mirrored beveled aluminum toe ratchet
     const toeCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(0.072, -0.064, 0.014),
       new THREE.Vector3(0.088, -0.036, 0.042),
@@ -848,8 +849,8 @@ function buildSnowboardBindings(THREE, equipment, type, dims, aoTex, accentMat) 
       metalMat,
     );
     tRatchet.scale.set(0.75, 0.78, 1);
-    tRatchet.position.set(0.082, 0.044, 0.032);
-    tRatchet.rotation.x = 0.5;
+    tRatchet.position.set(0.082, st.side * 0.044, 0.032);
+    tRatchet.rotation.x = st.side * 0.5;
     fg.add(tRatchet);
 
     group.add(fg);
@@ -1059,11 +1060,11 @@ export async function createSki3DViewer(container) {
   const key = new THREE.DirectionalLight('#ffffff', 1.78);
   key.position.set(2.2, 3.8, 3.3);
   key.castShadow = true;
-  key.shadow.mapSize.set(512, 512);
-  key.shadow.camera.left = -1.8;
-  key.shadow.camera.right = 1.8;
-  key.shadow.camera.top = 2.2;
-  key.shadow.camera.bottom = -1.6;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.camera.left = -1.35;
+  key.shadow.camera.right = 1.35;
+  key.shadow.camera.top = 1.65;
+  key.shadow.camera.bottom = -1.55;
   key.shadow.camera.near = 0.5;
   key.shadow.camera.far = 11.0;
   key.shadow.bias = -0.0005;
