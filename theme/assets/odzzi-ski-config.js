@@ -1257,7 +1257,36 @@
       const qTyp = qInit.get('typ');
       this.equipment = (qTyp === 'snowboard' || (qTyp !== 'ski' && this.dataset.equipment === 'snowboard')) ? 'snowboard' : 'ski';
       if (this.equipment === 'snowboard' && this.dataset.equipment !== 'snowboard') {
-        if (this.i18n.sbFullBtn) this.i18n.fullBtn = this.i18n.sbFullBtn;
+        if (this.i18n.sbPreviewLabel) this.i18n.previewLabel = this.i18n.sbPreviewLabel;
+        if (this.i18n.sbFullBtn) {
+          this.i18n.fullBtn = this.i18n.sbFullBtn;
+          const ft = this.$('[data-fullbtn-txt]');
+          if (ft) ft.textContent = this.i18n.sbFullBtn;
+        }
+        if (this.i18n.sbTypeLegend) {
+          const el = this.$('[data-step="shape"] .odzzi-step__title');
+          if (el) el.textContent = this.i18n.sbTypeLegend;
+        }
+        if (this.i18n.sbLegend) {
+          const el = this.$('[data-step="gear"] .odzzi-step__title');
+          if (el) el.textContent = this.i18n.sbLegend;
+        }
+        if (this.i18n.sbDimsHint) {
+          const hints = this.querySelectorAll('[data-step="dims"] .odzzi-hint:not([data-warn])');
+          if (hints.length) hints[hints.length - 1].textContent = this.i18n.sbDimsHint;
+        }
+        if (Array.isArray(this.i18n.sbPlaceholders)) {
+          ['length', 'tip', 'waist', 'tail'].forEach((id, i) => {
+            const inp = this.input(id);
+            if (inp && this.i18n.sbPlaceholders[i]) inp.placeholder = this.i18n.sbPlaceholders[i];
+          });
+        }
+        if (this.i18n.sbPhotoLegend) {
+          const el = this.$('[data-step="photo"] .odzzi-step__title');
+          if (el) el.textContent = this.i18n.sbPhotoLegend;
+          const lbl = this.$('[data-step="photo"] label');
+          if (lbl) lbl.textContent = this.i18n.sbPhotoLegend;
+        }
         if (this.i18n.errors?.sbLength) this.i18n.errors.length = this.i18n.errors.sbLength;
         if (this.i18n.errors?.sbWidth) this.i18n.errors.width = this.i18n.errors.sbWidth;
         const eqProp = document.createElement('input');
@@ -1371,6 +1400,14 @@
           if (!data?.variant?.options) return;
           if (data.sectionId && info && data.sectionId !== info.sectionId) return;
           this.options = data.variant.options;
+          if (this._restoreSearchOnce) {
+            const merged = new URLSearchParams(location.search);
+            for (const [k, v] of this._restoreSearchOnce.entries()) {
+              if (k !== 'variant') merged.set(k, v);
+            }
+            this._restoreSearchOnce = null;
+            history.replaceState(null, '', `${location.pathname}?${merged.toString()}`);
+          }
           this.render();
         });
       }
@@ -1386,17 +1423,16 @@
           if (grp) {
             const radios = [...grp.querySelectorAll('input[type="radio"]')];
             const sel = grp.querySelector('select');
-            const savedSearch = location.search;
             if (radios[qFin]) {
+              this._restoreSearchOnce = new URLSearchParams(location.search);
               radios[qFin].checked = true;
               this.options[finIdx] = radios[qFin].value;
               radios[qFin].dispatchEvent(new Event('change', { bubbles: true }));
-              queueMicrotask(() => { if (location.search !== savedSearch) history.replaceState(null, '', location.pathname + savedSearch); });
             } else if (sel && sel.options[qFin]) {
+              this._restoreSearchOnce = new URLSearchParams(location.search);
               sel.selectedIndex = qFin;
               this.options[finIdx] = sel.options[qFin].value;
               sel.dispatchEvent(new Event('change', { bubbles: true }));
-              queueMicrotask(() => { if (location.search !== savedSearch) history.replaceState(null, '', location.pathname + savedSearch); });
             }
           }
         }

@@ -64,19 +64,29 @@
     {%- elsif section.settings.video_url != blank -%}
       {%- assign reel_urls = section.settings.video_url | split: ',' -%}
       {%- assign first_url = reel_urls[0] | strip -%}
+      {%- assign poster_src = '' -%}
+      {%- if section.settings.image != blank -%}
+        {%- assign poster_src = section.settings.image | image_url: width: 1600 -%}
+      {%- elsif section.settings.poster_url != blank -%}
+        {%- assign poster_src = section.settings.poster_url -%}
+      {%- endif -%}
       <video
         class="odzzi-hero__video"
+        data-odzzi-v="a"
         autoplay
         muted
         {% if reel_urls.size == 1 %}loop{% endif %}
         playsinline
         preload="auto"
         data-reel="{{ section.settings.video_url | escape }}"
-        {% if section.settings.image != blank %}poster="{{ section.settings.image | image_url: width: 1600 }}"{% endif %}
+        {% if poster_src != blank %}poster="{{ poster_src | escape }}"{% endif %}
         onloadeddata="this.classList.add('is-ready')"
       >
         <source src="{{ first_url | escape }}" type="video/mp4">
       </video>
+      {%- if reel_urls.size > 1 -%}
+        <video class="odzzi-hero__video" data-odzzi-v="b" muted playsinline preload="none"></video>
+      {%- endif -%}
     {%- endif -%}
     <div class="odzzi-hero__overlay" style="--odzzi-ov: {{ section.settings.overlay_opacity | divided_by: 100.0 }}"></div>
   </div>
@@ -118,52 +128,96 @@
       (function() {
         var root = document.currentScript && document.currentScript.parentElement;
         if (!root) return;
-        var vid = root.querySelector('video');
+        var vA = root.querySelector('video[data-odzzi-v="a"]') || root.querySelector('video');
+        var vB = root.querySelector('video[data-odzzi-v="b"]');
         var btn = root.querySelector('[data-odzzi-vtoggle]');
-        if (!vid || !btn) return;
-        var started = false;
-        var userPaused = false;
-        vid.muted = true;
-        vid.defaultMuted = true;
-        var reel = (vid.dataset.reel || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean);
-        var reelIdx = 0;
+        if (!vA || !btn) return;
+        var players = vB ? [vA, vB] : [vA];
+        players.forEach(function(v) { v.muted = true; v.defaultMuted = true; v.playsInline = true; });
+        var reel = (vA.dataset.reel || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+        var failed = {};
+        var curSlot = 0, reelIdx = 0, preloadedIdx = -1, started = false, userPaused = false;
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var activeVid = function() { return players[curSlot]; };
+        var standbyVid = function() { return players[1 - curSlot] || null; };
+        var nextHealthy = function(from) {
+          for (var s = 1; s <= reel.length; s++) {
+            var i = (from + s) % reel.length;
+            if (!failed[reel[i]]) return i;
+          }
+          return -1;
+        };
+        var preloadNext = function() {
+          var sb = standbyVid();
+          if (!sb || reel.length <= 1) return;
+          var nxt = nextHealthy(reelIdx);
+          if (nxt < 0 || nxt === reelIdx || preloadedIdx === nxt) return;
+          preloadedIdx = nxt;
+          sb.src = reel[nxt];
+          sb.muted = true;
+          sb.preload = 'auto';
+          sb.load();
+        };
         var sync = function() {
-          btn.classList.toggle('is-paused', vid.paused);
-          btn.setAttribute('aria-pressed', String(vid.paused));
-          btn.setAttribute('aria-label', vid.paused ? (btn.dataset.lblPlay || 'Play') : (btn.dataset.lblPause || 'Pause'));
+          var paused = activeVid().paused;
+          btn.classList.toggle('is-paused', paused);
+          btn.setAttribute('aria-pressed', String(paused));
+          btn.setAttribute('aria-label', paused ? (btn.dataset.lblPlay || 'Play') : (btn.dataset.lblPause || 'Pause'));
         };
         var onReady = function() {
           if (started) return;
           started = true;
-          vid.classList.add('is-ready');
+          vA.classList.add('is-ready');
           btn.hidden = false;
-          if (reduced || userPaused) vid.pause();
-          else vid.play().catch(function(){});
+          if (reduced || userPaused) vA.pause();
+          else vA.play().catch(function(){});
           sync();
+          preloadNext();
         };
-        if (vid.readyState >= 2) onReady();
-        else vid.addEventListener('loadeddata', onReady, { once: true });
-        vid.addEventListener('ended', function() {
-          if (reel.length <= 1 || userPaused || reduced) return;
-          reelIdx = (reelIdx + 1) % reel.length;
-          vid.classList.remove('is-ready');
-          setTimeout(function() {
-            vid.src = reel[reelIdx];
-            vid.muted = true;
-            vid.load();
-            vid.addEventListener('loadeddata', function() {
-              vid.classList.add('is-ready');
-              if (!userPaused) vid.play().catch(function(){});
-            }, { once: true });
-          }, 240);
+        var swapToNext = function() {
+          if (userPaused || reduced || reel.length <= 1) return;
+          var nxt = nextHealthy(reelIdx);
+          if (nxt < 0 || nxt === reelIdx) { activeVid().loop = true; activeVid().play().catch(function(){}); return; }
+          var sb = standbyVid();
+          if (!sb) { reelIdx = nxt; vA.src = reel[nxt]; vA.muted = true; vA.load(); vA.play().catch(function(){}); return; }
+          if (preloadedIdx !== nxt) { preloadedIdx = nxt; sb.src = reel[nxt]; sb.muted = true; sb.load(); }
+          var doFade = function() {
+            if (userPaused || reduced) return;
+            var prev = activeVid();
+            curSlot = 1 - curSlot;
+            reelIdx = nxt;
+            sb.currentTime = 0;
+            sb.muted = true;
+            sb.play().catch(function(){});
+            sb.classList.add('is-ready');
+            prev.classList.remove('is-ready');
+            setTimeout(function() { if (prev !== activeVid()) prev.pause(); }, 700);
+            sync();
+            preloadNext();
+          };
+          if (sb.readyState >= 2) doFade();
+          else sb.addEventListener('canplay', doFade, { once: true });
+        };
+        if (vA.readyState >= 2) onReady();
+        else {
+          vA.addEventListener('loadeddata', onReady, { once: true });
+          vA.addEventListener('canplay', onReady, { once: true });
+        }
+        players.forEach(function(v, slot) {
+          v.addEventListener('ended', function() { if (slot === curSlot) swapToNext(); });
+          v.addEventListener('play', function() { if (slot === curSlot) sync(); });
+          v.addEventListener('pause', function() { if (slot === curSlot) sync(); });
+          v.addEventListener('error', function() {
+            var bad = v.currentSrc || v.getAttribute('src') || reel[reelIdx];
+            if (bad) failed[bad] = true;
+            if (slot === curSlot) swapToNext();
+          });
         });
-        vid.addEventListener('error', function() { btn.hidden = true; });
-        vid.addEventListener('play', sync);
-        vid.addEventListener('pause', sync);
         btn.addEventListener('click', function() {
-          if (vid.paused) { userPaused = false; vid.play().catch(function(){}); }
-          else { userPaused = true; vid.pause(); }
+          var v = activeVid();
+          if (v.paused) { userPaused = false; v.play().catch(function(){}); }
+          else { userPaused = true; players.forEach(function(pl) { pl.pause(); }); }
+          sync();
         });
         sync();
       })();
@@ -187,7 +241,13 @@
       "type": "text",
       "id": "video_url",
       "label": "External MP4 video URL (optional)",
-      "info": "Used only when no Shopify video above is selected."
+      "info": "Used only when no Shopify video above is selected. Comma-separated URLs loop as a reel."
+    },
+    {
+      "type": "text",
+      "id": "poster_url",
+      "label": "External poster image URL (optional)",
+      "info": "Used when no Shopify poster image below is selected."
     },
     {
       "type": "image_picker",

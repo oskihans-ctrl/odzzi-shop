@@ -38,13 +38,18 @@ for (const f of ['style.css', 'layout.js', 'ski-config.js', 'ski-3d.js']) {
 }
 const v = hash.digest('hex').slice(0, 8);
 
-// Auto-wire hero background video reel ONLY for media files that actually exist (zero 404s before video upload!)
+// Hash each media file independently so CSS/JS edits NEVER bust cache on 11 MB of unchanged hero videos!
 const mediaDir = path.join(dist, 'media');
-const hasPoster = fs.existsSync(path.join(mediaDir, 'hero-poster.jpg'));
-const hasWebm = fs.existsSync(path.join(mediaDir, 'hero.webm'));
+const mediaHash = (name) => {
+  const fp = path.join(mediaDir, name);
+  if (!fs.existsSync(fp)) return null;
+  return crypto.createHash('sha256').update(fs.readFileSync(fp)).digest('hex').slice(0, 8);
+};
+const posterHash = mediaHash('hero-poster.jpg');
+const webmHash = mediaHash('hero.webm');
 const reelClips = ['hero.mp4', 'hero-2.mp4', 'hero-3.mp4']
-  .filter((name) => fs.existsSync(path.join(mediaDir, name)))
-  .map((name) => `media/${name}?v=${v}`);
+  .map((name) => { const h = mediaHash(name); return h ? `media/${name}?v=${h}` : null; })
+  .filter(Boolean);
 
 for (const f of fs.readdirSync(dist)) {
   if (f.endsWith('.html')) {
@@ -53,12 +58,12 @@ for (const f of fs.readdirSync(dist)) {
     s = s.replace(/(href|src)="(style\.css|layout\.js|ski-config\.js)"/g, `$1="$2?v=${v}"`);
     if (f === 'index.html' && s.includes('<!-- HERO_VIDEO_SOURCES -->')) {
       const srcs = [
-        hasWebm ? `<source src="media/hero.webm?v=${v}" type="video/webm">` : '',
+        webmHash ? `<source src="media/hero.webm?v=${webmHash}" type="video/webm">` : '',
         reelClips[0] ? `<source src="${reelClips[0]}" type="video/mp4">` : '',
       ].filter(Boolean).join('');
       const attrs = [
         'preload="auto"',
-        hasPoster ? `poster="media/hero-poster.jpg?v=${v}"` : '',
+        posterHash ? `poster="media/hero-poster.jpg?v=${posterHash}"` : '',
         reelClips.length > 1 ? `data-reel="${reelClips.join(',')}"` : '',
       ].filter(Boolean).join(' ');
       s = s.replace('preload="metadata"', attrs);

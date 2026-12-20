@@ -30,6 +30,13 @@
         playsinline
         preload="metadata"
       ><!-- HERO_VIDEO_SOURCES --></video>
+      <video
+        class="hero__video"
+        id="hero-video-b"
+        muted
+        playsinline
+        preload="none"
+      ></video>
       <div class="hero__scrim"></div>
     </div>
 
@@ -133,58 +140,119 @@
 <div id="site-footer"></div>
 <script src="layout.js"></script>
 <script>
-// Full-bleed muted background video reel controller (cycles seamlessly through hero.mp4 -> hero-2.mp4 -> hero-3.mp4)
+// Seamless zero-flash A/B dual-video muted reel controller (hero.mp4 -> hero-2.mp4 -> hero-3.mp4 -> ...)
 (function initHeroVideo() {
-  const vid = document.getElementById('hero-video');
+  const vA = document.getElementById('hero-video');
+  const vB = document.getElementById('hero-video-b');
   const btn = document.getElementById('hero-vtoggle');
-  if (!vid || !btn || (!vid.querySelector('source') && !vid.dataset.reel)) return;
-  vid.muted = true;
-  vid.defaultMuted = true;
-  const reel = (vid.dataset.reel || '').split(',').map((s) => s.trim()).filter(Boolean);
+  if (!vA || !btn || (!vA.querySelector('source') && !vA.dataset.reel)) return;
+  const players = vB ? [vA, vB] : [vA];
+  players.forEach((v) => { v.muted = true; v.defaultMuted = true; v.playsInline = true; });
+  const reel = (vA.dataset.reel || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const failed = new Set();
+  let curSlot = 0;
   let reelIdx = 0;
+  let preloadedIdx = -1;
   let userPaused = false;
-  if (reel.length > 1) vid.loop = false;
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let started = false;
+  if (reel.length > 1) vA.loop = false;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const activeVid = () => players[curSlot];
+  const standbyVid = () => players[1 - curSlot] || null;
+  const nextHealthyIdx = (from) => {
+    for (let step = 1; step <= reel.length; step++) {
+      const idx = (from + step) % reel.length;
+      if (!failed.has(reel[idx])) return idx;
+    }
+    return -1;
+  };
+  const preloadNext = () => {
+    const sb = standbyVid();
+    if (!sb || reel.length <= 1) return;
+    const nxt = nextHealthyIdx(reelIdx);
+    if (nxt < 0 || nxt === reelIdx || preloadedIdx === nxt) return;
+    preloadedIdx = nxt;
+    sb.src = reel[nxt];
+    sb.muted = true;
+    sb.preload = 'auto';
+    sb.load();
+  };
   const syncBtn = () => {
-    const paused = vid.paused;
+    const paused = activeVid().paused;
     btn.classList.toggle('is-paused', paused);
     btn.setAttribute('aria-pressed', String(paused));
     if (typeof t === 'function') {
       btn.setAttribute('aria-label', paused ? t('site.home.video_play') : t('site.home.video_pause'));
     }
   };
-  const onReady = () => {
+  const onFirstReady = () => {
     if (started) return;
     started = true;
-    vid.classList.add('is-ready');
+    vA.classList.add('is-ready');
     btn.hidden = false;
-    if (reduced || userPaused) vid.pause();
-    else vid.play().catch(() => {});
+    if (reduced || userPaused) vA.pause();
+    else vA.play().catch(() => {});
     syncBtn();
+    preloadNext();
   };
-  if (vid.readyState >= 2) onReady();
-  vid.addEventListener('loadeddata', onReady, { once: true });
-  vid.addEventListener('canplay', onReady, { once: true });
-  vid.addEventListener('ended', () => {
-    if (reel.length <= 1 || userPaused || reduced) return;
-    reelIdx = (reelIdx + 1) % reel.length;
-    vid.classList.remove('is-ready');
-    setTimeout(() => {
-      vid.src = reel[reelIdx];
-      vid.muted = true;
-      vid.load();
-      vid.addEventListener('loadeddata', () => {
-        vid.classList.add('is-ready');
-        if (!userPaused) vid.play().catch(() => {});
-      }, { once: true });
-    }, 240);
+  const swapToNext = () => {
+    if (userPaused || reduced || reel.length <= 1) return;
+    const nxt = nextHealthyIdx(reelIdx);
+    if (nxt < 0 || nxt === reelIdx) {
+      activeVid().loop = true;
+      activeVid().play().catch(() => {});
+      return;
+    }
+    const sb = standbyVid();
+    if (!sb) {
+      reelIdx = nxt;
+      vA.src = reel[nxt];
+      vA.muted = true;
+      vA.load();
+      vA.play().catch(() => {});
+      return;
+    }
+    if (preloadedIdx !== nxt) {
+      preloadedIdx = nxt;
+      sb.src = reel[nxt];
+      sb.muted = true;
+      sb.load();
+    }
+    const doFade = () => {
+      if (userPaused || reduced) return;
+      const prev = activeVid();
+      curSlot = 1 - curSlot;
+      reelIdx = nxt;
+      sb.currentTime = 0;
+      sb.muted = true;
+      sb.play().catch(() => {});
+      sb.classList.add('is-ready');
+      prev.classList.remove('is-ready');
+      setTimeout(() => { if (prev !== activeVid()) prev.pause(); }, 700);
+      syncBtn();
+      preloadNext();
+    };
+    if (sb.readyState >= 2) doFade();
+    else sb.addEventListener('canplay', doFade, { once: true });
+  };
+  if (vA.readyState >= 2) onFirstReady();
+  vA.addEventListener('loadeddata', onFirstReady, { once: true });
+  vA.addEventListener('canplay', onFirstReady, { once: true });
+  players.forEach((v, slot) => {
+    v.addEventListener('ended', () => { if (slot === curSlot) swapToNext(); });
+    v.addEventListener('play', () => { if (slot === curSlot) syncBtn(); });
+    v.addEventListener('pause', () => { if (slot === curSlot) syncBtn(); });
+    v.addEventListener('error', () => {
+      const badUrl = v.currentSrc || v.getAttribute('src') || reel[reelIdx];
+      if (badUrl) failed.add(badUrl);
+      if (slot === curSlot) swapToNext();
+    });
   });
-  vid.addEventListener('play', syncBtn);
-  vid.addEventListener('pause', syncBtn);
   btn.addEventListener('click', () => {
-    if (vid.paused) { userPaused = false; vid.play().catch(() => {}); }
-    else { userPaused = true; vid.pause(); }
+    const v = activeVid();
+    if (v.paused) { userPaused = false; v.play().catch(() => {}); }
+    else { userPaused = true; players.forEach((pl) => pl.pause()); }
+    syncBtn();
   });
 })();
 

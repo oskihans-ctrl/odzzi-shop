@@ -4,6 +4,7 @@
       "type": "odzzi-hero",
       "settings": {
         "video_url": "https://odzzi.vercel.app/media/hero.mp4,https://odzzi.vercel.app/media/hero-2.mp4,https://odzzi.vercel.app/media/hero-3.mp4",
+        "poster_url": "https://odzzi.vercel.app/media/hero-poster.jpg",
         "heading": "Ödzzi",
         "button_link": "shopify://collections/all",
         "color_scheme": "scheme-3",
