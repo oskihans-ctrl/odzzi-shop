@@ -76,7 +76,6 @@ function buildChrome() {
   const navLinks = NAV.map(([href, key]) => `<a href="${href}"${isNavActive(href) ? ' aria-current="page"' : ''}>${t('site.nav.' + key)}</a>`).join('');
 
   document.getElementById('site-header').outerHTML = `
-<div class="announce">${t('site.announce')}</div>
 <header class="header">
   <div class="wrap">
     <details class="menu" id="mobile-menu">
