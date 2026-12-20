@@ -1156,7 +1156,7 @@
   const COLOUR_PRESETS = ['#ffffff', '#0ea5e9', '#93c5fd', '#0f172a', '#475569', '#be0405', '#f97316', '#facc15', '#15803d', '#9333ea', '#ec4899', '#d6c7a9'];
   const STUDIO_DOTS = ['#ffffff', '#0f172a', '#be0405', '#f97316', '#facc15', '#15803d', '#0284c7', '#9333ea', '#ec4899'];
   const MAX_ART_BYTES = 20 * 1024 * 1024;
-  const STUDIO_FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=JetBrains+Mono:wght@700&family=Montserrat:wght@700;800&family=Oswald:wght@700&family=Permanent+Marker&family=Playfair+Display:wght@700&family=Syncopate:wght@700&display=swap';
+  const STUDIO_FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=JetBrains+Mono:wght@700&family=Montserrat:wght@700;800&family=Oswald:wght@700&family=Permanent+Marker&family=Playfair+Display:wght@800&family=Syncopate:wght@700&display=swap';
 
   const fontCssCache = new Map();
   async function inlineFontCss(families) {

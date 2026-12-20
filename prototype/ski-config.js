@@ -2093,7 +2093,7 @@ i18nReady.then(async () => {
 
   form.addEventListener('input', render);
   form.addEventListener('change', render);
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     attempted = true;
     const problems = render();
@@ -2130,11 +2130,32 @@ i18nReady.then(async () => {
       uShare.searchParams.set('tc', studio.textColor.slice(1));
     }
     if (LANG !== 'pl') uShare.searchParams.set('lang', LANG);
-    // Strip transient blob: URLs from serialized SVG so cart thumbnails never show broken icons after page reload
+    // Persist a lightweight <=320px data-URI thumbnail for uploaded blob: artwork so custom-photo builds stay visible in koszyk.html!
     const svgClone = $('#preview').cloneNode(true);
-    svgClone.querySelectorAll('image').forEach((im) => {
-      if ((im.getAttribute('href') || '').startsWith('blob:')) im.remove();
-    });
+    const blobImgs = [...svgClone.querySelectorAll('image')].filter((im) => (im.getAttribute('href') || '').startsWith('blob:'));
+    if (blobImgs.length) {
+      let thumbUri = '';
+      try {
+        const srcHref = blobImgs[0].getAttribute('href');
+        const img = await new Promise((res, rej) => {
+          const im = new Image();
+          im.onload = () => res(im);
+          im.onerror = rej;
+          im.src = srcHref;
+        });
+        const maxSide = 320;
+        const sc = Math.min(1, maxSide / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+        const tc = document.createElement('canvas');
+        tc.width = Math.max(1, Math.round((img.naturalWidth || 320) * sc));
+        tc.height = Math.max(1, Math.round((img.naturalHeight || 320) * sc));
+        tc.getContext('2d').drawImage(img, 0, 0, tc.width, tc.height);
+        thumbUri = studio.fit === 'contain' ? tc.toDataURL('image/png') : tc.toDataURL('image/jpeg', 0.78);
+      } catch { thumbUri = ''; }
+      blobImgs.forEach((im) => {
+        if (thumbUri && thumbUri.length < 180000) im.setAttribute('href', thumbUri);
+        else im.remove();
+      });
+    }
     const dObj = $('#later').checked ? null : dims();
     const item = {
       id: `item-${Date.now()}`,

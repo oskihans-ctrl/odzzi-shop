@@ -189,9 +189,9 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
   position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 2;
   font-size: 1.1rem; color: #475569; white-space: nowrap; pointer-events: none;
 }
-.odzzi-config__meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
-.odzzi-config__note { font-size: 1.2rem; color: var(--odzzi-muted); text-align: left; margin: 0; min-height: 1.6em; }
-.odzzi-config__actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.odzzi-config__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 10px; margin-top: 10px; }
+.odzzi-config__note { font-size: 1.2rem; color: var(--odzzi-muted); text-align: left; margin: 0; min-height: 1.6em; flex: 1 1 160px; min-width: 0; }
+.odzzi-config__actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: auto; }
 .odzzi-config__share {
   display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
   border: 1px solid #dbe3ec; background: #fff; color: #334155; border-radius: 999px;

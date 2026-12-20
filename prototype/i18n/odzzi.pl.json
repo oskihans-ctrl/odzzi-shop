@@ -202,7 +202,7 @@
     "dpi_great": "✓ Świetna jakość druku ({{w}}×{{h}} px)",
     "dpi_good": "✓ Dobra jakość ({{w}}×{{h}} px)",
     "dpi_low": "⚠ Niska rozdzielczość ({{w}}×{{h}} px)",
-    "err_file": "Nieobsługiwany plik lub za duży (maks. 25 MB; JPG/PNG/WebP).",
+    "err_file": "Nieobsługiwany plik lub za duży (maks. 20 MB; JPG/PNG/WebP).",
     "bg_lbl": "Tło pod grafiką",
     "bg_pat": "Wzór Ödzzi",
     "bg_solid": "Jednolity kolor",

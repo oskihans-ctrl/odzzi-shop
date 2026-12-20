@@ -205,9 +205,16 @@ i18nReady.then(() => {
         st.text ? `<li><strong>${escCart(ci.text)}:</strong> „${escCart(st.text)}” (${escCart(st.font || 'Anton')})</li>` : '',
       ].filter(Boolean).join('');
 
+      const scopedSvg = (it.previewSvg || '')
+        .replace(/\bid="p-/g, `id="c${idx}-`)
+        .replace(/url\(#p-/g, `url(#c${idx}-`);
+      const photoChip = st.fileName
+        ? `<span class="cart-item__photo-note" title="${escCart(st.fileName)}">${escCart(st.fileName)}</span>`
+        : '';
+
       return `
         <article class="cart-item">
-          <div class="cart-item__thumb">${it.previewSvg || ''}</div>
+          <div class="cart-item__thumb">${scopedSvg}${photoChip}</div>
           <div class="cart-item__body">
             <div class="cart-item__top">
               <span class="cart-item__badge">${escCart(eqLabel)}</span>

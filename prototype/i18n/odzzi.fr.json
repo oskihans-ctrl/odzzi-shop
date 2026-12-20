@@ -202,7 +202,7 @@
     "dpi_great": "✓ Excellente qualité ({{w}}×{{h}} px)",
     "dpi_good": "✓ Bonne qualité ({{w}}×{{h}} px)",
     "dpi_low": "⚠ Résolution faible ({{w}}×{{h}} px)",
-    "err_file": "Fichier non pris en charge ou > 25 Mo (JPG/PNG/WebP).",
+    "err_file": "Fichier non pris en charge ou > 20 Mo (JPG/PNG/WebP).",
     "bg_lbl": "Arrière-plan",
     "bg_pat": "Motif Ödzzi",
     "bg_solid": "Couleur unie",

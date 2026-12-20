@@ -202,7 +202,7 @@
     "dpi_great": "✓ Great print quality ({{w}}×{{h}} px)",
     "dpi_good": "✓ Good quality ({{w}}×{{h}} px)",
     "dpi_low": "⚠ Low resolution ({{w}}×{{h}} px)",
-    "err_file": "Unsupported or too large (max 25 MB; JPG/PNG/WebP).",
+    "err_file": "Unsupported or too large (max 20 MB; JPG/PNG/WebP).",
     "bg_lbl": "Background",
     "bg_pat": "Ödzzi pattern",
     "bg_solid": "Solid colour",

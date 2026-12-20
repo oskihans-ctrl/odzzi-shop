@@ -736,7 +736,7 @@
       "dpi_great": "✓ Top Druckqualität ({{w}}×{{h}} px)",
       "dpi_good": "✓ Gute Qualität ({{w}}×{{h}} px)",
       "dpi_low": "⚠ Niedrige Auflösung ({{w}}×{{h}} px)",
-      "err_file": "Datei nicht unterstützt oder > 25 MB (JPG/PNG/WebP).",
+      "err_file": "Datei nicht unterstützt oder > 20 MB (JPG/PNG/WebP).",
       "bg_lbl": "Hintergrund",
       "bg_pat": "Ödzzi-Muster",
       "bg_solid": "Volltonfarbe",

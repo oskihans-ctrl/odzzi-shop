@@ -202,7 +202,7 @@
     "dpi_great": "✓ Ottima qualità stampa ({{w}}×{{h}} px)",
     "dpi_good": "✓ Buona qualità ({{w}}×{{h}} px)",
     "dpi_low": "⚠ Bassa risoluzione ({{w}}×{{h}} px)",
-    "err_file": "File non supportato o > 25 MB (JPG/PNG/WebP).",
+    "err_file": "File non supportato o > 20 MB (JPG/PNG/WebP).",
     "bg_lbl": "Sfondo",
     "bg_pat": "Grafica Ödzzi",
     "bg_solid": "Tinta unita",
