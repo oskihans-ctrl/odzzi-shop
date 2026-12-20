@@ -253,6 +253,7 @@
     "opaque_hint": "La photo couvre le motif — réduis l’opacité ou clique Ajuster.",
     "drag_hint": "Glisse sur l’aperçu pour déplacer",
     "prop_art": "Graphisme personnalisé",
-    "prop_summary": "Éditeur"
+    "prop_summary": "Éditeur",
+    "bind_warn": "Le texte chevauche la zone de fixation — décale-le vers la spatule ou réduis la taille."
   }
 }

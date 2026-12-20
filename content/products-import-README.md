@@ -1,10 +1,10 @@
 # Import produktów Ödzzi – instrukcja
 
-Plik: [`products-import.csv`](./products-import.csv) – gotowy do importu w Shopify (16 produktów, 576 wariantów, opisy, SEO, tagi). Generowany skryptem [`scripts/gen-products-csv.js`](../scripts/gen-products-csv.js) na podstawie `content/designs/designs.json`.
+Plik: [`products-import.csv`](./products-import.csv) – gotowy do importu w Shopify (16 produktów, 32 warianty, opisy, SEO, tagi). Generowany skryptem [`scripts/gen-products-csv.js`](../scripts/gen-products-csv.js) na podstawie `content/designs/designs.json`.
 
 ## Co zawiera plik
 
-- **16 produktów** (15 wzorów z `content/designs/designs.json` + **Własny projekt**) po **36 wariantów** każdy → **576 wierszy wariantów** + wiersz nagłówka = **577 linii**.
+- **16 produktów** (15 wzorów z `content/designs/designs.json` + **Własny projekt**) po **2 warianty** każdy (`Połysk`, `Mat`) → **32 wiersze wariantów** + wiersz nagłówka = **33 linie**.
 - **Zasada `Handle = id wzoru`:** motyw Shopify automatycznie dopasowuje grafikę i podgląd okleiny po adresie (`Handle`) produktu. Nie zmieniaj `Handle` w panelu Shopify dla 15 gotowych wzorów, inaczej konfigurator cofnie się do domyślnego wzoru.
 - Produkty są **szkicami**: `Status = draft`, `Published = FALSE` – nic nie pojawi się w sklepie, dopóki świadomie nie opublikujesz produktów.
 - Wspólne pola produktów: `Vendor = Ödzzi`, `Type = Okleina na narty`, kategoria Shopify `Sporting Goods > Outdoor Recreation > Winter Sports & Activities > Skiing & Snowboarding`.
@@ -34,21 +34,15 @@ Plik: [`products-import.csv`](./products-import.csv) – gotowy do importu w Sho
 
 ## Warianty i SKU
 
-Każdy produkt ma dwie opcje:
+Każdy produkt ma jedną opcję wykończenia laminatu UV:
 
-- `Option1 Name = Materiał` (4 wartości): `Zwykły nadruk` (`STD`), `Chrome` (`CHR`), `Gold Chrome` (`GCH`), `Holo Chrome` (`HCH`).
-- `Option2 Name = Wykończenie` (9 wartości): `Połysk` (`GLS`), `Mat` (`MAT`), `Cosmic Glitter` (`CGL`), `Gold Glitter` (`GGL`), `Silver Glitter` (`SGL`), `Red Glitter` (`RGL`), `Rigid` (`RGD`), `Prizm` (`PRZ`), `Bloom` (`BLM`).
+- `Option1 Name = Wykończenie` (2 wartości): `Połysk` (`GLS`) oraz `Mat` (`MAT`).
 
-**Wzór SKU:** `ODZ-<prefix>-<kod materiału>-<kod wykończenia>`, np. `ODZ-LES-STD-GLS`, `ODZ-FAL-HCH-CGL`, `ODZ-WLA-GCH-BLM`. Wszystkie 576 SKU jest unikalnych.
+**Wzór SKU:** `ODZ-<prefix>-<kod wykończenia>`, np. `ODZ-LES-GLS`, `ODZ-FAL-MAT`, `ODZ-WLA-GLS`. Wszystkie 32 SKU są unikalne.
 
 ## Ceny – obowiązkowo przed publikacją
 
-Wszystkie `Variant Price` mają wartość `0.00`. Produkty są szkicami (`draft`, `Published = FALSE`), ale **przed publikacją musisz uzupełnić ceny**:
-
-- **Bazowe (`Połysk`, `Mat` + `Zwykły nadruk`):** cena bazowa `B`.
-- **Glitter (`Cosmic/Gold/Silver/Red Glitter`):** dopłata za wykończenie.
-- **Specjalne (`Rigid`, `Prizm`, `Bloom`):** wyższa dopłata za wykończenie.
-- **Materiały Chrome (`Chrome`, `Gold Chrome`, `Holo Chrome`):** dopłata materiałowa niezależna od wykończenia.
+Wszystkie `Variant Price` mają wartość `0.00`. Produkty są szkicami (`draft`, `Published = FALSE`), ale **przed publikacją musisz uzupełnić ceny** dla obu wariantów (`Połysk` i `Mat`).
 
 Ceny najszybciej uzupełnisz w arkuszu (filtrując po końcówce/środku `Variant SKU`) i ponownie importując CSV z zaznaczoną opcją **„Overwrite products with matching handles”**, albo zbiorczo w panelu Shopify.
 
@@ -61,7 +55,7 @@ Format CSV w Shopify **nie obsługuje kolumny `Template Suffix`**, więc szablon
 3. Kliknij **Zapisz**.
 
 Uwagi:
-- Oba szablony korzystają z opcji nr 1 (`Materiał`) i nr 2 (`Wykończenie`) — nie zmieniaj ich kolejności.
+- Oba szablony obsługują pojedynczą opcję `Wykończenie` (`Połysk` / `Mat`).
 - Ten sam szablon `ski` (lub `snowboard`) ustaw również dla produktu **Własny projekt** (`wlasny-projekt`).
 - Aby szablony `ski` i `snowboard` były widoczne na liście w panelu, motyw Ödzzi musi być opublikowany (lub wybrany w podglądzie).
 

@@ -1527,7 +1527,7 @@
             Object.assign(this.studio, { fit: 'contain', scale: 0.85, panX: 0, panY: -66, rotate: 0, opacity: 1, pairMode: 'identical' });
             setOpen(true, 'art');
           } else if (p === 'race') {
-            Object.assign(this.studio, { textDir: 'vertical', textSize: 30, textPosY: 24, textSpacing: 4, textStroke: 'dark', textTarget: 'both' });
+            Object.assign(this.studio, { textDir: 'vertical', textSize: 26, textPosY: 19, textSpacing: 3, textStroke: 'dark', textTarget: 'both' });
             if (!this.studio.text.trim()) {
               this.studio.text = 'ÖDZZI 26';
               const ti = this.$('[data-st-text]');
@@ -1738,6 +1738,21 @@
       setH('[data-st-bg-row]', st.bgMode !== 'solid');
       setH('[data-st-clear-text]', !st.text.trim());
       setH('[data-st-clear-art]', !hasImg);
+      const txtVal = st.text.trim();
+      const refLen = this.equipment === 'snowboard' ? 380 : 400;
+      const halfFrac = txtVal
+        ? (st.textDir === 'vertical'
+            ? (txtVal.length * st.textSize * (this.equipment === 'snowboard' ? 1.55 : 0.92) * 0.60) / (2 * refLen)
+            : st.textDir === 'stacked'
+              ? (txtVal.length * st.textSize * (this.equipment === 'snowboard' ? 1.55 : 0.92) * 0.92) / (2 * refLen)
+              : (st.textSize * 0.0012))
+        : 0;
+      const topF = st.textPosY / 100 - halfFrac;
+      const botF = st.textPosY / 100 + halfFrac;
+      const hitsBind = !!txtVal && (this.equipment === 'ski'
+        ? (botF > 0.405 && topF < 0.71)
+        : ((botF > 0.24 && topF < 0.42) || (botF > 0.58 && topF < 0.76)));
+      setH('[data-st-bind-warn]', !hitsBind);
 
       const vals = {
         scale: `${Math.round(st.scale * 100)}%`,

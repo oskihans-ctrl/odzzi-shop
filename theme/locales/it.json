@@ -799,7 +799,8 @@
       "opaque_hint": "La foto copre il motivo — riduci l’opacità o premi Adatta.",
       "drag_hint": "Trascina sull’anteprima per spostare",
       "prop_art": "Grafica personalizzata",
-      "prop_summary": "Editor"
+      "prop_summary": "Editor",
+      "bind_warn": "Il testo copre la zona attacchi — spostalo verso la punta o riduci la dimensione."
     }
   }
 }

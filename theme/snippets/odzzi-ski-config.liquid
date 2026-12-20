@@ -257,9 +257,10 @@
 
     <div class="odzzi-wstudio__pane" data-spane="text" hidden>
       <div class="odzzi-wstudio__txtbox">
-        <input type="text" data-st-text maxlength="28" autocomplete="off" placeholder="{{ 'odzzi.studio.text_ph' | t | escape }}">
+        <input type="text" data-st-text maxlength="32" autocomplete="off" placeholder="{{ 'odzzi.studio.text_ph' | t | escape }}">
         <button type="button" class="odzzi-wstudio__mini" data-st-clear-text hidden>{{ 'odzzi.studio.clear' | t }}</button>
       </div>
+      <p class="odzzi-wstudio__alert" data-st-bind-warn hidden>{{ 'odzzi.studio.bind_warn' | t }}</p>
       <div class="odzzi-wstudio__row">
         <span class="odzzi-wstudio__lbl">{{ 'odzzi.studio.font_lbl' | t }}</span>
         <div class="odzzi-wstudio__fonts" data-st-fonts></div>

@@ -1382,6 +1382,24 @@ i18nReady.then(async () => {
     $('#custom-art-clear').hidden = !hasImg;
     const opaqueHint = $('#st-opaque-hint');
     if (opaqueHint) opaqueHint.hidden = !(hasImg && studio.fit === 'cover' && studio.opacity >= 0.95 && studio.bgMode === 'pattern');
+    const bindWarn = $('#st-bind-warn');
+    if (bindWarn) {
+      const txtVal = studio.text.trim();
+      const refLen = TYPE === 'snowboard' ? 380 : 400;
+      const halfFrac = txtVal
+        ? (studio.textDir === 'vertical'
+            ? (txtVal.length * studio.textSize * (TYPE === 'snowboard' ? 1.55 : 0.92) * 0.60) / (2 * refLen)
+            : studio.textDir === 'stacked'
+              ? (txtVal.length * studio.textSize * (TYPE === 'snowboard' ? 1.55 : 0.92) * 0.92) / (2 * refLen)
+              : (studio.textSize * 0.0012))
+        : 0;
+      const topF = studio.textPosY / 100 - halfFrac;
+      const botF = studio.textPosY / 100 + halfFrac;
+      const hitsBind = !!txtVal && (TYPE === 'ski'
+        ? (botF > 0.405 && topF < 0.71)
+        : ((botF > 0.24 && topF < 0.42) || (botF > 0.58 && topF < 0.76)));
+      bindWarn.hidden = !hitsBind;
+    }
     const stageEl = document.querySelector('.preview__stage');
     if (stageEl) stageEl.classList.toggle('has-draggable', hasImg || !!studio.text.trim());
     $('#st-v-scale').textContent = `${Math.round(studio.scale * 100)}%`;
@@ -1470,7 +1488,7 @@ i18nReady.then(async () => {
         Object.assign(studio, { fit: 'contain', scale: 0.85, panX: 0, panY: -66, rotate: 0, opacity: 1, pairMode: 'identical' });
         openStudio('art');
       } else if (p === 'race') {
-        Object.assign(studio, { textDir: 'vertical', textSize: 30, textPosY: 24, textSpacing: 4, textStroke: 'dark', textTarget: 'both' });
+        Object.assign(studio, { textDir: 'vertical', textSize: 26, textPosY: 19, textSpacing: 3, textStroke: 'dark', textTarget: 'both' });
         if (!studio.text.trim()) { studio.text = 'ÖDZZI 26'; $('#st-text').value = studio.text; }
         openStudio('text');
       }

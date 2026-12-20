@@ -787,7 +787,8 @@
       "opaque_hint": "Foto verdeckt das Muster — Deckkraft senken oder Einpassen.",
       "drag_hint": "In der Vorschau ziehen zum Verschieben",
       "prop_art": "Eigene Grafik",
-      "prop_summary": "Projekt-Editor"
+      "prop_summary": "Projekt-Editor",
+      "bind_warn": "Text überlappt die Bindungszone — näher zur Spitze schieben oder verkleinern."
     }
   }
 }

@@ -809,6 +809,7 @@
       "bri": "Jasność",
       "sat": "Nasycenie",
       "opaque_hint": "Zdjęcie zasłania wzór — zmniejsz krycie lub kliknij Dopasuj.",
+      "bind_warn": "Napis zachodzi na strefę wiązań — przesuń go bliżej dziobu lub zmniejsz rozmiar.",
       "drag_hint": "Przeciągnij na podglądzie, aby przesunąć",
       "prop_art": "Własna grafika",
       "prop_summary": "Edytor projektu"
