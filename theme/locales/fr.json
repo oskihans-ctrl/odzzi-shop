@@ -741,8 +741,8 @@
     "studio": {
       "btn": "Éditeur · Visuel & texte",
       "tab_art": "Visuel",
-      "tab_text": "Texte & polices",
-      "tab_tone": "Style photo",
+      "tab_text": "Texte",
+      "tab_tone": "Style",
       "upload": "Importer une photo ou un logo (PNG, JPG, WebP)",
       "remove": "Supprimer",
       "dpi_great": "✓ Excellente qualité ({{w}}×{{h}} px)",

@@ -976,6 +976,7 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
   // 3. Custom Wrap Studio typography in isotropic physical mm-space (1:1 aspect & sizing parity with 2D SVG & CMYK PDF!)
   const userTxt = String(st.text || '').trim().slice(0, 32);
   const showTxt = userTxt && !(equipment === 'ski' && ((st.textTarget === 'left' && skiSide === 'right') || (st.textTarget === 'right' && skiSide === 'left')));
+  let estTxtHalfH = 0;
   if (showTxt) {
     const fontName = STUDIO_FONT_WEIGHTS[st.font] ? st.font : 'Anton';
     const fontW = STUDIO_FONT_WEIGHTS[fontName] || 700;
@@ -1034,11 +1035,19 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
       const step = fs * 0.94;
       const startY = -((chars.length - 1) * step) / 2;
       chars.forEach((ch, idx) => drawWord(ch, 0, startY + idx * step, W * 0.84));
+      estTxtHalfH = (chars.length * step) / (2 * lenMm * pxPerMmX);
     } else if (dir === 'vertical') {
       ctx.rotate(Math.PI / 2);
-      drawWord(userTxt, 0, 0, lenMm * pxPerMmX * 0.86);
+      const maxLenPx = lenMm * pxPerMmX * 0.86;
+      const chars = [...userTxt];
+      const rawLenPx = tracking > 0.5 && chars.length > 1
+        ? chars.reduce((a, ch) => a + ctx.measureText(ch).width, 0) + tracking * (chars.length - 1)
+        : ctx.measureText(userTxt).width;
+      estTxtHalfH = Math.min(maxLenPx, rawLenPx) / (2 * lenMm * pxPerMmX);
+      drawWord(userTxt, 0, 0, maxLenPx);
     } else {
       drawWord(userTxt, 0, 0, W * 0.84);
+      estTxtHalfH = (fs * 0.7) / (lenMm * pxPerMmX);
     }
     ctx.restore();
   }
@@ -1095,11 +1104,6 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
       ctx.restore();
 
       // Crisp "Ödzzi." studio badge lozenge + live factory sidecut spec typography near tail (sampled from local pixel luminance; auto-hides when custom text occupies tail!)
-      const estTxtHalfH = showTxt
-        ? ((st.textDir || 'vertical') === 'vertical'
-            ? (userTxt.length * (Number(st.textSize) || 26) * 1.45) / (2 * H)
-            : (st.textDir === 'stacked' ? (userTxt.length * (Number(st.textSize) || 26) * 2.1) / (2 * H) : 0.04))
-        : 0;
       const txtBottomFrac3D = showTxt ? ((Number(st.textPosY) || 26) / 100) + estTxtHalfH : 0;
       const hideSpec3D = txtBottomFrac3D > 0.69;
       const hideBadge3D = txtBottomFrac3D > 0.80;

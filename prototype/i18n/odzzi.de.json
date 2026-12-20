@@ -195,8 +195,8 @@
   "studio": {
     "btn": "Editor · Grafik & Text",
     "tab_art": "Grafik",
-    "tab_text": "Text & Schriften",
-    "tab_tone": "Fotostil",
+    "tab_text": "Text",
+    "tab_tone": "Stil",
     "upload": "Foto oder Logo hochladen (PNG, JPG, WebP)",
     "remove": "Entfernen",
     "dpi_great": "✓ Top Druckqualität ({{w}}×{{h}} px)",

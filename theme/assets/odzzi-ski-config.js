@@ -1880,7 +1880,8 @@
       setH('[data-st-clear-art]', !hasImg);
       setH('[data-st-opaque-hint]', !(hasImg && st.fit === 'cover' && st.opacity >= 0.95 && st.bgMode === 'pattern'));
       const txtVal = st.text.trim();
-      const refLen = this.equipment === 'snowboard' ? 798 : 816;
+      const lenCm = Number(this.input('length')?.value) || (this.equipment === 'snowboard' ? 158 : 170);
+      const refLen = Math.max(400, (lenCm * 10 / (this.equipment === 'snowboard' ? 1900 : 2000)) * 960);
       const fontDef = STUDIO_FONT_MAP[st.font] || STUDIO_FONTS[0];
       const fs = st.textSize * (this.equipment === 'snowboard' ? 1.55 : 0.92);
       const halfFrac = txtVal
@@ -1930,6 +1931,11 @@
       });
       this.querySelectorAll('[data-sfit]').forEach((b) => b.classList.toggle('is-active', b.dataset.sfit === st.fit));
       this.querySelectorAll('.odzzi-wstudio__font').forEach((b) => b.classList.toggle('is-active', b.dataset.sfont === st.font));
+      const actFont = this.$('.odzzi-wstudio__font.is-active');
+      if (actFont && !this.$('[data-wrap-studio]')?.hidden && this._scrolledFont !== st.font) {
+        this._scrolledFont = st.font;
+        requestAnimationFrame(() => actFont.scrollIntoView?.({ inline: 'center', block: 'nearest' }));
+      }
       this.querySelectorAll('[data-st-bg-dots] .odzzi-wstudio__dot').forEach((b) => b.classList.toggle('is-active', b.dataset.hex === st.bgColor.toLowerCase()));
       this.querySelectorAll('[data-st-txt-dots] .odzzi-wstudio__dot').forEach((b) => b.classList.toggle('is-active', b.dataset.hex === st.textColor.toLowerCase()));
 

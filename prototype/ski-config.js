@@ -1413,7 +1413,8 @@ i18nReady.then(async () => {
     const bindWarn = $('#st-bind-warn');
     if (bindWarn) {
       const txtVal = studio.text.trim();
-      const refLen = TYPE === 'snowboard' ? 798 : 816;
+      const lenCm = Number($('#d-length')?.value) || (TYPE === 'snowboard' ? 158 : 170);
+      const refLen = Math.max(400, (lenCm * 10 / (TYPE === 'snowboard' ? 1900 : 2000)) * 960);
       const fontDef = STUDIO_FONT_MAP[studio.font] || STUDIO_FONTS[0];
       const fs = studio.textSize * (TYPE === 'snowboard' ? 1.55 : 0.92);
       const halfFrac = txtVal
@@ -1503,6 +1504,12 @@ i18nReady.then(async () => {
       document.querySelectorAll('.wstudio__pane').forEach((p) => { p.hidden = p.dataset.spane !== tab; });
     }
     syncStudioUi();
+    if (open) {
+      const actFont = document.querySelector('.wstudio__font.is-active');
+      if (actFont && typeof actFont.scrollIntoView === 'function') {
+        requestAnimationFrame(() => actFont.scrollIntoView({ inline: 'center', block: 'nearest' }));
+      }
+    }
     if (design) render();
   }
   const openStudio = (tab = null) => setStudioOpen(true, tab);

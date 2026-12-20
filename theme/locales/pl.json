@@ -753,8 +753,8 @@
     "studio": {
       "btn": "Edytor · Grafika i napis",
       "tab_art": "Grafika",
-      "tab_text": "Napis i czcionki",
-      "tab_tone": "Styl zdjęcia",
+      "tab_text": "Napis",
+      "tab_tone": "Styl",
       "upload": "Wgraj zdjęcie lub logo (PNG, JPG, WebP)",
       "remove": "Usuń plik",
       "dpi_great": "✓ Świetna jakość druku ({{w}}×{{h}} px)",

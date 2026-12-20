@@ -194,9 +194,9 @@
   },
   "studio": {
     "btn": "Editor · Art & text",
-    "tab_art": "Artwork",
-    "tab_text": "Text & fonts",
-    "tab_tone": "Photo tone",
+    "tab_art": "Art",
+    "tab_text": "Text",
+    "tab_tone": "Tone",
     "upload": "Upload photo or logo (PNG, JPG, WebP)",
     "remove": "Remove file",
     "dpi_great": "✓ Great print quality ({{w}}×{{h}} px)",
