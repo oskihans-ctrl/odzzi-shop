@@ -1324,6 +1324,57 @@
           this.render();
         });
       }
+      // Restore shared Wrap Studio / configurator URL parameters (?studio=1, ?ksztalt, ?c, ?bg, ?bgc, ?txt, ?font, ?tdir, ?tsize, ?tpos, ?tstroke, ?tspace, ?ttgt, ?tc)
+      const q = new URLSearchParams(location.search);
+      const qShape = q.get('ksztalt');
+      if (qShape) {
+        const sIn = this.$(`input[data-shape="${CSS.escape(qShape)}"]`);
+        if (sIn) sIn.checked = true;
+      }
+      const qCols = (q.get('c') || '').split(',').map((h) => '#' + h.trim()).filter((h) => HEX.test(h));
+      if (qCols.length === 3) {
+        const customR = this.$('[data-mode="custom"]');
+        if (customR) customR.checked = true;
+        ['z1', 'z2', 'z3'].forEach((z, i) => {
+          this.input(z).value = qCols[i];
+          const hx = this.$(`[data-hex="${z}"]`);
+          if (hx) hx.value = qCols[i];
+        });
+      }
+      if (this.studio) {
+        if (q.get('bg') === 'solid') {
+          this.studio.bgMode = 'solid';
+          const bgc = '#' + (q.get('bgc') || '').trim();
+          if (HEX.test(bgc)) this.studio.bgColor = bgc;
+        }
+        const qTxt = q.get('txt');
+        if (qTxt) {
+          this.studio.text = qTxt.slice(0, 32);
+          const ti = this.$('[data-st-text]');
+          if (ti) ti.value = this.studio.text;
+          const qFont = q.get('font');
+          if (qFont && STUDIO_FONT_MAP[qFont]) this.studio.font = qFont;
+          const qDir = q.get('tdir');
+          if (['vertical', 'stacked', 'horizontal'].includes(qDir)) this.studio.textDir = qDir;
+          const qTsize = parseInt(q.get('tsize'), 10);
+          if (qTsize >= 12 && qTsize <= 62) this.studio.textSize = qTsize;
+          const qTpos = parseInt(q.get('tpos'), 10);
+          if (qTpos >= 10 && qTpos <= 90) this.studio.textPosY = qTpos;
+          const qTstroke = q.get('tstroke');
+          if (['none', 'dark', 'light'].includes(qTstroke)) this.studio.textStroke = qTstroke;
+          const qTspace = parseInt(q.get('tspace'), 10);
+          if (qTspace >= 0 && qTspace <= 14) this.studio.textSpacing = qTspace;
+          const qTtgt = q.get('ttgt');
+          if (['both', 'left', 'right'].includes(qTtgt)) this.studio.textTarget = qTtgt;
+          const qTc = '#' + (q.get('tc') || '').trim();
+          if (HEX.test(qTc)) this.studio.textColor = qTc;
+          loadStudioFontsOnce();
+        }
+        this.syncStudioUi();
+        if (q.get('studio') === '1' || q.get('custom') === '1') {
+          this._setStudioOpen?.(true, 'art');
+        }
+      }
       this.render();
     }
 
@@ -1609,6 +1660,7 @@
         };
         stage.addEventListener('pointerup', endDrag);
         stage.addEventListener('pointercancel', endDrag);
+        stage.addEventListener('lostpointercapture', endDrag);
       }
 
       this.syncStudioUi();
@@ -1618,6 +1670,8 @@
       if (!this.studio) return;
       const st = this.studio;
       const hasImg = !!st.imageUrl;
+      const stageEl = this.previewWrap?.querySelector('.odzzi-config__stage');
+      if (stageEl) stageEl.classList.toggle('has-draggable', hasImg || !!st.text.trim());
       const setH = (sel, h) => { const el = this.$(sel); if (el) el.hidden = h; };
       setH('[data-st-art-controls]', !hasImg);
       setH('[data-st-filemeta]', !hasImg);

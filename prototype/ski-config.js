@@ -1373,6 +1373,10 @@ i18nReady.then(async () => {
     $('#st-target-row').hidden = TYPE === 'snowboard';
     $('#st-clear-text').hidden = !studio.text.trim();
     $('#custom-art-clear').hidden = !hasImg;
+    const opaqueHint = $('#st-opaque-hint');
+    if (opaqueHint) opaqueHint.hidden = !(hasImg && studio.fit === 'cover' && studio.opacity >= 0.95 && studio.bgMode === 'pattern');
+    const stageEl = document.querySelector('.preview__stage');
+    if (stageEl) stageEl.classList.toggle('has-draggable', hasImg || !!studio.text.trim());
     $('#st-v-scale').textContent = `${Math.round(studio.scale * 100)}%`;
     $('#st-v-pany').textContent = `${studio.panY > 0 ? '+' : ''}${studio.panY}%`;
     $('#st-v-panx').textContent = `${studio.panX > 0 ? '+' : ''}${studio.panX}%`;
@@ -1910,9 +1914,12 @@ i18nReady.then(async () => {
     design = d;
     tileSvg = svg;
     const name = designName(d);
-    $('#title').textContent = $('#crumb-design').textContent = name;
-    document.title = `${name} · ${catName} · Ödzzi`;
-    $('#design-prop').value = `${d.id} · ${d.name.pl}`;
+    const coveredByPhoto = !!studio.imageUrl && studio.fit === 'cover' && studio.opacity >= 0.95;
+    if (!coveredByPhoto) {
+      $('#title').textContent = $('#crumb-design').textContent = name;
+      document.title = `${name} · ${catName} · Ödzzi`;
+      $('#design-prop').value = `${d.id} · ${d.name.pl}`;
+    }
     $(`#sw-${d.id}`).checked = true;
     if (!$('#colours-1').checked) {
       ['c1', 'c2', 'c3'].forEach((c, i) => {
