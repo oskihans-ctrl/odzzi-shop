@@ -600,10 +600,8 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
   color: #475569; font-size: 1.6rem; line-height: 1; cursor: pointer; flex-shrink: 0;
 }
 .odzzi-wstudio__presets {
-  display: flex; flex-wrap: nowrap; align-items: center; gap: 5px; margin-bottom: 1rem; padding: 0 20px .9rem 0;
-  border-bottom: 1px solid #e2e8f0; overflow-x: auto; scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 1rem; padding-bottom: .9rem;
+  border-bottom: 1px solid #e2e8f0;
 }
 .odzzi-wstudio__presets::-webkit-scrollbar { display: none; }
 .odzzi-wstudio__prelbl { font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #64748b; flex-shrink: 0; white-space: nowrap; }

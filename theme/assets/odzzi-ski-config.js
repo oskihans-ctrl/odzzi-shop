@@ -1945,9 +1945,9 @@
       this.querySelectorAll('[data-sfit]').forEach((b) => b.classList.toggle('is-active', b.dataset.sfit === st.fit));
       this.querySelectorAll('.odzzi-wstudio__font').forEach((b) => b.classList.toggle('is-active', b.dataset.sfont === st.font));
       const actFont = this.$('.odzzi-wstudio__font.is-active');
-      if (actFont && !this.$('[data-wrap-studio]')?.hidden && this._scrolledFont !== st.font) {
+      if (actFont && !this.$('[data-wstudio]')?.hidden && this._scrolledFont !== st.font) {
         this._scrolledFont = st.font;
-        requestAnimationFrame(() => actFont.scrollIntoView?.({ inline: 'center', block: 'nearest' }));
+        requestAnimationFrame(() => actFont.scrollIntoView?.({ inline: 'nearest', block: 'nearest' }));
       }
       this.querySelectorAll('[data-st-bg-dots] .odzzi-wstudio__dot').forEach((b) => b.classList.toggle('is-active', b.dataset.hex === st.bgColor.toLowerCase()));
       this.querySelectorAll('[data-st-txt-dots] .odzzi-wstudio__dot').forEach((b) => b.classList.toggle('is-active', b.dataset.hex === st.textColor.toLowerCase()));
@@ -2116,6 +2116,8 @@
         this.loading3D = false;
       }
       if (this.viewer3D) {
+        this.viewer3D.setActive(this.is3D);
+        if (!this.is3D) return;
         await this.viewer3D.update(this.last3DState);
         if (loadingEl) loadingEl.hidden = true;
       }

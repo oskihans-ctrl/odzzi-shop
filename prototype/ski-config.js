@@ -1414,7 +1414,7 @@ i18nReady.then(async () => {
     const bindWarn = $('#st-bind-warn');
     if (bindWarn) {
       const txtVal = studio.text.trim();
-      const lenCm = Number($('#d-length')?.value) || (TYPE === 'snowboard' ? 158 : 170);
+      const lenCm = Number($('#length')?.value) || (TYPE === 'snowboard' ? 158 : 170);
       const refLen = Math.max(400, (lenCm * 10 / (TYPE === 'snowboard' ? 1900 : 2000)) * 960);
       const fontDef = STUDIO_FONT_MAP[studio.font] || STUDIO_FONTS[0];
       const fs = studio.textSize * (TYPE === 'snowboard' ? 1.55 : 0.92);
@@ -1508,7 +1508,7 @@ i18nReady.then(async () => {
     if (open) {
       const actFont = document.querySelector('.wstudio__font.is-active');
       if (actFont && typeof actFont.scrollIntoView === 'function') {
-        requestAnimationFrame(() => actFont.scrollIntoView({ inline: 'center', block: 'nearest' }));
+        requestAnimationFrame(() => actFont.scrollIntoView({ inline: 'nearest', block: 'nearest' }));
       }
     }
     if (design) render();
@@ -1927,6 +1927,8 @@ i18nReady.then(async () => {
       loading3D = false;
     }
     if (viewer3D) {
+      viewer3D.setActive(is3D);
+      if (!is3D) return;
       await viewer3D.update(last3DState);
       $('#preview-3d-loading').hidden = true;
     }

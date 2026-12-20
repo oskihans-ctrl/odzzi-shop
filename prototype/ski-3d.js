@@ -1365,9 +1365,19 @@ export async function createSki3DViewer(container) {
       rootGroup.remove(m);
       m.geometry?.dispose();
     }
+    const disposedMats = new Set([bindingAccentMat]);
     while (bindingsGroup.children.length) {
       const b = bindingsGroup.children.pop();
-      b.traverse((o) => { o.geometry?.dispose(); });
+      b.traverse((o) => {
+        o.geometry?.dispose();
+        const mats = Array.isArray(o.material) ? o.material : (o.material ? [o.material] : []);
+        for (const mt of mats) {
+          if (mt && !disposedMats.has(mt)) {
+            disposedMats.add(mt);
+            mt.dispose();
+          }
+        }
+      });
     }
     const maxHalfW = Math.max(dims.tip, dims.waist, dims.tail) / 2000;
     const len = dims.length / 100;
@@ -1515,6 +1525,17 @@ export async function createSki3DViewer(container) {
     cancelAnimationFrame(rafId);
     ro.disconnect();
     controls.dispose();
+    const seenMats = new Set();
+    scene.traverse((o) => {
+      o.geometry?.dispose();
+      const mats = Array.isArray(o.material) ? o.material : (o.material ? [o.material] : []);
+      for (const mt of mats) {
+        if (mt && !seenMats.has(mt)) { seenMats.add(mt); mt.dispose(); }
+      }
+    });
+    for (const mt of [topMat, topMatR, sidewallMat, edgeMat, baseMat, bindingAccentMat]) {
+      if (mt && !seenMats.has(mt)) { seenMats.add(mt); mt.dispose(); }
+    }
     if (topTexR && topTexR !== topTex) topTexR.dispose();
     if (topTex) topTex.dispose();
     baseTex.map.dispose();
