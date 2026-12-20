@@ -1,0 +1,97 @@
+{{ 'odzzi.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign root_base = routes.root_url
+  unless root_base == '/'
+    assign root_base = root_base | append: '/'
+  endunless
+  assign studio_href = section.settings.studio_link
+  if studio_href == blank
+    assign studio_href = root_base | append: 'products/red-line?studio=1'
+  endif
+-%}
+
+<div class="odzzi-usp">
+  <div class="page-width odzzi-usp__grid">
+    <div><strong>{{ section.settings.usp1_title | escape }}</strong><span>{{ section.settings.usp1_sub | escape }}</span></div>
+    <div><strong>{{ section.settings.usp2_title | escape }}</strong><span>{{ section.settings.usp2_sub | escape }}</span></div>
+    <div><strong>{{ section.settings.usp3_title | escape }}</strong><span>{{ section.settings.usp3_sub | escape }}</span></div>
+    <div><strong>{{ section.settings.usp4_title | escape }}</strong><span>{{ section.settings.usp4_sub | escape }}</span></div>
+  </div>
+</div>
+
+<div class="odzzi-home-story color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <div class="odzzi-studio-spot">
+      <div class="odzzi-studio-spot__copy">
+        <span class="odzzi-studio-spot__kicker">{{ section.settings.studio_kicker | escape }}</span>
+        <h2>{{ section.settings.studio_title | escape }}</h2>
+        <p>{{ section.settings.studio_desc | escape }}</p>
+        <p class="odzzi-studio-spot__pills">{{ section.settings.studio_pills | escape }}</p>
+      </div>
+      <div class="odzzi-studio-spot__cta">
+        <a class="odzzi-hero__btn odzzi-hero__btn--accent" href="{{ studio_href }}">
+          {{- section.settings.studio_btn | escape -}}
+        </a>
+      </div>
+    </div>
+
+    <div class="odzzi-howto-wrap">
+      <h2 class="odzzi-tiles__title">{{ section.settings.how_title | escape }}</h2>
+      <ol class="odzzi-howto">
+        <li>
+          <span class="odzzi-howto__num">01</span>
+          <h3>{{ section.settings.step1_title | escape }}</h3>
+          <p>{{ section.settings.step1_desc | escape }}</p>
+        </li>
+        <li>
+          <span class="odzzi-howto__num">02</span>
+          <h3>{{ section.settings.step2_title | escape }}</h3>
+          <p>{{ section.settings.step2_desc | escape }}</p>
+        </li>
+        <li>
+          <span class="odzzi-howto__num">03</span>
+          <h3>{{ section.settings.step3_title | escape }}</h3>
+          <p>{{ section.settings.step3_desc | escape }}</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Ödzzi USP & Wrap Studio",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "usp1_title", "label": "USP 1 title", "default": "Na wymiar" },
+    { "type": "text", "id": "usp1_sub", "label": "USP 1 subtitle", "default": "Pod Twój model" },
+    { "type": "text", "id": "usp2_title", "label": "USP 2 title", "default": "Druk + laminat" },
+    { "type": "text", "id": "usp2_sub", "label": "USP 2 subtitle", "default": "Śnieg, słońce, mróz" },
+    { "type": "text", "id": "usp3_title", "label": "USP 3 title", "default": "Podgląd 2D i 3D" },
+    { "type": "text", "id": "usp3_sub", "label": "USP 3 subtitle", "default": "Widzisz przed drukiem" },
+    { "type": "text", "id": "usp4_title", "label": "USP 4 title", "default": "Naklejasz sam" },
+    { "type": "text", "id": "usp4_sub", "label": "USP 4 subtitle", "default": "Rakla w zestawie" },
+    { "type": "text", "id": "studio_kicker", "label": "Wrap Studio kicker", "default": "Ödzzi Wrap Studio" },
+    { "type": "text", "id": "studio_title", "label": "Wrap Studio heading", "default": "Twoje zdjęcie, logo albo napis na nartach." },
+    { "type": "textarea", "id": "studio_desc", "label": "Wrap Studio description", "default": "Wgraj grafikę PNG/JPG, ustaw panoramę na dwie narty, dobierz czcionkę i sprawdź efekt na realistycznym podglądzie 3D zanim wydrukujemy." },
+    { "type": "text", "id": "studio_pills", "label": "Wrap Studio feature line", "default": "Własne foto · 8 czcionek · Panorama / Lustro · Połysk lub Mat" },
+    { "type": "text", "id": "studio_btn", "label": "Wrap Studio button label", "default": "Otwórz Wrap Studio" },
+    { "type": "url", "id": "studio_link", "label": "Wrap Studio link (optional)" },
+    { "type": "text", "id": "how_title", "label": "How it works heading", "default": "Jak to działa" },
+    { "type": "text", "id": "step1_title", "label": "Step 1 title", "default": "Wybierz wzór lub wgraj grafikę" },
+    { "type": "textarea", "id": "step1_desc", "label": "Step 1 text", "default": "15 autorskich wzorów Ödzzi albo własne zdjęcie, logo i napis w Wrap Studio." },
+    { "type": "text", "id": "step2_title", "label": "Step 2 title", "default": "Dopasuj kształt i sprawdź w 3D" },
+    { "type": "textarea", "id": "step2_desc", "label": "Step 2 text", "default": "Podajesz model lub wymiary — od razu oglądasz swoje narty w 2D i 3D." },
+    { "type": "text", "id": "step3_title", "label": "Step 3 title", "default": "Drukujemy 1:1, naklejasz w 20 min" },
+    { "type": "textarea", "id": "step3_desc", "label": "Step 3 text", "default": "Laminat UV Połysk lub Mat odporny na mróz i krawędzie. Rakla w zestawie." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [
+    {
+      "name": "Ödzzi USP & Wrap Studio"
+    }
+  ]
+}
+{% endschema %}

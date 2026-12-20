@@ -29,11 +29,7 @@
         loop
         playsinline
         preload="metadata"
-        poster="media/hero-poster.jpg"
-      >
-        <source src="media/hero.webm" type="video/webm">
-        <source src="media/hero.mp4" type="video/mp4">
-      </video>
+      ><!-- HERO_VIDEO_SOURCES --></video>
       <div class="hero__scrim"></div>
     </div>
 
@@ -53,7 +49,7 @@
       <svg class="ic-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
     </button>
 
-    <a class="hero__scroll" href="#sklep" aria-label="Przewiń niżej">
+    <a class="hero__scroll" href="#sklep" data-ta="aria-label:site.home.scroll_down" aria-label="Przewiń niżej">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
     </a>
   </section>
@@ -134,8 +130,9 @@
 (function initHeroVideo() {
   const vid = document.getElementById('hero-video');
   const btn = document.getElementById('hero-vtoggle');
-  if (!vid || !btn) return;
+  if (!vid || !btn || !vid.querySelector('source')) return;
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let started = false;
   const syncBtn = () => {
     const paused = vid.paused;
     btn.classList.toggle('is-paused', paused);
@@ -145,6 +142,8 @@
     }
   };
   const onReady = () => {
+    if (started) return;
+    started = true;
     vid.classList.add('is-ready');
     btn.hidden = false;
     if (reduced) vid.pause();

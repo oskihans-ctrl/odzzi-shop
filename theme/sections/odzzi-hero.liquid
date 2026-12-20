@@ -91,7 +91,14 @@
   </div>
 
   {%- if has_video -%}
-    <button type="button" class="odzzi-hero__vtoggle" data-odzzi-vtoggle aria-pressed="false" aria-label="Pause / Play video">
+    <button
+      type="button"
+      class="odzzi-hero__vtoggle"
+      data-odzzi-vtoggle
+      {% if section.settings.video == blank %}hidden{% endif %}
+      aria-pressed="false"
+      aria-label="Pause video"
+    >
       <svg class="ic-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
       <svg class="ic-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
     </button>
@@ -102,11 +109,25 @@
         var vid = root.querySelector('video');
         var btn = root.querySelector('[data-odzzi-vtoggle]');
         if (!vid || !btn) return;
+        var started = false;
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var sync = function() {
           btn.classList.toggle('is-paused', vid.paused);
           btn.setAttribute('aria-pressed', String(vid.paused));
+          btn.setAttribute('aria-label', vid.paused ? 'Play video' : 'Pause video');
         };
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) vid.pause();
+        var onReady = function() {
+          if (started) return;
+          started = true;
+          vid.classList.add('is-ready');
+          btn.hidden = false;
+          if (reduced) vid.pause();
+          else vid.play().catch(function(){});
+          sync();
+        };
+        if (vid.readyState >= 2) onReady();
+        else vid.addEventListener('loadeddata', onReady, { once: true });
+        vid.addEventListener('error', function() { btn.hidden = true; });
         vid.addEventListener('play', sync);
         vid.addEventListener('pause', sync);
         btn.addEventListener('click', function() { if (vid.paused) vid.play().catch(function(){}); else vid.pause(); });

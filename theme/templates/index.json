@@ -10,10 +10,14 @@
         "button_label": "Odpicuj swoje deski",
         "button_link": "shopify://collections/all",
         "button_2_label": "Wrap Studio · Własna grafika",
-        "button_2_link": "shopify://collections/all",
+        "button_2_link": "/products/red-line?studio=1",
         "color_scheme": "scheme-3",
         "overlay_opacity": 45
       }
+    },
+    "story": {
+      "type": "odzzi-home-story",
+      "settings": {}
     },
     "tiles": {
       "type": "odzzi-category-tiles",
@@ -131,6 +135,7 @@
   },
   "order": [
     "hero",
+    "story",
     "tiles",
     "banners"
   ]

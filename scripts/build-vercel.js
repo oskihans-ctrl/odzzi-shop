@@ -38,11 +38,25 @@ for (const f of ['style.css', 'layout.js', 'ski-config.js', 'ski-3d.js']) {
 }
 const v = hash.digest('hex').slice(0, 8);
 
+// Auto-wire hero background video sources ONLY for media files that actually exist (zero 404s before video upload!)
+const mediaDir = path.join(dist, 'media');
+const hasPoster = fs.existsSync(path.join(mediaDir, 'hero-poster.jpg'));
+const hasWebm = fs.existsSync(path.join(mediaDir, 'hero.webm'));
+const hasMp4 = fs.existsSync(path.join(mediaDir, 'hero.mp4'));
+
 for (const f of fs.readdirSync(dist)) {
   if (f.endsWith('.html')) {
     const p = path.join(dist, f);
     let s = fs.readFileSync(p, 'utf8');
     s = s.replace(/(href|src)="(style\.css|layout\.js|ski-config\.js)"/g, `$1="$2?v=${v}"`);
+    if (f === 'index.html' && s.includes('<!-- HERO_VIDEO_SOURCES -->')) {
+      const srcs = [
+        hasWebm ? `<source src="media/hero.webm?v=${v}" type="video/webm">` : '',
+        hasMp4 ? `<source src="media/hero.mp4?v=${v}" type="video/mp4">` : '',
+      ].filter(Boolean).join('');
+      if (hasPoster) s = s.replace('preload="metadata"', `preload="metadata" poster="media/hero-poster.jpg?v=${v}"`);
+      s = s.replace('<!-- HERO_VIDEO_SOURCES -->', srcs);
+    }
     fs.writeFileSync(p, s, 'utf8');
   }
 }

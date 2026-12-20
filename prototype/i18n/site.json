@@ -78,7 +78,8 @@
       "studio_title": "Twoje zdjęcie, logo albo napis na nartach.",
       "studio_desc": "Wgraj grafikę PNG/JPG, ustaw panoramę na dwie narty, dobierz czcionkę i sprawdź efekt na realistycznym podglądzie 3D zanim wydrukujemy.",
       "studio_btn": "Otwórz Wrap Studio",
-      "studio_pills": "Własne foto · 8 czcionek · Panorama / Lustro · Połysk lub Mat"
+      "studio_pills": "Własne foto · 8 czcionek · Panorama / Lustro · Połysk lub Mat",
+      "scroll_down": "Przewiń niżej"
     },
     "product": {
       "design": "Wzór",
@@ -255,7 +256,8 @@
       "studio_title": "Your photo, logo or lettering on your skis.",
       "studio_desc": "Upload any PNG/JPG, span a panorama across both skis, pick a font and check the live 3D wrap preview before we print.",
       "studio_btn": "Open Wrap Studio",
-      "studio_pills": "Custom photo · 8 fonts · Panorama / Mirror · Gloss or Matte"
+      "studio_pills": "Custom photo · 8 fonts · Panorama / Mirror · Gloss or Matte",
+      "scroll_down": "Scroll down"
     },
     "product": {
       "design": "Design",
@@ -432,7 +434,8 @@
       "studio_title": "Dein Foto, Logo oder Schriftzug auf den Ski.",
       "studio_desc": "PNG/JPG hochladen, Panorama über beide Ski spannen, Schriftart wählen und das Ergebnis live in 3D prüfen.",
       "studio_btn": "Wrap Studio öffnen",
-      "studio_pills": "Eigenes Foto · 8 Schriften · Panorama / Spiegel · Glanz oder Matt"
+      "studio_pills": "Eigenes Foto · 8 Schriften · Panorama / Spiegel · Glanz oder Matt",
+      "scroll_down": "Nach unten scrollen"
     },
     "product": {
       "design": "Design",
@@ -609,7 +612,8 @@
       "studio_title": "Votre photo, logo ou texte sur vos skis.",
       "studio_desc": "Importez un PNG/JPG, créez un panorama sur la paire, choisissez une police et validez le rendu en 3D avant impression.",
       "studio_btn": "Ouvrir Wrap Studio",
-      "studio_pills": "Photo perso · 8 polices · Panorama / Miroir · Brillant ou Mat"
+      "studio_pills": "Photo perso · 8 polices · Panorama / Miroir · Brillant ou Mat",
+      "scroll_down": "Défiler vers le bas"
     },
     "product": {
       "design": "Motif",
@@ -786,7 +790,8 @@
       "studio_title": "La tua foto, logo o scritta sugli sci.",
       "studio_desc": "Carica un PNG/JPG, stendi un panorama su entrambi gli sci, scegli il font e controlla l’anteprima 3D dal vivo.",
       "studio_btn": "Apri Wrap Studio",
-      "studio_pills": "Foto tua · 8 font · Panorama / Specchio · Lucido o Opaco"
+      "studio_pills": "Foto tua · 8 font · Panorama / Specchio · Lucido o Opaco",
+      "scroll_down": "Scorri in basso"
     },
     "product": {
       "design": "Grafica",
