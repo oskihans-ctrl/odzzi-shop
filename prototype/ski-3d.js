@@ -411,7 +411,7 @@ function pickBindingAccent(colours) {
 function buildSkiBinding(THREE, equipment, type, dims, aoTex, accentMat) {
   const len = dims.length / 100;
   const group = new THREE.Group();
-  const nylonMat = new THREE.MeshPhysicalMaterial({ color: 0x2b3443, roughness: 0.34, metalness: 0.16, clearcoat: 0.30, clearcoatRoughness: 0.32 });
+  const nylonMat = new THREE.MeshPhysicalMaterial({ color: 0x3b4658, roughness: 0.30, metalness: 0.18, clearcoat: 0.42, clearcoatRoughness: 0.28 });
   const anodizedMat = new THREE.MeshStandardMaterial({ color: 0x3b4759, roughness: 0.26, metalness: 0.78 });
   const titaniumMat = new THREE.MeshStandardMaterial({ color: 0xe6ecf3, roughness: 0.18, metalness: 0.94 });
   const rubberMat = new THREE.MeshStandardMaterial({ color: 0x141922, roughness: 0.84, metalness: 0.04 });
@@ -670,7 +670,7 @@ function buildSkiBinding(THREE, equipment, type, dims, aoTex, accentMat) {
       new THREE.Vector3(s * (brakeX + 0.001), -0.024, 0.031),
       new THREE.Vector3(s * (brakeX - 0.004), -0.054, 0.040),
     ]);
-    const arm = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.0028, 8, false), titaniumMat);
+    const arm = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.0036, 8, false), titaniumMat);
     heelGrp.add(arm);
 
     const spoon = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.030, 0.0075), rubberMat);
@@ -1163,7 +1163,7 @@ export async function createSki3DViewer(container) {
   renderer.toneMappingExposure = 1.08;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.VSMShadowMap;
   container.innerHTML = '';
   container.appendChild(renderer.domElement);
   renderer.domElement.style.width = '100%';
@@ -1202,9 +1202,11 @@ export async function createSki3DViewer(container) {
   const amb = new THREE.HemisphereLight('#ffffff', '#94a3b8', 0.56);
   scene.add(amb);
   const key = new THREE.DirectionalLight('#ffffff', 1.78);
-  key.position.set(2.2, 3.8, 3.3);
+  key.position.set(1.3, 4.6, 3.6);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
+  key.shadow.radius = 6;
+  key.shadow.blurSamples = 16;
   key.shadow.camera.left = -1.35;
   key.shadow.camera.right = 1.35;
   key.shadow.camera.top = 1.65;
@@ -1224,7 +1226,7 @@ export async function createSki3DViewer(container) {
   // Subtle soft studio floor shadow + tight dark grounded AO seam directly under tail edges
   const floorShadow = new THREE.Mesh(
     new THREE.PlaneGeometry(5.5, 4.5),
-    new THREE.ShadowMaterial({ opacity: 0.075 }),
+    new THREE.ShadowMaterial({ opacity: 0.06 }),
   );
   floorShadow.rotation.x = -Math.PI / 2;
   floorShadow.receiveShadow = true;

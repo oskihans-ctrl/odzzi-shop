@@ -404,15 +404,17 @@ body.is-studio-open .preview__stage.has-draggable { cursor: grab; touch-action: 
 body.is-studio-open .preview__stage.is-dragging { cursor: grabbing; }
 @media (max-width: 900px) {
   body.is-studio-open .product__media { position: sticky; top: calc(var(--header-h) + 6px); z-index: 6; }
-  body.is-studio-open .preview:not(.is-3d) { height: 214px; box-shadow: 0 10px 26px rgba(15, 23, 42, .14); }
+  body.is-studio-open .preview:not(.is-3d) { height: 236px; box-shadow: 0 10px 26px rgba(15, 23, 42, .14); }
   body.is-studio-open .preview.is-3d { height: 240px; box-shadow: 0 10px 26px rgba(15, 23, 42, .14); }
-  body.is-studio-open .preview:not(.is-3d) .preview__stage { padding: 44px 0 10px; }
-  body.is-studio-open .preview:not(.is-3d) #preview { transform: scale(1.02) translateY(0); }
+  body.is-studio-open .preview:not(.is-3d) .preview__stage { padding: 38px 0 6px; }
+  body.is-studio-open .preview__stage::after,
+  body.is-studio-open .preview__fullbtn { display: none; }
+  body.is-studio-open .preview:not(.is-3d) #preview { height: 100%; transform: scale(1.02) translateY(0); }
   body.is-studio-open .switch, body.is-studio-open .preview__meta, body.is-studio-open .mobile-cta { display: none; }
-  body.is-studio-open .wstudio { scroll-margin-top: calc(var(--header-h) + 226px); }
+  body.is-studio-open .wstudio { scroll-margin-top: calc(var(--header-h) + 248px); }
 }
 @media (max-width: 420px) {
-  body.is-studio-open .preview:not(.is-3d) { height: 198px; }
+  body.is-studio-open .preview:not(.is-3d) { height: 224px; }
   body.is-studio-open .preview.is-3d { height: 224px; }
 }
 @media (max-width: 560px) {

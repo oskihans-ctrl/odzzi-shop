@@ -1661,7 +1661,27 @@ i18nReady.then(async () => {
     if (e.key === 'Escape' && document.body.classList.contains('is-studio-open')) setStudioOpen(false);
   });
 
-  // One-click PNG studio mockup export (exports live 3D WebGL view or rasterizes 2D SVG cleanly to PNG)
+  // Cache & inline Google Fonts woff2 data URIs into standalone SVG-in-Image so exported PNG mockups preserve exact typography!
+  const fontCssCache = new Map();
+  async function inlineFontCss(families) {
+    const key = families.slice().sort().join('|');
+    if (fontCssCache.has(key)) return fontCssCache.get(key);
+    const q = families.map((f) => `family=${encodeURIComponent(f).replace(/%20/g, '+')}:wght@400;700;800`).join('&');
+    let css = await fetch(`https://fonts.googleapis.com/css2?${q}&display=swap`).then((r) => r.text());
+    const urls = [...new Set([...css.matchAll(/url\((https:[^)]+\.woff2)\)/g)].map((m) => m[1]))];
+    for (const u of urls) {
+      const b64 = await fetch(u).then((r) => r.blob()).then((b) => new Promise((res) => {
+        const fr = new FileReader();
+        fr.onload = () => res(fr.result);
+        fr.readAsDataURL(b);
+      }));
+      css = css.replaceAll(u, b64);
+    }
+    fontCssCache.set(key, css);
+    return css;
+  }
+
+  // One-click PNG studio mockup export (exports live 3D WebGL view or rasterizes 2D SVG with embedded Google Fonts to PNG)
   const triggerPngDownload = (dataUrl) => {
     const a = document.createElement('a');
     a.href = dataUrl;
@@ -1678,6 +1698,14 @@ i18nReady.then(async () => {
     const vb = (svgEl.getAttribute('viewBox') || '0 0 360 960').split(/\s+/).map(Number);
     const clone = svgEl.cloneNode(true);
     clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    // Inline active Google Fonts (Montserrat + active Wrap Studio font) so SVG-in-Image never falls back to system sans-serif
+    try {
+      const activeFamily = STUDIO_FONT_MAP[studio.font]?.family?.split(',')[0]?.replace(/['"]/g, '').trim() || '';
+      const fams = [...new Set(['Montserrat', activeFamily].filter(Boolean))];
+      const styleEl = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+      styleEl.textContent = await inlineFontCss(fams);
+      (clone.querySelector('defs') || clone).prepend(styleEl);
+    } catch { /* offline fallback */ }
     // Inline blob: image URLs as data URLs so standalone SVG-in-Image renders user artwork without tainting
     const blobImgs = [...clone.querySelectorAll('image')].filter((im) => (im.getAttribute('href') || '').startsWith('blob:'));
     for (const im of blobImgs) {
