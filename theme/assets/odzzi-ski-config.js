@@ -663,7 +663,191 @@
     '</g>';
   }
 
-  function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, hWaist, hTail, ink, spec, portrait, showBindings, dims, accent) {
+  // Curated pro ski/snowboard typography presets (all support full PL/DE/FR/IT diacritics via Google Fonts)
+  const STUDIO_FONTS = [
+    { id: 'Montserrat', label: 'Montserrat', family: "'Montserrat', sans-serif", weight: 800, style: 'Modern' },
+    { id: 'Anton', label: 'Anton', family: "'Anton', sans-serif", weight: 400, style: 'Race' },
+    { id: 'Oswald', label: 'Oswald', family: "'Oswald', sans-serif", weight: 700, style: 'Freeride' },
+    { id: 'Bebas Neue', label: 'Bebas Neue', family: "'Bebas Neue', sans-serif", weight: 400, style: 'Park' },
+    { id: 'Syncopate', label: 'Syncopate', family: "'Syncopate', sans-serif", weight: 700, style: 'Cyber' },
+    { id: 'Playfair Display', label: 'Playfair', family: "'Playfair Display', serif", weight: 800, style: 'Alpine' },
+    { id: 'Permanent Marker', label: 'Marker', family: "'Permanent Marker', cursive", weight: 400, style: 'Street' },
+    { id: 'JetBrains Mono', label: 'JetBrains', family: "'JetBrains Mono', monospace", weight: 700, style: 'Tech' },
+  ];
+  const STUDIO_FONT_MAP = Object.fromEntries(STUDIO_FONTS.map((f) => [f.id, f]));
+
+  function normalizeStudio(customImgUrl, studio) {
+    const s = studio && typeof studio === 'object' ? studio : {};
+    const url = String(s.imageUrl || customImgUrl || '').trim();
+    const num = (v, def, lo, hi) => {
+      const n = Number(v);
+      return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : def;
+    };
+    return {
+      imageUrl: url,
+      imgW: num(s.imgW, 1200, 1, 20000),
+      imgH: num(s.imgH, 1200, 1, 20000),
+      bgMode: s.bgMode === 'solid' ? 'solid' : 'pattern',
+      bgColor: HEX.test(s.bgColor || '') ? s.bgColor : '#0f172a',
+      pairMode: s.pairMode === 'mirror' || s.pairMode === 'panorama' ? s.pairMode : 'identical',
+      fit: s.fit === 'contain' ? 'contain' : 'cover',
+      scale: num(s.scale, 1, 0.35, 3.0),
+      panX: num(s.panX, 0, -100, 100),
+      panY: num(s.panY, 0, -100, 100),
+      rotate: num(s.rotate, 0, -180, 180),
+      opacity: num(s.opacity, 1, 0.15, 1),
+      tone: ['alpine', 'bw', 'vintage'].includes(s.tone) ? s.tone : 'none',
+      brightness: num(s.brightness, 0, -35, 35),
+      saturation: num(s.saturation, 0, -100, 60),
+      accentHex: HEX.test(s.accentHex || '') ? s.accentHex : '',
+      text: String(s.text || '').slice(0, 32),
+      font: STUDIO_FONT_MAP[s.font] ? s.font : 'Anton',
+      textDir: ['vertical', 'stacked', 'horizontal'].includes(s.textDir) ? s.textDir : 'vertical',
+      textTarget: ['both', 'left', 'right'].includes(s.textTarget) ? s.textTarget : 'both',
+      textSize: num(s.textSize, 26, 10, 68),
+      textPosY: num(s.textPosY, 26, 8, 92),
+      textColor: HEX.test(s.textColor || '') ? s.textColor : '#ffffff',
+      textStroke: ['none', 'dark', 'light'].includes(s.textStroke) ? s.textStroke : 'dark',
+      textSpacing: num(s.textSpacing, 2, 0, 14),
+    };
+  }
+
+  function studioToneFilterDef(uid, st) {
+    if (!st.imageUrl) return '';
+    const hasAdj = st.tone !== 'none' || st.brightness !== 0 || st.saturation !== 0;
+    if (!hasAdj) return '';
+    let sat = 1 + st.saturation / 100;
+    let slope = 1 + st.brightness / 100;
+    let intercept = 0;
+    let tint = '';
+    if (st.tone === 'alpine') {
+      sat *= 1.16;
+      slope *= 1.14;
+      intercept = -0.06;
+    } else if (st.tone === 'bw') {
+      sat = 0;
+      slope *= 1.18;
+      intercept = -0.07;
+    } else if (st.tone === 'vintage') {
+      sat *= 0.80;
+      slope *= 1.04;
+      intercept = 0.02;
+      tint = '<feColorMatrix type="matrix" values="1.06 0.04 0 0 0.01  0.01 1.01 0.02 0 0.005  0 0.02 0.88 0 -0.01  0 0 0 1 0"/>';
+    }
+    sat = Math.max(0, sat).toFixed(2);
+    const sl = Math.max(0.4, slope).toFixed(2);
+    const ic = intercept.toFixed(3);
+    return (
+      `<filter id="${uid}-arttone" x="-10%" y="-10%" width="120%" height="120%">` +
+        `<feColorMatrix type="saturate" values="${sat}"/>` +
+        `<feComponentTransfer><feFuncR type="linear" slope="${sl}" intercept="${ic}"/><feFuncG type="linear" slope="${sl}" intercept="${ic}"/><feFuncB type="linear" slope="${sl}" intercept="${ic}"/></feComponentTransfer>` +
+        tint +
+      '</filter>'
+    );
+  }
+
+  // Renders uploaded customer photo/logo cleanly in TRUE SCREEN-UPRIGHT coordinates (never rotated sideways, never stretched!),
+  // supporting Identical / Mirror / Panorama pair spanning + smooth Scale, Pan X/Y, Rotate, Opacity & Print Tone!
+  function studioArtworkLayer(uid, st, boardIdx, equipment, x0, cy, len, hLocal, portrait) {
+    if (!st.imageUrl) return '';
+    const f = (n) => n.toFixed(2);
+    const cx = x0 + len / 2;
+    const boardW = 2 * hLocal;
+    const boardH = len;
+    const gap = 22;
+    const isPano = equipment === 'ski' && st.pairMode === 'panorama';
+    const targetW = isPano ? (boardW * 2 + gap) : boardW;
+    const targetH = boardH;
+    const aspect = st.imgW / st.imgH;
+
+    let drawW, drawH;
+    if (st.fit === 'contain') {
+      const padW = targetW * 0.86, padH = targetH * 0.86;
+      if (aspect > padW / padH) { drawW = padW; drawH = padW / aspect; }
+      else { drawH = padH; drawW = padH * aspect; }
+    } else {
+      if (aspect > targetW / targetH) { drawH = targetH; drawW = targetH * aspect; }
+      else { drawW = targetW; drawH = targetW / aspect; }
+    }
+    drawW *= st.scale;
+    drawH *= st.scale;
+
+    // In portrait rotate(90), boardIdx=1 (larger cy) is SCREEN-LEFT ski, boardIdx=0 (smaller cy) is SCREEN-RIGHT ski.
+    const isLeftSki = portrait ? boardIdx === 1 : boardIdx === 0;
+    let tx = (st.panX / 100) * (boardW * 0.85);
+    const ty = (st.panY / 100) * (boardH * 0.45);
+    if (isPano) {
+      tx += isLeftSki ? (boardW + gap) / 2 : -(boardW + gap) / 2;
+    }
+    const mirrorTx = equipment === 'ski' && st.pairMode === 'mirror' && !isLeftSki ? ' scale(-1 1)' : '';
+    const uprightTx = portrait ? `translate(${f(cx)} ${f(cy)}) rotate(-90)` : `translate(${f(cx)} ${f(cy)})`;
+    const hasTone = st.tone !== 'none' || st.brightness !== 0 || st.saturation !== 0;
+    const filterAttr = hasTone ? ` filter="url(#${uid}-arttone)"` : '';
+    const opAttr = st.opacity < 0.99 ? ` opacity="${st.opacity.toFixed(2)}"` : '';
+
+    return (
+      `<g transform="${uprightTx}"${opAttr}>` +
+        `<g transform="translate(${f(tx)} ${f(ty)})${mirrorTx} rotate(${f(st.rotate)})"${filterAttr}>` +
+          `<image href="${esc(st.imageUrl)}" x="${f(-drawW / 2)}" y="${f(-drawH / 2)}" width="${f(drawW)}" height="${f(drawH)}" preserveAspectRatio="none"/>` +
+        '</g>' +
+      '</g>'
+    );
+  }
+
+  // Renders custom ski/snowboard typography INSIDE the topsheet clip (under PBT weave, grain, clearcoat sheen & bindings!)
+  function studioTextLayer(st, boardIdx, equipment, x0, cy, len, hLocal, portrait) {
+    const txt = st.text.trim();
+    if (!txt) return '';
+    const isLeftSki = portrait ? boardIdx === 1 : boardIdx === 0;
+    if (equipment === 'ski') {
+      if (st.textTarget === 'left' && !isLeftSki) return '';
+      if (st.textTarget === 'right' && isLeftSki) return '';
+    }
+    const f = (n) => n.toFixed(1);
+    const fontDef = STUDIO_FONT_MAP[st.font] || STUDIO_FONTS[0];
+    const cx = x0 + len / 2;
+    const uprightTx = portrait ? `translate(${f(cx)} ${f(cy)}) rotate(-90)` : `translate(${f(cx)} ${f(cy)})`;
+    // Scale font size naturally between skis (~68u wide) and snowboards (~150u wide)
+    const sizeScale = equipment === 'snowboard' ? 1.55 : 0.92;
+    const fs = st.textSize * sizeScale;
+    const posV = ((st.textPosY / 100) - 0.5) * len;
+    const strokeCol = st.textStroke === 'dark' ? '#090d16' : st.textStroke === 'light' ? '#ffffff' : 'none';
+    const strokeW = st.textStroke === 'none' ? 0 : Math.max(1.8, fs * 0.14);
+    const strokeAttrs = st.textStroke === 'none'
+      ? ''
+      : ` stroke="${strokeCol}" stroke-width="${f(strokeW)}" stroke-linejoin="round" paint-order="stroke fill"`;
+    const baseAttrs = `fill="${st.textColor}" font-family="${fontDef.family}" font-weight="${fontDef.weight}" font-size="${f(fs)}" letter-spacing="${f(st.textSpacing * 0.55)}" text-anchor="middle" dominant-baseline="central"${strokeAttrs}`;
+
+    if (st.textDir === 'stacked') {
+      const chars = [...txt];
+      const step = fs * 0.92;
+      const startY = posV - ((chars.length - 1) * step) / 2;
+      const lines = chars.map((ch, idx) =>
+        `<text x="0" y="${f(startY + idx * step)}" ${baseAttrs}>${esc(ch)}</text>`,
+      ).join('');
+      return `<g transform="${uprightTx}">${lines}</g>`;
+    }
+    if (st.textDir === 'vertical') {
+      return (
+        `<g transform="${uprightTx}">` +
+          `<g transform="translate(0 ${f(posV)}) rotate(90)">` +
+            `<text x="0" y="0" ${baseAttrs}>${esc(txt)}</text>` +
+          '</g>' +
+        '</g>'
+      );
+    }
+    // Horizontal across tip/waist/tail (auto-capped gently to board width via textLength only when wide)
+    const maxW = 2 * hLocal * 0.88;
+    const estW = txt.length * fs * 0.62;
+    const fitAttr = estW > maxW ? ` textLength="${f(maxW)}" lengthAdjust="spacingAndGlyphs"` : '';
+    return (
+      `<g transform="${uprightTx}">` +
+        `<text x="0" y="${f(posV)}" ${baseAttrs}${fitAttr}>${esc(txt)}</text>` +
+      '</g>'
+    );
+  }
+
+  function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, hWaist, hTail, ink, spec, portrait, showBindings, dims, accent, st) {
     const ps = pieces(type, x0, cy, len, hTip, hWaist, hTail, PREVIEW_GAP);
     const hLocal = Math.max(hTip, hWaist, hTail) + (type.split ? PREVIEW_GAP : 0);
     const box = `x="${(x0 - 1).toFixed(1)}" y="${(cy - hLocal - 1).toFixed(1)}" width="${(len + 2).toFixed(1)}" height="${(2 * hLocal + 2).toFixed(1)}"`;
@@ -718,9 +902,17 @@
         '</g>'
       : '';
 
-    // Printed graphic + factory spec micro-typography + boot-center ticks + Ödzzi. badge sit UNDER the PBT weave, polycarbonate grain & studio clearcoat reflections!
+    // Base layer: solid studio color OR selected Ödzzi design pattern, THEN natural upright customer photo, THEN custom typography — ALL laminated UNDER PBT weave, grain, clearcoat & bindings!
+    const baseLayer = st && st.bgMode === 'solid'
+      ? `<rect ${box} fill="${st.bgColor}"/>`
+      : `<g${patShift}><rect x="${(x0 - 80).toFixed(1)}" y="${(cy - hLocal - 40).toFixed(1)}" width="${(len + 160).toFixed(1)}" height="${(2 * hLocal + 80).toFixed(1)}" fill="url(#${uid}-design)"/></g>`;
+    const artLayer = st ? studioArtworkLayer(uid, st, boardIdx, equipment, x0, cy, len, hLocal, portrait) : '';
+    const textLayer = st ? studioTextLayer(st, boardIdx, equipment, x0, cy, len, hLocal, portrait) : '';
+
     const layers = [
-      `<g${patShift}><rect x="${(x0 - 80).toFixed(1)}" y="${(cy - hLocal - 40).toFixed(1)}" width="${(len + 160).toFixed(1)}" height="${(2 * hLocal + 80).toFixed(1)}" fill="url(#${uid}-design)"/></g>`,
+      baseLayer,
+      artLayer,
+      textLayer,
       centerTicks,
       specMark,
       badgePill,
@@ -772,17 +964,17 @@
     '</g>';
   }
 
-  function previewMarkup(uid, equipment, lim, type, d, colours, material, finish, tileSvg, tile, portrait, customImgUrl = '', showBindings = true) {
+  function previewMarkup(uid, equipment, lim, type, d, colours, material, finish, tileSvg, tile, portrait, customImgUrl = '', showBindings = true, studio = null) {
     const layout = previewLayout(equipment, lim, type, d, portrait);
     const spec = finishSpec(material, finish);
-    const ink = contrastInk(colours);
-    const accent = bindingAccent(colours);
-    const imgPat = customImgUrl
-      ? `<pattern id="${uid}-design" patternUnits="objectBoundingBox" width="1" height="1"><image href="${esc(customImgUrl)}" width="${layout.len.toFixed(1)}" height="${(2 * Math.max(layout.hTip, layout.hWaist, layout.hTail)).toFixed(1)}" preserveAspectRatio="xMidYMid slice"/></pattern>`
-      : designPattern(`${uid}-design`, tileSvg, tile, colours);
-    const defs = `<defs>${imgPat}${previewFinishDefs(uid, spec, portrait, accent)}</defs>`;
+    const st = normalizeStudio(customImgUrl, studio);
+    const ink = st.bgMode === 'solid' ? contrastInk([st.bgColor]) : contrastInk(colours);
+    const accent = st.accentHex || bindingAccent(colours);
+    const patDef = designPattern(`${uid}-design`, tileSvg, tile, colours);
+    const toneDef = studioToneFilterDef(uid, st);
+    const defs = `<defs>${patDef}${toneDef}${previewFinishDefs(uid, spec, portrait, accent)}</defs>`;
     const boards = layout.cys.map((cy, i) =>
-      previewBoardSvg(uid, `${uid}-board${i}`, i, equipment, type, layout.x0, cy, layout.len, layout.hTip, layout.hWaist, layout.hTail, ink, spec, portrait, showBindings, d, accent),
+      previewBoardSvg(uid, `${uid}-board${i}`, i, equipment, type, layout.x0, cy, layout.len, layout.hTip, layout.hWaist, layout.hTail, ink, spec, portrait, showBindings, d, accent, st),
     ).join('');
     const body = layout.transform ? `<g transform="${layout.transform}">${boards}</g>` : boards;
     return { viewBox: layout.viewBox, html: defs + body };

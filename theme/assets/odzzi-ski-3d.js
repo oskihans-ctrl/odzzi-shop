@@ -858,9 +858,25 @@ function buildSnowboardBindings(THREE, equipment, type, dims, aoTex, accentMat) 
   return group;
 }
 
-// Rasterises the recoloured SVG design tile (or user's uploaded artwork) into a high-res topsheet CanvasTexture.
-function renderTopsheetCanvas(state) {
-  const { tileSvg, tile, colours, equipment, dims, spec, customImageUrl } = state;
+// Rasterises the recoloured SVG design tile + Wrap Studio custom photo, tone filters & curated Google Fonts into a high-res topsheet CanvasTexture.
+const STUDIO_FONT_WEIGHTS = {
+  Montserrat: 800, Anton: 400, Oswald: 700, 'Bebas Neue': 400,
+  Syncopate: 700, 'Playfair Display': 800, 'Permanent Marker': 400, 'JetBrains Mono': 700,
+};
+
+function loadImg(url) {
+  return new Promise((resolve) => {
+    const im = new Image();
+    im.crossOrigin = 'anonymous';
+    im.onload = () => resolve(im);
+    im.onerror = () => resolve(null);
+    im.src = url;
+  });
+}
+
+async function renderTopsheetCanvas(state) {
+  const { tileSvg, tile, colours, equipment, dims, spec, customImageUrl, studio } = state;
+  const st = studio || {};
   const W = equipment === 'snowboard' ? 640 : 384;
   const H = 1536;
   const c = document.createElement('canvas');
@@ -875,41 +891,113 @@ function renderTopsheetCanvas(state) {
     .replace(/var\(--c([123])\)/g, (m, n) => safeCols[n - 1]);
   const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${tile.w}" height="${tile.h}" viewBox="0 0 ${tile.w} ${tile.h}">${inner}</svg>`;
 
-  return new Promise((resolve) => {
-    const img = new Image();
-    const isCustom = !!customImageUrl;
-    const url = isCustom ? customImageUrl : URL.createObjectURL(new Blob([fullSvg], { type: 'image/svg+xml;charset=utf-8' }));
-    img.onload = () => {
-      if (!isCustom) URL.revokeObjectURL(url);
-      if (isCustom) {
-        // Cover-crop uploaded artwork cleanly across the full ski/board surface
-        const scale = Math.max(W / img.width, H / img.height);
-        const dw = img.width * scale, dh = img.height * scale;
-        ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
-      } else {
-        // Match the visual tile density from the 2D preview
-        const maxWmm = Math.max(dims.tip, dims.waist, dims.tail);
-        const lenMm = dims.length * 10;
-        const pxPerMmY = H / lenMm;
-        const pxPerMmX = W / maxWmm;
-        const tileScale = 0.58;
-        const previewScale = 960 / (equipment === 'snowboard' ? 1900 : 2000);
-        const tileMmW = (tile.w * tileScale) / previewScale;
-        const tileMmH = (tile.h * tileScale) / previewScale;
-        const drawW = Math.max(24, tileMmW * pxPerMmX);
-        const drawH = Math.max(24, tileMmH * pxPerMmY);
-
-        ctx.fillStyle = safeCols[0];
-        ctx.fillRect(0, 0, W, H);
-
-        for (let y = 0; y < H + drawH; y += drawH) {
-          for (let x = 0; x < W + drawW; x += drawW) {
-            ctx.drawImage(img, x, y, drawW, drawH);
-          }
-        }
+  // 1. Base layer: solid studio color OR tiled Ödzzi pattern
+  if (st.bgMode === 'solid' && HEX.test(st.bgColor || '')) {
+    ctx.fillStyle = st.bgColor;
+    ctx.fillRect(0, 0, W, H);
+  } else {
+    const patUrl = URL.createObjectURL(new Blob([fullSvg], { type: 'image/svg+xml;charset=utf-8' }));
+    const patImg = await loadImg(patUrl);
+    URL.revokeObjectURL(patUrl);
+    ctx.fillStyle = safeCols[0];
+    ctx.fillRect(0, 0, W, H);
+    if (patImg) {
+      const maxWmm = Math.max(dims.tip, dims.waist, dims.tail);
+      const lenMm = dims.length * 10;
+      const pxPerMmY = H / lenMm;
+      const pxPerMmX = W / maxWmm;
+      const tileScale = 0.58;
+      const previewScale = 960 / (equipment === 'snowboard' ? 1900 : 2000);
+      const tileMmW = (tile.w * tileScale) / previewScale;
+      const tileMmH = (tile.h * tileScale) / previewScale;
+      const drawW = Math.max(24, tileMmW * pxPerMmX);
+      const drawH = Math.max(24, tileMmH * pxPerMmY);
+      for (let y = 0; y < H + drawH; y += drawH) {
+        for (let x = 0; x < W + drawW; x += drawW) ctx.drawImage(patImg, x, y, drawW, drawH);
       }
+    }
+  }
 
-      // Subtle diagonal rigid weave micro-texture
+  // 2. Uploaded custom photo/logo with natural aspect ratio, Scale, Pan X/Y, Rotate, Opacity & Print Tone filter
+  const artUrl = st.imageUrl || customImageUrl || '';
+  if (artUrl) {
+    const artImg = await loadImg(artUrl);
+    if (artImg) {
+      const aspect = (artImg.naturalWidth || artImg.width || 1) / (artImg.naturalHeight || artImg.height || 1);
+      const fit = st.fit === 'contain' ? 'contain' : 'cover';
+      let dw, dh;
+      if (fit === 'contain') {
+        const pw = W * 0.86, ph = H * 0.86;
+        if (aspect > pw / ph) { dw = pw; dh = pw / aspect; } else { dh = ph; dw = ph * aspect; }
+      } else {
+        if (aspect > W / H) { dh = H; dw = H * aspect; } else { dw = W; dh = W / aspect; }
+      }
+      const sc = Number(st.scale) || 1;
+      dw *= sc;
+      dh *= sc;
+      const tx = ((Number(st.panX) || 0) / 100) * (W * 0.85);
+      const ty = ((Number(st.panY) || 0) / 100) * (H * 0.45);
+      const rotRad = ((Number(st.rotate) || 0) * Math.PI) / 180;
+
+      ctx.save();
+      ctx.globalAlpha = Number.isFinite(st.opacity) ? st.opacity : 1;
+      const fParts = [];
+      let bri = 100 + (Number(st.brightness) || 0);
+      let sat = 100 + (Number(st.saturation) || 0);
+      let con = 100;
+      if (st.tone === 'alpine') { con = 114; sat = Math.round(sat * 1.16); }
+      else if (st.tone === 'bw') { sat = 0; con = 118; }
+      else if (st.tone === 'vintage') { sat = Math.round(sat * 0.8); fParts.push('sepia(22%)'); }
+      if (bri !== 100) fParts.push(`brightness(${Math.max(40, bri)}%)`);
+      if (con !== 100) fParts.push(`contrast(${con}%)`);
+      if (sat !== 100) fParts.push(`saturate(${Math.max(0, sat)}%)`);
+      if (fParts.length) ctx.filter = fParts.join(' ');
+      ctx.translate(W / 2 + tx, H / 2 + ty);
+      ctx.rotate(rotRad);
+      ctx.drawImage(artImg, -dw / 2, -dh / 2, dw, dh);
+      ctx.restore();
+    }
+  }
+
+  // 3. Custom Wrap Studio typography (exact chosen Google Font, direction, color, outline — laminated UNDER PBT weave & clearcoat!)
+  const userTxt = String(st.text || '').trim().slice(0, 32);
+  if (userTxt) {
+    const fontName = STUDIO_FONT_WEIGHTS[st.font] ? st.font : 'Anton';
+    const fontW = STUDIO_FONT_WEIGHTS[fontName] || 700;
+    const sizeScale = equipment === 'snowboard' ? 3.2 : 2.35;
+    const fs = Math.round((Number(st.textSize) || 26) * sizeScale);
+    const posY = ((Number(st.textPosY) || 26) / 100) * H;
+    const dir = st.textDir || 'vertical';
+    const col = HEX.test(st.textColor || '') ? st.textColor : '#ffffff';
+    const stMode = st.textStroke || 'dark';
+    const stCol = stMode === 'dark' ? '#090d16' : stMode === 'light' ? '#ffffff' : null;
+    ctx.save();
+    ctx.font = `${fontW} ${fs}px "${fontName}", sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    ctx.fillStyle = col;
+    if (stCol) { ctx.strokeStyle = stCol; ctx.lineWidth = Math.max(4, fs * 0.14); }
+    const drawWord = (s, x, y, maxW) => {
+      if (stCol) ctx.strokeText(s, x, y, maxW);
+      ctx.fillText(s, x, y, maxW);
+    };
+    if (dir === 'stacked') {
+      const chars = [...userTxt];
+      const step = fs * 0.94;
+      const startY = posY - ((chars.length - 1) * step) / 2;
+      chars.forEach((ch, idx) => drawWord(ch, W / 2, startY + idx * step, W * 0.88));
+    } else if (dir === 'vertical') {
+      ctx.translate(W / 2, posY);
+      ctx.rotate(Math.PI / 2);
+      drawWord(userTxt, 0, 0, H * 0.85);
+    } else {
+      drawWord(userTxt, W / 2, posY, W * 0.88);
+    }
+    ctx.restore();
+  }
+
+  // Subtle diagonal rigid weave micro-texture
       if (spec.rigid) {
         ctx.save();
         ctx.strokeStyle = 'rgba(255,255,255,0.07)';
@@ -999,16 +1087,7 @@ function renderTopsheetCanvas(state) {
       }
       ctx.restore();
 
-      resolve(c);
-    };
-    img.onerror = () => {
-      if (!isCustom) URL.revokeObjectURL(url);
-      ctx.fillStyle = safeCols[0];
-      ctx.fillRect(0, 0, W, H);
-      resolve(c);
-    };
-    img.src = url;
-  });
+      return c;
 }
 
 export async function createSki3DViewer(container) {
@@ -1266,7 +1345,7 @@ export async function createSki3DViewer(container) {
   async function update(state) {
     const spec = finishSpec(state.material, state.finish);
     applyMaterialProps(spec);
-    bindingAccentMat.color.set(pickBindingAccent(state.colours));
+    bindingAccentMat.color.set(state.studio?.accentHex || pickBindingAccent(state.colours));
 
     const nextGeoKey = `${state.equipment}|${state.type.id}|${state.dims.length}|${state.dims.tip}|${state.dims.waist}|${state.dims.tail}`;
     if (nextGeoKey !== geoKey) {
@@ -1274,7 +1353,8 @@ export async function createSki3DViewer(container) {
       rebuildGeometry(state.equipment, state.type, state.dims);
     }
 
-    const nextTexKey = `${state.designId}|${state.customImageUrl || ''}|${state.colours.join(',')}|${spec.glitter}|${spec.rigid}|${state.equipment}|${state.type.tail}|${state.dims.length}|${state.dims.tip}`;
+    const stKey = state.studio ? JSON.stringify(state.studio) : '';
+    const nextTexKey = `${state.designId}|${state.customImageUrl || ''}|${stKey}|${state.colours.join(',')}|${spec.glitter}|${spec.rigid}|${state.equipment}|${state.type.tail}|${state.dims.length}|${state.dims.tip}`;
     if (nextTexKey !== texKey) {
       texKey = nextTexKey;
       const mySeq = ++texSeq;

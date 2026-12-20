@@ -662,7 +662,191 @@ function previewBindingsSvg(uid, equipment, x0, cy, len, hWaist, showBindings, p
   '</g>';
 }
 
-function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, hWaist, hTail, ink, spec, portrait, showBindings, dims, accent) {
+// Curated pro ski/snowboard typography presets (all support full PL/DE/FR/IT diacritics via Google Fonts)
+const STUDIO_FONTS = [
+  { id: 'Montserrat', label: 'Montserrat', family: "'Montserrat', sans-serif", weight: 800, style: 'Modern' },
+  { id: 'Anton', label: 'Anton', family: "'Anton', sans-serif", weight: 400, style: 'Race' },
+  { id: 'Oswald', label: 'Oswald', family: "'Oswald', sans-serif", weight: 700, style: 'Freeride' },
+  { id: 'Bebas Neue', label: 'Bebas Neue', family: "'Bebas Neue', sans-serif", weight: 400, style: 'Park' },
+  { id: 'Syncopate', label: 'Syncopate', family: "'Syncopate', sans-serif", weight: 700, style: 'Cyber' },
+  { id: 'Playfair Display', label: 'Playfair', family: "'Playfair Display', serif", weight: 800, style: 'Alpine' },
+  { id: 'Permanent Marker', label: 'Marker', family: "'Permanent Marker', cursive", weight: 400, style: 'Street' },
+  { id: 'JetBrains Mono', label: 'JetBrains', family: "'JetBrains Mono', monospace", weight: 700, style: 'Tech' },
+];
+const STUDIO_FONT_MAP = Object.fromEntries(STUDIO_FONTS.map((f) => [f.id, f]));
+
+function normalizeStudio(customImgUrl, studio) {
+  const s = studio && typeof studio === 'object' ? studio : {};
+  const url = String(s.imageUrl || customImgUrl || '').trim();
+  const num = (v, def, lo, hi) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : def;
+  };
+  return {
+    imageUrl: url,
+    imgW: num(s.imgW, 1200, 1, 20000),
+    imgH: num(s.imgH, 1200, 1, 20000),
+    bgMode: s.bgMode === 'solid' ? 'solid' : 'pattern',
+    bgColor: HEX.test(s.bgColor || '') ? s.bgColor : '#0f172a',
+    pairMode: s.pairMode === 'mirror' || s.pairMode === 'panorama' ? s.pairMode : 'identical',
+    fit: s.fit === 'contain' ? 'contain' : 'cover',
+    scale: num(s.scale, 1, 0.35, 3.0),
+    panX: num(s.panX, 0, -100, 100),
+    panY: num(s.panY, 0, -100, 100),
+    rotate: num(s.rotate, 0, -180, 180),
+    opacity: num(s.opacity, 1, 0.15, 1),
+    tone: ['alpine', 'bw', 'vintage'].includes(s.tone) ? s.tone : 'none',
+    brightness: num(s.brightness, 0, -35, 35),
+    saturation: num(s.saturation, 0, -100, 60),
+    accentHex: HEX.test(s.accentHex || '') ? s.accentHex : '',
+    text: String(s.text || '').slice(0, 32),
+    font: STUDIO_FONT_MAP[s.font] ? s.font : 'Anton',
+    textDir: ['vertical', 'stacked', 'horizontal'].includes(s.textDir) ? s.textDir : 'vertical',
+    textTarget: ['both', 'left', 'right'].includes(s.textTarget) ? s.textTarget : 'both',
+    textSize: num(s.textSize, 26, 10, 68),
+    textPosY: num(s.textPosY, 26, 8, 92),
+    textColor: HEX.test(s.textColor || '') ? s.textColor : '#ffffff',
+    textStroke: ['none', 'dark', 'light'].includes(s.textStroke) ? s.textStroke : 'dark',
+    textSpacing: num(s.textSpacing, 2, 0, 14),
+  };
+}
+
+function studioToneFilterDef(uid, st) {
+  if (!st.imageUrl) return '';
+  const hasAdj = st.tone !== 'none' || st.brightness !== 0 || st.saturation !== 0;
+  if (!hasAdj) return '';
+  let sat = 1 + st.saturation / 100;
+  let slope = 1 + st.brightness / 100;
+  let intercept = 0;
+  let tint = '';
+  if (st.tone === 'alpine') {
+    sat *= 1.16;
+    slope *= 1.14;
+    intercept = -0.06;
+  } else if (st.tone === 'bw') {
+    sat = 0;
+    slope *= 1.18;
+    intercept = -0.07;
+  } else if (st.tone === 'vintage') {
+    sat *= 0.80;
+    slope *= 1.04;
+    intercept = 0.02;
+    tint = '<feColorMatrix type="matrix" values="1.06 0.04 0 0 0.01  0.01 1.01 0.02 0 0.005  0 0.02 0.88 0 -0.01  0 0 0 1 0"/>';
+  }
+  sat = Math.max(0, sat).toFixed(2);
+  const sl = Math.max(0.4, slope).toFixed(2);
+  const ic = intercept.toFixed(3);
+  return (
+    `<filter id="${uid}-arttone" x="-10%" y="-10%" width="120%" height="120%">` +
+      `<feColorMatrix type="saturate" values="${sat}"/>` +
+      `<feComponentTransfer><feFuncR type="linear" slope="${sl}" intercept="${ic}"/><feFuncG type="linear" slope="${sl}" intercept="${ic}"/><feFuncB type="linear" slope="${sl}" intercept="${ic}"/></feComponentTransfer>` +
+      tint +
+    '</filter>'
+  );
+}
+
+// Renders uploaded customer photo/logo cleanly in TRUE SCREEN-UPRIGHT coordinates (never rotated sideways, never stretched!),
+// supporting Identical / Mirror / Panorama pair spanning + smooth Scale, Pan X/Y, Rotate, Opacity & Print Tone!
+function studioArtworkLayer(uid, st, boardIdx, equipment, x0, cy, len, hLocal, portrait) {
+  if (!st.imageUrl) return '';
+  const f = (n) => n.toFixed(2);
+  const cx = x0 + len / 2;
+  const boardW = 2 * hLocal;
+  const boardH = len;
+  const gap = 22;
+  const isPano = equipment === 'ski' && st.pairMode === 'panorama';
+  const targetW = isPano ? (boardW * 2 + gap) : boardW;
+  const targetH = boardH;
+  const aspect = st.imgW / st.imgH;
+
+  let drawW, drawH;
+  if (st.fit === 'contain') {
+    const padW = targetW * 0.86, padH = targetH * 0.86;
+    if (aspect > padW / padH) { drawW = padW; drawH = padW / aspect; }
+    else { drawH = padH; drawW = padH * aspect; }
+  } else {
+    if (aspect > targetW / targetH) { drawH = targetH; drawW = targetH * aspect; }
+    else { drawW = targetW; drawH = targetW / aspect; }
+  }
+  drawW *= st.scale;
+  drawH *= st.scale;
+
+  // In portrait rotate(90), boardIdx=1 (larger cy) is SCREEN-LEFT ski, boardIdx=0 (smaller cy) is SCREEN-RIGHT ski.
+  const isLeftSki = portrait ? boardIdx === 1 : boardIdx === 0;
+  let tx = (st.panX / 100) * (boardW * 0.85);
+  const ty = (st.panY / 100) * (boardH * 0.45);
+  if (isPano) {
+    tx += isLeftSki ? (boardW + gap) / 2 : -(boardW + gap) / 2;
+  }
+  const mirrorTx = equipment === 'ski' && st.pairMode === 'mirror' && !isLeftSki ? ' scale(-1 1)' : '';
+  const uprightTx = portrait ? `translate(${f(cx)} ${f(cy)}) rotate(-90)` : `translate(${f(cx)} ${f(cy)})`;
+  const hasTone = st.tone !== 'none' || st.brightness !== 0 || st.saturation !== 0;
+  const filterAttr = hasTone ? ` filter="url(#${uid}-arttone)"` : '';
+  const opAttr = st.opacity < 0.99 ? ` opacity="${st.opacity.toFixed(2)}"` : '';
+
+  return (
+    `<g transform="${uprightTx}"${opAttr}>` +
+      `<g transform="translate(${f(tx)} ${f(ty)})${mirrorTx} rotate(${f(st.rotate)})"${filterAttr}>` +
+        `<image href="${esc(st.imageUrl)}" x="${f(-drawW / 2)}" y="${f(-drawH / 2)}" width="${f(drawW)}" height="${f(drawH)}" preserveAspectRatio="none"/>` +
+      '</g>' +
+    '</g>'
+  );
+}
+
+// Renders custom ski/snowboard typography INSIDE the topsheet clip (under PBT weave, grain, clearcoat sheen & bindings!)
+function studioTextLayer(st, boardIdx, equipment, x0, cy, len, hLocal, portrait) {
+  const txt = st.text.trim();
+  if (!txt) return '';
+  const isLeftSki = portrait ? boardIdx === 1 : boardIdx === 0;
+  if (equipment === 'ski') {
+    if (st.textTarget === 'left' && !isLeftSki) return '';
+    if (st.textTarget === 'right' && isLeftSki) return '';
+  }
+  const f = (n) => n.toFixed(1);
+  const fontDef = STUDIO_FONT_MAP[st.font] || STUDIO_FONTS[0];
+  const cx = x0 + len / 2;
+  const uprightTx = portrait ? `translate(${f(cx)} ${f(cy)}) rotate(-90)` : `translate(${f(cx)} ${f(cy)})`;
+  // Scale font size naturally between skis (~68u wide) and snowboards (~150u wide)
+  const sizeScale = equipment === 'snowboard' ? 1.55 : 0.92;
+  const fs = st.textSize * sizeScale;
+  const posV = ((st.textPosY / 100) - 0.5) * len;
+  const strokeCol = st.textStroke === 'dark' ? '#090d16' : st.textStroke === 'light' ? '#ffffff' : 'none';
+  const strokeW = st.textStroke === 'none' ? 0 : Math.max(1.8, fs * 0.14);
+  const strokeAttrs = st.textStroke === 'none'
+    ? ''
+    : ` stroke="${strokeCol}" stroke-width="${f(strokeW)}" stroke-linejoin="round" paint-order="stroke fill"`;
+  const baseAttrs = `fill="${st.textColor}" font-family="${fontDef.family}" font-weight="${fontDef.weight}" font-size="${f(fs)}" letter-spacing="${f(st.textSpacing * 0.55)}" text-anchor="middle" dominant-baseline="central"${strokeAttrs}`;
+
+  if (st.textDir === 'stacked') {
+    const chars = [...txt];
+    const step = fs * 0.92;
+    const startY = posV - ((chars.length - 1) * step) / 2;
+    const lines = chars.map((ch, idx) =>
+      `<text x="0" y="${f(startY + idx * step)}" ${baseAttrs}>${esc(ch)}</text>`,
+    ).join('');
+    return `<g transform="${uprightTx}">${lines}</g>`;
+  }
+  if (st.textDir === 'vertical') {
+    return (
+      `<g transform="${uprightTx}">` +
+        `<g transform="translate(0 ${f(posV)}) rotate(90)">` +
+          `<text x="0" y="0" ${baseAttrs}>${esc(txt)}</text>` +
+        '</g>' +
+      '</g>'
+    );
+  }
+  // Horizontal across tip/waist/tail (auto-capped gently to board width via textLength only when wide)
+  const maxW = 2 * hLocal * 0.88;
+  const estW = txt.length * fs * 0.62;
+  const fitAttr = estW > maxW ? ` textLength="${f(maxW)}" lengthAdjust="spacingAndGlyphs"` : '';
+  return (
+    `<g transform="${uprightTx}">` +
+      `<text x="0" y="${f(posV)}" ${baseAttrs}${fitAttr}>${esc(txt)}</text>` +
+    '</g>'
+  );
+}
+
+function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, hWaist, hTail, ink, spec, portrait, showBindings, dims, accent, st) {
   const ps = pieces(type, x0, cy, len, hTip, hWaist, hTail, PREVIEW_GAP);
   const hLocal = Math.max(hTip, hWaist, hTail) + (type.split ? PREVIEW_GAP : 0);
   const box = `x="${(x0 - 1).toFixed(1)}" y="${(cy - hLocal - 1).toFixed(1)}" width="${(len + 2).toFixed(1)}" height="${(2 * hLocal + 2).toFixed(1)}"`;
@@ -717,9 +901,17 @@ function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, 
       '</g>'
     : '';
 
-  // Printed graphic + factory spec micro-typography + boot-center ticks + Ödzzi. badge sit UNDER the PBT weave, polycarbonate grain & studio clearcoat reflections!
+  // Base layer: solid studio color OR selected Ödzzi design pattern, THEN natural upright customer photo, THEN custom typography — ALL laminated UNDER PBT weave, grain, clearcoat & bindings!
+  const baseLayer = st && st.bgMode === 'solid'
+    ? `<rect ${box} fill="${st.bgColor}"/>`
+    : `<g${patShift}><rect x="${(x0 - 80).toFixed(1)}" y="${(cy - hLocal - 40).toFixed(1)}" width="${(len + 160).toFixed(1)}" height="${(2 * hLocal + 80).toFixed(1)}" fill="url(#${uid}-design)"/></g>`;
+  const artLayer = st ? studioArtworkLayer(uid, st, boardIdx, equipment, x0, cy, len, hLocal, portrait) : '';
+  const textLayer = st ? studioTextLayer(st, boardIdx, equipment, x0, cy, len, hLocal, portrait) : '';
+
   const layers = [
-    `<g${patShift}><rect x="${(x0 - 80).toFixed(1)}" y="${(cy - hLocal - 40).toFixed(1)}" width="${(len + 160).toFixed(1)}" height="${(2 * hLocal + 80).toFixed(1)}" fill="url(#${uid}-design)"/></g>`,
+    baseLayer,
+    artLayer,
+    textLayer,
     centerTicks,
     specMark,
     badgePill,
@@ -771,17 +963,17 @@ function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, 
   '</g>';
 }
 
-function previewMarkup(uid, equipment, lim, type, d, colours, material, finish, tileSvg, tile, portrait, customImgUrl = '', showBindings = true) {
+function previewMarkup(uid, equipment, lim, type, d, colours, material, finish, tileSvg, tile, portrait, customImgUrl = '', showBindings = true, studio = null) {
   const layout = previewLayout(equipment, lim, type, d, portrait);
   const spec = finishSpec(material, finish);
-  const ink = contrastInk(colours);
-  const accent = bindingAccent(colours);
-  const imgPat = customImgUrl
-    ? `<pattern id="${uid}-design" patternUnits="objectBoundingBox" width="1" height="1"><image href="${esc(customImgUrl)}" width="${layout.len.toFixed(1)}" height="${(2 * Math.max(layout.hTip, layout.hWaist, layout.hTail)).toFixed(1)}" preserveAspectRatio="xMidYMid slice"/></pattern>`
-    : designPattern(`${uid}-design`, tileSvg, tile, colours);
-  const defs = `<defs>${imgPat}${previewFinishDefs(uid, spec, portrait, accent)}</defs>`;
+  const st = normalizeStudio(customImgUrl, studio);
+  const ink = st.bgMode === 'solid' ? contrastInk([st.bgColor]) : contrastInk(colours);
+  const accent = st.accentHex || bindingAccent(colours);
+  const patDef = designPattern(`${uid}-design`, tileSvg, tile, colours);
+  const toneDef = studioToneFilterDef(uid, st);
+  const defs = `<defs>${patDef}${toneDef}${previewFinishDefs(uid, spec, portrait, accent)}</defs>`;
   const boards = layout.cys.map((cy, i) =>
-    previewBoardSvg(uid, `${uid}-board${i}`, i, equipment, type, layout.x0, cy, layout.len, layout.hTip, layout.hWaist, layout.hTail, ink, spec, portrait, showBindings, d, accent),
+    previewBoardSvg(uid, `${uid}-board${i}`, i, equipment, type, layout.x0, cy, layout.len, layout.hTip, layout.hWaist, layout.hTail, ink, spec, portrait, showBindings, d, accent, st),
   ).join('');
   const body = layout.transform ? `<g transform="${layout.transform}">${boards}</g>` : boards;
   return { viewBox: layout.viewBox, html: defs + body };
@@ -1014,31 +1206,291 @@ i18nReady.then(async () => {
     render();
   });
 
-  // Live Custom Artwork upload (wraps onto BOTH 2D and 3D skis immediately!)
+  // ---- Minimalist Ödzzi Wrap Studio Engine (Custom Photo + Natural Placement + 8 Pro Fonts + Print Tone) ----
   let customArtUrl = '';
-  $('#custom-art-file').addEventListener('change', (e) => {
-    const f = e.target.files?.[0];
-    if (!f || !f.type.startsWith('image/')) return;
-    if (customArtUrl) URL.revokeObjectURL(customArtUrl);
-    customArtUrl = URL.createObjectURL(f);
-    $('#custom-art-clear').hidden = false;
-    $('#title').textContent = $('#crumb-design').textContent = t('config.custom_art_name');
-    $('#design-prop').value = `wlasny-projekt · ${f.name}`;
+  const studio = {
+    imageUrl: '', imgW: 1200, imgH: 1200, fileName: '',
+    bgMode: 'pattern', bgColor: '#0f172a',
+    pairMode: 'identical', fit: 'cover',
+    scale: 1, panX: 0, panY: 0, rotate: 0, opacity: 1,
+    tone: 'none', brightness: 0, saturation: 0, accentHex: '',
+    text: '', font: 'Anton', textDir: 'vertical', textTarget: 'both',
+    textSize: 26, textPosY: 26, textColor: '#ffffff', textStroke: 'dark', textSpacing: 2,
+  };
+  const STUDIO_DOTS = ['#ffffff', '#0f172a', '#be0405', '#f97316', '#facc15', '#15803d', '#0284c7', '#9333ea', '#ec4899'];
+
+  // Extract a vibrant dominant accent color from uploaded photo so Marker Griffon 13 / Union Force anodized hardware matches automatically!
+  function samplePhotoAccent(img) {
+    try {
+      const c = document.createElement('canvas');
+      c.width = 24; c.height = 24;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0, 24, 24);
+      const data = ctx.getImageData(0, 0, 24, 24).data;
+      let bestScore = -1, best = '#be0405';
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] < 160) continue;
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+        const sat = mx - mn;
+        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        const score = sat * 1.4 - Math.abs(lum - 135) * 0.45;
+        if (score > bestScore && sat > 24 && lum > 35 && lum < 230) {
+          bestScore = score;
+          best = '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('');
+        }
+      }
+      return best;
+    } catch { return ''; }
+  }
+
+  function syncStudioUi() {
+    const hasImg = !!studio.imageUrl;
+    $('#st-art-controls').hidden = !hasImg;
+    $('#st-filemeta').hidden = !hasImg;
+    $('#st-tone-controls').hidden = !hasImg;
+    $('#st-tone-empty').hidden = hasImg;
+    $('#st-bg-color-row').hidden = studio.bgMode !== 'solid';
+    $('#st-pair-row').hidden = TYPE === 'snowboard';
+    $('#st-target-row').hidden = TYPE === 'snowboard';
+    $('#st-clear-text').hidden = !studio.text.trim();
+    $('#custom-art-clear').hidden = !hasImg;
+    $('#st-v-scale').textContent = `${Math.round(studio.scale * 100)}%`;
+    $('#st-v-pany').textContent = `${studio.panY > 0 ? '+' : ''}${studio.panY}%`;
+    $('#st-v-panx').textContent = `${studio.panX > 0 ? '+' : ''}${studio.panX}%`;
+    $('#st-v-rot').textContent = `${studio.rotate}°`;
+    $('#st-v-op').textContent = `${Math.round(studio.opacity * 100)}%`;
+    $('#st-v-tsize').textContent = String(studio.textSize);
+    $('#st-v-tpos').textContent = `${studio.textPosY}%`;
+    $('#st-v-tspace').textContent = String(studio.textSpacing);
+    $('#st-scale').value = String(Math.round(studio.scale * 100));
+    $('#st-pany').value = String(studio.panY);
+    $('#st-panx').value = String(studio.panX);
+    $('#st-rot').value = String(studio.rotate);
+    $('#st-op').value = String(Math.round(studio.opacity * 100));
+    $('#st-tsize').value = String(studio.textSize);
+    $('#st-tpos').value = String(studio.textPosY);
+    $('#st-tspace').value = String(studio.textSpacing);
+    $('#st-bri').value = String(studio.brightness);
+    $('#st-sat').value = String(studio.saturation);
+    $('#st-v-bri').textContent = `${studio.brightness > 0 ? '+' : ''}${studio.brightness}%`;
+    $('#st-v-sat').textContent = `${studio.saturation > 0 ? '+' : ''}${studio.saturation}%`;
+    $('#st-bg-color').value = studio.bgColor;
+    $('#st-txt-color').value = studio.textColor;
+    document.querySelectorAll('[data-sgroup]').forEach((grp) => {
+      const k = grp.dataset.sgroup;
+      grp.querySelectorAll('[data-sval]').forEach((b) => b.classList.toggle('is-active', b.dataset.sval === studio[k]));
+    });
+    document.querySelectorAll('[data-sfit]').forEach((b) => b.classList.toggle('is-active', b.dataset.sfit === studio.fit));
+    document.querySelectorAll('.wstudio__font').forEach((b) => b.classList.toggle('is-active', b.dataset.sfont === studio.font));
+    $('#st-bg-dots').querySelectorAll('.wstudio__dot').forEach((b) => b.classList.toggle('is-active', b.dataset.hex === studio.bgColor.toLowerCase()));
+    $('#st-txt-dots').querySelectorAll('.wstudio__dot').forEach((b) => b.classList.toggle('is-active', b.dataset.hex === studio.textColor.toLowerCase()));
+    const parts = [];
+    if (hasImg) parts.push(`Grafika: ${studio.fileName} (${studio.pairMode}, ${studio.fit}, ${Math.round(studio.scale * 100)}%, ${studio.rotate}°)`);
+    if (studio.bgMode === 'solid') parts.push(`Tło: ${studio.bgColor}`);
+    if (studio.text.trim()) parts.push(`Napis: "${studio.text.trim()}" (${studio.font}, ${studio.textDir}, ${studio.textColor})`);
+    if (hasImg && studio.tone !== 'none') parts.push(`Ton: ${studio.tone}`);
+    $('#studio-prop').value = parts.join(' | ');
+  }
+
+  function openStudio(tab = null) {
+    const box = $('#wrap-studio');
+    box.hidden = false;
+    $('#btn-open-studio').classList.add('is-open');
+    $('#btn-open-studio').setAttribute('aria-expanded', 'true');
+    if (tab) {
+      document.querySelectorAll('.wstudio__tab').forEach((b) => {
+        const on = b.dataset.stab === tab;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      document.querySelectorAll('.wstudio__pane').forEach((p) => { p.hidden = p.dataset.spane !== tab; });
+    }
+    syncStudioUi();
+  }
+
+  $('#btn-open-studio').addEventListener('click', () => {
+    const box = $('#wrap-studio');
+    if (box.hidden) openStudio();
+    else {
+      box.hidden = true;
+      $('#btn-open-studio').classList.remove('is-open');
+      $('#btn-open-studio').setAttribute('aria-expanded', 'false');
+    }
+  });
+  $('#btn-close-studio').addEventListener('click', () => {
+    $('#wrap-studio').hidden = true;
+    $('#btn-open-studio').classList.remove('is-open');
+    $('#btn-open-studio').setAttribute('aria-expanded', 'false');
+  });
+  document.querySelectorAll('.wstudio__tab').forEach((btn) => {
+    btn.addEventListener('click', () => openStudio(btn.dataset.stab));
+  });
+
+  // Render curated Google Font chips (each chip previews its own real typeface!)
+  $('#st-fonts').innerHTML = STUDIO_FONTS.map((ft) =>
+    `<button type="button" class="wstudio__font${ft.id === studio.font ? ' is-active' : ''}" data-sfont="${esc(ft.id)}"><strong style="font-family:${ft.family};font-weight:${ft.weight}">${esc(ft.label)}</strong><small>${esc(ft.style)}</small></button>`,
+  ).join('');
+  $('#st-fonts').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-sfont]');
+    if (!b) return;
+    studio.font = b.dataset.sfont;
+    syncStudioUi();
     render();
   });
-  $('#custom-art-clear').addEventListener('click', () => {
+
+  // Render background & text quick color dots
+  const fillDots = (sel, key) => {
+    $(sel).innerHTML = STUDIO_DOTS.map((hex) =>
+      `<button type="button" class="wstudio__dot" data-hex="${hex}" style="background:${hex}" aria-label="${hex}"></button>`,
+    ).join('');
+    $(sel).addEventListener('click', (e) => {
+      const d = e.target.closest('.wstudio__dot');
+      if (!d) return;
+      studio[key] = d.dataset.hex;
+      syncStudioUi();
+      render();
+    });
+  };
+  fillDots('#st-bg-dots', 'bgColor');
+  fillDots('#st-txt-dots', 'textColor');
+  $('#st-bg-color').addEventListener('input', (e) => { studio.bgColor = e.target.value; syncStudioUi(); render(); });
+  $('#st-txt-color').addEventListener('input', (e) => { studio.textColor = e.target.value; syncStudioUi(); render(); });
+
+  // Segmented controls & quick chips
+  document.querySelectorAll('[data-sgroup]').forEach((grp) => {
+    grp.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-sval]');
+      if (!b) return;
+      studio[grp.dataset.sgroup] = b.dataset.sval;
+      syncStudioUi();
+      render();
+    });
+  });
+  document.querySelectorAll('[data-sfit]').forEach((b) => {
+    b.addEventListener('click', () => {
+      studio.fit = b.dataset.sfit;
+      studio.scale = 1;
+      studio.panX = 0;
+      studio.panY = 0;
+      syncStudioUi();
+      render();
+    });
+  });
+  $('#st-rot90').addEventListener('click', () => {
+    studio.rotate = ((studio.rotate + 90 + 180) % 360) - 180;
+    syncStudioUi();
+    render();
+  });
+  $('#st-reset-art').addEventListener('click', () => {
+    Object.assign(studio, { scale: 1, panX: 0, panY: 0, rotate: 0, opacity: 1, fit: 'cover', tone: 'none', brightness: 0, saturation: 0 });
+    syncStudioUi();
+    render();
+  });
+
+  // Smooth real-time sliders
+  const bindSlider = (id, key, mult = 1) => {
+    $(id).addEventListener('input', (e) => {
+      studio[key] = Number(e.target.value) * mult;
+      syncStudioUi();
+      render();
+    });
+  };
+  bindSlider('#st-scale', 'scale', 0.01);
+  bindSlider('#st-pany', 'panY', 1);
+  bindSlider('#st-panx', 'panX', 1);
+  bindSlider('#st-rot', 'rotate', 1);
+  bindSlider('#st-op', 'opacity', 0.01);
+  bindSlider('#st-tsize', 'textSize', 1);
+  bindSlider('#st-tpos', 'textPosY', 1);
+  bindSlider('#st-tspace', 'textSpacing', 1);
+  bindSlider('#st-bri', 'brightness', 1);
+  bindSlider('#st-sat', 'saturation', 1);
+
+  $('#st-text').addEventListener('input', (e) => {
+    studio.text = e.target.value;
+    syncStudioUi();
+    render();
+  });
+  $('#st-clear-text').addEventListener('click', () => {
+    studio.text = '';
+    $('#st-text').value = '';
+    syncStudioUi();
+    render();
+  });
+
+  // Natural image loader: reads exact naturalWidth/Height, computes print DPI quality badge, samples binding accent color!
+  function loadUploadedFile(f) {
+    if (!f || !f.type.startsWith('image/')) return;
+    if (customArtUrl) URL.revokeObjectURL(customArtUrl);
+    const url = URL.createObjectURL(f);
+    customArtUrl = url;
+    const probe = new Image();
+    probe.onload = () => {
+      studio.imageUrl = url;
+      studio.imgW = probe.naturalWidth || 1200;
+      studio.imgH = probe.naturalHeight || 1200;
+      studio.fileName = f.name;
+      studio.scale = 1;
+      studio.panX = 0;
+      studio.panY = 0;
+      studio.rotate = 0;
+      // Transparent PNG logos default smartly to contain-fit over the active pattern/background; photos default to cover!
+      const isPng = f.type === 'image/png' || /\.png$/i.test(f.name);
+      studio.fit = isPng && studio.imgW / studio.imgH > 0.7 && studio.imgW / studio.imgH < 1.6 ? 'contain' : 'cover';
+      studio.accentHex = samplePhotoAccent(probe);
+
+      // Print-quality indicator for ~170 cm ski wrap
+      const longSide = Math.max(studio.imgW, studio.imgH);
+      const dpiEl = $('#st-dpi');
+      if (longSide >= 1600) {
+        dpiEl.textContent = `✓ Świetna jakość druku (${studio.imgW}×${studio.imgH} px)`;
+        dpiEl.classList.remove('is-warn');
+      } else if (longSide >= 900) {
+        dpiEl.textContent = `✓ Dobra jakość (${studio.imgW}×${studio.imgH} px)`;
+        dpiEl.classList.remove('is-warn');
+      } else {
+        dpiEl.textContent = `⚠ Niska rozdzielczość (${studio.imgW}×${studio.imgH} px)`;
+        dpiEl.classList.add('is-warn');
+      }
+      $('#st-upload-lbl').textContent = f.name;
+      $('#title').textContent = $('#crumb-design').textContent = t('config.custom_art_name');
+      $('#design-prop').value = `wlasny-projekt · ${f.name}`;
+      openStudio('art');
+      render();
+    };
+    probe.src = url;
+  }
+
+  function clearCustomArt() {
     if (customArtUrl) { URL.revokeObjectURL(customArtUrl); customArtUrl = ''; }
+    studio.imageUrl = '';
+    studio.fileName = '';
+    studio.accentHex = '';
+    studio.bgMode = 'pattern';
     $('#custom-art-file').value = '';
-    $('#custom-art-clear').hidden = true;
+    $('#st-upload-lbl').textContent = 'Wgraj zdjęcie lub logo (PNG, JPG, WebP)';
     if (design) {
       const name = designName(design);
       $('#title').textContent = $('#crumb-design').textContent = name;
       $('#design-prop').value = `${design.id} · ${design.name.pl}`;
     }
+    syncStudioUi();
     render();
-  });
+  }
 
-  // Share / Save configuration link (encodes full build in URL for mobile recovery & sharing)
+  $('#custom-art-file').addEventListener('change', (e) => loadUploadedFile(e.target.files?.[0]));
+  $('#custom-art-clear').addEventListener('click', clearCustomArt);
+  $('#st-remove-art').addEventListener('click', clearCustomArt);
+
+  // Drag & drop right onto the upload box
+  const dropZone = $('#st-dropzone');
+  ['dragenter', 'dragover'].forEach((ev) => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.add('is-drag'); }));
+  ['dragleave', 'drop'].forEach((ev) => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.remove('is-drag'); }));
+  dropZone.addEventListener('drop', (e) => loadUploadedFile(e.dataTransfer?.files?.[0]));
+  syncStudioUi();
+
+  // Share / Save configuration link (encodes full build + studio typography in URL for mobile recovery & sharing)
   $('#btn-share').addEventListener('click', async () => {
     const u = new URL(location.href);
     if (design) u.searchParams.set('wzor', design.id);
@@ -1050,6 +1502,14 @@ i18nReady.then(async () => {
     if (st) u.searchParams.set('ksztalt', st.id); else u.searchParams.delete('ksztalt');
     if ($('#colours-1').checked) u.searchParams.set('c', ['#z1', '#z2', '#z3'].map((s) => $(s).value.slice(1)).join(','));
     else u.searchParams.delete('c');
+    if (studio.text.trim()) {
+      u.searchParams.set('txt', studio.text.trim());
+      u.searchParams.set('font', studio.font);
+      u.searchParams.set('tdir', studio.textDir);
+      u.searchParams.set('tc', studio.textColor.slice(1));
+    } else {
+      ['txt', 'font', 'tdir', 'tc'].forEach((k) => u.searchParams.delete(k));
+    }
     try { await navigator.clipboard.writeText(u.toString()); } catch { /* fallback below */ }
     history.replaceState(null, '', u);
     const txt = $('#btn-share-txt');
@@ -1251,11 +1711,11 @@ i18nReady.then(async () => {
     const d = example ? dimsOf(shape) : dCur;
     const colours = own ? ['#z1', '#z2', '#z3'].map((s) => $(s).value) : Object.values(design.palette); // palette = c1, c2, c3
     // Portrait vertical skis on BOTH desktop AND mobile (zoomed in from bindings up, smoothly zooms out on hover/button)
-    const svg = previewMarkup('p', TYPE, LIM, shape, d, colours, matVal, finVal, tileSvg, design.tile, true, customArtUrl, showBindings2D);
+    const svg = previewMarkup('p', TYPE, LIM, shape, d, colours, matVal, finVal, tileSvg, design.tile, true, customArtUrl, showBindings2D, studio);
 
     $('#preview').setAttribute('viewBox', svg.viewBox);
     $('#preview').innerHTML = svg.html;
-    last3DState = { equipment: TYPE, type: shape, dims: d, colours, material: matVal, finish: finVal, designId: design.id, tileSvg, tile: design.tile, customImageUrl: customArtUrl };
+    last3DState = { equipment: TYPE, type: shape, dims: d, colours, material: matVal, finish: finVal, designId: design.id, tileSvg, tile: design.tile, customImageUrl: customArtUrl, studio: { ...studio } };
     if (is3D) sync3D();
     $('#preview-badge').hidden = !example;
     $('#preview-badge').textContent = t('config.preview_badge');
@@ -1304,16 +1764,12 @@ i18nReady.then(async () => {
     render();
   }
   $('#swatches').addEventListener('change', (e) => {
-    if (customArtUrl) {
-      URL.revokeObjectURL(customArtUrl);
-      customArtUrl = '';
-      $('#custom-art-file').value = '';
-      $('#custom-art-clear').hidden = true;
-    }
+    studio.bgMode = 'pattern';
+    syncStudioUi();
     setDesign(designById(e.target.value));
   });
 
-  // Restore shared configuration state from URL query params (fin, ksztalt, c)
+  // Restore shared configuration state from URL query params (fin, ksztalt, c, txt, font, tdir, tc)
   const qFin = parseInt(params.get('fin'), 10);
   if (qFin >= 0 && qFin < FINISHES.length) $(`#finish-${qFin}`).checked = true;
   const qShape = params.get('ksztalt');
@@ -1322,6 +1778,18 @@ i18nReady.then(async () => {
   if (qCols.length === 3) {
     $('#colours-1').checked = true;
     qCols.forEach((hex, i) => { $(`#z${i + 1}`).value = hex; $(`#z${i + 1}-hex`).value = hex; });
+  }
+  const qTxt = params.get('txt');
+  if (qTxt) {
+    studio.text = qTxt.slice(0, 32);
+    $('#st-text').value = studio.text;
+    const qFont = params.get('font');
+    if (qFont && STUDIO_FONT_MAP[qFont]) studio.font = qFont;
+    const qDir = params.get('tdir');
+    if (['vertical', 'stacked', 'horizontal'].includes(qDir)) studio.textDir = qDir;
+    const qTc = '#' + (params.get('tc') || '').trim();
+    if (HEX.test(qTc)) studio.textColor = qTc;
+    syncStudioUi();
   }
 
   form.addEventListener('input', render);
