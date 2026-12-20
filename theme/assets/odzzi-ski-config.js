@@ -1158,6 +1158,25 @@
   const MAX_ART_BYTES = 20 * 1024 * 1024;
   const STUDIO_FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=JetBrains+Mono:wght@700&family=Montserrat:wght@700;800&family=Oswald:wght@700&family=Permanent+Marker&family=Playfair+Display:wght@700&family=Syncopate:wght@700&display=swap';
 
+  const fontCssCache = new Map();
+  async function inlineFontCss(families) {
+    const key = families.slice().sort().join('|');
+    if (fontCssCache.has(key)) return fontCssCache.get(key);
+    const q = families.map((f) => `family=${encodeURIComponent(f).replace(/%20/g, '+')}:wght@400;700;800`).join('&');
+    let css = await fetch(`https://fonts.googleapis.com/css2?${q}&display=swap`).then((r) => r.text());
+    const urls = [...new Set([...css.matchAll(/url\((https:[^)]+\.woff2)\)/g)].map((m) => m[1]))];
+    for (const u of urls) {
+      const b64 = await fetch(u).then((r) => r.blob()).then((b) => new Promise((res) => {
+        const fr = new FileReader();
+        fr.onload = () => res(fr.result);
+        fr.readAsDataURL(b);
+      }));
+      css = css.replaceAll(u, b64);
+    }
+    fontCssCache.set(key, css);
+    return css;
+  }
+
   function loadStudioFontsOnce() {
     if (document.getElementById('odzzi-studio-gfonts')) return;
     const lnk = document.createElement('link');
@@ -1297,6 +1316,12 @@
           const sb = this.previewWrap.querySelector('[data-spin]');
           sb?.classList.toggle('is-spinning', on);
           sb?.setAttribute('aria-pressed', String(on));
+        }
+        if (e.target.closest('[data-download-png]')) {
+          this.exportPng();
+        }
+        if (e.target.closest('[data-share-design]')) {
+          this.shareDesign();
         }
       };
       this.previewWrap.addEventListener('click', this.onModeClick);
@@ -1625,12 +1650,24 @@
       this.$('[data-st-clear-art]')?.addEventListener('click', clearArt);
       this.$('[data-st-remove-art]')?.addEventListener('click', clearArt);
 
-      // Drag-and-drop on dropzone
+      // Drag-and-drop on dropzone (also syncs dropped File into <input type="file"> via DataTransfer so Shopify cart receives it!)
       const dz = this.$('[data-st-drop]');
       if (dz) {
         ['dragenter', 'dragover'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('is-over'); }));
         ['dragleave', 'drop'].forEach((ev) => dz.addEventListener(ev, () => dz.classList.remove('is-over')));
-        dz.addEventListener('drop', (e) => { e.preventDefault(); loadFile(e.dataTransfer?.files?.[0]); });
+        dz.addEventListener('drop', (e) => {
+          e.preventDefault();
+          const f = e.dataTransfer?.files?.[0];
+          const fi = this.input('custom-art');
+          if (f && fi && typeof DataTransfer !== 'undefined') {
+            try {
+              const dt = new DataTransfer();
+              dt.items.add(f);
+              fi.files = dt.files;
+            } catch { /* ignore */ }
+          }
+          loadFile(f);
+        });
       }
 
       // Direct pointer drag-to-reposition on 2D preview stage when Wrap Studio is open
@@ -1736,6 +1773,95 @@
           text: st.text.trim(), font: st.font, textDir: st.textDir, textTarget: st.textTarget,
           textSize: st.textSize, textPosY: st.textPosY, textColor: st.textColor, textStroke: st.textStroke, textSpacing: st.textSpacing,
         }) : '';
+      }
+    }
+
+    async exportPng() {
+      const trigger = (dataUrl) => {
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `odzzi-${this.design?.id || 'wrap'}-${this.equipment}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      };
+      if (this.is3D && this.viewer3D?.capturePng) {
+        try { trigger(this.viewer3D.capturePng()); return; } catch { /* fallback to 2D */ }
+      }
+      const svgEl = this.previewSvg;
+      if (!svgEl) return;
+      const vb = (svgEl.getAttribute('viewBox') || '0 0 360 960').split(/\s+/).map(Number);
+      const clone = svgEl.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      try {
+        const activeFam = STUDIO_FONT_MAP[this.studio?.font]?.family?.split(',')[0]?.replace(/['"]/g, '').trim() || '';
+        const fams = [...new Set(['Montserrat', activeFam].filter(Boolean))];
+        const styleEl = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+        styleEl.textContent = await inlineFontCss(fams);
+        (clone.querySelector('defs') || clone).prepend(styleEl);
+      } catch { /* offline fallback */ }
+      const blobImgs = [...clone.querySelectorAll('image')].filter((im) => (im.getAttribute('href') || '').startsWith('blob:'));
+      for (const im of blobImgs) {
+        try {
+          const blob = await fetch(im.getAttribute('href')).then((r) => r.blob());
+          const dataUri = await new Promise((res) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(blob); });
+          im.setAttribute('href', dataUri);
+        } catch { /* ignore */ }
+      }
+      const xml = new XMLSerializer().serializeToString(clone);
+      const svgUrl = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = 1200; c.height = 1600;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(600, 720, 40, 600, 800, 960);
+        g.addColorStop(0, '#f8fafc');
+        g.addColorStop(1, '#e8eef5');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, c.width, c.height);
+        const sw = vb[2] || 360, sh = vb[3] || 960;
+        const scale = Math.min((c.width - 140) / sw, (c.height - 120) / sh);
+        const dw = sw * scale, dh = sh * scale;
+        ctx.drawImage(img, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+        URL.revokeObjectURL(svgUrl);
+        try { trigger(c.toDataURL('image/png')); } catch { /* ignore */ }
+      };
+      img.onerror = () => URL.revokeObjectURL(svgUrl);
+      img.src = svgUrl;
+    }
+
+    async shareDesign() {
+      const u = new URL(location.href);
+      const st = this.type;
+      if (st) u.searchParams.set('ksztalt', st.id); else u.searchParams.delete('ksztalt');
+      if (this.custom) u.searchParams.set('c', ['z1', 'z2', 'z3'].map((s) => this.input(s).value.slice(1)).join(','));
+      else u.searchParams.delete('c');
+      const s = this.studio || {};
+      if (s.bgMode === 'solid') { u.searchParams.set('bg', 'solid'); u.searchParams.set('bgc', s.bgColor.slice(1)); }
+      else { u.searchParams.delete('bg'); u.searchParams.delete('bgc'); }
+      if (s.pairMode && s.pairMode !== 'identical') u.searchParams.set('pair', s.pairMode);
+      else u.searchParams.delete('pair');
+      if (s.text?.trim()) {
+        u.searchParams.set('txt', s.text.trim());
+        u.searchParams.set('font', s.font);
+        u.searchParams.set('tdir', s.textDir);
+        u.searchParams.set('tsize', String(s.textSize));
+        u.searchParams.set('tpos', String(s.textPosY));
+        u.searchParams.set('tstroke', s.textStroke);
+        u.searchParams.set('tspace', String(s.textSpacing));
+        u.searchParams.set('ttgt', s.textTarget);
+        u.searchParams.set('tc', s.textColor.slice(1));
+      } else {
+        ['txt', 'font', 'tdir', 'tsize', 'tpos', 'tstroke', 'tspace', 'ttgt', 'tc'].forEach((k) => u.searchParams.delete(k));
+      }
+      history.replaceState(null, '', u);
+      const lbl = this.previewWrap?.querySelector('[data-share-txt]');
+      let copied = false;
+      try { await navigator.clipboard.writeText(u.toString()); copied = true; } catch { /* ignore */ }
+      if (lbl) {
+        lbl.textContent = copied ? (this.i18n.shareCopied || 'Skopiowano link!') : u.pathname + u.search.slice(0, 20) + '…';
+        setTimeout(() => { lbl.textContent = this.i18n.shareDesign || 'Kopiuj link'; }, 2400);
       }
     }
 

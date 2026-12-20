@@ -189,7 +189,16 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
   position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 2;
   font-size: 1.1rem; color: #475569; white-space: nowrap; pointer-events: none;
 }
-.odzzi-config__note { font-size: 1.2rem; color: var(--odzzi-muted); text-align: center; margin: 10px 0 0; min-height: 1.6em; }
+.odzzi-config__meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.odzzi-config__note { font-size: 1.2rem; color: var(--odzzi-muted); text-align: left; margin: 0; min-height: 1.6em; }
+.odzzi-config__actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.odzzi-config__share {
+  display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+  border: 1px solid #dbe3ec; background: #fff; color: #334155; border-radius: 999px;
+  padding: .5rem 1.1rem; font: inherit; font-size: 1.15rem; font-weight: 600; cursor: pointer;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.odzzi-config__share:hover { border-color: var(--odzzi-blue); color: var(--odzzi-blue); background: #f0f9ff; }
 
 /* step-by-step configurator accordions */
 .odzzi-step { border-top: 1px solid #e6ebf2; padding: 1.4rem 0; }
@@ -415,6 +424,7 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
   body.is-studio-open .odzzi-config__stage::after,
   body.is-studio-open .odzzi-config__fullbtn { display: none; }
   body.is-studio-open .odzzi-config__preview:not(.is-3d) svg[data-preview] { height: 100%; transform: scale(1.02) translateY(0); }
+  body.is-studio-open .odzzi-config__meta,
   body.is-studio-open .odzzi-config__note { display: none; }
 }
 @media (max-width: 420px) {

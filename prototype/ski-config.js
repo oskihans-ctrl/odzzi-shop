@@ -1649,11 +1649,22 @@ i18nReady.then(async () => {
   $('#custom-art-clear').addEventListener('click', clearCustomArt);
   $('#st-remove-art').addEventListener('click', clearCustomArt);
 
-  // Drag & drop right onto the upload box
+  // Drag & drop right onto the upload box (also syncs File into <input type="file"> via DataTransfer for form submission!)
   const dropZone = $('#st-dropzone');
   ['dragenter', 'dragover'].forEach((ev) => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.add('is-drag'); }));
   ['dragleave', 'drop'].forEach((ev) => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.remove('is-drag'); }));
-  dropZone.addEventListener('drop', (e) => loadUploadedFile(e.dataTransfer?.files?.[0]));
+  dropZone.addEventListener('drop', (e) => {
+    const f = e.dataTransfer?.files?.[0];
+    const fi = $('#custom-art-file');
+    if (f && fi && typeof DataTransfer !== 'undefined') {
+      try {
+        const dt = new DataTransfer();
+        dt.items.add(f);
+        fi.files = dt.files;
+      } catch { /* ignore */ }
+    }
+    loadUploadedFile(f);
+  });
   syncStudioUi();
 
   // Escape closes Wrap Studio cleanly on desktop keyboards
@@ -2096,8 +2107,67 @@ i18nReady.then(async () => {
       $('#toast').textContent = t('config.summary');
       return;
     }
+    const finVal = checkedValue('finish') || FINISHES[0];
+    const st = selectedType();
+    const uShare = new URL('produkt.html', location.href);
+    if (design) uShare.searchParams.set('wzor', design.id);
+    if (TYPE === 'snowboard') uShare.searchParams.set('typ', 'snowboard');
+    const finIdx = FINISHES.indexOf(finVal);
+    if (finIdx > 0) uShare.searchParams.set('fin', String(finIdx));
+    if (st) uShare.searchParams.set('ksztalt', st.id);
+    if ($('#colours-1').checked) uShare.searchParams.set('c', ['#z1', '#z2', '#z3'].map((s) => $(s).value.slice(1)).join(','));
+    if (studio.bgMode === 'solid') { uShare.searchParams.set('bg', 'solid'); uShare.searchParams.set('bgc', studio.bgColor.slice(1)); }
+    if (studio.pairMode && studio.pairMode !== 'identical') uShare.searchParams.set('pair', studio.pairMode);
+    if (studio.text.trim()) {
+      uShare.searchParams.set('txt', studio.text.trim());
+      uShare.searchParams.set('font', studio.font);
+      uShare.searchParams.set('tdir', studio.textDir);
+      uShare.searchParams.set('tsize', String(studio.textSize));
+      uShare.searchParams.set('tpos', String(studio.textPosY));
+      uShare.searchParams.set('tstroke', studio.textStroke);
+      uShare.searchParams.set('tspace', String(studio.textSpacing));
+      uShare.searchParams.set('ttgt', studio.textTarget);
+      uShare.searchParams.set('tc', studio.textColor.slice(1));
+    }
+    if (LANG !== 'pl') uShare.searchParams.set('lang', LANG);
+    // Strip transient blob: URLs from serialized SVG so cart thumbnails never show broken icons after page reload
+    const svgClone = $('#preview').cloneNode(true);
+    svgClone.querySelectorAll('image').forEach((im) => {
+      if ((im.getAttribute('href') || '').startsWith('blob:')) im.remove();
+    });
+    const dObj = $('#later').checked ? null : dims();
+    const item = {
+      id: `item-${Date.now()}`,
+      equipment: TYPE,
+      designId: design.id,
+      designName: customArtUrl ? t('config.custom_art_name') : designName(design),
+      finish: finVal,
+      shape: st ? t(`config.types.${st.id}.name`) : '',
+      dims: dObj ? `${dObj.length} cm · ${dObj.tip}-${dObj.waist}-${dObj.tail} mm` : t('config.dims.later_value'),
+      gear: [$('#brand').value.trim(), $('#model').value.trim(), $('#year').value.trim()].filter(Boolean).join(' '),
+      studio: {
+        fileName: studio.fileName,
+        bgMode: studio.bgMode,
+        bgColor: studio.bgColor,
+        pairMode: studio.pairMode,
+        text: studio.text.trim(),
+        font: studio.font,
+        textDir: studio.textDir,
+      },
+      editHref: 'produkt.html' + uShare.search,
+      previewSvg: svgClone.outerHTML,
+      qty: 1,
+    };
+    try {
+      const cart = JSON.parse(localStorage.getItem('odzzi-cart') || '[]');
+      cart.unshift(item);
+      localStorage.setItem('odzzi-cart', JSON.stringify(cart.slice(0, 12)));
+    } catch { /* storage quota fallback */ }
+    window.refreshOdzziCartBadge?.();
+    const cartHref = LANG === 'pl' ? 'koszyk.html' : `koszyk.html?lang=${LANG}`;
+    const cartLbl = t('site.cart').replace(/\s*\(\d+\)/, '');
     $('#toast').className = 'toast toast--ok';
-    $('#toast').textContent = t('site.product.added');
+    $('#toast').innerHTML = `${esc(t('site.product.added'))} <a href="${cartHref}" style="color:inherit;text-decoration:underline;font-weight:700;margin-left:6px">${esc(cartLbl)} →</a>`;
   });
 
   document.querySelectorAll('[data-page]').forEach((el) => {

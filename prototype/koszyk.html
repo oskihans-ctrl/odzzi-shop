@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Koszyk · Ödzzi</title>
+<meta name="description" content="Twój koszyk Ödzzi — sprawdź skonfigurowane okleiny na narty i snowboard przed złożeniem zamówienia.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='36' fill='%23fff'%3E%C3%96%3C/text%3E%3Ccircle cx='50' cy='46' r='5' fill='%23be0405'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=JetBrains+Mono:wght@700&family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@700&family=Permanent+Marker&family=Playfair+Display:wght@800&family=Syncopate:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="wrap cart-page">
+  <p class="crumbs"><a href="index.html" data-t="site.nav.home">Start</a> / <span id="cart-crumb">Koszyk</span></p>
+  <h1 class="page-title" id="cart-title">Koszyk</h1>
+
+  <div id="cart-root"></div>
+</main>
+
+<div id="site-footer"></div>
+<script src="layout.js"></script>
+<script>
+const CART_I18N = {
+  pl: {
+    emptyTitle: 'Twój koszyk jest pusty',
+    emptySub: 'Wybierz gotowy wzór albo zaprojektuj własną okleinę w Ödzzi Wrap Studio.',
+    browse: 'Zobacz wzory',
+    studio: 'Otwórz Wrap Studio',
+    finish: 'Wykończenie',
+    shape: 'Kształt',
+    dims: 'Wymiary',
+    gear: 'Sprzęt',
+    artwork: 'Grafika',
+    text: 'Napis',
+    bgSolid: 'Tło jednolite',
+    pair: 'Układ pary',
+    edit: 'Edytuj projekt',
+    remove: 'Usuń',
+    summary: 'Podsumowanie',
+    items: 'Pozycje',
+    priceLabel: 'Cena',
+    priceVal: 'Wkrótce (prototyp)',
+    shipping: 'Wysyłka od 299 zł gratis · druk na wymiar',
+    checkout: 'Zamówienie (wkrótce w sklepie)',
+    checkoutMsg: 'To wersja podglądowa sklepu Ödzzi — pełna kasa z BLIK / Przelewy24 / kartą rusza razem ze startem sklepu.',
+    clear: 'Wyczyść koszyk',
+  },
+  en: {
+    emptyTitle: 'Your cart is empty',
+    emptySub: 'Pick a curated pattern or build your own ski & snowboard wrap in Ödzzi Wrap Studio.',
+    browse: 'Browse designs',
+    studio: 'Open Wrap Studio',
+    finish: 'Finish',
+    shape: 'Shape',
+    dims: 'Dimensions',
+    gear: 'Equipment',
+    artwork: 'Artwork',
+    text: 'Text',
+    bgSolid: 'Solid background',
+    pair: 'Pair layout',
+    edit: 'Edit design',
+    remove: 'Remove',
+    summary: 'Order summary',
+    items: 'Items',
+    priceLabel: 'Price',
+    priceVal: 'Coming soon (prototype)',
+    shipping: 'Free shipping over 299 PLN · made to measure',
+    checkout: 'Checkout (coming soon)',
+    checkoutMsg: 'This is the Ödzzi preview storefront — live checkout launches with the store.',
+    clear: 'Clear cart',
+  },
+  de: {
+    emptyTitle: 'Dein Warenkorb ist leer',
+    emptySub: 'Wähle ein Design oder gestalte deine eigene Folie im Ödzzi Wrap Studio.',
+    browse: 'Designs ansehen',
+    studio: 'Wrap Studio öffnen',
+    finish: 'Finish',
+    shape: 'Form',
+    dims: 'Maße',
+    gear: 'Ausrüstung',
+    artwork: 'Grafik',
+    text: 'Text',
+    bgSolid: 'Einfarbiger Hintergrund',
+    pair: 'Paar-Layout',
+    edit: 'Design bearbeiten',
+    remove: 'Entfernen',
+    summary: 'Zusammenfassung',
+    items: 'Artikel',
+    priceLabel: 'Preis',
+    priceVal: 'Bald verfügbar (Prototyp)',
+    shipping: 'Kostenloser Versand ab 299 PLN · Maßanfertigung',
+    checkout: 'Zur Kasse (bald verfügbar)',
+    checkoutMsg: 'Dies ist die Ödzzi-Vorschau — der Live-Checkout startet mit dem Shop.',
+    clear: 'Warenkorb leeren',
+  },
+  fr: {
+    emptyTitle: 'Votre panier est vide',
+    emptySub: 'Choisissez un motif ou créez votre propre skin dans Ödzzi Wrap Studio.',
+    browse: 'Voir les motifs',
+    studio: 'Ouvrir Wrap Studio',
+    finish: 'Finition',
+    shape: 'Forme',
+    dims: 'Dimensions',
+    gear: 'Matériel',
+    artwork: 'Visuel',
+    text: 'Texte',
+    bgSolid: 'Fond uni',
+    pair: 'Disposition',
+    edit: 'Modifier le design',
+    remove: 'Retirer',
+    summary: 'Récapitulatif',
+    items: 'Articles',
+    priceLabel: 'Prix',
+    priceVal: 'Bientôt disponible (prototype)',
+    shipping: 'Livraison offerte dès 299 PLN · sur mesure',
+    checkout: 'Commander (bientôt disponible)',
+    checkoutMsg: 'Ceci est l’aperçu Ödzzi — le paiement en ligne arrive à l’ouverture.',
+    clear: 'Vider le panier',
+  },
+  it: {
+    emptyTitle: 'Il tuo carrello è vuoto',
+    emptySub: 'Scegli una grafica o crea la tua pellicola su misura in Ödzzi Wrap Studio.',
+    browse: 'Vedi grafiche',
+    studio: 'Apri Wrap Studio',
+    finish: 'Finitura',
+    shape: 'Forma',
+    dims: 'Dimensioni',
+    gear: 'Attrezzatura',
+    artwork: 'Grafica',
+    text: 'Testo',
+    bgSolid: 'Sfondo tinta unita',
+    pair: 'Layout coppia',
+    edit: 'Modifica progetto',
+    remove: 'Rimuovi',
+    summary: 'Riepilogo',
+    items: 'Articoli',
+    priceLabel: 'Prezzo',
+    priceVal: 'Presto disponibile (prototipo)',
+    shipping: 'Spedizione gratuita da 299 PLN · su misura',
+    checkout: 'Checkout (in arrivo)',
+    checkoutMsg: 'Questa è l’anteprima Ödzzi — il checkout live parte con il lancio dello store.',
+    clear: 'Svuota carrello',
+  },
+};
+
+function escCart(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function readCart() {
+  try {
+    const arr = JSON.parse(localStorage.getItem('odzzi-cart') || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
+}
+
+function writeCart(arr) {
+  try { localStorage.setItem('odzzi-cart', JSON.stringify(arr)); } catch { /* ignore */ }
+  window.refreshOdzziCartBadge?.();
+}
+
+i18nReady.then(() => {
+  const ci = CART_I18N[LANG] || CART_I18N.pl;
+  const cartWord = t('site.cart').replace(/\s*\(\d+\)/, '');
+  document.title = `${cartWord} · Ödzzi`;
+  document.getElementById('cart-crumb').textContent = cartWord;
+  document.getElementById('cart-title').textContent = cartWord;
+
+  const root = document.getElementById('cart-root');
+  const pairLabel = (mode) => mode === 'panorama' ? t('site.studio.pair_pan') : mode === 'mirror' ? t('site.studio.pair_mir') : t('site.studio.pair_id');
+  const finishLabel = (val) => /mat/i.test(val || '') ? t('site.opt.matte') : t('site.opt.gloss');
+
+  function renderCart() {
+    const items = readCart();
+    if (!items.length) {
+      root.innerHTML = `
+        <div class="cart-empty">
+          <h2>${escCart(ci.emptyTitle)}</h2>
+          <p>${escCart(ci.emptySub)}</p>
+          <div class="cart-empty__actions">
+            <a class="btn btn--accent" href="wzory.html">${escCart(ci.browse)}</a>
+            <a class="btn btn--ghost" href="produkt.html?studio=1">${escCart(ci.studio)}</a>
+          </div>
+        </div>`;
+      localizeLinks(root);
+      return;
+    }
+
+    const totalQty = items.reduce((s, it) => s + Math.max(1, Number(it.qty) || 1), 0);
+    const listHtml = items.map((it, idx) => {
+      const eqLabel = it.equipment === 'snowboard' ? t('site.nav.snowboard') : t('site.nav.skis');
+      const st = it.studio || {};
+      const meta = [
+        `<li><strong>${escCart(ci.finish)}:</strong> ${escCart(finishLabel(it.finish))}</li>`,
+        it.shape ? `<li><strong>${escCart(ci.shape)}:</strong> ${escCart(it.shape)}</li>` : '',
+        it.dims ? `<li><strong>${escCart(ci.dims)}:</strong> ${escCart(it.dims)}</li>` : '',
+        it.gear ? `<li><strong>${escCart(ci.gear)}:</strong> ${escCart(it.gear)}</li>` : '',
+        st.fileName ? `<li><strong>${escCart(ci.artwork)}:</strong> ${escCart(st.fileName)}</li>` : '',
+        st.bgMode === 'solid' ? `<li><strong>${escCart(ci.bgSolid)}:</strong> <span class="cart-dot" style="background:${escCart(st.bgColor)}"></span>${escCart(st.bgColor)}</li>` : '',
+        it.equipment !== 'snowboard' && st.pairMode && st.pairMode !== 'identical' ? `<li><strong>${escCart(ci.pair)}:</strong> ${escCart(pairLabel(st.pairMode))}</li>` : '',
+        st.text ? `<li><strong>${escCart(ci.text)}:</strong> „${escCart(st.text)}” (${escCart(st.font || 'Anton')})</li>` : '',
+      ].filter(Boolean).join('');
+
+      return `
+        <article class="cart-item">
+          <div class="cart-item__thumb">${it.previewSvg || ''}</div>
+          <div class="cart-item__body">
+            <div class="cart-item__top">
+              <span class="cart-item__badge">${escCart(eqLabel)}</span>
+              <h2>${escCart(it.designName || it.designId || 'Ödzzi')}</h2>
+            </div>
+            <ul class="cart-item__meta">${meta}</ul>
+            <div class="cart-item__foot">
+              <div class="cart-qty">
+                <button type="button" data-qty-dec="${idx}" aria-label="−">−</button>
+                <span>${Math.max(1, Number(it.qty) || 1)}</span>
+                <button type="button" data-qty-inc="${idx}" aria-label="+">+</button>
+              </div>
+              <div class="cart-item__links">
+                ${it.editHref ? `<a href="${escCart(it.editHref)}">${escCart(ci.edit)}</a>` : ''}
+                <button type="button" class="cart-item__rm" data-rm="${idx}">${escCart(ci.remove)}</button>
+              </div>
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+
+    root.innerHTML = `
+      <div class="cart-grid">
+        <div class="cart-list">${listHtml}</div>
+        <aside class="cart-summary">
+          <h2>${escCart(ci.summary)}</h2>
+          <dl>
+            <div><dt>${escCart(ci.items)}</dt><dd>${totalQty}</dd></div>
+            <div><dt>${escCart(ci.priceLabel)}</dt><dd>${escCart(ci.priceVal)}</dd></div>
+          </dl>
+          <p class="cart-summary__ship">${escCart(ci.shipping)}</p>
+          <button type="button" class="btn btn--accent btn--block" id="cart-checkout">${escCart(ci.checkout)}</button>
+          <p class="toast" id="cart-toast" role="status"></p>
+          <button type="button" class="cart-clear" id="cart-clear">${escCart(ci.clear)}</button>
+        </aside>
+      </div>`;
+    localizeLinks(root);
+
+    root.querySelectorAll('[data-qty-dec]').forEach((b) => b.addEventListener('click', () => {
+      const i = Number(b.dataset.qtyDec);
+      const next = readCart();
+      if (!next[i]) return;
+      if ((next[i].qty || 1) <= 1) next.splice(i, 1);
+      else next[i].qty = (next[i].qty || 1) - 1;
+      writeCart(next); renderCart();
+    }));
+    root.querySelectorAll('[data-qty-inc]').forEach((b) => b.addEventListener('click', () => {
+      const i = Number(b.dataset.qtyInc);
+      const next = readCart();
+      if (!next[i]) return;
+      next[i].qty = Math.min(20, (next[i].qty || 1) + 1);
+      writeCart(next); renderCart();
+    }));
+    root.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => {
+      const next = readCart();
+      next.splice(Number(b.dataset.rm), 1);
+      writeCart(next); renderCart();
+    }));
+    document.getElementById('cart-clear')?.addEventListener('click', () => {
+      writeCart([]); renderCart();
+    });
+    document.getElementById('cart-checkout')?.addEventListener('click', () => {
+      const tEl = document.getElementById('cart-toast');
+      if (tEl) { tEl.className = 'toast toast--ok'; tEl.textContent = ci.checkoutMsg; }
+    });
+  }
+
+  renderCart();
+});
+</script>
+</body>
+</html>

@@ -32,12 +32,25 @@ function localizeLinks(root = document) {
   if (LANG === 'pl') return;
   root.querySelectorAll('a[href]').forEach((a) => {
     const h = a.getAttribute('href');
-    if (!/^(index|produkt|strona|wzory)\.html/.test(h)) return;
+    if (!/^(index|produkt|strona|wzory|koszyk)\.html/.test(h)) return;
     const u = new URL(h, location.href);
     u.searchParams.set('lang', LANG);
     a.setAttribute('href', u.pathname.split('/').pop() + u.search + u.hash);
   });
 }
+
+function getOdzziCartCount() {
+  try {
+    const items = JSON.parse(localStorage.getItem('odzzi-cart') || '[]');
+    return Array.isArray(items) ? items.reduce((s, i) => s + Math.max(1, Number(i?.qty) || 1), 0) : 0;
+  } catch { return 0; }
+}
+function refreshOdzziCartBadge() {
+  const el = document.getElementById('hdr-cart');
+  if (el) el.textContent = t('site.cart').replace(/\(\d+\)/, `(${getOdzziCartCount()})`);
+}
+window.odzziCartCount = getOdzziCartCount;
+window.refreshOdzziCartBadge = refreshOdzziCartBadge;
 
 const NAV = [
   ['index.html', 'home'],
@@ -81,7 +94,7 @@ function buildChrome() {
     <nav class="nav" aria-label="${t('site.aria.main')}">${navLinks}</nav>
     <div class="header__tools">
       <select class="lang" aria-label="${t('site.aria.lang')}" id="lang">${LANGS.map((l) => `<option value="${l}"${l === LANG ? ' selected' : ''}>${l.toUpperCase()}</option>`).join('')}</select>
-      <a class="cart" href="produkt.html">${t('site.cart')}</a>
+      <a class="cart" id="hdr-cart" href="koszyk.html">${t('site.cart').replace(/\(\d+\)/, `(${getOdzziCartCount()})`)}</a>
     </div>
   </div>
 </header>`;
