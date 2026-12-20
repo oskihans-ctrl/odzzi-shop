@@ -25,7 +25,7 @@ Look sponsored, ride average. You don't need a World Cup service team for a clea
 - Optional: primer for badly scratched or chipped edges on used skis
 
 > **What's included in your box?**  
-> [DO UZUPEŁNIENIA: zawartość paczki]
+> felt application squeegee and a step-by-step installation guide.
 
 ## Bindings
 

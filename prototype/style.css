@@ -85,11 +85,12 @@ a:focus-visible, summary:focus-visible, .btn:focus-visible, button:focus-visible
 .hero__video {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: center;
-  opacity: 0; transition: opacity .65s ease;
+  opacity: 0; z-index: 0; transition: opacity .65s ease;
 }
-.hero__video.is-ready { opacity: 1; }
+.hero__video.is-under { opacity: 1; z-index: 0; transition: none; }
+.hero__video.is-ready { opacity: 1; z-index: 1; }
 .hero__scrim {
-  position: absolute; inset: 0;
+  position: absolute; inset: 0; z-index: 2;
   background:
     radial-gradient(ellipse 75% 65% at 50% 48%, rgba(7, 11, 20, .34) 0%, rgba(7, 11, 20, .68) 100%),
     linear-gradient(180deg, rgba(7, 11, 20, .44) 0%, rgba(7, 11, 20, .24) 44%, rgba(7, 11, 20, .74) 100%);

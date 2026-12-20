@@ -7,7 +7,7 @@ handle: co-w-paczce
 # Das steckt im Paket
 
 - **Dein Ödzzi-Folienset nach Maß** — bedruckt, laminiert und exakt auf Form und Maße deiner Ski (ein Paar) bzw. deines Snowboards (ein Board) zugeschnitten.
-- **Zubehör & Extras:** [DO UZUPEŁNIENIA: zawartość paczki]
+- **Zubehör & Extras:** Filzrakel zum Verkleben sowie eine Schritt-für-Schritt-Anleitung.
 
 ## 3 Tipps zum Aufkleben
 

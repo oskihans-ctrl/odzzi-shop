@@ -20,7 +20,7 @@ Every Ödzzi wrap is printed and cut specifically for your skis or snowboard—n
 
 - **Carriers & shipping rates (Poland / EU / rest of the world):** [DO UZUPEŁNIENIA: przewoźnicy i koszty wysyłki]
 - **Estimated delivery time after dispatch:** [DO UZUPEŁNIENIA: czas dostawy]
-- **Free shipping on orders over:** [DO UZUPEŁNIENIA: próg darmowej wysyłki]
+- **Free shipping on orders over:** from 299 PLN
 
 ## 3. Payment
 

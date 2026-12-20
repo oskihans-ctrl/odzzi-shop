@@ -25,7 +25,7 @@ Tu skies moyen, tu as l’air pro. Pas besoin d’un technicien Coupe du monde p
 - Optionnel : primer pour les bords très abîmés
 
 > **Dans ta boîte :**  
-> [DO UZUPEŁNIENIA: zawartość paczki]
+> raclette en feutrine et notice de pose étape par étape.
 
 ## Fixations
 

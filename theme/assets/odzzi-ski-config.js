@@ -1394,17 +1394,27 @@
       this.onSubmit = this.onSubmit.bind(this);
       document.addEventListener('submit', this.onSubmit, true);
 
+      const KEEP_QUERY_KEYS = ['typ', 'studio', 'ksztalt', 'c', 'bg', 'bgc', 'pair', 'fit', 'sc', 'px', 'py', 'rot', 'op', 'tone', 'bri', 'sat', 'txt', 'font', 'tdir', 'tsize', 'tpos', 'tstroke', 'tspace', 'ttgt', 'tc'];
+      this._stickyQuery = new URLSearchParams();
+      {
+        const initQ = new URLSearchParams(location.search);
+        KEEP_QUERY_KEYS.forEach((k) => { if (initQ.has(k)) this._stickyQuery.set(k, initQ.get(k)); });
+      }
       const info = this.closest('product-info');
       if (typeof subscribe === 'function' && typeof PUB_SUB_EVENTS !== 'undefined') {
         this.unsubscribe = subscribe(PUB_SUB_EVENTS.variantChange, ({ data }) => {
           if (!data?.variant?.options) return;
           if (data.sectionId && info && data.sectionId !== info.sectionId) return;
           this.options = data.variant.options;
-          if (this._restoreSearchOnce) {
+          if (this._stickyQuery?.size || this._restoreSearchOnce) {
             const merged = new URLSearchParams(location.search);
-            for (const [k, v] of this._restoreSearchOnce.entries()) {
-              if (k !== 'variant') merged.set(k, v);
+            const src = this._restoreSearchOnce || this._stickyQuery;
+            for (const [k, v] of src.entries()) {
+              if (k !== 'variant' && k !== 'fin') merged.set(k, v);
             }
+            const finVal = String(this.option('finishIndex') || '');
+            if (/^(mat|opac)/i.test(finVal.trim())) merged.set('fin', '1');
+            else merged.delete('fin');
             this._restoreSearchOnce = null;
             history.replaceState(null, '', `${location.pathname}?${merged.toString()}`);
           }

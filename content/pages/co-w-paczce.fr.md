@@ -7,7 +7,7 @@ handle: co-w-paczce
 # Ce qu’il y a dans la boîte
 
 - **Ton kit de covering Ödzzi sur mesure** — imprimé, laminé et découpé selon la forme et les dimensions de tes skis (paire) ou de ton snowboard (une planche).
-- **Accessoires et bonus :** [DO UZUPEŁNIENIA: zawartość paczki]
+- **Accessoires et bonus :** raclette en feutrine et notice de pose étape par étape.
 
 ## 3 règles d’or
 

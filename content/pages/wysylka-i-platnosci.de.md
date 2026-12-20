@@ -20,7 +20,7 @@ Jede Ödzzi-Folie wird erst nach deiner Bestellung exakt für deine Ski oder dei
 
 - **Versanddienstleister & Kosten (Polen / EU / weltweit):** [DO UZUPEŁNIENIA: przewoźnicy i koszty wysyłki]
 - **Lieferzeit nach Versand:** [DO UZUPEŁNIENIA: czas dostawy]
-- **Versandkostenfrei ab:** [DO UZUPEŁNIENIA: próg darmowej wysyłki]
+- **Versandkostenfrei ab:** ab 299 PLN
 
 ## 3. Zahlungsarten
 

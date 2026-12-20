@@ -186,14 +186,21 @@
             var prev = activeVid();
             curSlot = 1 - curSlot;
             reelIdx = nxt;
+            prev.classList.remove('is-ready');
+            prev.classList.add('is-under');
             sb.currentTime = 0;
             sb.muted = true;
             sb.play().catch(function(){});
+            sb.classList.remove('is-under');
             sb.classList.add('is-ready');
-            prev.classList.remove('is-ready');
-            setTimeout(function() { if (prev !== activeVid()) prev.pause(); }, 700);
             sync();
-            preloadNext();
+            setTimeout(function() {
+              if (prev !== activeVid()) {
+                prev.pause();
+                prev.classList.remove('is-under');
+                preloadNext();
+              }
+            }, 720);
           };
           if (sb.readyState >= 2) doFade();
           else sb.addEventListener('canplay', doFade, { once: true });
@@ -212,6 +219,12 @@
             if (bad) failed[bad] = true;
             if (slot === curSlot) swapToNext();
           });
+        });
+        document.addEventListener('visibilitychange', function() {
+          if (!started || userPaused || reduced) return;
+          var v = activeVid();
+          if (document.hidden) v.pause();
+          else v.play().catch(function(){});
         });
         btn.addEventListener('click', function() {
           var v = activeVid();

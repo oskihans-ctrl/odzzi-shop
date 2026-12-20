@@ -1430,7 +1430,7 @@ export async function createSki3DViewer(container) {
     }
 
     const stKey = state.studio ? JSON.stringify(state.studio) : '';
-    const nextTexKey = `${state.designId}|${state.customImageUrl || ''}|${stKey}|${state.colours.join(',')}|${spec.glitter}|${spec.rigid}|${state.equipment}|${state.type.tail}|${state.type.split ? 1 : 0}|${state.dims.length}|${state.dims.tip}`;
+    const nextTexKey = `${state.designId}|${state.customImageUrl || ''}|${stKey}|${state.colours.join(',')}|${spec.matte ? 1 : 0}|${spec.glitter}|${spec.rigid}|${state.equipment}|${state.type.tail}|${state.type.split ? 1 : 0}|${state.dims.length}|${state.dims.tip}|${state.dims.waist}|${state.dims.tail}`;
     if (nextTexKey !== texKey) {
       const mySeq = ++texSeq;
       const st = state.studio || {};

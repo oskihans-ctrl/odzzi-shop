@@ -223,14 +223,21 @@
       const prev = activeVid();
       curSlot = 1 - curSlot;
       reelIdx = nxt;
+      prev.classList.remove('is-ready');
+      prev.classList.add('is-under');
       sb.currentTime = 0;
       sb.muted = true;
       sb.play().catch(() => {});
+      sb.classList.remove('is-under');
       sb.classList.add('is-ready');
-      prev.classList.remove('is-ready');
-      setTimeout(() => { if (prev !== activeVid()) prev.pause(); }, 700);
       syncBtn();
-      preloadNext();
+      setTimeout(() => {
+        if (prev !== activeVid()) {
+          prev.pause();
+          prev.classList.remove('is-under');
+          preloadNext();
+        }
+      }, 720);
     };
     if (sb.readyState >= 2) doFade();
     else sb.addEventListener('canplay', doFade, { once: true });
@@ -248,6 +255,13 @@
       if (slot === curSlot) swapToNext();
     });
   });
+  document.addEventListener('visibilitychange', () => {
+    if (!started || userPaused || reduced) return;
+    const v = activeVid();
+    if (document.hidden) v.pause();
+    else v.play().catch(() => {});
+  });
+  window._syncHeroVideoLabel = syncBtn;
   btn.addEventListener('click', () => {
     const v = activeVid();
     if (v.paused) { userPaused = false; v.play().catch(() => {}); }
@@ -370,9 +384,7 @@ i18nReady.then(() => {
     `<a class="banner tile-bg" data-design="${id}" href="${designHref(id, typ)}"><h2>${escHtml(designName(designById(id)))}</h2><span class="btn btn--accent">${t('site.home.buy')}</span></a>`).join('');
   applyDesigns();
   localizeLinks();
-  const btn = document.getElementById('hero-vtoggle');
-  const vid = document.getElementById('hero-video');
-  if (btn && vid) btn.setAttribute('aria-label', vid.paused ? t('site.home.video_play') : t('site.home.video_pause'));
+  window._syncHeroVideoLabel?.();
 });
 </script>
 </body>

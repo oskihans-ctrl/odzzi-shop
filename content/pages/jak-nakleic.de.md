@@ -25,7 +25,7 @@ Aussehen wie mit Sponsorvertrag, fahren wie immer. Für ein sauberes, blasenfrei
 - Optional: Haftvermittler (Primer) für stark zerkratzte oder angeschlagene Kanten bei gebrauchten Ski
 
 > **Was liegt im Paket?**  
-> [DO UZUPEŁNIENIA: zawartość paczki]
+> Filzrakel zum Verkleben sowie eine Schritt-für-Schritt-Anleitung.
 
 ## Bindung
 

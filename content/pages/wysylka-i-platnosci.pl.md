@@ -20,7 +20,7 @@ Każdą okleinę Ödzzi przygotowujemy pod Twoje konkretne narty lub deskę — 
 
 - **Przewoźnicy i cennik (Polska / UE / świat):** [DO UZUPEŁNIENIA: przewoźnicy i koszty wysyłki]
 - **Szacowany czas dostawy po nadaniu:** [DO UZUPEŁNIENIA: czas dostawy]
-- **Darmowa wysyłka:** [DO UZUPEŁNIENIA: próg darmowej wysyłki]
+- **Darmowa wysyłka:** od 299 zł
 
 ## 3. Płatności
 

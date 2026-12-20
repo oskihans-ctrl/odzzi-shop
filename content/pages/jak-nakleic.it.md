@@ -25,7 +25,7 @@ Scii nella media, sembri un pro. Non serve uno skiman di Coppa del Mondo per una
 - Opzionale: primer per bordi molto rovinati
 
 > **Nella scatola:**  
-> [DO UZUPEŁNIENIA: zawartość paczki]
+> spatola in feltro e guida all’applicazione passo dopo passo.
 
 ## Attacchi
 

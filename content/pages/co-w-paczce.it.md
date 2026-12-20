@@ -7,7 +7,7 @@ handle: co-w-paczce
 # Cosa c’è nella scatola
 
 - **Il tuo kit di pellicole Ödzzi su misura** — stampato, laminato e tagliato secondo la forma e le misure dei tuoi sci (paio) o snowboard (una tavola).
-- **Accessori ed extra:** [DO UZUPEŁNIENIA: zawartość paczki]
+- **Accessori ed extra:** spatola in feltro e guida all’applicazione passo dopo passo.
 
 ## 3 regole d’oro
 

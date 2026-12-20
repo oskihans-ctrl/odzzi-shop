@@ -7,7 +7,7 @@ handle: co-w-paczce
 # Co dostajesz w paczce
 
 - **Twój komplet oklein Ödzzi** — wydrukowany, zalaminowany i docięty pod kształt oraz wymiary Twoich nart (para) lub snowboardu (1 deska).
-- **Akcesoria i dodatki:** [DO UZUPEŁNIENIA: zawartość paczki]
+- **Akcesoria i dodatki:** filcowa rakla do naklejania oraz krótka instrukcja krok po kroku.
 
 ## 3 zasady naklejania
 

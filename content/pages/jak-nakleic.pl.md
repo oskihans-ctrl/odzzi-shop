@@ -25,7 +25,7 @@ Wyglądaj jak z Pucharu Świata, jeździj po swojemu. Dobra wiadomość: nie pot
 - Opcjonalnie: primer (podkład poprawiający przyczepność) na mocno zużyte, porysowane krawędzie topsheetu
 
 > **Co znajdziesz w przesyłce?**  
-> [DO UZUPEŁNIENIA: zawartość paczki]
+> filcowa rakla do naklejania oraz krótka instrukcja krok po kroku.
 
 ## Wiązania
 

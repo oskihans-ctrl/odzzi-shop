@@ -20,7 +20,7 @@ Chaque covering Ödzzi est imprimé et découpé spécialement pour tes skis ou 
 
 - **Transporteurs et tarifs (Pologne / UE / International) :** [DO UZUPEŁNIENIA: przewoźnicy i koszty wysyłki]
 - **Délai estimé après expédition :** [DO UZUPEŁNIENIA: czas dostawy]
-- **Livraison gratuite dès :** [DO UZUPEŁNIENIA: próg darmowej wysyłki]
+- **Livraison gratuite dès :** dès 299 PLN
 
 ## 3. Paiement
 

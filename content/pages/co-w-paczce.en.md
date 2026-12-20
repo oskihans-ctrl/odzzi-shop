@@ -7,7 +7,7 @@ handle: co-w-paczce
 # What's in the Box
 
 - **Your custom Ödzzi wrap set** — printed, laminated and precision-cut to the shape and size of your skis (a pair) or snowboard (one board).
-- **Accessories & extras:** [DO UZUPEŁNIENIA: zawartość paczki]
+- **Accessories & extras:** felt application squeegee and a step-by-step installation guide.
 
 ## 3 Golden Rules
 

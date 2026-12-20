@@ -20,7 +20,7 @@ Ogni pellicola Ödzzi è stampata e tagliata su misura per i tuoi sci o snowboar
 
 - **Corrieri e tariffe (Polonia / UE / Mondo):** [DO UZUPEŁNIENIA: przewoźnicy i koszty wysyłki]
 - **Consegna stimata dopo la spedizione:** [DO UZUPEŁNIENIA: czas dostawy]
-- **Spedizione gratuita sopra:** [DO UZUPEŁNIENIA: próg darmowej wysyłki]
+- **Spedizione gratuita sopra:** da 299 PLN
 
 ## 3. Pagamenti
 
