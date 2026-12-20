@@ -709,6 +709,7 @@ function normalizeStudio(customImgUrl, studio) {
     textStroke: ['none', 'dark', 'light'].includes(s.textStroke) ? s.textStroke : 'dark',
     textSpacing: num(s.textSpacing, 2, 0, 14),
     showSafeZone: !!s.showSafeZone,
+    imgLum: typeof s.imgLum === 'number' && Number.isFinite(s.imgLum) ? Math.max(0, Math.min(1, s.imgLum)) : null,
   };
 }
 
@@ -729,10 +730,11 @@ function studioToneFilterDef(uid, st) {
     slope *= 1.18;
     intercept = -0.07;
   } else if (st.tone === 'vintage') {
-    sat *= 0.80;
-    slope *= 1.04;
-    intercept = 0.02;
-    tint = '<feColorMatrix type="matrix" values="1.06 0.04 0 0 0.01  0.01 1.01 0.02 0 0.005  0 0.02 0.88 0 -0.01  0 0 0 1 0"/>';
+    // Contrast-preserving warm film stock (no black-level lift / no muddy brown tails!)
+    sat *= 0.84;
+    slope *= 1.07;
+    intercept = -0.025;
+    tint = '<feColorMatrix type="matrix" values="1.05 0.03 0 0 0  0.01 1.01 0.01 0 0  0 0.01 0.90 0 0  0 0 0 1 0"/>';
   }
   sat = Math.max(0, sat).toFixed(2);
   const sl = Math.max(0.4, slope).toFixed(2);
@@ -836,13 +838,18 @@ function studioTextLayer(st, boardIdx, equipment, x0, cy, len, hLocal, portrait)
       '</g>'
     );
   }
-  // Horizontal across tip/waist/tail (auto-capped gently to board width via textLength only when wide)
-  const maxW = 2 * hLocal * 0.88;
-  const estW = txt.length * fs * 0.62;
-  const fitAttr = estW > maxW ? ` textLength="${f(maxW)}" lengthAdjust="spacingAndGlyphs"` : '';
+  // Horizontal across tip/waist/tail: scale font-size proportionally (never stretch/squish glyphs with lengthAdjust!)
+  const maxW = 2 * hLocal * 0.84;
+  const estW = txt.length * fs * 0.62 + Math.max(0, txt.length - 1) * (st.textSpacing * 0.55);
+  const fitFs = estW > maxW ? Math.max(7.5, fs * (maxW / estW)) : fs;
+  const fitStrokeW = st.textStroke === 'none' ? 0 : Math.max(1.4, fitFs * 0.14);
+  const fitStrokeAttrs = st.textStroke === 'none'
+    ? ''
+    : ` stroke="${strokeCol}" stroke-width="${f(fitStrokeW)}" stroke-linejoin="round" paint-order="stroke fill"`;
+  const fitAttrs = `fill="${st.textColor}" font-family="${fontDef.family}" font-weight="${fontDef.weight}" font-size="${f(fitFs)}" letter-spacing="${f(st.textSpacing * 0.55 * (fitFs / fs))}" text-anchor="middle" dominant-baseline="central"${fitStrokeAttrs}`;
   return (
     `<g transform="${uprightTx}">` +
-      `<text x="0" y="${f(posV)}" ${baseAttrs}${fitAttr}>${esc(txt)}</text>` +
+      `<text x="0" y="${f(posV)}" ${fitAttrs}>${esc(txt)}</text>` +
     '</g>'
   );
 }
@@ -868,15 +875,30 @@ function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, 
   const wmTx = equipment === 'snowboard' && portrait && type.tail !== 'swallow'
     ? `translate(${wm.x.toFixed(1)} ${wm.y.toFixed(1)}) rotate(-90)`
     : wm.transform;
+  // Detect if customer typography reaches the tail zone so factory spec/wordmark never collides with user text!
+  const hasUserTxt = !!(st && st.text && st.text.trim());
+  const txtIsOnThisSki = hasUserTxt && !(equipment === 'ski' && ((st.textTarget === 'left' && (portrait ? boardIdx !== 1 : boardIdx !== 0)) || (st.textTarget === 'right' && (portrait ? boardIdx === 1 : boardIdx === 0))));
+  const estTxtHalfLenFrac = txtIsOnThisSki
+    ? (st.textDir === 'vertical'
+        ? (st.text.trim().length * st.textSize * 0.62) / (2 * len)
+        : st.textDir === 'stacked'
+          ? (st.text.trim().length * st.textSize * 0.92) / (2 * len)
+          : (st.textSize * 0.7) / len)
+    : 0;
+  const txtBottomFrac = txtIsOnThisSki ? (st.textPosY / 100) + estTxtHalfLenFrac : 0;
+  const hideTailSpec = txtBottomFrac > 0.69;
+  const hideTailBadge = txtBottomFrac > 0.80;
+
   // High-contrast studio backing pill for Ödzzi. mark (stays UNDER clearcoat & reflections so it never reads as a flat UI watermark!)
   const badgeBg = ink === '#ffffff' ? '#0b0f17' : '#ffffff';
   const badgeW = (wm.size * 3.85).toFixed(1);
   const badgeH = (wm.size * 1.48).toFixed(1);
-  const badgePill =
-    `<g transform="${wmTx}">` +
-      `<rect x="${(-wm.size * 1.925).toFixed(1)}" y="${(-wm.size * 0.74).toFixed(1)}" width="${badgeW}" height="${badgeH}" rx="${(wm.size * 0.34).toFixed(1)}" fill="${badgeBg}" fill-opacity=".68"/>` +
-      `<text fill="${ink}" fill-opacity=".95" font-family="'Montserrat', sans-serif" font-weight="800" font-size="${wm.size.toFixed(1)}" letter-spacing=".4" text-anchor="middle" dominant-baseline="central">Ödzzi.</text>` +
-    '</g>';
+  const badgePill = hideTailBadge
+    ? ''
+    : `<g transform="${wmTx}">` +
+        `<rect x="${(-wm.size * 1.925).toFixed(1)}" y="${(-wm.size * 0.74).toFixed(1)}" width="${badgeW}" height="${badgeH}" rx="${(wm.size * 0.34).toFixed(1)}" fill="${badgeBg}" fill-opacity=".68"/>` +
+        `<text fill="${ink}" fill-opacity=".95" font-family="'Montserrat', sans-serif" font-weight="800" font-size="${wm.size.toFixed(1)}" letter-spacing=".4" text-anchor="middle" dominant-baseline="central">Ödzzi.</text>` +
+      '</g>';
   // Authentic Black Crows / Faction-style under-clearcoat factory sidecut spec micro-typography in a crisp translucent knockout band!
   const specLabel = dims ? `${Math.round(dims.length)} CM · ${Math.round(dims.tip)}/${Math.round(dims.waist)}/${Math.round(dims.tail)}` : '';
   const specSize = equipment === 'snowboard' ? 7.0 : 4.8;
@@ -887,7 +909,7 @@ function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, 
     : `translate(${specX.toFixed(1)} ${specY.toFixed(1)})`;
   const specW = (specLabel.length * specSize * 0.62 + 8).toFixed(1);
   const specH = (specSize * 1.65).toFixed(1);
-  const specMark = specLabel && !type.split
+  const specMark = specLabel && !type.split && !hideTailSpec
     ? `<g transform="${specTx}">` +
         `<rect x="${(-Number(specW) / 2).toFixed(1)}" y="${(-Number(specH) / 2).toFixed(1)}" width="${specW}" height="${specH}" rx="2" fill="${badgeBg}" fill-opacity=".56"/>` +
         `<text fill="${ink}" fill-opacity=".86" font-family="'Montserrat', sans-serif" font-weight="700" font-size="${specSize.toFixed(1)}" letter-spacing=".55" text-anchor="middle" dominant-baseline="central">${specLabel}</text>` +
@@ -910,17 +932,17 @@ function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, 
   const artLayer = st ? studioArtworkLayer(uid, st, boardIdx, equipment, x0, cy, len, hLocal, portrait) : '';
   const textLayer = st ? studioTextLayer(st, boardIdx, equipment, x0, cy, len, hLocal, portrait) : '';
 
-  // Subtle dashed binding-zone safe guide when Wrap Studio is open and bindings are hidden (helps place logos/text cleanly outside hardware!)
+  // Dual-contrast dashed binding-zone safe guide when Wrap Studio is open and bindings are hidden (visible on BOTH white snow & dark photos!)
+  const safeShapes = equipment === 'ski'
+    ? `<rect x="${(x0 + len * .405).toFixed(1)}" y="${(cy - hWaist * .84).toFixed(1)}" width="${(len * .078).toFixed(1)}" height="${(hWaist * 1.68).toFixed(1)}" rx="3"/>` +
+      `<rect x="${(x0 + len * .592).toFixed(1)}" y="${(cy - hWaist * .84).toFixed(1)}" width="${(len * .118).toFixed(1)}" height="${(hWaist * 1.68).toFixed(1)}" rx="3"/>`
+    : `<circle cx="${(x0 + len * .33).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(hWaist * .54).toFixed(1)}"/>` +
+      `<circle cx="${(x0 + len * .67).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(hWaist * .54).toFixed(1)}"/>`;
   const safeGuide = st && st.showSafeZone && !showBindings
-    ? (equipment === 'ski'
-        ? `<g opacity=".55" stroke="${ink}" stroke-width=".95" stroke-dasharray="3.5 3" fill="none">` +
-            `<rect x="${(x0 + len * .405).toFixed(1)}" y="${(cy - hWaist * .84).toFixed(1)}" width="${(len * .078).toFixed(1)}" height="${(hWaist * 1.68).toFixed(1)}" rx="3"/>` +
-            `<rect x="${(x0 + len * .592).toFixed(1)}" y="${(cy - hWaist * .84).toFixed(1)}" width="${(len * .118).toFixed(1)}" height="${(hWaist * 1.68).toFixed(1)}" rx="3"/>` +
-          '</g>'
-        : `<g opacity=".48" stroke="${ink}" stroke-width="1.1" stroke-dasharray="4 3.5" fill="none">` +
-            `<circle cx="${(x0 + len * .33).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(hWaist * .54).toFixed(1)}"/>` +
-            `<circle cx="${(x0 + len * .67).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(hWaist * .54).toFixed(1)}"/>` +
-          '</g>')
+    ? `<g fill="none" stroke-dasharray="3.5 3">` +
+        `<g stroke="#090d16" stroke-opacity=".55" stroke-width="2.1">${safeShapes}</g>` +
+        `<g stroke="#ffffff" stroke-opacity=".86" stroke-width="1.05">${safeShapes}</g>` +
+      '</g>'
     : '';
 
   const layers = [
@@ -983,7 +1005,9 @@ function previewMarkup(uid, equipment, lim, type, d, colours, material, finish, 
   const layout = previewLayout(equipment, lim, type, d, portrait);
   const spec = finishSpec(material, finish);
   const st = normalizeStudio(customImgUrl, studio);
-  const ink = st.bgMode === 'solid' ? contrastInk([st.bgColor]) : contrastInk(colours);
+  const ink = st.imageUrl && st.imgLum != null && st.fit === 'cover' && st.opacity >= 0.7
+    ? (st.imgLum > 0.46 ? '#0f172a' : '#ffffff')
+    : (st.bgMode === 'solid' ? contrastInk([st.bgColor]) : contrastInk(colours));
   const accent = st.accentHex || bindingAccent(colours);
   const patDef = designPattern(`${uid}-design`, tileSvg, tile, colours);
   const toneDef = studioToneFilterDef(uid, st);
@@ -1279,27 +1303,29 @@ i18nReady.then(async () => {
     tone: 'none', brightness: 0, saturation: 0, accentHex: '',
     text: '', font: 'Anton', textDir: 'vertical', textTarget: 'both',
     textSize: 26, textPosY: 26, textColor: '#ffffff', textStroke: 'dark', textSpacing: 2,
-    showSafeZone: false,
+    showSafeZone: false, imgLum: null,
   };
   const STUDIO_DOTS = ['#ffffff', '#0f172a', '#be0405', '#f97316', '#facc15', '#15803d', '#0284c7', '#9333ea', '#ec4899'];
 
-  // Analyze uploaded image: detect true PNG transparency (for smart contain-fit), extract vibrant binding accent,
+  // Analyze uploaded image: detect true PNG transparency (for smart contain-fit), extract vibrant binding accent & average luminance,
   // and generate an in-memory <= 2048px preview proxy so 12MP-48MP phone photos never lag mobile Safari/Chrome!
   function analyzeAndProxyImage(img, fileType, fallbackUrl) {
-    let hasAlpha = false, accentHex = '';
+    let hasAlpha = false, accentHex = '', imgLum = null;
     try {
       const sc = document.createElement('canvas');
       sc.width = 32; sc.height = 32;
       const sctx = sc.getContext('2d');
       sctx.drawImage(img, 0, 0, 32, 32);
       const data = sctx.getImageData(0, 0, 32, 32).data;
-      let bestScore = -1, transparentPx = 0;
+      let bestScore = -1, transparentPx = 0, lumSum = 0, opaquePx = 0;
       for (let i = 0; i < data.length; i += 4) {
         if (data[i + 3] < 235) { transparentPx++; continue; }
         const r = data[i], g = data[i + 1], b = data[i + 2];
         const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
         const sat = mx - mn;
         const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        lumSum += lum / 255;
+        opaquePx++;
         const score = sat * 1.4 - Math.abs(lum - 135) * 0.45;
         if (score > bestScore && sat > 24 && lum > 35 && lum < 230) {
           bestScore = score;
@@ -1307,11 +1333,12 @@ i18nReady.then(async () => {
         }
       }
       hasAlpha = transparentPx > 12;
+      if (opaquePx > 0) imgLum = +(lumSum / opaquePx).toFixed(3);
     } catch { /* ignore */ }
 
     const natW = img.naturalWidth || 1200, natH = img.naturalHeight || 1200;
     const maxDim = Math.max(natW, natH);
-    if (maxDim <= 2048) return Promise.resolve({ proxyUrl: fallbackUrl, hasAlpha, accentHex });
+    if (maxDim <= 2048) return Promise.resolve({ proxyUrl: fallbackUrl, hasAlpha, accentHex, imgLum });
     return new Promise((resolve) => {
       try {
         const ratio = 2048 / maxDim;
@@ -1324,13 +1351,13 @@ i18nReady.then(async () => {
           if (blob) {
             const pUrl = URL.createObjectURL(blob);
             URL.revokeObjectURL(fallbackUrl);
-            resolve({ proxyUrl: pUrl, hasAlpha, accentHex });
+            resolve({ proxyUrl: pUrl, hasAlpha, accentHex, imgLum });
           } else {
-            resolve({ proxyUrl: fallbackUrl, hasAlpha, accentHex });
+            resolve({ proxyUrl: fallbackUrl, hasAlpha, accentHex, imgLum });
           }
         }, outMime, 0.90);
       } catch {
-        resolve({ proxyUrl: fallbackUrl, hasAlpha, accentHex });
+        resolve({ proxyUrl: fallbackUrl, hasAlpha, accentHex, imgLum });
       }
     });
   }
@@ -1554,12 +1581,13 @@ i18nReady.then(async () => {
     };
     probe.onload = async () => {
       const natW = probe.naturalWidth || 1200, natH = probe.naturalHeight || 1200;
-      const { proxyUrl, hasAlpha, accentHex } = await analyzeAndProxyImage(probe, f.type, rawUrl);
+      const { proxyUrl, hasAlpha, accentHex, imgLum } = await analyzeAndProxyImage(probe, f.type, rawUrl);
       if (customArtUrl && customArtUrl !== proxyUrl) URL.revokeObjectURL(customArtUrl);
       customArtUrl = proxyUrl;
       studio.imageUrl = proxyUrl;
       studio.imgW = natW;
       studio.imgH = natH;
+      studio.imgLum = imgLum;
       studio.fileName = f.name;
       studio.scale = 1;
       studio.panX = 0;
@@ -1588,6 +1616,7 @@ i18nReady.then(async () => {
   function clearCustomArt() {
     if (customArtUrl) { URL.revokeObjectURL(customArtUrl); customArtUrl = ''; }
     studio.imageUrl = '';
+    studio.imgLum = null;
     studio.fileName = '';
     studio.accentHex = '';
     studio.bgMode = 'pattern';

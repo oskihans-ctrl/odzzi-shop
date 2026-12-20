@@ -3,7 +3,7 @@
 // The pure block below is identical to prototype/ski-config.js (indented 2 spaces): verified by scripts/check-pure.js.
 
 (() => {
-  // <pure> No DOM access: `node` extracts this block and runs the asserts at its end.
+    // <pure> DOM-free (identical to prototype/ski-config.js)
   const DIMS = ['length', 'tip', 'waist', 'tail'];
   const LIMITS = {
     ski: { length: [70, 200], width: [60, 160] }, // cm, mm; 70 cm = smallest junior ski
@@ -710,6 +710,7 @@
       textStroke: ['none', 'dark', 'light'].includes(s.textStroke) ? s.textStroke : 'dark',
       textSpacing: num(s.textSpacing, 2, 0, 14),
       showSafeZone: !!s.showSafeZone,
+      imgLum: typeof s.imgLum === 'number' && Number.isFinite(s.imgLum) ? Math.max(0, Math.min(1, s.imgLum)) : null,
     };
   }
 
@@ -730,10 +731,11 @@
       slope *= 1.18;
       intercept = -0.07;
     } else if (st.tone === 'vintage') {
-      sat *= 0.80;
-      slope *= 1.04;
-      intercept = 0.02;
-      tint = '<feColorMatrix type="matrix" values="1.06 0.04 0 0 0.01  0.01 1.01 0.02 0 0.005  0 0.02 0.88 0 -0.01  0 0 0 1 0"/>';
+      // Contrast-preserving warm film stock (no black-level lift / no muddy brown tails!)
+      sat *= 0.84;
+      slope *= 1.07;
+      intercept = -0.025;
+      tint = '<feColorMatrix type="matrix" values="1.05 0.03 0 0 0  0.01 1.01 0.01 0 0  0 0.01 0.90 0 0  0 0 0 1 0"/>';
     }
     sat = Math.max(0, sat).toFixed(2);
     const sl = Math.max(0.4, slope).toFixed(2);
@@ -837,13 +839,18 @@
         '</g>'
       );
     }
-    // Horizontal across tip/waist/tail (auto-capped gently to board width via textLength only when wide)
-    const maxW = 2 * hLocal * 0.88;
-    const estW = txt.length * fs * 0.62;
-    const fitAttr = estW > maxW ? ` textLength="${f(maxW)}" lengthAdjust="spacingAndGlyphs"` : '';
+    // Horizontal across tip/waist/tail: scale font-size proportionally (never stretch/squish glyphs with lengthAdjust!)
+    const maxW = 2 * hLocal * 0.84;
+    const estW = txt.length * fs * 0.62 + Math.max(0, txt.length - 1) * (st.textSpacing * 0.55);
+    const fitFs = estW > maxW ? Math.max(7.5, fs * (maxW / estW)) : fs;
+    const fitStrokeW = st.textStroke === 'none' ? 0 : Math.max(1.4, fitFs * 0.14);
+    const fitStrokeAttrs = st.textStroke === 'none'
+      ? ''
+      : ` stroke="${strokeCol}" stroke-width="${f(fitStrokeW)}" stroke-linejoin="round" paint-order="stroke fill"`;
+    const fitAttrs = `fill="${st.textColor}" font-family="${fontDef.family}" font-weight="${fontDef.weight}" font-size="${f(fitFs)}" letter-spacing="${f(st.textSpacing * 0.55 * (fitFs / fs))}" text-anchor="middle" dominant-baseline="central"${fitStrokeAttrs}`;
     return (
       `<g transform="${uprightTx}">` +
-        `<text x="0" y="${f(posV)}" ${baseAttrs}${fitAttr}>${esc(txt)}</text>` +
+        `<text x="0" y="${f(posV)}" ${fitAttrs}>${esc(txt)}</text>` +
       '</g>'
     );
   }
@@ -869,15 +876,30 @@
     const wmTx = equipment === 'snowboard' && portrait && type.tail !== 'swallow'
       ? `translate(${wm.x.toFixed(1)} ${wm.y.toFixed(1)}) rotate(-90)`
       : wm.transform;
+    // Detect if customer typography reaches the tail zone so factory spec/wordmark never collides with user text!
+    const hasUserTxt = !!(st && st.text && st.text.trim());
+    const txtIsOnThisSki = hasUserTxt && !(equipment === 'ski' && ((st.textTarget === 'left' && (portrait ? boardIdx !== 1 : boardIdx !== 0)) || (st.textTarget === 'right' && (portrait ? boardIdx === 1 : boardIdx === 0))));
+    const estTxtHalfLenFrac = txtIsOnThisSki
+      ? (st.textDir === 'vertical'
+          ? (st.text.trim().length * st.textSize * 0.62) / (2 * len)
+          : st.textDir === 'stacked'
+            ? (st.text.trim().length * st.textSize * 0.92) / (2 * len)
+            : (st.textSize * 0.7) / len)
+      : 0;
+    const txtBottomFrac = txtIsOnThisSki ? (st.textPosY / 100) + estTxtHalfLenFrac : 0;
+    const hideTailSpec = txtBottomFrac > 0.69;
+    const hideTailBadge = txtBottomFrac > 0.80;
+
     // High-contrast studio backing pill for Ödzzi. mark (stays UNDER clearcoat & reflections so it never reads as a flat UI watermark!)
     const badgeBg = ink === '#ffffff' ? '#0b0f17' : '#ffffff';
     const badgeW = (wm.size * 3.85).toFixed(1);
     const badgeH = (wm.size * 1.48).toFixed(1);
-    const badgePill =
-      `<g transform="${wmTx}">` +
-        `<rect x="${(-wm.size * 1.925).toFixed(1)}" y="${(-wm.size * 0.74).toFixed(1)}" width="${badgeW}" height="${badgeH}" rx="${(wm.size * 0.34).toFixed(1)}" fill="${badgeBg}" fill-opacity=".68"/>` +
-        `<text fill="${ink}" fill-opacity=".95" font-family="'Montserrat', sans-serif" font-weight="800" font-size="${wm.size.toFixed(1)}" letter-spacing=".4" text-anchor="middle" dominant-baseline="central">Ödzzi.</text>` +
-      '</g>';
+    const badgePill = hideTailBadge
+      ? ''
+      : `<g transform="${wmTx}">` +
+          `<rect x="${(-wm.size * 1.925).toFixed(1)}" y="${(-wm.size * 0.74).toFixed(1)}" width="${badgeW}" height="${badgeH}" rx="${(wm.size * 0.34).toFixed(1)}" fill="${badgeBg}" fill-opacity=".68"/>` +
+          `<text fill="${ink}" fill-opacity=".95" font-family="'Montserrat', sans-serif" font-weight="800" font-size="${wm.size.toFixed(1)}" letter-spacing=".4" text-anchor="middle" dominant-baseline="central">Ödzzi.</text>` +
+        '</g>';
     // Authentic Black Crows / Faction-style under-clearcoat factory sidecut spec micro-typography in a crisp translucent knockout band!
     const specLabel = dims ? `${Math.round(dims.length)} CM · ${Math.round(dims.tip)}/${Math.round(dims.waist)}/${Math.round(dims.tail)}` : '';
     const specSize = equipment === 'snowboard' ? 7.0 : 4.8;
@@ -888,7 +910,7 @@
       : `translate(${specX.toFixed(1)} ${specY.toFixed(1)})`;
     const specW = (specLabel.length * specSize * 0.62 + 8).toFixed(1);
     const specH = (specSize * 1.65).toFixed(1);
-    const specMark = specLabel && !type.split
+    const specMark = specLabel && !type.split && !hideTailSpec
       ? `<g transform="${specTx}">` +
           `<rect x="${(-Number(specW) / 2).toFixed(1)}" y="${(-Number(specH) / 2).toFixed(1)}" width="${specW}" height="${specH}" rx="2" fill="${badgeBg}" fill-opacity=".56"/>` +
           `<text fill="${ink}" fill-opacity=".86" font-family="'Montserrat', sans-serif" font-weight="700" font-size="${specSize.toFixed(1)}" letter-spacing=".55" text-anchor="middle" dominant-baseline="central">${specLabel}</text>` +
@@ -911,17 +933,17 @@
     const artLayer = st ? studioArtworkLayer(uid, st, boardIdx, equipment, x0, cy, len, hLocal, portrait) : '';
     const textLayer = st ? studioTextLayer(st, boardIdx, equipment, x0, cy, len, hLocal, portrait) : '';
 
-    // Subtle dashed binding-zone safe guide when Wrap Studio is open and bindings are hidden (helps place logos/text cleanly outside hardware!)
+    // Dual-contrast dashed binding-zone safe guide when Wrap Studio is open and bindings are hidden (visible on BOTH white snow & dark photos!)
+    const safeShapes = equipment === 'ski'
+      ? `<rect x="${(x0 + len * .405).toFixed(1)}" y="${(cy - hWaist * .84).toFixed(1)}" width="${(len * .078).toFixed(1)}" height="${(hWaist * 1.68).toFixed(1)}" rx="3"/>` +
+        `<rect x="${(x0 + len * .592).toFixed(1)}" y="${(cy - hWaist * .84).toFixed(1)}" width="${(len * .118).toFixed(1)}" height="${(hWaist * 1.68).toFixed(1)}" rx="3"/>`
+      : `<circle cx="${(x0 + len * .33).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(hWaist * .54).toFixed(1)}"/>` +
+        `<circle cx="${(x0 + len * .67).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(hWaist * .54).toFixed(1)}"/>`;
     const safeGuide = st && st.showSafeZone && !showBindings
-      ? (equipment === 'ski'
-          ? `<g opacity=".55" stroke="${ink}" stroke-width=".95" stroke-dasharray="3.5 3" fill="none">` +
-              `<rect x="${(x0 + len * .405).toFixed(1)}" y="${(cy - hWaist * .84).toFixed(1)}" width="${(len * .078).toFixed(1)}" height="${(hWaist * 1.68).toFixed(1)}" rx="3"/>` +
-              `<rect x="${(x0 + len * .592).toFixed(1)}" y="${(cy - hWaist * .84).toFixed(1)}" width="${(len * .118).toFixed(1)}" height="${(hWaist * 1.68).toFixed(1)}" rx="3"/>` +
-            '</g>'
-          : `<g opacity=".48" stroke="${ink}" stroke-width="1.1" stroke-dasharray="4 3.5" fill="none">` +
-              `<circle cx="${(x0 + len * .33).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(hWaist * .54).toFixed(1)}"/>` +
-              `<circle cx="${(x0 + len * .67).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(hWaist * .54).toFixed(1)}"/>` +
-            '</g>')
+      ? `<g fill="none" stroke-dasharray="3.5 3">` +
+          `<g stroke="#090d16" stroke-opacity=".55" stroke-width="2.1">${safeShapes}</g>` +
+          `<g stroke="#ffffff" stroke-opacity=".86" stroke-width="1.05">${safeShapes}</g>` +
+        '</g>'
       : '';
 
     const layers = [
@@ -984,7 +1006,9 @@
     const layout = previewLayout(equipment, lim, type, d, portrait);
     const spec = finishSpec(material, finish);
     const st = normalizeStudio(customImgUrl, studio);
-    const ink = st.bgMode === 'solid' ? contrastInk([st.bgColor]) : contrastInk(colours);
+    const ink = st.imageUrl && st.imgLum != null && st.fit === 'cover' && st.opacity >= 0.7
+      ? (st.imgLum > 0.46 ? '#0f172a' : '#ffffff')
+      : (st.bgMode === 'solid' ? contrastInk([st.bgColor]) : contrastInk(colours));
     const accent = st.accentHex || bindingAccent(colours);
     const patDef = designPattern(`${uid}-design`, tileSvg, tile, colours);
     const toneDef = studioToneFilterDef(uid, st);

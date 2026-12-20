@@ -927,7 +927,11 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
       const isMir = equipment === 'ski' && st.pairMode === 'mirror' && skiSide === 'right';
       const aspect = (artImg.naturalWidth || artImg.width || 1) / (artImg.naturalHeight || artImg.height || 1);
       const fit = st.fit === 'contain' ? 'contain' : 'cover';
-      const gapPx = Math.round(W * 0.16);
+      // Derive exact 3D panorama gap from actual physical ski spacing (0.044m) vs ski width (2 * maxHalfW)
+      const tipM = (state.dims?.tip || 128) / 1000;
+      const tailM = (state.dims?.tail || 114) / 1000;
+      const maxSkiWM = Math.max(tipM, tailM, 0.09);
+      const gapPx = Math.round(W * Math.max(0.18, Math.min(0.48, 0.044 / maxSkiWM)));
       const targetW = isPano ? (W * 2 + gapPx) : W;
       let dw, dh;
       if (fit === 'contain') {
@@ -952,7 +956,7 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
       let con = 100;
       if (st.tone === 'alpine') { con = 114; sat = Math.round(sat * 1.16); }
       else if (st.tone === 'bw') { sat = 0; con = 118; }
-      else if (st.tone === 'vintage') { sat = Math.round(sat * 0.8); fParts.push('sepia(22%)'); }
+      else if (st.tone === 'vintage') { con = 107; sat = Math.round(sat * 0.84); fParts.push('sepia(14%)'); }
       if (bri !== 100) fParts.push(`brightness(${Math.max(40, bri)}%)`);
       if (con !== 100) fParts.push(`contrast(${con}%)`);
       if (sat !== 100) fParts.push(`saturate(${Math.max(0, sat)}%)`);
@@ -982,7 +986,7 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
     const col = HEX.test(st.textColor || '') ? st.textColor : '#ffffff';
     const stMode = st.textStroke || 'dark';
     const stCol = stMode === 'dark' ? '#090d16' : stMode === 'light' ? '#ffffff' : null;
-    const tracking = Math.max(0, Number(st.textSpacing) || 0) * (equipment === 'snowboard' ? 2.2 : 1.5);
+    const tracking = Math.max(0, Number(st.textSpacing) || 0) * (equipment === 'snowboard' ? 1.55 : 1.45);
     ctx.save();
     ctx.font = fontSpec;
     ctx.textAlign = 'center';
@@ -1008,8 +1012,15 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
         });
         ctx.restore();
       } else {
-        if (stCol) ctx.strokeText(s, x, y, maxW);
-        ctx.fillText(s, x, y, maxW);
+        // Proportional uniform scale (never squish X-only via canvas maxWidth!)
+        const rawW = ctx.measureText(s).width;
+        const shrink = maxW && rawW > maxW ? maxW / rawW : 1;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(shrink, shrink);
+        if (stCol) ctx.strokeText(s, 0, 0);
+        ctx.fillText(s, 0, 0);
+        ctx.restore();
       }
     };
     if (dir === 'stacked') {
@@ -1078,7 +1089,16 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
       }
       ctx.restore();
 
-      // Crisp "Ödzzi." studio badge lozenge + live factory sidecut spec typography near tail (sampled from local pixel luminance!)
+      // Crisp "Ödzzi." studio badge lozenge + live factory sidecut spec typography near tail (sampled from local pixel luminance; auto-hides when custom text occupies tail!)
+      const estTxtHalfH = showTxt
+        ? ((st.textDir || 'vertical') === 'vertical'
+            ? (userTxt.length * (Number(st.textSize) || 26) * 1.45) / (2 * H)
+            : (st.textDir === 'stacked' ? (userTxt.length * (Number(st.textSize) || 26) * 2.1) / (2 * H) : 0.04))
+        : 0;
+      const txtBottomFrac3D = showTxt ? ((Number(st.textPosY) || 26) / 100) + estTxtHalfH : 0;
+      const hideSpec3D = txtBottomFrac3D > 0.69;
+      const hideBadge3D = txtBottomFrac3D > 0.80;
+
       const wmY = H * (state.type?.tail === 'swallow' ? 0.825 : 0.895);
       let localLum = hexLum(safeCols[0]);
       try {
@@ -1099,21 +1119,32 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       const pw = fontSize * 3.8, ph = fontSize * 1.48, pr = fontSize * 0.34;
-      ctx.fillStyle = pillBg;
-      ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(W / 2 - pw / 2, wmY - ph / 2, pw, ph, pr);
-      else ctx.rect(W / 2 - pw / 2, wmY - ph / 2, pw, ph);
-      ctx.fill();
-      ctx.fillStyle = ink;
-      ctx.globalAlpha = 0.96;
-      ctx.fillText('Ödzzi.', W / 2, wmY);
-      // Factory sidecut spec micro-typography above tail badge (updates live with dimensions!)
-      if (state.dims) {
+      if (!hideBadge3D) {
+        ctx.fillStyle = pillBg;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(W / 2 - pw / 2, wmY - ph / 2, pw, ph, pr);
+        else ctx.rect(W / 2 - pw / 2, wmY - ph / 2, pw, ph);
+        ctx.fill();
+        ctx.fillStyle = ink;
+        ctx.globalAlpha = 0.96;
+        ctx.fillText('Ödzzi.', W / 2, wmY);
+      }
+      // Factory sidecut spec micro-typography in matching knockout pill above tail badge (updates live with dimensions!)
+      if (state.dims && !hideSpec3D) {
         const specTxt = `${Math.round(state.dims.length)} CM · ${Math.round(state.dims.tip)}/${Math.round(state.dims.waist)}/${Math.round(state.dims.tail)}`;
         const specSize = Math.max(11, Math.round(W * 0.044));
         ctx.font = `700 ${specSize}px Montserrat, sans-serif`;
-        ctx.globalAlpha = 0.74;
-        ctx.fillText(specTxt, W / 2, wmY - ph * 1.15);
+        const swSpec = ctx.measureText(specTxt).width + specSize * 1.1;
+        const shSpec = specSize * 1.65;
+        const sySpec = wmY - ph * 1.15;
+        ctx.fillStyle = ink === '#ffffff' ? 'rgba(11, 15, 23, 0.58)' : 'rgba(255, 255, 255, 0.64)';
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(W / 2 - swSpec / 2, sySpec - shSpec / 2, swSpec, shSpec, specSize * 0.32);
+        else ctx.rect(W / 2 - swSpec / 2, sySpec - shSpec / 2, swSpec, shSpec);
+        ctx.fill();
+        ctx.fillStyle = ink;
+        ctx.globalAlpha = 0.88;
+        ctx.fillText(specTxt, W / 2, sySpec);
       }
       ctx.restore();
 
@@ -1412,8 +1443,8 @@ export async function createSki3DViewer(container) {
         ]);
         if (mySeq !== texSeq || !active) return;
         const nL = makeTex(cL), nR = makeTex(cR);
-        if (topTex) topTex.dispose();
         if (topTexR && topTexR !== topTex) topTexR.dispose();
+        if (topTex) topTex.dispose();
         topTex = nL; topTexR = nR;
         topMat.map = topTex; topMat.needsUpdate = true;
         topMatR.map = topTexR; topMatR.needsUpdate = true;
@@ -1421,8 +1452,8 @@ export async function createSki3DViewer(container) {
         const canvas = await renderTopsheetCanvas({ ...state, spec }, 'both');
         if (mySeq !== texSeq || !active) return;
         const nextTex = makeTex(canvas);
-        if (topTex) topTex.dispose();
         if (topTexR && topTexR !== topTex) topTexR.dispose();
+        if (topTex) topTex.dispose();
         topTex = nextTex; topTexR = nextTex;
         topMat.map = topTex; topMat.needsUpdate = true;
         topMatR.map = topTexR; topMatR.needsUpdate = true;
@@ -1469,6 +1500,7 @@ export async function createSki3DViewer(container) {
     cancelAnimationFrame(rafId);
     ro.disconnect();
     controls.dispose();
+    if (topTexR && topTexR !== topTex) topTexR.dispose();
     if (topTex) topTex.dispose();
     baseTex.map.dispose();
     baseTex.roughnessMap.dispose();
