@@ -1758,16 +1758,29 @@ i18nReady.then(async () => {
     const key = families.slice().sort().join('|');
     if (fontCssCache.has(key)) return fontCssCache.get(key);
     const q = families.map((f) => `family=${encodeURIComponent(f).replace(/%20/g, '+')}:wght@400;700;800`).join('&');
-    let css = await fetch(`https://fonts.googleapis.com/css2?${q}&display=swap`).then((r) => r.text());
+    const resp = await fetch(`https://fonts.googleapis.com/css2?${q}&display=swap`);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    let css = await resp.text();
+    // Keep only latin & latin-ext blocks (covers PL/EN/DE/FR/IT diacritics, cuts mobile download ~60%)
+    const blocks = css.match(/(?:\/\*[^*]*\*\/\s*)?@font-face\s*\{[^}]*\}/g);
+    if (blocks && blocks.length) {
+      const kept = blocks.filter((b) => !/^\/\*\s*(cyrillic|vietnamese|greek)/i.test(b.trim()));
+      if (kept.length) css = kept.join('\n');
+    }
     const urls = [...new Set([...css.matchAll(/url\((https:[^)]+\.woff2)\)/g)].map((m) => m[1]))];
-    for (const u of urls) {
-      const b64 = await fetch(u).then((r) => r.blob()).then((b) => new Promise((res) => {
+    const pairs = await Promise.all(urls.map(async (u) => {
+      const r = await fetch(u);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const b = await r.blob();
+      const b64 = await new Promise((res, rej) => {
         const fr = new FileReader();
         fr.onload = () => res(fr.result);
+        fr.onerror = rej;
         fr.readAsDataURL(b);
-      }));
-      css = css.replaceAll(u, b64);
-    }
+      });
+      return [u, b64];
+    }));
+    for (const [u, b64] of pairs) css = css.replaceAll(u, b64);
     fontCssCache.set(key, css);
     return css;
   }
