@@ -16,7 +16,7 @@ Realizziamo **pellicole viniliche stampate e laminate (topsheet skin)** per sci 
 
 ## Perché Ödzzi?
 
-- **Fatto su misura:** scegli forma, misure, materiale base (standard, chrome, gold chrome, holo chrome), finitura e colori.
+- **Fatto su misura:** scegli forma, misure, laminato protettivo (Lucido o Opaco) e colori — oppure carica la tua grafica e il tuo testo in Wrap Studio.
 - **Stampato e laminato:** protetto da raggi UV, neve bagnata e graffi quotidiani.
 - **Zero complicazioni:** applichi al caldo a casa, 24 ore di riposo e via in pista.
 

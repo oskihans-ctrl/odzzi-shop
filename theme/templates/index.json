@@ -20,7 +20,7 @@
           "settings": {
             "design_id": "red-line",
             "title": "Narty",
-            "subtitle": "12 wzorów",
+            "subtitle": "15 wzorów",
             "link": "shopify://collections/all"
           }
         },
@@ -29,7 +29,7 @@
           "settings": {
             "design_id": "fala-puchu",
             "title": "Snowboard",
-            "subtitle": "8 wzorów",
+            "subtitle": "15 wzorów",
             "link": "shopify://collections/all"
           }
         },
@@ -47,8 +47,7 @@
           "settings": {
             "design_id": "karbon-hexa",
             "title": "Rowery",
-            "subtitle": "Wkrótce",
-            "link": "shopify://collections/all"
+            "subtitle": "Wkrótce"
           }
         }
       },

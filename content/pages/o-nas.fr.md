@@ -16,7 +16,7 @@ Nous fabriquons des **coverings vinyle imprimés et laminés** pour skis et snow
 
 ## Pourquoi Ödzzi ?
 
-- **Taillé sur mesure :** choisis ta forme, tes cotes, le film de base (standard, chrome, gold chrome, holo chrome), la finition et les couleurs.
+- **Taillé sur mesure :** choisis ta forme, tes cotes, ton laminat protecteur (Brillant ou Mat) et tes couleurs — ou importe ton visuel et ton texte dans Wrap Studio.
 - **Imprimé et laminé :** protégé contre les UV, la neige humide et les rayures du quotidien.
 - **Zéro prise de tête :** pose au chaud à la maison, 24 h de repos et direction les remontées.
 

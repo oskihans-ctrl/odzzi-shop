@@ -1374,6 +1374,19 @@
         }
         const qPair = q.get('pair');
         if (['identical', 'mirror', 'panorama'].includes(qPair)) this.studio.pairMode = qPair;
+        const clampQ = (k, lo, hi) => {
+          const v = Number(q.get(k));
+          return q.has(k) && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : null;
+        };
+        if (q.get('fit') === 'contain' || q.get('fit') === 'cover') this.studio.fit = q.get('fit');
+        const qSc = clampQ('sc', 0.25, 3); if (qSc !== null) this.studio.scale = qSc;
+        const qPx = clampQ('px', -100, 100); if (qPx !== null) this.studio.panX = Math.round(qPx);
+        const qPy = clampQ('py', -100, 100); if (qPy !== null) this.studio.panY = Math.round(qPy);
+        const qRot = clampQ('rot', -180, 180); if (qRot !== null) this.studio.rotate = Math.round(qRot);
+        const qOp = clampQ('op', 0.15, 1); if (qOp !== null) this.studio.opacity = qOp;
+        if (['alpine', 'bw', 'vintage'].includes(q.get('tone'))) this.studio.tone = q.get('tone');
+        const qBri = clampQ('bri', -35, 35); if (qBri !== null) this.studio.brightness = Math.round(qBri);
+        const qSat = clampQ('sat', -100, 60); if (qSat !== null) this.studio.saturation = Math.round(qSat);
         const qTxt = q.get('txt');
         if (qTxt) {
           this.studio.text = qTxt.slice(0, 32);
@@ -1384,9 +1397,9 @@
           const qDir = q.get('tdir');
           if (['vertical', 'stacked', 'horizontal'].includes(qDir)) this.studio.textDir = qDir;
           const qTsize = parseInt(q.get('tsize'), 10);
-          if (qTsize >= 12 && qTsize <= 62) this.studio.textSize = qTsize;
+          if (qTsize >= 10 && qTsize <= 68) this.studio.textSize = qTsize;
           const qTpos = parseInt(q.get('tpos'), 10);
-          if (qTpos >= 10 && qTpos <= 90) this.studio.textPosY = qTpos;
+          if (qTpos >= 8 && qTpos <= 92) this.studio.textPosY = qTpos;
           const qTstroke = q.get('tstroke');
           if (['none', 'dark', 'light'].includes(qTstroke)) this.studio.textStroke = qTstroke;
           const qTspace = parseInt(q.get('tspace'), 10);
@@ -1842,6 +1855,16 @@
       else { u.searchParams.delete('bg'); u.searchParams.delete('bgc'); }
       if (s.pairMode && s.pairMode !== 'identical') u.searchParams.set('pair', s.pairMode);
       else u.searchParams.delete('pair');
+      const setOrDel = (k, v, def) => (v !== undefined && v !== def ? u.searchParams.set(k, String(v)) : u.searchParams.delete(k));
+      setOrDel('fit', s.fit, 'cover');
+      setOrDel('sc', +Number(s.scale || 1).toFixed(2), 1);
+      setOrDel('px', Math.round(s.panX || 0), 0);
+      setOrDel('py', Math.round(s.panY || 0), 0);
+      setOrDel('rot', Math.round(s.rotate || 0), 0);
+      setOrDel('op', +Number(s.opacity ?? 1).toFixed(2), 1);
+      setOrDel('tone', s.tone, 'none');
+      setOrDel('bri', Math.round(s.brightness || 0), 0);
+      setOrDel('sat', Math.round(s.saturation || 0), 0);
       if (s.text?.trim()) {
         u.searchParams.set('txt', s.text.trim());
         u.searchParams.set('font', s.font);

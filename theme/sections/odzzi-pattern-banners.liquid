@@ -14,7 +14,11 @@
       endif
       assign link = block.settings.link
       if link == blank and design_style != blank
-        assign link = routes.root_url | append: 'products/' | append: design_id
+        assign root_base = routes.root_url
+        unless root_base == '/'
+          assign root_base = root_base | append: '/'
+        endunless
+        assign link = root_base | append: 'products/' | append: design_id
       endif
     -%}
     {%- capture banner_inner -%}

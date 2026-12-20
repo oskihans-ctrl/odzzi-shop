@@ -894,6 +894,13 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
     .replace(/var\(--c([123])\)/g, (m, n) => safeCols[n - 1]);
   const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${tile.w}" height="${tile.h}" viewBox="0 0 ${tile.w} ${tile.h}">${inner}</svg>`;
 
+  // Physical millimeter-to-canvas densities (compensates for anamorphic canvas UV stretch on 3D mesh!)
+  const maxWmm = Math.max(dims.tip, dims.waist, dims.tail);
+  const lenMm = dims.length * 10;
+  const pxPerMmX = W / maxWmm;
+  const pxPerMmY = H / lenMm;
+  const squashY = pxPerMmY / pxPerMmX;
+
   // 1. Base layer: solid studio color OR tiled Ödzzi pattern
   if (st.bgMode === 'solid' && HEX.test(st.bgColor || '')) {
     ctx.fillStyle = st.bgColor;
@@ -905,10 +912,6 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
     ctx.fillStyle = safeCols[0];
     ctx.fillRect(0, 0, W, H);
     if (patImg) {
-      const maxWmm = Math.max(dims.tip, dims.waist, dims.tail);
-      const lenMm = dims.length * 10;
-      const pxPerMmY = H / lenMm;
-      const pxPerMmX = W / maxWmm;
       const tileScale = 0.58;
       const previewScale = 960 / (equipment === 'snowboard' ? 1900 : 2000);
       const tileMmW = (tile.w * tileScale) / previewScale;
@@ -921,7 +924,7 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
     }
   }
 
-  // 2. Uploaded custom photo/logo with natural aspect ratio, Mirror/Panorama per-ski parity, Scale, Pan X/Y, Rotate, Opacity & Print Tone
+  // 2. Uploaded custom photo/logo in true isotropic mm-space (zero vertical stretch, shear-free rotation, exact 41.7mm Panorama gap!)
   const artUrl = st.imageUrl || customImageUrl || '';
   if (artUrl) {
     const artImg = await loadImg(artUrl);
@@ -930,18 +933,15 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
       const isMir = equipment === 'ski' && st.pairMode === 'mirror' && skiSide === 'right';
       const aspect = (artImg.naturalWidth || artImg.width || 1) / (artImg.naturalHeight || artImg.height || 1);
       const fit = st.fit === 'contain' ? 'contain' : 'cover';
-      // Derive exact 3D panorama gap from actual physical ski spacing (0.044m) vs ski width (2 * maxHalfW)
-      const tipM = (state.dims?.tip || 128) / 1000;
-      const tailM = (state.dims?.tail || 114) / 1000;
-      const maxSkiWM = Math.max(tipM, tailM, 0.09);
-      const gapPx = Math.round(W * Math.max(0.18, Math.min(0.48, 0.044 / maxSkiWM)));
+      const gapPx = Math.round(44 * pxPerMmX); // matches physical 44 mm 3D ski pair spacing
       const targetW = isPano ? (W * 2 + gapPx) : W;
+      const targetH = lenMm * pxPerMmX; // physical board height expressed in isotropic pxPerMmX units
       let dw, dh;
       if (fit === 'contain') {
-        const pw = targetW * 0.86, ph = H * 0.86;
+        const pw = targetW * 0.86, ph = targetH * 0.86;
         if (aspect > pw / ph) { dw = pw; dh = pw / aspect; } else { dh = ph; dw = ph * aspect; }
       } else {
-        if (aspect > targetW / H) { dh = H; dw = H * aspect; } else { dw = targetW; dh = targetW / aspect; }
+        if (aspect > targetW / targetH) { dh = targetH; dw = targetH * aspect; } else { dw = targetW; dh = targetW / aspect; }
       }
       const sc = Number(st.scale) || 1;
       dw *= sc;
@@ -965,6 +965,7 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
       if (sat !== 100) fParts.push(`saturate(${Math.max(0, sat)}%)`);
       if (fParts.length && 'filter' in ctx) ctx.filter = fParts.join(' ');
       ctx.translate(W / 2 + tx, H / 2 + ty);
+      ctx.scale(1, squashY); // restore true 1:1 physical aspect ratio before mirror/rotate/draw!
       if (isMir) ctx.scale(-1, 1);
       ctx.rotate(rotRad);
       ctx.drawImage(artImg, -dw / 2, -dh / 2, dw, dh);
@@ -972,14 +973,15 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
     }
   }
 
-  // 3. Custom Wrap Studio typography (awaits Google Font load, mirrors left/right target & letterSpacing!)
+  // 3. Custom Wrap Studio typography in isotropic physical mm-space (1:1 aspect & sizing parity with 2D SVG & CMYK PDF!)
   const userTxt = String(st.text || '').trim().slice(0, 32);
   const showTxt = userTxt && !(equipment === 'ski' && ((st.textTarget === 'left' && skiSide === 'right') || (st.textTarget === 'right' && skiSide === 'left')));
   if (showTxt) {
     const fontName = STUDIO_FONT_WEIGHTS[st.font] ? st.font : 'Anton';
     const fontW = STUDIO_FONT_WEIGHTS[fontName] || 700;
-    const sizeScale = equipment === 'snowboard' ? 3.2 : 2.35;
-    const fs = Math.round((Number(st.textSize) || 26) * sizeScale);
+    const mmPerU = (equipment === 'snowboard' ? 1900 : 2000) / 960;
+    const sizeScale = equipment === 'snowboard' ? 1.55 : 0.92;
+    const fs = Math.round((Number(st.textSize) || 26) * sizeScale * mmPerU * pxPerMmX);
     const fontSpec = `${fontW} ${fs}px "${fontName}", sans-serif`;
     if (typeof document !== 'undefined' && document.fonts?.load) {
       try { await Promise.race([document.fonts.load(fontSpec, userTxt), new Promise((r) => setTimeout(r, 600))]); } catch { /* ignore */ }
@@ -989,7 +991,7 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
     const col = HEX.test(st.textColor || '') ? st.textColor : '#ffffff';
     const stMode = st.textStroke || 'dark';
     const stCol = stMode === 'dark' ? '#090d16' : stMode === 'light' ? '#ffffff' : null;
-    const tracking = Math.max(0, Number(st.textSpacing) || 0) * (equipment === 'snowboard' ? 1.55 : 1.45);
+    const tracking = Math.max(0, Number(st.textSpacing) || 0) * 0.55 * mmPerU * pxPerMmX;
     ctx.save();
     ctx.font = fontSpec;
     ctx.textAlign = 'center';
@@ -1015,7 +1017,6 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
         });
         ctx.restore();
       } else {
-        // Proportional uniform scale (never squish X-only via canvas maxWidth!)
         const rawW = ctx.measureText(s).width;
         const shrink = maxW && rawW > maxW ? maxW / rawW : 1;
         ctx.save();
@@ -1026,17 +1027,18 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
         ctx.restore();
       }
     };
+    ctx.translate(W / 2, posY);
+    ctx.scale(1, squashY);
     if (dir === 'stacked') {
       const chars = [...userTxt];
       const step = fs * 0.94;
-      const startY = posY - ((chars.length - 1) * step) / 2;
-      chars.forEach((ch, idx) => drawWord(ch, W / 2, startY + idx * step, W * 0.88));
+      const startY = -((chars.length - 1) * step) / 2;
+      chars.forEach((ch, idx) => drawWord(ch, 0, startY + idx * step, W * 0.88));
     } else if (dir === 'vertical') {
-      ctx.translate(W / 2, posY);
       ctx.rotate(Math.PI / 2);
-      drawWord(userTxt, 0, 0, H * 0.85);
+      drawWord(userTxt, 0, 0, lenMm * pxPerMmX * 0.85);
     } else {
-      drawWord(userTxt, W / 2, posY, W * 0.88);
+      drawWord(userTxt, 0, 0, W * 0.88);
     }
     ctx.restore();
   }

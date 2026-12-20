@@ -16,7 +16,7 @@ We make **printed and laminated vinyl wraps (topsheet skins)** for skis and snow
 
 ## Why Ödzzi?
 
-- **Built to your specs:** pick your ski shape, dimensions, base material (regular print, chrome, gold chrome, holo chrome), laminate finish and colours.
+- **Built to your specs:** pick your shape, dimensions, protective laminate (Gloss or Matte) and colours — or upload your own artwork & text in Wrap Studio.
 - **Printed & laminated:** protected against UV, wet snow and everyday scuffs (though steel edges still bite—go easy when carrying your skis).
 - **Zero drama:** apply it indoors at room temperature, let it cure for 24 hours and hit the lifts.
 

@@ -16,7 +16,7 @@ Robimy **drukowane i laminowane okleiny (topsheet skins) na narty i snowboard** 
 
 ## Dlaczego Ödzzi?
 
-- **Pod Twoje deski:** wybierasz kształt, wymiary, materiał (zwykły druk, chrom, złoty chrom, holo chrom), wykończenie i kolory — albo własny motyw.
+- **Pod Twoje deski:** wybierasz kształt, wymiary, laminat ochronny (Połysk lub Mat) i kolory — albo wgrywasz własną grafikę i napis w edytorze Wrap Studio.
 - **Laminat ochronny:** chroni nadruk przed śniegiem, słońcem i codzienną jazdą (krawędzie nadal tną, więc uważaj przy noszeniu).
 - **Bez kombinowania:** naklejasz w ciepłym pokoju w jedno popołudnie, odczekujesz 24 godziny i ruszasz na stok.
 

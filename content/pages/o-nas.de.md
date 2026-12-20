@@ -16,7 +16,7 @@ Wir fertigen **bedruckte und laminierte Vinylfolien (Topsheet-Skins)** für Ski 
 
 ## Warum Ödzzi?
 
-- **Auf dein Setup zugeschnitten:** Wähl aus 8 Skiformen, deinen Maßen, dem Basismaterial (Regular Print, Chrome, Gold Chrome, Holo Chrome), dem Finish und deinen Farben.
+- **Auf dein Setup zugeschnitten:** Wähle Form, Maße, Schutzlaminat (Glänzend oder Matt) und Farben — oder lade im Wrap Studio deine eigene Grafik & deinen Text hoch.
 - **Druck + Schutzlaminat:** Schützt vor UV-Licht, Nässe und Kratzern im Alltag – nur scharfe Stahlkanten können trotzdem Spuren hinterlassen, also pass beim Tragen etwas auf.
 - **Unkompliziert:** Bei Zimmertemperatur aufkleben, 24 Stunden ruhen lassen und ab auf den Berg.
 

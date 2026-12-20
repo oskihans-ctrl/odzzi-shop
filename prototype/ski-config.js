@@ -1754,7 +1754,21 @@ i18nReady.then(async () => {
     img.src = svgUrl;
   });
 
-  // Share / Save configuration link (encodes complete build + full Wrap Studio typography, pair mode & background in URL!)
+  const writeStudioTransformParams = (u) => {
+    const sp = u.searchParams;
+    const setOrDel = (k, v, def) => (v !== undefined && v !== def ? sp.set(k, String(v)) : sp.delete(k));
+    setOrDel('fit', studio.fit, 'cover');
+    setOrDel('sc', +Number(studio.scale || 1).toFixed(2), 1);
+    setOrDel('px', Math.round(studio.panX || 0), 0);
+    setOrDel('py', Math.round(studio.panY || 0), 0);
+    setOrDel('rot', Math.round(studio.rotate || 0), 0);
+    setOrDel('op', +Number(studio.opacity ?? 1).toFixed(2), 1);
+    setOrDel('tone', studio.tone, 'none');
+    setOrDel('bri', Math.round(studio.brightness || 0), 0);
+    setOrDel('sat', Math.round(studio.saturation || 0), 0);
+  };
+
+  // Share / Save configuration link (encodes complete build + full Wrap Studio typography, transforms, grading, pair mode & background in URL!)
   $('#btn-share').addEventListener('click', async () => {
     const u = new URL(location.href);
     if (design) u.searchParams.set('wzor', design.id);
@@ -1770,6 +1784,7 @@ i18nReady.then(async () => {
     else { u.searchParams.delete('bg'); u.searchParams.delete('bgc'); }
     if (studio.pairMode && studio.pairMode !== 'identical') u.searchParams.set('pair', studio.pairMode);
     else u.searchParams.delete('pair');
+    writeStudioTransformParams(u);
     if (studio.text.trim()) {
       u.searchParams.set('txt', studio.text.trim());
       u.searchParams.set('font', studio.font);
@@ -2065,6 +2080,19 @@ i18nReady.then(async () => {
   }
   const qPair = params.get('pair');
   if (['identical', 'mirror', 'panorama'].includes(qPair)) studio.pairMode = qPair;
+  const clampQ = (k, lo, hi) => {
+    const v = Number(params.get(k));
+    return params.has(k) && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : null;
+  };
+  if (params.get('fit') === 'contain' || params.get('fit') === 'cover') studio.fit = params.get('fit');
+  const qSc = clampQ('sc', 0.25, 3); if (qSc !== null) studio.scale = qSc;
+  const qPx = clampQ('px', -100, 100); if (qPx !== null) studio.panX = Math.round(qPx);
+  const qPy = clampQ('py', -100, 100); if (qPy !== null) studio.panY = Math.round(qPy);
+  const qRot = clampQ('rot', -180, 180); if (qRot !== null) studio.rotate = Math.round(qRot);
+  const qOp = clampQ('op', 0.15, 1); if (qOp !== null) studio.opacity = qOp;
+  if (['alpine', 'bw', 'vintage'].includes(params.get('tone'))) studio.tone = params.get('tone');
+  const qBri = clampQ('bri', -35, 35); if (qBri !== null) studio.brightness = Math.round(qBri);
+  const qSat = clampQ('sat', -100, 60); if (qSat !== null) studio.saturation = Math.round(qSat);
   const qTxt = params.get('txt');
   if (qTxt) {
     studio.text = qTxt.slice(0, 32);
@@ -2074,9 +2102,9 @@ i18nReady.then(async () => {
     const qDir = params.get('tdir');
     if (['vertical', 'stacked', 'horizontal'].includes(qDir)) studio.textDir = qDir;
     const qTsize = parseInt(params.get('tsize'), 10);
-    if (qTsize >= 12 && qTsize <= 62) studio.textSize = qTsize;
+    if (qTsize >= 10 && qTsize <= 68) studio.textSize = qTsize;
     const qTpos = parseInt(params.get('tpos'), 10);
-    if (qTpos >= 10 && qTpos <= 90) studio.textPosY = qTpos;
+    if (qTpos >= 8 && qTpos <= 92) studio.textPosY = qTpos;
     const qTstroke = params.get('tstroke');
     if (['none', 'dark', 'light'].includes(qTstroke)) studio.textStroke = qTstroke;
     const qTspace = parseInt(params.get('tspace'), 10);
@@ -2118,6 +2146,7 @@ i18nReady.then(async () => {
     if ($('#colours-1').checked) uShare.searchParams.set('c', ['#z1', '#z2', '#z3'].map((s) => $(s).value.slice(1)).join(','));
     if (studio.bgMode === 'solid') { uShare.searchParams.set('bg', 'solid'); uShare.searchParams.set('bgc', studio.bgColor.slice(1)); }
     if (studio.pairMode && studio.pairMode !== 'identical') uShare.searchParams.set('pair', studio.pairMode);
+    writeStudioTransformParams(uShare);
     if (studio.text.trim()) {
       uShare.searchParams.set('txt', studio.text.trim());
       uShare.searchParams.set('font', studio.font);
