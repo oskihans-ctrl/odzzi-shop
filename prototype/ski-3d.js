@@ -874,7 +874,7 @@ function loadImg(url) {
   });
 }
 
-async function renderTopsheetCanvas(state) {
+async function renderTopsheetCanvas(state, skiSide = 'both') {
   const { tileSvg, tile, colours, equipment, dims, spec, customImageUrl, studio } = state;
   const st = studio || {};
   const W = equipment === 'snowboard' ? 640 : 384;
@@ -918,24 +918,29 @@ async function renderTopsheetCanvas(state) {
     }
   }
 
-  // 2. Uploaded custom photo/logo with natural aspect ratio, Scale, Pan X/Y, Rotate, Opacity & Print Tone filter
+  // 2. Uploaded custom photo/logo with natural aspect ratio, Mirror/Panorama per-ski parity, Scale, Pan X/Y, Rotate, Opacity & Print Tone
   const artUrl = st.imageUrl || customImageUrl || '';
   if (artUrl) {
     const artImg = await loadImg(artUrl);
     if (artImg) {
+      const isPano = equipment === 'ski' && st.pairMode === 'panorama' && (skiSide === 'left' || skiSide === 'right');
+      const isMir = equipment === 'ski' && st.pairMode === 'mirror' && skiSide === 'right';
       const aspect = (artImg.naturalWidth || artImg.width || 1) / (artImg.naturalHeight || artImg.height || 1);
       const fit = st.fit === 'contain' ? 'contain' : 'cover';
+      const gapPx = Math.round(W * 0.16);
+      const targetW = isPano ? (W * 2 + gapPx) : W;
       let dw, dh;
       if (fit === 'contain') {
-        const pw = W * 0.86, ph = H * 0.86;
+        const pw = targetW * 0.86, ph = H * 0.86;
         if (aspect > pw / ph) { dw = pw; dh = pw / aspect; } else { dh = ph; dw = ph * aspect; }
       } else {
-        if (aspect > W / H) { dh = H; dw = H * aspect; } else { dw = W; dh = W / aspect; }
+        if (aspect > targetW / H) { dh = H; dw = H * aspect; } else { dw = targetW; dh = targetW / aspect; }
       }
       const sc = Number(st.scale) || 1;
       dw *= sc;
       dh *= sc;
-      const tx = ((Number(st.panX) || 0) / 100) * (W * 0.85);
+      let tx = ((Number(st.panX) || 0) / 100) * (W * 0.85);
+      if (isPano) tx += skiSide === 'left' ? (W + gapPx) / 2 : -(W + gapPx) / 2;
       const ty = ((Number(st.panY) || 0) / 100) * (H * 0.45);
       const rotRad = ((Number(st.rotate) || 0) * Math.PI) / 180;
 
@@ -951,36 +956,61 @@ async function renderTopsheetCanvas(state) {
       if (bri !== 100) fParts.push(`brightness(${Math.max(40, bri)}%)`);
       if (con !== 100) fParts.push(`contrast(${con}%)`);
       if (sat !== 100) fParts.push(`saturate(${Math.max(0, sat)}%)`);
-      if (fParts.length) ctx.filter = fParts.join(' ');
+      if (fParts.length && 'filter' in ctx) ctx.filter = fParts.join(' ');
       ctx.translate(W / 2 + tx, H / 2 + ty);
+      if (isMir) ctx.scale(-1, 1);
       ctx.rotate(rotRad);
       ctx.drawImage(artImg, -dw / 2, -dh / 2, dw, dh);
       ctx.restore();
     }
   }
 
-  // 3. Custom Wrap Studio typography (exact chosen Google Font, direction, color, outline — laminated UNDER PBT weave & clearcoat!)
+  // 3. Custom Wrap Studio typography (awaits Google Font load, mirrors left/right target & letterSpacing!)
   const userTxt = String(st.text || '').trim().slice(0, 32);
-  if (userTxt) {
+  const showTxt = userTxt && !(equipment === 'ski' && ((st.textTarget === 'left' && skiSide === 'right') || (st.textTarget === 'right' && skiSide === 'left')));
+  if (showTxt) {
     const fontName = STUDIO_FONT_WEIGHTS[st.font] ? st.font : 'Anton';
     const fontW = STUDIO_FONT_WEIGHTS[fontName] || 700;
     const sizeScale = equipment === 'snowboard' ? 3.2 : 2.35;
     const fs = Math.round((Number(st.textSize) || 26) * sizeScale);
+    const fontSpec = `${fontW} ${fs}px "${fontName}", sans-serif`;
+    if (typeof document !== 'undefined' && document.fonts?.load) {
+      try { await Promise.race([document.fonts.load(fontSpec, userTxt), new Promise((r) => setTimeout(r, 600))]); } catch { /* ignore */ }
+    }
     const posY = ((Number(st.textPosY) || 26) / 100) * H;
     const dir = st.textDir || 'vertical';
     const col = HEX.test(st.textColor || '') ? st.textColor : '#ffffff';
     const stMode = st.textStroke || 'dark';
     const stCol = stMode === 'dark' ? '#090d16' : stMode === 'light' ? '#ffffff' : null;
+    const tracking = Math.max(0, Number(st.textSpacing) || 0) * (equipment === 'snowboard' ? 2.2 : 1.5);
     ctx.save();
-    ctx.font = `${fontW} ${fs}px "${fontName}", sans-serif`;
+    ctx.font = fontSpec;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
     ctx.fillStyle = col;
     if (stCol) { ctx.strokeStyle = stCol; ctx.lineWidth = Math.max(4, fs * 0.14); }
     const drawWord = (s, x, y, maxW) => {
-      if (stCol) ctx.strokeText(s, x, y, maxW);
-      ctx.fillText(s, x, y, maxW);
+      if (tracking > 0.5 && s.length > 1) {
+        const chars = [...s];
+        const widths = chars.map((ch) => ctx.measureText(ch).width);
+        const total = widths.reduce((a, b) => a + b, 0) + tracking * (chars.length - 1);
+        const shrink = maxW && total > maxW ? maxW / total : 1;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(shrink, shrink);
+        let cur = -total / 2;
+        chars.forEach((ch, idx) => {
+          const cx = cur + widths[idx] / 2;
+          if (stCol) ctx.strokeText(ch, cx, 0);
+          ctx.fillText(ch, cx, 0);
+          cur += widths[idx] + tracking;
+        });
+        ctx.restore();
+      } else {
+        if (stCol) ctx.strokeText(s, x, y, maxW);
+        ctx.fillText(s, x, y, maxW);
+      }
     };
     if (dir === 'stacked') {
       const chars = [...userTxt];
@@ -1195,7 +1225,9 @@ export async function createSki3DViewer(container) {
     roughness: 0.55,
     metalness: 0.14,
   });
+  const topMatR = topMat.clone();
   const materials = [topMat, sidewallMat, edgeMat, baseMat];
+  const materialsR = [topMatR, sidewallMat, edgeMat, baseMat];
 
   const rootGroup = new THREE.Group();
   // Slight dynamic lean so skis feel sculpted in 3D space immediately
@@ -1209,6 +1241,7 @@ export async function createSki3DViewer(container) {
   let geoKey = '';
   let texKey = '';
   let topTex = null;
+  let topTexR = null;
   let texSeq = 0;
   let active = true;
   let rafId = 0;
@@ -1239,41 +1272,43 @@ export async function createSki3DViewer(container) {
   animate();
 
   function applyMaterialProps(spec) {
-    topMat.color.set(spec.metal === 'gold' ? 0xffe49c : spec.metal === 'silver' ? 0xf1f5f9 : 0xffffff);
-    if (spec.metal === 'silver' || spec.metal === 'gold') {
-      topMat.metalness = spec.matte ? 0.55 : 0.84;
-      topMat.roughness = spec.matte ? 0.44 : 0.14;
-      topMat.clearcoat = spec.matte ? 0.12 : 1.0;
-      topMat.clearcoatRoughness = 0.05;
-      topMat.envMapIntensity = spec.matte ? 1.2 : 1.75;
-      topMat.iridescence = 0;
-    } else if (spec.metal === 'holo' || spec.prizm) {
-      topMat.metalness = spec.matte ? 0.35 : 0.64;
-      topMat.roughness = spec.matte ? 0.46 : 0.14;
-      topMat.clearcoat = spec.matte ? 0.15 : 1.0;
-      topMat.clearcoatRoughness = 0.05;
-      topMat.iridescence = 1.0;
-      topMat.iridescenceIOR = 1.42;
-      topMat.iridescenceThicknessRange = [180, 620];
-      topMat.envMapIntensity = 1.55;
-    } else if (spec.bloom) {
-      topMat.metalness = 0.14;
-      topMat.roughness = 0.22;
-      topMat.clearcoat = 0.85;
-      topMat.clearcoatRoughness = 0.12;
-      topMat.iridescence = 0.55;
-      topMat.iridescenceIOR = 1.3;
-      topMat.iridescenceThicknessRange = [200, 440];
-      topMat.envMapIntensity = 1.3;
-    } else {
-      topMat.metalness = spec.glitter !== 'none' ? 0.18 : 0.04;
-      topMat.roughness = spec.matte ? 0.78 : (spec.rigid ? 0.40 : 0.11);
-      topMat.clearcoat = spec.matte ? 0.0 : 1.0;
-      topMat.clearcoatRoughness = spec.glitter !== 'none' ? 0.03 : 0.035;
-      topMat.iridescence = 0;
-      topMat.envMapIntensity = spec.matte ? 0.55 : 1.48;
+    for (const m of [topMat, topMatR]) {
+      m.color.set(spec.metal === 'gold' ? 0xffe49c : spec.metal === 'silver' ? 0xf1f5f9 : 0xffffff);
+      if (spec.metal === 'silver' || spec.metal === 'gold') {
+        m.metalness = spec.matte ? 0.55 : 0.84;
+        m.roughness = spec.matte ? 0.44 : 0.14;
+        m.clearcoat = spec.matte ? 0.12 : 1.0;
+        m.clearcoatRoughness = 0.05;
+        m.envMapIntensity = spec.matte ? 1.2 : 1.75;
+        m.iridescence = 0;
+      } else if (spec.metal === 'holo' || spec.prizm) {
+        m.metalness = spec.matte ? 0.35 : 0.64;
+        m.roughness = spec.matte ? 0.46 : 0.14;
+        m.clearcoat = spec.matte ? 0.15 : 1.0;
+        m.clearcoatRoughness = 0.05;
+        m.iridescence = 1.0;
+        m.iridescenceIOR = 1.42;
+        m.iridescenceThicknessRange = [180, 620];
+        m.envMapIntensity = 1.55;
+      } else if (spec.bloom) {
+        m.metalness = 0.14;
+        m.roughness = 0.22;
+        m.clearcoat = 0.85;
+        m.clearcoatRoughness = 0.12;
+        m.iridescence = 0.55;
+        m.iridescenceIOR = 1.3;
+        m.iridescenceThicknessRange = [200, 440];
+        m.envMapIntensity = 1.3;
+      } else {
+        m.metalness = spec.glitter !== 'none' ? 0.18 : 0.04;
+        m.roughness = spec.matte ? 0.78 : (spec.rigid ? 0.40 : 0.11);
+        m.clearcoat = spec.matte ? 0.0 : 1.0;
+        m.clearcoatRoughness = spec.glitter !== 'none' ? 0.03 : 0.035;
+        m.iridescence = 0;
+        m.envMapIntensity = spec.matte ? 0.55 : 1.48;
+      }
+      m.needsUpdate = true;
     }
-    topMat.needsUpdate = true;
   }
 
   const bindingAccentMat = new THREE.MeshPhysicalMaterial({ color: 0xbe0405, roughness: 0.24, metalness: 0.62, clearcoat: 0.55, clearcoatRoughness: 0.22 });
@@ -1301,7 +1336,7 @@ export async function createSki3DViewer(container) {
       const offset = maxHalfW + 0.022;
       const left = new THREE.Mesh(geo, materials);
       left.position.x = -offset;
-      const right = new THREE.Mesh(geo.clone(), materials);
+      const right = new THREE.Mesh(geo.clone(), materialsR);
       right.position.x = offset;
       addBoardMesh(left);
       addBoardMesh(right);
@@ -1358,16 +1393,40 @@ export async function createSki3DViewer(container) {
     if (nextTexKey !== texKey) {
       texKey = nextTexKey;
       const mySeq = ++texSeq;
-      const canvas = await renderTopsheetCanvas({ ...state, spec });
-      if (mySeq !== texSeq || !active) return;
-      const nextTex = new THREE.CanvasTexture(canvas);
-      nextTex.colorSpace = THREE.SRGBColorSpace;
-      nextTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-      nextTex.needsUpdate = true;
-      if (topTex) topTex.dispose();
-      topTex = nextTex;
-      topMat.map = topTex;
-      topMat.needsUpdate = true;
+      const st = state.studio || {};
+      const splitPair = state.equipment === 'ski' && (
+        ((st.imageUrl || state.customImageUrl) && (st.pairMode === 'mirror' || st.pairMode === 'panorama')) ||
+        (st.text && (st.textTarget === 'left' || st.textTarget === 'right'))
+      );
+      const makeTex = (cv) => {
+        const tx = new THREE.CanvasTexture(cv);
+        tx.colorSpace = THREE.SRGBColorSpace;
+        tx.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        tx.needsUpdate = true;
+        return tx;
+      };
+      if (splitPair) {
+        const [cL, cR] = await Promise.all([
+          renderTopsheetCanvas({ ...state, spec }, 'left'),
+          renderTopsheetCanvas({ ...state, spec }, 'right'),
+        ]);
+        if (mySeq !== texSeq || !active) return;
+        const nL = makeTex(cL), nR = makeTex(cR);
+        if (topTex) topTex.dispose();
+        if (topTexR && topTexR !== topTex) topTexR.dispose();
+        topTex = nL; topTexR = nR;
+        topMat.map = topTex; topMat.needsUpdate = true;
+        topMatR.map = topTexR; topMatR.needsUpdate = true;
+      } else {
+        const canvas = await renderTopsheetCanvas({ ...state, spec }, 'both');
+        if (mySeq !== texSeq || !active) return;
+        const nextTex = makeTex(canvas);
+        if (topTex) topTex.dispose();
+        if (topTexR && topTexR !== topTex) topTexR.dispose();
+        topTex = nextTex; topTexR = nextTex;
+        topMat.map = topTex; topMat.needsUpdate = true;
+        topMatR.map = topTexR; topMatR.needsUpdate = true;
+      }
     }
   }
 

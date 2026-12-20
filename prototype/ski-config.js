@@ -708,6 +708,7 @@ function normalizeStudio(customImgUrl, studio) {
     textColor: HEX.test(s.textColor || '') ? s.textColor : '#ffffff',
     textStroke: ['none', 'dark', 'light'].includes(s.textStroke) ? s.textStroke : 'dark',
     textSpacing: num(s.textSpacing, 2, 0, 14),
+    showSafeZone: !!s.showSafeZone,
   };
 }
 
@@ -753,7 +754,7 @@ function studioArtworkLayer(uid, st, boardIdx, equipment, x0, cy, len, hLocal, p
   const cx = x0 + len / 2;
   const boardW = 2 * hLocal;
   const boardH = len;
-  const gap = 22;
+  const gap = 20; // exact match to skiGap = 20 in previewLayout so Panorama horizon aligns pixel-perfectly!
   const isPano = equipment === 'ski' && st.pairMode === 'panorama';
   const targetW = isPano ? (boardW * 2 + gap) : boardW;
   const targetH = boardH;
@@ -854,9 +855,10 @@ function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, 
   const wm = wordmarkSpec(type, x0, cy, len, hTail, PREVIEW_GAP, portrait);
   const pathsHtml = ps.map((p) => `<path d="${p.d}" transform="${p.t}"/>`).join('');
 
-  // Break the "cloned twin vector" look completely: right ski gets a book-matched Y-mirror + generous 64-unit longitudinal phase shift + softer right-side softbox ribbon + organic 4px vertical stagger!
+  // Break the "cloned twin vector" look on patterns — disable vertical stagger in Panorama mode so split horizons align pixel-perfectly!
   const patShift = boardIdx === 1 ? ` transform="translate(64 ${(2 * cy).toFixed(1)}) scale(1 -1)"` : '';
-  const stagger = portrait && equipment === 'ski' && boardIdx === 1 ? ' transform="translate(4 0)"' : '';
+  const isPanoMode = equipment === 'ski' && st && st.imageUrl && st.pairMode === 'panorama';
+  const stagger = portrait && equipment === 'ski' && boardIdx === 1 && !isPanoMode ? ' transform="translate(4 0)"' : '';
   const sheenId = !spec.matte && boardIdx % 2 === 1 ? `${uid}-sheen2` : `${uid}-sheen`;
   // Coherent screen top-left directional bevel shifts (local +x = down, local -y = right)
   const rimLightTx = portrait ? 'translate(-0.6 0.6)' : 'translate(-0.6 -0.6)';
@@ -908,10 +910,24 @@ function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, 
   const artLayer = st ? studioArtworkLayer(uid, st, boardIdx, equipment, x0, cy, len, hLocal, portrait) : '';
   const textLayer = st ? studioTextLayer(st, boardIdx, equipment, x0, cy, len, hLocal, portrait) : '';
 
+  // Subtle dashed binding-zone safe guide when Wrap Studio is open and bindings are hidden (helps place logos/text cleanly outside hardware!)
+  const safeGuide = st && st.showSafeZone && !showBindings
+    ? (equipment === 'ski'
+        ? `<g opacity=".55" stroke="${ink}" stroke-width=".95" stroke-dasharray="3.5 3" fill="none">` +
+            `<rect x="${(x0 + len * .405).toFixed(1)}" y="${(cy - hWaist * .84).toFixed(1)}" width="${(len * .078).toFixed(1)}" height="${(hWaist * 1.68).toFixed(1)}" rx="3"/>` +
+            `<rect x="${(x0 + len * .592).toFixed(1)}" y="${(cy - hWaist * .84).toFixed(1)}" width="${(len * .118).toFixed(1)}" height="${(hWaist * 1.68).toFixed(1)}" rx="3"/>` +
+          '</g>'
+        : `<g opacity=".48" stroke="${ink}" stroke-width="1.1" stroke-dasharray="4 3.5" fill="none">` +
+            `<circle cx="${(x0 + len * .33).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(hWaist * .54).toFixed(1)}"/>` +
+            `<circle cx="${(x0 + len * .67).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(hWaist * .54).toFixed(1)}"/>` +
+          '</g>')
+    : '';
+
   const layers = [
     baseLayer,
     artLayer,
     textLayer,
+    safeGuide,
     centerTicks,
     specMark,
     badgePill,
@@ -1188,14 +1204,60 @@ i18nReady.then(async () => {
   });
   $('#preview').setAttribute('aria-label', t(EQ.k.preview));
 
-  // Expand / lock full-ski view toggle (works by tapping the skis directly OR the "Podgląd całych nart" button)
+  // Expand / lock full-ski view toggle + Direct drag-to-reposition when Wrap Studio is open!
+  let studioDragged = false;
   const toggleFullView = () => {
+    if (studioDragged) { studioDragged = false; return; }
     $('#preview-card').classList.toggle('is-full');
     syncFullBtn();
   };
   $('#preview-expand').addEventListener('click', toggleFullView);
   $('#preview-fullbtn').addEventListener('click', toggleFullView);
   $('.preview__stage').addEventListener('click', toggleFullView);
+
+  // Smooth rAF-throttled render for silky 60fps slider & drag interaction on mobile
+  let rafPending = false;
+  const scheduleRender = () => {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(() => { rafPending = false; render(); });
+  };
+
+  // Pointer drag on preview stage when Wrap Studio is open: moves uploaded photo (panX/panY) or text (textPosY) directly!
+  let dragState = null;
+  const stageEl = $('.preview__stage');
+  stageEl.addEventListener('pointerdown', (e) => {
+    if (!document.body.classList.contains('is-studio-open') || is3D) return;
+    if (!studio.imageUrl && !studio.text.trim()) return;
+    dragState = { id: e.pointerId, x0: e.clientX, y0: e.clientY, panX0: studio.panX, panY0: studio.panY, tpos0: studio.textPosY, moved: false };
+    stageEl.setPointerCapture?.(e.pointerId);
+    stageEl.classList.add('is-dragging');
+  });
+  stageEl.addEventListener('pointermove', (e) => {
+    if (!dragState || e.pointerId !== dragState.id) return;
+    const dx = e.clientX - dragState.x0, dy = e.clientY - dragState.y0;
+    if (!dragState.moved && Math.hypot(dx, dy) < 5) return;
+    dragState.moved = true;
+    studioDragged = true;
+    const rect = stageEl.getBoundingClientRect();
+    const h = Math.max(120, rect.height);
+    if (studio.imageUrl) {
+      studio.panX = Math.max(-100, Math.min(100, Math.round(dragState.panX0 + (dx / Math.max(80, rect.width * 0.42)) * 100)));
+      studio.panY = Math.max(-100, Math.min(100, Math.round(dragState.panY0 + (dy / (h * 0.6)) * 100)));
+    } else if (studio.text.trim()) {
+      studio.textPosY = Math.max(10, Math.min(90, Math.round(dragState.tpos0 + (dy / h) * 100)));
+    }
+    syncStudioUi();
+    scheduleRender();
+  });
+  const endDrag = (e) => {
+    if (!dragState || e.pointerId !== dragState.id) return;
+    stageEl.releasePointerCapture?.(e.pointerId);
+    stageEl.classList.remove('is-dragging');
+    dragState = null;
+  };
+  stageEl.addEventListener('pointerup', endDrag);
+  stageEl.addEventListener('pointercancel', endDrag);
 
   // 2D hardware bindings toggle (ON by default for photorealistic studio look; hides cleanly to inspect full bare wrap)
   let showBindings2D = true;
@@ -1206,7 +1268,8 @@ i18nReady.then(async () => {
     render();
   });
 
-  // ---- Minimalist Ödzzi Wrap Studio Engine (Custom Photo + Natural Placement + 8 Pro Fonts + Print Tone) ----
+  // ---- Minimalist Ödzzi Wrap Studio Engine (Custom Photo + 2048px Proxy + Alpha Detection + 8 Pro Fonts + Presets + i18n) ----
+  const MAX_ART_BYTES = 25 * 1024 * 1024;
   let customArtUrl = '';
   const studio = {
     imageUrl: '', imgW: 1200, imgH: 1200, fileName: '',
@@ -1216,20 +1279,23 @@ i18nReady.then(async () => {
     tone: 'none', brightness: 0, saturation: 0, accentHex: '',
     text: '', font: 'Anton', textDir: 'vertical', textTarget: 'both',
     textSize: 26, textPosY: 26, textColor: '#ffffff', textStroke: 'dark', textSpacing: 2,
+    showSafeZone: false,
   };
   const STUDIO_DOTS = ['#ffffff', '#0f172a', '#be0405', '#f97316', '#facc15', '#15803d', '#0284c7', '#9333ea', '#ec4899'];
 
-  // Extract a vibrant dominant accent color from uploaded photo so Marker Griffon 13 / Union Force anodized hardware matches automatically!
-  function samplePhotoAccent(img) {
+  // Analyze uploaded image: detect true PNG transparency (for smart contain-fit), extract vibrant binding accent,
+  // and generate an in-memory <= 2048px preview proxy so 12MP-48MP phone photos never lag mobile Safari/Chrome!
+  function analyzeAndProxyImage(img, fileType, fallbackUrl) {
+    let hasAlpha = false, accentHex = '';
     try {
-      const c = document.createElement('canvas');
-      c.width = 24; c.height = 24;
-      const ctx = c.getContext('2d');
-      ctx.drawImage(img, 0, 0, 24, 24);
-      const data = ctx.getImageData(0, 0, 24, 24).data;
-      let bestScore = -1, best = '#be0405';
+      const sc = document.createElement('canvas');
+      sc.width = 32; sc.height = 32;
+      const sctx = sc.getContext('2d');
+      sctx.drawImage(img, 0, 0, 32, 32);
+      const data = sctx.getImageData(0, 0, 32, 32).data;
+      let bestScore = -1, transparentPx = 0;
       for (let i = 0; i < data.length; i += 4) {
-        if (data[i + 3] < 160) continue;
+        if (data[i + 3] < 235) { transparentPx++; continue; }
         const r = data[i], g = data[i + 1], b = data[i + 2];
         const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
         const sat = mx - mn;
@@ -1237,11 +1303,36 @@ i18nReady.then(async () => {
         const score = sat * 1.4 - Math.abs(lum - 135) * 0.45;
         if (score > bestScore && sat > 24 && lum > 35 && lum < 230) {
           bestScore = score;
-          best = '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('');
+          accentHex = '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('');
         }
       }
-      return best;
-    } catch { return ''; }
+      hasAlpha = transparentPx > 12;
+    } catch { /* ignore */ }
+
+    const natW = img.naturalWidth || 1200, natH = img.naturalHeight || 1200;
+    const maxDim = Math.max(natW, natH);
+    if (maxDim <= 2048) return Promise.resolve({ proxyUrl: fallbackUrl, hasAlpha, accentHex });
+    return new Promise((resolve) => {
+      try {
+        const ratio = 2048 / maxDim;
+        const pc = document.createElement('canvas');
+        pc.width = Math.round(natW * ratio);
+        pc.height = Math.round(natH * ratio);
+        pc.getContext('2d').drawImage(img, 0, 0, pc.width, pc.height);
+        const outMime = hasAlpha || fileType === 'image/png' ? 'image/png' : 'image/webp';
+        pc.toBlob((blob) => {
+          if (blob) {
+            const pUrl = URL.createObjectURL(blob);
+            URL.revokeObjectURL(fallbackUrl);
+            resolve({ proxyUrl: pUrl, hasAlpha, accentHex });
+          } else {
+            resolve({ proxyUrl: fallbackUrl, hasAlpha, accentHex });
+          }
+        }, outMime, 0.90);
+      } catch {
+        resolve({ proxyUrl: fallbackUrl, hasAlpha, accentHex });
+      }
+    });
   }
 
   function syncStudioUi() {
@@ -1293,12 +1384,14 @@ i18nReady.then(async () => {
     $('#studio-prop').value = parts.join(' | ');
   }
 
-  function openStudio(tab = null) {
+  function setStudioOpen(open, tab = null) {
     const box = $('#wrap-studio');
-    box.hidden = false;
-    $('#btn-open-studio').classList.add('is-open');
-    $('#btn-open-studio').setAttribute('aria-expanded', 'true');
-    if (tab) {
+    box.hidden = !open;
+    studio.showSafeZone = open;
+    document.body.classList.toggle('is-studio-open', open);
+    $('#btn-open-studio').classList.toggle('is-open', open);
+    $('#btn-open-studio').setAttribute('aria-expanded', String(open));
+    if (open && tab) {
       document.querySelectorAll('.wstudio__tab').forEach((b) => {
         const on = b.dataset.stab === tab;
         b.classList.toggle('is-active', on);
@@ -1307,24 +1400,34 @@ i18nReady.then(async () => {
       document.querySelectorAll('.wstudio__pane').forEach((p) => { p.hidden = p.dataset.spane !== tab; });
     }
     syncStudioUi();
+    if (design) render();
   }
+  const openStudio = (tab = null) => setStudioOpen(true, tab);
 
-  $('#btn-open-studio').addEventListener('click', () => {
-    const box = $('#wrap-studio');
-    if (box.hidden) openStudio();
-    else {
-      box.hidden = true;
-      $('#btn-open-studio').classList.remove('is-open');
-      $('#btn-open-studio').setAttribute('aria-expanded', 'false');
-    }
-  });
-  $('#btn-close-studio').addEventListener('click', () => {
-    $('#wrap-studio').hidden = true;
-    $('#btn-open-studio').classList.remove('is-open');
-    $('#btn-open-studio').setAttribute('aria-expanded', 'false');
-  });
+  $('#btn-open-studio').addEventListener('click', () => setStudioOpen($('#wrap-studio').hidden));
+  $('#btn-close-studio').addEventListener('click', () => setStudioOpen(false));
   document.querySelectorAll('.wstudio__tab').forEach((btn) => {
     btn.addEventListener('click', () => openStudio(btn.dataset.stab));
+  });
+
+  // One-tap Minimalist Layout Presets (turns 10 manual slider adjustments into 1 tap!)
+  document.querySelectorAll('[data-spreset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.spreset;
+      if (p === 'full') {
+        Object.assign(studio, { fit: 'cover', scale: 1, panX: 0, panY: 0, rotate: 0, opacity: 1, pairMode: TYPE === 'ski' ? 'panorama' : 'identical' });
+        openStudio('art');
+      } else if (p === 'logo') {
+        Object.assign(studio, { fit: 'contain', scale: 0.85, panX: 0, panY: -66, rotate: 0, opacity: 1, pairMode: 'identical' });
+        openStudio('art');
+      } else if (p === 'race') {
+        Object.assign(studio, { textDir: 'vertical', textSize: 30, textPosY: 24, textSpacing: 4, textStroke: 'dark', textTarget: 'both' });
+        if (!studio.text.trim()) { studio.text = 'ÖDZZI 26'; $('#st-text').value = studio.text; }
+        openStudio('text');
+      }
+      syncStudioUi();
+      render();
+    });
   });
 
   // Render curated Google Font chips (each chip previews its own real typeface!)
@@ -1336,7 +1439,7 @@ i18nReady.then(async () => {
     if (!b) return;
     studio.font = b.dataset.sfont;
     syncStudioUi();
-    render();
+    if (design) render();
   });
 
   // Render background & text quick color dots
@@ -1380,20 +1483,20 @@ i18nReady.then(async () => {
   $('#st-rot90').addEventListener('click', () => {
     studio.rotate = ((studio.rotate + 90 + 180) % 360) - 180;
     syncStudioUi();
-    render();
+    if (design) render();
   });
   $('#st-reset-art').addEventListener('click', () => {
     Object.assign(studio, { scale: 1, panX: 0, panY: 0, rotate: 0, opacity: 1, fit: 'cover', tone: 'none', brightness: 0, saturation: 0 });
     syncStudioUi();
-    render();
+    if (design) render();
   });
 
-  // Smooth real-time sliders
+  // Smooth rAF-throttled real-time sliders
   const bindSlider = (id, key, mult = 1) => {
     $(id).addEventListener('input', (e) => {
       studio[key] = Number(e.target.value) * mult;
       syncStudioUi();
-      render();
+      scheduleRender();
     });
   };
   bindSlider('#st-scale', 'scale', 0.01);
@@ -1410,56 +1513,65 @@ i18nReady.then(async () => {
   $('#st-text').addEventListener('input', (e) => {
     studio.text = e.target.value;
     syncStudioUi();
-    render();
+    if (design) render();
   });
   $('#st-clear-text').addEventListener('click', () => {
     studio.text = '';
     $('#st-text').value = '';
     syncStudioUi();
-    render();
+    if (design) render();
   });
 
-  // Natural image loader: reads exact naturalWidth/Height, computes print DPI quality badge, samples binding accent color!
+  // Natural image loader: validates size/format, builds <=2048px preview proxy, detects real PNG alpha & samples binding accent!
   function loadUploadedFile(f) {
-    if (!f || !f.type.startsWith('image/')) return;
-    if (customArtUrl) URL.revokeObjectURL(customArtUrl);
-    const url = URL.createObjectURL(f);
-    customArtUrl = url;
+    const errEl = $('#st-file-err');
+    errEl.hidden = true;
+    if (!f) return;
+    if (!f.type.startsWith('image/') || f.size > MAX_ART_BYTES) {
+      errEl.textContent = t('site.studio.err_file');
+      errEl.hidden = false;
+      openStudio('art');
+      return;
+    }
+    const rawUrl = URL.createObjectURL(f);
     const probe = new Image();
-    probe.onload = () => {
-      studio.imageUrl = url;
-      studio.imgW = probe.naturalWidth || 1200;
-      studio.imgH = probe.naturalHeight || 1200;
+    probe.onerror = () => {
+      URL.revokeObjectURL(rawUrl);
+      errEl.textContent = t('site.studio.err_file');
+      errEl.hidden = false;
+      openStudio('art');
+    };
+    probe.onload = async () => {
+      const natW = probe.naturalWidth || 1200, natH = probe.naturalHeight || 1200;
+      const { proxyUrl, hasAlpha, accentHex } = await analyzeAndProxyImage(probe, f.type, rawUrl);
+      if (customArtUrl && customArtUrl !== proxyUrl) URL.revokeObjectURL(customArtUrl);
+      customArtUrl = proxyUrl;
+      studio.imageUrl = proxyUrl;
+      studio.imgW = natW;
+      studio.imgH = natH;
       studio.fileName = f.name;
       studio.scale = 1;
       studio.panX = 0;
       studio.panY = 0;
       studio.rotate = 0;
-      // Transparent PNG logos default smartly to contain-fit over the active pattern/background; photos default to cover!
-      const isPng = f.type === 'image/png' || /\.png$/i.test(f.name);
-      studio.fit = isPng && studio.imgW / studio.imgH > 0.7 && studio.imgW / studio.imgH < 1.6 ? 'contain' : 'cover';
-      studio.accentHex = samplePhotoAccent(probe);
+      // ANY PNG/WebP with real transparency (even wide 4:1 wordmark logos!) auto-fits cleanly with contain!
+      studio.fit = hasAlpha ? 'contain' : 'cover';
+      studio.accentHex = accentHex;
 
-      // Print-quality indicator for ~170 cm ski wrap
-      const longSide = Math.max(studio.imgW, studio.imgH);
+      // Localized print-quality indicator for ~170 cm ski wrap
+      const longSide = Math.max(natW, natH);
       const dpiEl = $('#st-dpi');
-      if (longSide >= 1600) {
-        dpiEl.textContent = `✓ Świetna jakość druku (${studio.imgW}×${studio.imgH} px)`;
-        dpiEl.classList.remove('is-warn');
-      } else if (longSide >= 900) {
-        dpiEl.textContent = `✓ Dobra jakość (${studio.imgW}×${studio.imgH} px)`;
-        dpiEl.classList.remove('is-warn');
-      } else {
-        dpiEl.textContent = `⚠ Niska rozdzielczość (${studio.imgW}×${studio.imgH} px)`;
-        dpiEl.classList.add('is-warn');
-      }
+      const dpiKey = longSide >= 1600 ? 'site.studio.dpi_great' : longSide >= 900 ? 'site.studio.dpi_good' : 'site.studio.dpi_low';
+      dpiEl.textContent = t(dpiKey, { w: natW, h: natH });
+      dpiEl.classList.toggle('is-warn', longSide < 900);
       $('#st-upload-lbl').textContent = f.name;
+      $('#st-opaque-hint').hidden = true;
       $('#title').textContent = $('#crumb-design').textContent = t('config.custom_art_name');
       $('#design-prop').value = `wlasny-projekt · ${f.name}`;
       openStudio('art');
       render();
     };
-    probe.src = url;
+    probe.src = rawUrl;
   }
 
   function clearCustomArt() {
@@ -1469,14 +1581,16 @@ i18nReady.then(async () => {
     studio.accentHex = '';
     studio.bgMode = 'pattern';
     $('#custom-art-file').value = '';
-    $('#st-upload-lbl').textContent = 'Wgraj zdjęcie lub logo (PNG, JPG, WebP)';
+    $('#st-file-err').hidden = true;
+    $('#st-opaque-hint').hidden = true;
+    $('#st-upload-lbl').textContent = t('site.studio.upload');
     if (design) {
       const name = designName(design);
       $('#title').textContent = $('#crumb-design').textContent = name;
       $('#design-prop').value = `${design.id} · ${design.name.pl}`;
     }
     syncStudioUi();
-    render();
+    if (design) render();
   }
 
   $('#custom-art-file').addEventListener('change', (e) => loadUploadedFile(e.target.files?.[0]));
@@ -1490,7 +1604,7 @@ i18nReady.then(async () => {
   dropZone.addEventListener('drop', (e) => loadUploadedFile(e.dataTransfer?.files?.[0]));
   syncStudioUi();
 
-  // Share / Save configuration link (encodes full build + studio typography in URL for mobile recovery & sharing)
+  // Share / Save configuration link (encodes complete build + full Wrap Studio typography & background in URL!)
   $('#btn-share').addEventListener('click', async () => {
     const u = new URL(location.href);
     if (design) u.searchParams.set('wzor', design.id);
@@ -1502,19 +1616,27 @@ i18nReady.then(async () => {
     if (st) u.searchParams.set('ksztalt', st.id); else u.searchParams.delete('ksztalt');
     if ($('#colours-1').checked) u.searchParams.set('c', ['#z1', '#z2', '#z3'].map((s) => $(s).value.slice(1)).join(','));
     else u.searchParams.delete('c');
+    if (studio.bgMode === 'solid') { u.searchParams.set('bg', 'solid'); u.searchParams.set('bgc', studio.bgColor.slice(1)); }
+    else { u.searchParams.delete('bg'); u.searchParams.delete('bgc'); }
     if (studio.text.trim()) {
       u.searchParams.set('txt', studio.text.trim());
       u.searchParams.set('font', studio.font);
       u.searchParams.set('tdir', studio.textDir);
+      u.searchParams.set('tsize', String(studio.textSize));
+      u.searchParams.set('tpos', String(studio.textPosY));
+      u.searchParams.set('tstroke', studio.textStroke);
+      u.searchParams.set('tspace', String(studio.textSpacing));
+      u.searchParams.set('ttgt', studio.textTarget);
       u.searchParams.set('tc', studio.textColor.slice(1));
     } else {
-      ['txt', 'font', 'tdir', 'tc'].forEach((k) => u.searchParams.delete(k));
+      ['txt', 'font', 'tdir', 'tsize', 'tpos', 'tstroke', 'tspace', 'ttgt', 'tc'].forEach((k) => u.searchParams.delete(k));
     }
-    try { await navigator.clipboard.writeText(u.toString()); } catch { /* fallback below */ }
     history.replaceState(null, '', u);
     const txt = $('#btn-share-txt');
-    txt.textContent = t('config.share_copied');
-    setTimeout(() => { txt.textContent = t('config.share_design'); }, 2200);
+    let copied = false;
+    try { await navigator.clipboard.writeText(u.toString()); copied = true; } catch { /* clipboard unavailable */ }
+    txt.textContent = copied ? t('config.share_copied') : u.pathname + u.search.slice(0, 24) + '…';
+    setTimeout(() => { txt.textContent = t('config.share_design'); }, 2400);
   });
 
   // Mobile sticky bottom CTA submits the main configurator form
@@ -1764,12 +1886,14 @@ i18nReady.then(async () => {
     render();
   }
   $('#swatches').addEventListener('change', (e) => {
-    studio.bgMode = 'pattern';
+    const coveredByPhoto = !!studio.imageUrl && studio.fit === 'cover' && studio.opacity >= 0.95;
+    $('#st-opaque-hint').hidden = !coveredByPhoto;
+    if (!coveredByPhoto) studio.bgMode = 'pattern';
     syncStudioUi();
     setDesign(designById(e.target.value));
   });
 
-  // Restore shared configuration state from URL query params (fin, ksztalt, c, txt, font, tdir, tc)
+  // Restore shared configuration state from URL query params (fin, ksztalt, c, bg, bgc, txt, font, tdir, tsize, tpos, tstroke, tspace, ttgt, tc)
   const qFin = parseInt(params.get('fin'), 10);
   if (qFin >= 0 && qFin < FINISHES.length) $(`#finish-${qFin}`).checked = true;
   const qShape = params.get('ksztalt');
@@ -1779,6 +1903,11 @@ i18nReady.then(async () => {
     $('#colours-1').checked = true;
     qCols.forEach((hex, i) => { $(`#z${i + 1}`).value = hex; $(`#z${i + 1}-hex`).value = hex; });
   }
+  if (params.get('bg') === 'solid') {
+    studio.bgMode = 'solid';
+    const qBgc = '#' + (params.get('bgc') || '').trim();
+    if (HEX.test(qBgc)) studio.bgColor = qBgc;
+  }
   const qTxt = params.get('txt');
   if (qTxt) {
     studio.text = qTxt.slice(0, 32);
@@ -1787,10 +1916,20 @@ i18nReady.then(async () => {
     if (qFont && STUDIO_FONT_MAP[qFont]) studio.font = qFont;
     const qDir = params.get('tdir');
     if (['vertical', 'stacked', 'horizontal'].includes(qDir)) studio.textDir = qDir;
+    const qTsize = parseInt(params.get('tsize'), 10);
+    if (qTsize >= 12 && qTsize <= 62) studio.textSize = qTsize;
+    const qTpos = parseInt(params.get('tpos'), 10);
+    if (qTpos >= 10 && qTpos <= 90) studio.textPosY = qTpos;
+    const qTstroke = params.get('tstroke');
+    if (['none', 'dark', 'light'].includes(qTstroke)) studio.textStroke = qTstroke;
+    const qTspace = parseInt(params.get('tspace'), 10);
+    if (qTspace >= 0 && qTspace <= 14) studio.textSpacing = qTspace;
+    const qTtgt = params.get('ttgt');
+    if (['both', 'left', 'right'].includes(qTtgt)) studio.textTarget = qTtgt;
     const qTc = '#' + (params.get('tc') || '').trim();
     if (HEX.test(qTc)) studio.textColor = qTc;
-    syncStudioUi();
   }
+  syncStudioUi();
 
   form.addEventListener('input', render);
   form.addEventListener('change', render);

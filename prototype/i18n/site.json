@@ -37,7 +37,31 @@
       "model_eg": { "ski": "Bent 100", "snowboard": "Custom" },
       "year_eg": "2024"
     },
-    "opt": { "plain": "Zwykły nadruk", "gloss": "Połysk", "matte": "Mat" }
+    "opt": { "plain": "Zwykły nadruk", "gloss": "Połysk", "matte": "Mat" },
+    "studio": {
+      "btn": "Edytor · Grafika i napis",
+      "tab_art": "Grafika", "tab_text": "Napis i czcionki", "tab_tone": "Styl zdjęcia",
+      "upload": "Wgraj zdjęcie lub logo (PNG, JPG, WebP)", "remove": "Usuń plik",
+      "dpi_great": "✓ Świetna jakość druku ({{w}}×{{h}} px)",
+      "dpi_good": "✓ Dobra jakość ({{w}}×{{h}} px)",
+      "dpi_low": "⚠ Niska rozdzielczość ({{w}}×{{h}} px)",
+      "err_file": "Nieobsługiwany plik lub za duży (maks. 25 MB; JPG/PNG/WebP).",
+      "bg_lbl": "Tło pod grafiką", "bg_pat": "Wzór Ödzzi", "bg_solid": "Jednolity kolor", "bg_col": "Kolor tła",
+      "pair_lbl": "Układ pary", "pair_id": "Identyczne", "pair_mir": "Lustro", "pair_pan": "Panorama",
+      "presets_lbl": "Szybki układ", "pre_full": "Pełne zdjęcie", "pre_logo": "Logo na dziobie", "pre_race": "Napis wyścigowy",
+      "fit_cover": "Wypełnij", "fit_contain": "Dopasuj (logo)", "rot90": "Obróć 90°", "reset": "Reset",
+      "scale": "Skala", "pany": "Góra / dół", "panx": "Lewo / prawo", "rot": "Obrót", "opacity": "Krycie zdjęcia",
+      "txt_ph": "Wpisz napis (np. CHAMONIX, 07, Twoje imię)", "clear": "Wyczyść",
+      "font": "Czcionka", "dir": "Kierunek", "dir_v": "Wzdłuż ↓", "dir_s": "Pionowo A↓", "dir_h": "Poziomo →",
+      "target": "Narty", "tgt_both": "Obie", "tgt_left": "Lewa", "tgt_right": "Prawa",
+      "col_stroke": "Kolor i obrys", "st_none": "Brak", "st_dark": "Ciemny", "st_light": "Jasny",
+      "tsize": "Rozmiar", "tpos": "Pozycja (dziób → tył)", "tspace": "Odstęp liter",
+      "tone_empty": "Wgraj zdjęcie w zakładce Grafika, aby dopasować ton wydruku pod laminat.",
+      "tone_lbl": "Profil koloru", "t_none": "Oryginał", "t_alpine": "Alpejski+", "t_bw": "B&W", "t_vintage": "Film",
+      "bri": "Jasność", "sat": "Nasycenie",
+      "opaque_hint": "Zdjęcie zasłania wzór — zmniejsz krycie lub kliknij Dopasuj.",
+      "drag_hint": "Przeciągnij na podglądzie, aby przesunąć"
+    }
   },
   "en": {
     "announce": "Free shipping over 299 PLN · Made to measure",
@@ -77,7 +101,31 @@
       "model_eg": { "ski": "Bent 100", "snowboard": "Custom" },
       "year_eg": "2024"
     },
-    "opt": { "plain": "Standard print", "gloss": "Gloss", "matte": "Matte" }
+    "opt": { "plain": "Standard print", "gloss": "Gloss", "matte": "Matte" },
+    "studio": {
+      "btn": "Editor · Art & text",
+      "tab_art": "Artwork", "tab_text": "Text & fonts", "tab_tone": "Photo tone",
+      "upload": "Upload photo or logo (PNG, JPG, WebP)", "remove": "Remove file",
+      "dpi_great": "✓ Great print quality ({{w}}×{{h}} px)",
+      "dpi_good": "✓ Good quality ({{w}}×{{h}} px)",
+      "dpi_low": "⚠ Low resolution ({{w}}×{{h}} px)",
+      "err_file": "Unsupported or too large (max 25 MB; JPG/PNG/WebP).",
+      "bg_lbl": "Background", "bg_pat": "Ödzzi pattern", "bg_solid": "Solid colour", "bg_col": "Base colour",
+      "pair_lbl": "Pair layout", "pair_id": "Identical", "pair_mir": "Mirror", "pair_pan": "Panorama",
+      "presets_lbl": "Quick layout", "pre_full": "Full photo", "pre_logo": "Tip logo", "pre_race": "Racing text",
+      "fit_cover": "Fill", "fit_contain": "Fit (logo)", "rot90": "Rotate 90°", "reset": "Reset",
+      "scale": "Scale", "pany": "Up / down", "panx": "Left / right", "rot": "Rotate", "opacity": "Photo opacity",
+      "txt_ph": "Add text (e.g. CHAMONIX, 07, your name)", "clear": "Clear",
+      "font": "Font", "dir": "Direction", "dir_v": "Along ↓", "dir_s": "Stacked A↓", "dir_h": "Across →",
+      "target": "Skis", "tgt_both": "Both", "tgt_left": "Left", "tgt_right": "Right",
+      "col_stroke": "Colour & outline", "st_none": "None", "st_dark": "Dark", "st_light": "Light",
+      "tsize": "Size", "tpos": "Position (tip → tail)", "tspace": "Letter spacing",
+      "tone_empty": "Upload a photo in the Artwork tab to fine-tune print tone.",
+      "tone_lbl": "Colour profile", "t_none": "Original", "t_alpine": "Alpine+", "t_bw": "B&W", "t_vintage": "Film",
+      "bri": "Brightness", "sat": "Saturation",
+      "opaque_hint": "Your photo covers the pattern — lower opacity or tap Fit.",
+      "drag_hint": "Drag on preview to reposition"
+    }
   },
   "de": {
     "announce": "Versandkostenfrei ab 299 PLN · Nach Maß",
@@ -117,7 +165,31 @@
       "model_eg": { "ski": "Bent 100", "snowboard": "Custom" },
       "year_eg": "2024"
     },
-    "opt": { "plain": "Standarddruck", "gloss": "Glänzend", "matte": "Matt" }
+    "opt": { "plain": "Standarddruck", "gloss": "Glänzend", "matte": "Matt" },
+    "studio": {
+      "btn": "Editor · Grafik & Text",
+      "tab_art": "Grafik", "tab_text": "Text & Schriften", "tab_tone": "Fotostil",
+      "upload": "Foto oder Logo hochladen (PNG, JPG, WebP)", "remove": "Entfernen",
+      "dpi_great": "✓ Top Druckqualität ({{w}}×{{h}} px)",
+      "dpi_good": "✓ Gute Qualität ({{w}}×{{h}} px)",
+      "dpi_low": "⚠ Niedrige Auflösung ({{w}}×{{h}} px)",
+      "err_file": "Datei nicht unterstützt oder > 25 MB (JPG/PNG/WebP).",
+      "bg_lbl": "Hintergrund", "bg_pat": "Ödzzi-Muster", "bg_solid": "Volltonfarbe", "bg_col": "Grundfarbe",
+      "pair_lbl": "Paar-Layout", "pair_id": "Identisch", "pair_mir": "Gespiegelt", "pair_pan": "Panorama",
+      "presets_lbl": "Schnell-Layout", "pre_full": "Vollbild", "pre_logo": "Logo vorne", "pre_race": "Race-Text",
+      "fit_cover": "Füllen", "fit_contain": "Einpassen", "rot90": "90° drehen", "reset": "Reset",
+      "scale": "Größe", "pany": "Hoch / runter", "panx": "Links / rechts", "rot": "Drehen", "opacity": "Deckkraft",
+      "txt_ph": "Text eingeben (z. B. CHAMONIX, 07, Name)", "clear": "Löschen",
+      "font": "Schriftart", "dir": "Ausrichtung", "dir_v": "Längs ↓", "dir_s": "Vertikal A↓", "dir_h": "Quer →",
+      "target": "Ski", "tgt_both": "Beide", "tgt_left": "Links", "tgt_right": "Rechts",
+      "col_stroke": "Farbe & Kontur", "st_none": "Keine", "st_dark": "Dunkel", "st_light": "Hell",
+      "tsize": "Größe", "tpos": "Position (Spitze → Ende)", "tspace": "Zeichenabstand",
+      "tone_empty": "Lade unter Grafik ein Foto hoch, um den Farbton anzupassen.",
+      "tone_lbl": "Farbprofil", "t_none": "Original", "t_alpine": "Alpin+", "t_bw": "S/W", "t_vintage": "Film",
+      "bri": "Helligkeit", "sat": "Sättigung",
+      "opaque_hint": "Foto verdeckt das Muster — Deckkraft senken oder Einpassen.",
+      "drag_hint": "In der Vorschau ziehen zum Verschieben"
+    }
   },
   "fr": {
     "announce": "Livraison gratuite dès 299 PLN · Sur mesure",
@@ -157,7 +229,31 @@
       "model_eg": { "ski": "Bent 100", "snowboard": "Custom" },
       "year_eg": "2024"
     },
-    "opt": { "plain": "Impression standard", "gloss": "Brillant", "matte": "Mat" }
+    "opt": { "plain": "Impression standard", "gloss": "Brillant", "matte": "Mat" },
+    "studio": {
+      "btn": "Éditeur · Visuel & texte",
+      "tab_art": "Visuel", "tab_text": "Texte & polices", "tab_tone": "Style photo",
+      "upload": "Importer une photo ou un logo (PNG, JPG, WebP)", "remove": "Supprimer",
+      "dpi_great": "✓ Excellente qualité ({{w}}×{{h}} px)",
+      "dpi_good": "✓ Bonne qualité ({{w}}×{{h}} px)",
+      "dpi_low": "⚠ Résolution faible ({{w}}×{{h}} px)",
+      "err_file": "Fichier non pris en charge ou > 25 Mo (JPG/PNG/WebP).",
+      "bg_lbl": "Arrière-plan", "bg_pat": "Motif Ödzzi", "bg_solid": "Couleur unie", "bg_col": "Couleur de fond",
+      "pair_lbl": "Paire", "pair_id": "Identique", "pair_mir": "Miroir", "pair_pan": "Panorama",
+      "presets_lbl": "Mise en page", "pre_full": "Plein cadre", "pre_logo": "Logo spatule", "pre_race": "Texte racing",
+      "fit_cover": "Remplir", "fit_contain": "Ajuster (logo)", "rot90": "Pivoter 90°", "reset": "Réinitialiser",
+      "scale": "Échelle", "pany": "Haut / bas", "panx": "Gauche / droite", "rot": "Rotation", "opacity": "Opacité",
+      "txt_ph": "Ton texte (ex. CHAMONIX, 07, prénom)", "clear": "Effacer",
+      "font": "Police", "dir": "Orientation", "dir_v": "Long ↓", "dir_s": "Empilé A↓", "dir_h": "Large →",
+      "target": "Skis", "tgt_both": "Les deux", "tgt_left": "Gauche", "tgt_right": "Droit",
+      "col_stroke": "Couleur et contour", "st_none": "Aucun", "st_dark": "Foncé", "st_light": "Clair",
+      "tsize": "Taille", "tpos": "Position (spatule → talon)", "tspace": "Espacement",
+      "tone_empty": "Importe une photo dans l’onglet Visuel pour régler les couleurs.",
+      "tone_lbl": "Profil couleur", "t_none": "Original", "t_alpine": "Alpin+", "t_bw": "N&B", "t_vintage": "Film",
+      "bri": "Luminosité", "sat": "Saturation",
+      "opaque_hint": "La photo couvre le motif — réduis l’opacité ou clique Ajuster.",
+      "drag_hint": "Glisse sur l’aperçu pour déplacer"
+    }
   },
   "it": {
     "announce": "Spedizione gratuita da 299 PLN · Su misura",
@@ -197,6 +293,30 @@
       "model_eg": { "ski": "Bent 100", "snowboard": "Custom" },
       "year_eg": "2024"
     },
-    "opt": { "plain": "Stampa standard", "gloss": "Lucido", "matte": "Opaco" }
+    "opt": { "plain": "Stampa standard", "gloss": "Lucido", "matte": "Opaco" },
+    "studio": {
+      "btn": "Editor · Grafica e testo",
+      "tab_art": "Grafica", "tab_text": "Testo e font", "tab_tone": "Stile foto",
+      "upload": "Carica foto o logo (PNG, JPG, WebP)", "remove": "Rimuovi",
+      "dpi_great": "✓ Ottima qualità stampa ({{w}}×{{h}} px)",
+      "dpi_good": "✓ Buona qualità ({{w}}×{{h}} px)",
+      "dpi_low": "⚠ Bassa risoluzione ({{w}}×{{h}} px)",
+      "err_file": "File non supportato o > 25 MB (JPG/PNG/WebP).",
+      "bg_lbl": "Sfondo", "bg_pat": "Grafica Ödzzi", "bg_solid": "Tinta unita", "bg_col": "Colore sfondo",
+      "pair_lbl": "Coppia sci", "pair_id": "Identici", "pair_mir": "Specchio", "pair_pan": "Panorama",
+      "presets_lbl": "Layout rapido", "pre_full": "Foto piena", "pre_logo": "Logo punta", "pre_race": "Testo race",
+      "fit_cover": "Riempi", "fit_contain": "Adatta (logo)", "rot90": "Ruota 90°", "reset": "Reset",
+      "scale": "Scala", "pany": "Su / giù", "panx": "Sinistra / destra", "rot": "Rotazione", "opacity": "Opacità",
+      "txt_ph": "Scrivi testo (es. CORTINA, 07, il tuo nome)", "clear": "Cancella",
+      "font": "Font", "dir": "Direzione", "dir_v": "Lungo ↓", "dir_s": "Verticale A↓", "dir_h": "Orizzontale →",
+      "target": "Sci", "tgt_both": "Entrambi", "tgt_left": "Sinistro", "tgt_right": "Destro",
+      "col_stroke": "Colore e bordo", "st_none": "Nessuno", "st_dark": "Scuro", "st_light": "Chiaro",
+      "tsize": "Dimensione", "tpos": "Posizione (punta → coda)", "tspace": "Spaziatura",
+      "tone_empty": "Carica una foto nella scheda Grafica per regolare i toni.",
+      "tone_lbl": "Profilo colore", "t_none": "Originale", "t_alpine": "Alpino+", "t_bw": "B&N", "t_vintage": "Pellicola",
+      "bri": "Luminosità", "sat": "Saturazione",
+      "opaque_hint": "La foto copre il motivo — riduci l’opacità o premi Adatta.",
+      "drag_hint": "Trascina sull’anteprima per spostare"
+    }
   }
 }

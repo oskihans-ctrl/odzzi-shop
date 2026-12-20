@@ -709,6 +709,7 @@
       textColor: HEX.test(s.textColor || '') ? s.textColor : '#ffffff',
       textStroke: ['none', 'dark', 'light'].includes(s.textStroke) ? s.textStroke : 'dark',
       textSpacing: num(s.textSpacing, 2, 0, 14),
+      showSafeZone: !!s.showSafeZone,
     };
   }
 
@@ -754,7 +755,7 @@
     const cx = x0 + len / 2;
     const boardW = 2 * hLocal;
     const boardH = len;
-    const gap = 22;
+    const gap = 20; // exact match to skiGap = 20 in previewLayout so Panorama horizon aligns pixel-perfectly!
     const isPano = equipment === 'ski' && st.pairMode === 'panorama';
     const targetW = isPano ? (boardW * 2 + gap) : boardW;
     const targetH = boardH;
@@ -855,9 +856,10 @@
     const wm = wordmarkSpec(type, x0, cy, len, hTail, PREVIEW_GAP, portrait);
     const pathsHtml = ps.map((p) => `<path d="${p.d}" transform="${p.t}"/>`).join('');
 
-    // Break the "cloned twin vector" look completely: right ski gets a book-matched Y-mirror + generous 64-unit longitudinal phase shift + softer right-side softbox ribbon + organic 4px vertical stagger!
+    // Break the "cloned twin vector" look on patterns — disable vertical stagger in Panorama mode so split horizons align pixel-perfectly!
     const patShift = boardIdx === 1 ? ` transform="translate(64 ${(2 * cy).toFixed(1)}) scale(1 -1)"` : '';
-    const stagger = portrait && equipment === 'ski' && boardIdx === 1 ? ' transform="translate(4 0)"' : '';
+    const isPanoMode = equipment === 'ski' && st && st.imageUrl && st.pairMode === 'panorama';
+    const stagger = portrait && equipment === 'ski' && boardIdx === 1 && !isPanoMode ? ' transform="translate(4 0)"' : '';
     const sheenId = !spec.matte && boardIdx % 2 === 1 ? `${uid}-sheen2` : `${uid}-sheen`;
     // Coherent screen top-left directional bevel shifts (local +x = down, local -y = right)
     const rimLightTx = portrait ? 'translate(-0.6 0.6)' : 'translate(-0.6 -0.6)';
@@ -909,10 +911,24 @@
     const artLayer = st ? studioArtworkLayer(uid, st, boardIdx, equipment, x0, cy, len, hLocal, portrait) : '';
     const textLayer = st ? studioTextLayer(st, boardIdx, equipment, x0, cy, len, hLocal, portrait) : '';
 
+    // Subtle dashed binding-zone safe guide when Wrap Studio is open and bindings are hidden (helps place logos/text cleanly outside hardware!)
+    const safeGuide = st && st.showSafeZone && !showBindings
+      ? (equipment === 'ski'
+          ? `<g opacity=".55" stroke="${ink}" stroke-width=".95" stroke-dasharray="3.5 3" fill="none">` +
+              `<rect x="${(x0 + len * .405).toFixed(1)}" y="${(cy - hWaist * .84).toFixed(1)}" width="${(len * .078).toFixed(1)}" height="${(hWaist * 1.68).toFixed(1)}" rx="3"/>` +
+              `<rect x="${(x0 + len * .592).toFixed(1)}" y="${(cy - hWaist * .84).toFixed(1)}" width="${(len * .118).toFixed(1)}" height="${(hWaist * 1.68).toFixed(1)}" rx="3"/>` +
+            '</g>'
+          : `<g opacity=".48" stroke="${ink}" stroke-width="1.1" stroke-dasharray="4 3.5" fill="none">` +
+              `<circle cx="${(x0 + len * .33).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(hWaist * .54).toFixed(1)}"/>` +
+              `<circle cx="${(x0 + len * .67).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(hWaist * .54).toFixed(1)}"/>` +
+            '</g>')
+      : '';
+
     const layers = [
       baseLayer,
       artLayer,
       textLayer,
+      safeGuide,
       centerTicks,
       specMark,
       badgePill,
