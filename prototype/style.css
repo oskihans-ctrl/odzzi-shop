@@ -524,7 +524,6 @@ a.cat:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(15, 23, 
   display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 10px; padding-bottom: 9px;
   border-bottom: 1px solid #e2e8f0;
 }
-.wstudio__presets::-webkit-scrollbar { display: none; }
 .wstudio__presets .wstudio__chip { flex-shrink: 0; white-space: nowrap; }
 .wstudio__prelbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #64748b; margin-right: 2px; flex-shrink: 0; white-space: nowrap; }
 .wstudio__err { font-size: 11px; font-weight: 600; color: var(--accent); margin: 6px 0 0; text-align: center; }

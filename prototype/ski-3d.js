@@ -294,13 +294,13 @@ function buildStudioEnv(THREE, renderer) {
     m.rotation.set(rx, ry, 0);
     envScene.add(m);
   };
-  // Tall narrow HDR vertical strip softboxes + angled overhead rocker strip so Połysk catches razor-crisp studio lacquer highlights under ACESFilmic!
-  panel('#ffffff', 9.0, 9.0, 0, 5.2, 2.2, Math.PI / 2, 0, 1.35);
-  panel('#ffffff', 0.85, 11.5, -0.85, 1.3, 4.9, 0.08, 0.16, 2.6);
-  panel('#ffffff', 2.4, 2.6, 0.0, 3.6, 3.8, 0.55, 0.0, 2.2);
-  panel('#f8fafc', 1.3, 10.5, 1.75, 2.1, 4.4, 0.10, -0.32, 1.85);
-  panel('#ffffff', 2.2, 11.0, -4.0, 0.6, 3.0, 0, Math.PI / 3.1, 1.45);
-  panel('#e0f2fe', 1.9, 11.0, 4.3, 0.4, 2.8, 0, -Math.PI / 3.0, 1.35);
+  // Tall narrow HDR vertical strip softboxes + controlled overhead rocker strip so Połysk catches crisp lacquer highlights without blowing out tail graphics!
+  panel('#ffffff', 9.0, 9.0, 0, 5.2, 2.2, Math.PI / 2, 0, 1.15);
+  panel('#ffffff', 0.72, 11.5, -0.95, 1.3, 4.9, 0.08, 0.18, 1.75);
+  panel('#ffffff', 1.05, 2.4, 0.0, 3.8, 3.9, 0.55, 0.0, 1.40);
+  panel('#f8fafc', 1.15, 10.5, 1.85, 2.1, 4.4, 0.10, -0.32, 1.45);
+  panel('#ffffff', 2.0, 11.0, -4.0, 0.6, 3.0, 0, Math.PI / 3.1, 1.25);
+  panel('#e0f2fe', 1.8, 11.0, 4.3, 0.4, 2.8, 0, -Math.PI / 3.0, 1.20);
   // Dark negative-fill flags flanking the strips so gloss contrast reads like studio photography
   panel('#020617', 1.6, 10.0, 0.55, 0.2, 4.6, 0, -0.05);
   panel('#020617', 2.0, 10.0, -2.5, 0.2, 4.0, 0, Math.PI / 5.5);
@@ -804,57 +804,70 @@ function buildSnowboardBindings(THREE, equipment, type, dims, aoTex, accentMat) 
     }
     fg.add(hbGrp);
 
-    // 3D curved ergonomic padded ankle strap + curved ladder tongue + beveled forged aluminum ratchet buckle
+    // 3D curved ergonomic padded ankle strap + curved ladder tongue + flush forged aluminum ratchet buckle (unscaled true coordinates!)
     const ankleCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.018, -0.068, 0.016),
-      new THREE.Vector3(-0.008, -0.048, 0.068),
-      new THREE.Vector3(0.006, 0, 0.088),
-      new THREE.Vector3(-0.008, 0.048, 0.068),
-      new THREE.Vector3(-0.018, 0.068, 0.016),
+      new THREE.Vector3(-0.022, -0.068, 0.015),
+      new THREE.Vector3(-0.008, -0.048, 0.041),
+      new THREE.Vector3(0.008, 0, 0.052),
+      new THREE.Vector3(-0.008, 0.048, 0.041),
+      new THREE.Vector3(-0.022, 0.068, 0.015),
     ]);
-    const ankleStrap = new THREE.Mesh(new THREE.TubeGeometry(ankleCurve, 20, 0.0135, 10, false), nylonMat);
-    ankleStrap.scale.set(1.35, 1, 0.65);
+    const ankleStrap = new THREE.Mesh(new THREE.TubeGeometry(ankleCurve, 22, 0.013, 10, false), nylonMat);
     fg.add(ankleStrap);
 
+    const aMountT = st.side > 0 ? 0.72 : 0.28;
+    const aMountPt = ankleCurve.getPointAt(aMountT);
     const aLadderCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.002, st.side * 0.036, 0.066),
-      new THREE.Vector3(0.000, st.side * 0.056, 0.044),
-      new THREE.Vector3(-0.008, st.side * 0.068, 0.018),
+      ankleCurve.getPointAt(st.side > 0 ? 0.66 : 0.34).clone().add(new THREE.Vector3(0.004, 0, 0.004)),
+      aMountPt.clone().add(new THREE.Vector3(0.003, st.side * 0.008, -0.004)),
+      new THREE.Vector3(-0.016, st.side * 0.068, 0.016),
     ]);
-    fg.add(new THREE.Mesh(new THREE.TubeGeometry(aLadderCurve, 10, 0.0042, 6, false), rubberMat));
+    fg.add(new THREE.Mesh(new THREE.TubeGeometry(aLadderCurve, 12, 0.0042, 6, false), rubberMat));
 
     const aRatchet = new THREE.Mesh(
-      new THREE.ExtrudeGeometry(ratchetShape, { depth: 0.011, bevelEnabled: true, bevelThickness: 0.0018, bevelSize: 0.0015, bevelSegments: 2 }),
+      new THREE.ExtrudeGeometry(ratchetShape, { depth: 0.010, bevelEnabled: true, bevelThickness: 0.0016, bevelSize: 0.0014, bevelSegments: 2 }),
       metalMat,
     );
-    aRatchet.position.set(0.002, st.side * 0.044, 0.068);
-    aRatchet.rotation.x = st.side * 0.55;
+    aRatchet.position.set(aMountPt.x - 0.002, aMountPt.y, aMountPt.z + 0.003);
+    aRatchet.rotation.x = st.side * 0.62;
     fg.add(aRatchet);
-    const aLever = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.007, 0.005), redAccent);
-    aLever.position.set(0.004, st.side * 0.048, 0.078);
-    aLever.rotation.x = st.side * 0.55;
+    const aLever = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.007, 0.0045), redAccent);
+    aLever.position.set(aMountPt.x + 0.001, aMountPt.y + st.side * 0.004, aMountPt.z + 0.011);
+    aLever.rotation.x = st.side * 0.62;
     fg.add(aLever);
 
-    // 3D curved cap toe strap + ladder tongue + laterally mirrored beveled aluminum toe ratchet
+    // 3D curved cap toe strap + matching toe ladder tongue + flush forged aluminum toe ratchet
     const toeCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.072, -0.064, 0.014),
-      new THREE.Vector3(0.088, -0.036, 0.042),
-      new THREE.Vector3(0.098, 0, 0.048),
-      new THREE.Vector3(0.088, 0.036, 0.042),
-      new THREE.Vector3(0.072, 0.064, 0.014),
+      new THREE.Vector3(0.076, -0.064, 0.015),
+      new THREE.Vector3(0.094, -0.036, 0.034),
+      new THREE.Vector3(0.104, 0, 0.039),
+      new THREE.Vector3(0.094, 0.036, 0.034),
+      new THREE.Vector3(0.076, 0.064, 0.015),
     ]);
-    const toeStrap = new THREE.Mesh(new THREE.TubeGeometry(toeCurve, 18, 0.0095, 8, false), rubberMat);
-    toeStrap.scale.set(1.15, 1, 0.72);
+    const toeStrap = new THREE.Mesh(new THREE.TubeGeometry(toeCurve, 20, 0.009, 8, false), rubberMat);
     fg.add(toeStrap);
+
+    const tMountT = st.side > 0 ? 0.74 : 0.26;
+    const tMountPt = toeCurve.getPointAt(tMountT);
+    const tLadderCurve = new THREE.CatmullRomCurve3([
+      toeCurve.getPointAt(st.side > 0 ? 0.68 : 0.32).clone().add(new THREE.Vector3(0.002, 0, 0.003)),
+      tMountPt.clone().add(new THREE.Vector3(0.001, st.side * 0.007, -0.003)),
+      new THREE.Vector3(0.076, st.side * 0.064, 0.016),
+    ]);
+    fg.add(new THREE.Mesh(new THREE.TubeGeometry(tLadderCurve, 10, 0.0035, 6, false), rubberMat));
 
     const tRatchet = new THREE.Mesh(
       new THREE.ExtrudeGeometry(ratchetShape, { depth: 0.008, bevelEnabled: true, bevelThickness: 0.0014, bevelSize: 0.0012, bevelSegments: 2 }),
       metalMat,
     );
     tRatchet.scale.set(0.75, 0.78, 1);
-    tRatchet.position.set(0.082, st.side * 0.044, 0.032);
-    tRatchet.rotation.x = st.side * 0.5;
+    tRatchet.position.set(tMountPt.x - 0.002, tMountPt.y, tMountPt.z + 0.002);
+    tRatchet.rotation.x = st.side * 0.56;
     fg.add(tRatchet);
+    const tLever = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.0055, 0.0038), redAccent);
+    tLever.position.set(tMountPt.x, tMountPt.y + st.side * 0.0035, tMountPt.z + 0.0085);
+    tLever.rotation.x = st.side * 0.56;
+    fg.add(tLever);
 
     group.add(fg);
   }
@@ -933,7 +946,7 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
       const isMir = equipment === 'ski' && st.pairMode === 'mirror' && skiSide === 'right';
       const aspect = (artImg.naturalWidth || artImg.width || 1) / (artImg.naturalHeight || artImg.height || 1);
       const fit = st.fit === 'contain' ? 'contain' : 'cover';
-      const gapPx = Math.round(44 * pxPerMmX); // matches physical 44 mm 3D ski pair spacing
+      const gapPx = Math.round((20 * (2000 / 960)) * pxPerMmX); // exact 41.67 mm panorama gap matching 2D & 1:1 CMYK PDF
       const targetW = isPano ? (W * 2 + gapPx) : W;
       const targetH = lenMm * pxPerMmX; // physical board height expressed in isotropic pxPerMmX units
       let dw, dh;
@@ -1124,40 +1137,49 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
       } catch {}
       const ink = localLum > 0.46 ? '#0f172a' : '#ffffff';
       const pillBg = ink === '#ffffff' ? 'rgba(11, 15, 23, 0.72)' : 'rgba(255, 255, 255, 0.74)';
-      ctx.save();
-      const fontSize = Math.round(W * (isSplit ? 0.095 : 0.13));
-      ctx.font = `800 ${fontSize}px Montserrat, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      // Apply isotropic squashY compensation so 3D tail badge & sidecut spec NEVER stretch vertically (matching 2D SVG 1:1!)
+      const fontSize = Math.round(W * (isSplit ? 0.095 : 0.135));
       const pw = fontSize * 3.8, ph = fontSize * 1.48, pr = fontSize * 0.34;
       if (!hideBadge3D) {
+        ctx.save();
+        ctx.translate(wmX, wmY);
+        ctx.scale(1, squashY);
+        ctx.font = `800 ${fontSize}px Montserrat, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
         ctx.fillStyle = pillBg;
         ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(wmX - pw / 2, wmY - ph / 2, pw, ph, pr);
-        else ctx.rect(wmX - pw / 2, wmY - ph / 2, pw, ph);
+        if (ctx.roundRect) ctx.roundRect(-pw / 2, -ph / 2, pw, ph, pr);
+        else ctx.rect(-pw / 2, -ph / 2, pw, ph);
         ctx.fill();
         ctx.fillStyle = ink;
         ctx.globalAlpha = 0.96;
-        ctx.fillText('Ödzzi.', wmX, wmY);
+        ctx.fillText('Ödzzi.', 0, 0);
+        ctx.restore();
       }
       // Factory sidecut spec micro-typography in matching knockout pill above tail badge (hidden on Splitboard so center seam never slices it!)
       if (state.dims && !hideSpec3D && !isSplit) {
         const specTxt = `${Math.round(state.dims.length)} CM · ${Math.round(state.dims.tip)}/${Math.round(state.dims.waist)}/${Math.round(state.dims.tail)}`;
-        const specSize = Math.max(11, Math.round(W * 0.044));
+        const specSize = Math.max(12, Math.round(W * 0.048));
+        ctx.save();
+        const sySpec = wmY - ph * squashY * 1.28;
+        ctx.translate(W / 2, sySpec);
+        ctx.scale(1, squashY);
         ctx.font = `700 ${specSize}px Montserrat, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
         const swSpec = ctx.measureText(specTxt).width + specSize * 1.1;
         const shSpec = specSize * 1.65;
-        const sySpec = wmY - ph * 1.15;
         ctx.fillStyle = ink === '#ffffff' ? 'rgba(11, 15, 23, 0.58)' : 'rgba(255, 255, 255, 0.64)';
         ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(W / 2 - swSpec / 2, sySpec - shSpec / 2, swSpec, shSpec, specSize * 0.32);
-        else ctx.rect(W / 2 - swSpec / 2, sySpec - shSpec / 2, swSpec, shSpec);
+        if (ctx.roundRect) ctx.roundRect(-swSpec / 2, -shSpec / 2, swSpec, shSpec, specSize * 0.32);
+        else ctx.rect(-swSpec / 2, -shSpec / 2, swSpec, shSpec);
         ctx.fill();
         ctx.fillStyle = ink;
         ctx.globalAlpha = 0.88;
-        ctx.fillText(specTxt, W / 2, sySpec);
+        ctx.fillText(specTxt, 0, 0);
+        ctx.restore();
       }
-      ctx.restore();
 
       return c;
 }
@@ -1348,9 +1370,9 @@ export async function createSki3DViewer(container) {
         m.metalness = spec.glitter !== 'none' ? 0.18 : 0.04;
         m.roughness = spec.matte ? 0.78 : (spec.rigid ? 0.40 : 0.11);
         m.clearcoat = spec.matte ? 0.0 : 1.0;
-        m.clearcoatRoughness = spec.glitter !== 'none' ? 0.03 : 0.035;
+        m.clearcoatRoughness = spec.glitter !== 'none' ? 0.045 : 0.065;
         m.iridescence = 0;
-        m.envMapIntensity = spec.matte ? 0.55 : 1.48;
+        m.envMapIntensity = spec.matte ? 0.55 : 1.22;
       }
       m.needsUpdate = true;
     }
@@ -1388,7 +1410,7 @@ export async function createSki3DViewer(container) {
     };
     if (equipment === 'ski') {
       const geo = buildBoardGeometry(THREE, equipment, type, dims, 0);
-      const offset = maxHalfW + 0.022;
+      const offset = maxHalfW + (10 * (2000 / 960)) / 1000; // exact 41.67 mm physical pair gap matching 2D & PDF
       const left = new THREE.Mesh(geo, materials);
       left.position.x = -offset;
       const right = new THREE.Mesh(geo.clone(), materialsR);

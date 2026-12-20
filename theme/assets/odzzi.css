@@ -603,7 +603,6 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
   display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 1rem; padding-bottom: .9rem;
   border-bottom: 1px solid #e2e8f0;
 }
-.odzzi-wstudio__presets::-webkit-scrollbar { display: none; }
 .odzzi-wstudio__prelbl { font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #64748b; flex-shrink: 0; white-space: nowrap; }
 .odzzi-wstudio__pane[hidden] { display: none; }
 .odzzi-wstudio__drop {

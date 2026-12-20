@@ -1321,16 +1321,18 @@
         }
         if (this.i18n.errors?.sbLength) this.i18n.errors.length = this.i18n.errors.sbLength;
         if (this.i18n.errors?.sbWidth) this.i18n.errors.width = this.i18n.errors.sbWidth;
+        this.querySelectorAll('[data-sgroup="pairMode"], [data-sgroup="textTarget"]').forEach((g) => {
+          const row = g.closest('.odzzi-wstudio__row');
+          if (row) row.hidden = true;
+        });
+      }
+      if (this.equipment === 'snowboard') {
         const eqProp = document.createElement('input');
         eqProp.type = 'hidden';
         eqProp.name = 'properties[Snowboard]';
         eqProp.setAttribute('form', this.formId);
         eqProp.value = 'Snowboard';
         this.appendChild(eqProp);
-        this.querySelectorAll('[data-sgroup="pairMode"], [data-sgroup="textTarget"]').forEach((g) => {
-          const row = g.closest('.odzzi-wstudio__row');
-          if (row) row.hidden = true;
-        });
       }
       this.limits = LIMITS[this.equipment];
       this.types = TYPES[this.equipment];
@@ -1441,17 +1443,24 @@
           if (!data?.variant?.options) return;
           if (data.sectionId && info && data.sectionId !== info.sectionId) return;
           this.options = data.variant.options;
-          if (this._stickyQuery?.size || this._restoreSearchOnce) {
-            const merged = new URLSearchParams(location.search);
-            const src = this._restoreSearchOnce || this._stickyQuery;
-            for (const [k, v] of src.entries()) {
-              if (k !== 'variant' && k !== 'fin') merged.set(k, v);
+          const nonDefaultShape = !!(this.type && this.types?.length && this.type.id !== this.types[0]?.id);
+          const hasLiveStudio = !!(nonDefaultShape || (this.studio && (this.studio.text?.trim() || this.studio.bgMode === 'solid' || this.studio.imageUrl || this.custom || this.equipment === 'snowboard')));
+          if (hasLiveStudio || this._stickyQuery?.size || this._restoreSearchOnce) {
+            const u = new URL(location.href);
+            if (this._restoreSearchOnce) {
+              for (const [k, v] of this._restoreSearchOnce.entries()) {
+                if (k !== 'variant' && k !== 'fin') u.searchParams.set(k, v);
+              }
+              this._restoreSearchOnce = null;
+            } else {
+              this.buildStudioQuery(u);
+              if (this._stickyQuery?.has('studio') && !u.searchParams.has('studio')) u.searchParams.set('studio', this._stickyQuery.get('studio'));
             }
             const finVal = String(this.option('finishIndex') || '');
-            if (/^(mat|opac)/i.test(finVal.trim())) merged.set('fin', '1');
-            else merged.delete('fin');
-            this._restoreSearchOnce = null;
-            history.replaceState(null, '', `${location.pathname}?${merged.toString()}`);
+            if (/^(mat|opac)/i.test(finVal.trim())) u.searchParams.set('fin', '1');
+            else u.searchParams.delete('fin');
+            this.syncStickyQuery(u.searchParams);
+            history.replaceState(null, '', `${location.pathname}?${u.searchParams.toString()}`);
           }
           this.render();
         });
@@ -1468,16 +1477,26 @@
           if (grp) {
             const radios = [...grp.querySelectorAll('input[type="radio"]')];
             const sel = grp.querySelector('select');
-            if (radios[qFin]) {
+            const isMatVal = (val) => /^(mat|opac)/i.test(String(val || '').trim());
+            const pickByFin = (list, getVal) => {
+              if (qFin === 1) return list.find((item) => isMatVal(getVal(item))) || list[qFin];
+              if (qFin === 0) return list.find((item) => !isMatVal(getVal(item))) || list[qFin];
+              return list[qFin];
+            };
+            const targetRadio = radios.length ? pickByFin(radios, (r) => r.value) : null;
+            if (targetRadio) {
               this._restoreSearchOnce = new URLSearchParams(location.search);
-              radios[qFin].checked = true;
-              this.options[finIdx] = radios[qFin].value;
-              radios[qFin].dispatchEvent(new Event('change', { bubbles: true }));
-            } else if (sel && sel.options[qFin]) {
-              this._restoreSearchOnce = new URLSearchParams(location.search);
-              sel.selectedIndex = qFin;
-              this.options[finIdx] = sel.options[qFin].value;
-              sel.dispatchEvent(new Event('change', { bubbles: true }));
+              targetRadio.checked = true;
+              this.options[finIdx] = targetRadio.value;
+              targetRadio.dispatchEvent(new Event('change', { bubbles: true }));
+            } else if (sel && sel.options.length) {
+              const targetOpt = pickByFin([...sel.options], (o) => o.value);
+              if (targetOpt) {
+                this._restoreSearchOnce = new URLSearchParams(location.search);
+                sel.selectedIndex = targetOpt.index;
+                this.options[finIdx] = targetOpt.value;
+                sel.dispatchEvent(new Event('change', { bubbles: true }));
+              }
             }
           }
         }
@@ -2029,8 +2048,7 @@
       img.src = svgUrl;
     }
 
-    async shareDesign() {
-      const u = new URL(location.href);
+    buildStudioQuery(u) {
       if (this.equipment === 'snowboard' && this.dataset.equipment !== 'snowboard') u.searchParams.set('typ', 'snowboard');
       const finVal = String(this.option('finishIndex') || '');
       if (/^(mat|opac)/i.test(finVal.trim())) u.searchParams.set('fin', '1');
@@ -2067,6 +2085,14 @@
       } else {
         ['txt', 'font', 'tdir', 'tsize', 'tpos', 'tstroke', 'tspace', 'ttgt', 'tc'].forEach((k) => u.searchParams.delete(k));
       }
+      const hasStudioEdits = Boolean(s.imageUrl || s.text?.trim() || s.bgMode === 'solid' || !this.$('[data-wstudio]')?.hidden);
+      if (hasStudioEdits) u.searchParams.set('studio', '1');
+      else u.searchParams.delete('studio');
+      return u;
+    }
+
+    async shareDesign() {
+      const u = this.buildStudioQuery(new URL(location.href));
       history.replaceState(null, '', u);
       if (typeof this.syncStickyQuery === 'function') this.syncStickyQuery(u.searchParams);
       const lbl = this.previewWrap?.querySelector('[data-share-txt]');

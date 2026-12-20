@@ -254,7 +254,8 @@
     "drag_hint": "Glisse sur l’aperçu pour déplacer",
     "prop_art": "Graphisme personnalisé",
     "prop_summary": "Éditeur",
-    "bind_warn": "Le texte chevauche la zone de fixation — décale-le vers la spatule ou réduis la taille."
+    "bind_warn": "Le texte chevauche la zone de fixation — décale-le vers la spatule ou réduis la taille.",
+    "close": "Fermer"
   },
   "home": {
     "eyebrow": "Skins sur mesure · Skis & Snowboards",

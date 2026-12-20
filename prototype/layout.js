@@ -84,7 +84,7 @@ function buildChrome() {
       <div class="menu__drawer">
         <div class="menu__top">
           <a class="logo" href="index.html">Ödzzi<span>.</span></a>
-          <button type="button" class="menu__close" data-menu-close aria-label="×">×</button>
+          <button type="button" class="menu__close" data-menu-close aria-label="${t('site.aria.close')}">×</button>
         </div>
         <nav class="menu__panel" aria-label="${t('site.aria.mobile')}">${navLinks}</nav>
       </div>

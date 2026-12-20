@@ -16,7 +16,8 @@
       "mobile": "Menu mobilne",
       "lang": "Język",
       "equipment": "Rodzaj sprzętu",
-      "specs": "Cechy okleiny"
+      "specs": "Cechy okleiny",
+      "close": "Zamknij"
     },
     "cart": "Koszyk (0)",
     "footer": {
@@ -204,7 +205,8 @@
       "mobile": "Mobile menu",
       "lang": "Language",
       "equipment": "Equipment",
-      "specs": "Wrap features"
+      "specs": "Wrap features",
+      "close": "Close"
     },
     "cart": "Cart (0)",
     "footer": {
@@ -392,7 +394,8 @@
       "mobile": "Mobiles Menü",
       "lang": "Sprache",
       "equipment": "Ausrüstung",
-      "specs": "Folienmerkmale"
+      "specs": "Folienmerkmale",
+      "close": "Schließen"
     },
     "cart": "Warenkorb (0)",
     "footer": {
@@ -580,7 +583,8 @@
       "mobile": "Menu mobile",
       "lang": "Langue",
       "equipment": "Équipement",
-      "specs": "Caractéristiques du film"
+      "specs": "Caractéristiques du film",
+      "close": "Fermer"
     },
     "cart": "Panier (0)",
     "footer": {
@@ -768,7 +772,8 @@
       "mobile": "Menu mobile",
       "lang": "Lingua",
       "equipment": "Attrezzatura",
-      "specs": "Caratteristiche pellicola"
+      "specs": "Caratteristiche pellicola",
+      "close": "Chiudi"
     },
     "cart": "Carrello (0)",
     "footer": {

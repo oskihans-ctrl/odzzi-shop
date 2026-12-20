@@ -254,7 +254,8 @@
     "drag_hint": "Drag on preview to reposition",
     "prop_art": "Custom artwork",
     "prop_summary": "Wrap Studio",
-    "bind_warn": "Text overlaps the binding zone — move it closer to the tip or reduce size."
+    "bind_warn": "Text overlaps the binding zone — move it closer to the tip or reduce size.",
+    "close": "Close"
   },
   "home": {
     "eyebrow": "Custom-cut wraps · Skis & Snowboards",

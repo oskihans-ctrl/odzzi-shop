@@ -788,7 +788,8 @@
       "drag_hint": "In der Vorschau ziehen zum Verschieben",
       "prop_art": "Eigene Grafik",
       "prop_summary": "Projekt-Editor",
-      "bind_warn": "Text überlappt die Bindungszone — näher zur Spitze schieben oder verkleinern."
+      "bind_warn": "Text überlappt die Bindungszone — näher zur Spitze schieben oder verkleinern.",
+      "close": "Schließen"
     },
     "home": {
       "eyebrow": "Maßgefertigte Folien · Ski & Snowboard",
