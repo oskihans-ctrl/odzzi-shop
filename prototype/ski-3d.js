@@ -183,8 +183,9 @@ function buildBoardGeometry(THREE, equipment, type, dims, splitHalf = 0) {
     const thick = evalThickness(equipment, u);
     const edgeH = Math.min(thick * 0.30, 0.0032);
 
-    const xMin = splitHalf === 1 ? 0.0025 : -hw;
-    const xMax = splitHalf === -1 ? -0.0025 : hw;
+    const gapHalf = splitHalf !== 0 ? Math.min(0.0025, hw * 0.45) : 0;
+    const xMin = splitHalf === 1 ? gapHalf : -hw;
+    const xMax = splitHalf === -1 ? -gapHalf : hw;
     const spanX = Math.max(0.001, xMax - xMin);
 
     const tRow = [];
@@ -294,13 +295,13 @@ function buildStudioEnv(THREE, renderer) {
     m.rotation.set(rx, ry, 0);
     envScene.add(m);
   };
-  // Tall narrow HDR vertical strip softboxes + controlled overhead rocker strip so Połysk catches crisp lacquer highlights without blowing out tail graphics!
-  panel('#ffffff', 9.0, 9.0, 0, 5.2, 2.2, Math.PI / 2, 0, 1.15);
-  panel('#ffffff', 0.72, 11.5, -0.95, 1.3, 4.9, 0.08, 0.18, 1.75);
-  panel('#ffffff', 1.05, 2.4, 0.0, 3.8, 3.9, 0.55, 0.0, 1.40);
-  panel('#f8fafc', 1.15, 10.5, 1.85, 2.1, 4.4, 0.10, -0.32, 1.45);
-  panel('#ffffff', 2.0, 11.0, -4.0, 0.6, 3.0, 0, Math.PI / 3.1, 1.25);
-  panel('#e0f2fe', 1.8, 11.0, 4.3, 0.4, 2.8, 0, -Math.PI / 3.0, 1.20);
+  // Balanced HDR studio softboxes so Połysk catches sleek lacquer gradients without clipping into pure-white glare hotspots!
+  panel('#ffffff', 9.0, 9.0, 0, 5.2, 2.2, Math.PI / 2, 0, 0.95);
+  panel('#ffffff', 0.72, 11.5, -1.05, 1.3, 4.9, 0.08, 0.20, 1.25);
+  panel('#ffffff', 0.95, 2.2, 0.0, 3.9, 4.0, 0.55, 0.0, 1.05);
+  panel('#f8fafc', 1.10, 10.5, 1.95, 2.1, 4.4, 0.10, -0.34, 1.15);
+  panel('#ffffff', 2.0, 11.0, -4.0, 0.6, 3.0, 0, Math.PI / 3.1, 1.05);
+  panel('#e0f2fe', 1.8, 11.0, 4.3, 0.4, 2.8, 0, -Math.PI / 3.0, 1.00);
   // Dark negative-fill flags flanking the strips so gloss contrast reads like studio photography
   panel('#020617', 1.6, 10.0, 0.55, 0.2, 4.6, 0, -0.05);
   panel('#020617', 2.0, 10.0, -2.5, 0.2, 4.0, 0, Math.PI / 5.5);
@@ -792,7 +793,10 @@ function buildSnowboardBindings(THREE, equipment, type, dims, aoTex, accentMat) 
     const hbLip = new THREE.Mesh(hbLipGeo, rubberMat);
     hbLip.position.z = 0.156;
     hbGrp.add(hbLip);
-    // Color-matched anodized forward-lean adjuster block & heelcup anchor bolts
+    // Molded external spine rib + color-matched anodized forward-lean adjuster block & heelcup anchor bolts
+    const hbRib = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.014, 0.124), gunmetalMat);
+    hbRib.position.set(-0.064, 0, 0.078);
+    hbGrp.add(hbRib);
     const flad = new THREE.Mesh(new THREE.BoxGeometry(0.013, 0.032, 0.024), redAccent);
     flad.position.set(-0.066, 0, 0.098);
     hbGrp.add(flad);
@@ -804,7 +808,45 @@ function buildSnowboardBindings(THREE, equipment, type, dims, aoTex, accentMat) 
     }
     fg.add(hbGrp);
 
-    // 3D curved ergonomic padded ankle strap + curved ladder tongue + flush forged aluminum ratchet buckle (unscaled true coordinates!)
+    // Swept flat-contoured webbing ribbon helper (replaces round rubber tubes with real Union Exoframe flat padded straps!)
+    const buildStrapRibbon = (curve, widthX, thickZ, steps = 24) => {
+      const profile = [
+        [-0.5, -0.35], [-0.42, -0.5], [0.42, -0.5], [0.5, -0.35],
+        [0.5, 0.35], [0.42, 0.5], [-0.42, 0.5], [-0.5, 0.35],
+      ];
+      const P = profile.length;
+      const pos = [];
+      const idx = [];
+      const xAxis = new THREE.Vector3(1, 0, 0);
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const pt = curve.getPointAt(t);
+        const tan = curve.getTangentAt(t).normalize();
+        const nrm = new THREE.Vector3().crossVectors(xAxis, tan).normalize();
+        if (nrm.z < 0) nrm.negate();
+        const wScale = 0.68 + 0.32 * Math.sin(t * Math.PI);
+        const w = widthX * wScale;
+        for (let j = 0; j < P; j++) {
+          const px = profile[j][0] * w;
+          const pz = profile[j][1] * thickZ;
+          pos.push(pt.x + px, pt.y + nrm.y * pz, pt.z + nrm.z * pz);
+        }
+      }
+      for (let i = 0; i < steps; i++) {
+        for (let j = 0; j < P; j++) {
+          const jn = (j + 1) % P;
+          const a = i * P + j, b = i * P + jn, c = (i + 1) * P + jn, d = (i + 1) * P + j;
+          idx.push(a, b, c, a, c, d);
+        }
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      g.setIndex(idx);
+      g.computeVertexNormals();
+      return g;
+    };
+
+    // 3D curved ergonomic flat-padded Exoframe ankle strap + ladder tongue + flush forged aluminum ratchet buckle
     const ankleCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(-0.022, -0.068, 0.015),
       new THREE.Vector3(-0.008, -0.048, 0.041),
@@ -812,7 +854,7 @@ function buildSnowboardBindings(THREE, equipment, type, dims, aoTex, accentMat) 
       new THREE.Vector3(-0.008, 0.048, 0.041),
       new THREE.Vector3(-0.022, 0.068, 0.015),
     ]);
-    const ankleStrap = new THREE.Mesh(new THREE.TubeGeometry(ankleCurve, 22, 0.013, 10, false), nylonMat);
+    const ankleStrap = new THREE.Mesh(buildStrapRibbon(ankleCurve, 0.036, 0.0085, 24), nylonMat);
     fg.add(ankleStrap);
 
     const aMountT = st.side > 0 ? 0.72 : 0.28;
@@ -822,7 +864,7 @@ function buildSnowboardBindings(THREE, equipment, type, dims, aoTex, accentMat) 
       aMountPt.clone().add(new THREE.Vector3(0.003, st.side * 0.008, -0.004)),
       new THREE.Vector3(-0.016, st.side * 0.068, 0.016),
     ]);
-    fg.add(new THREE.Mesh(new THREE.TubeGeometry(aLadderCurve, 12, 0.0042, 6, false), rubberMat));
+    fg.add(new THREE.Mesh(buildStrapRibbon(aLadderCurve, 0.016, 0.0035, 12), rubberMat));
 
     const aRatchet = new THREE.Mesh(
       new THREE.ExtrudeGeometry(ratchetShape, { depth: 0.010, bevelEnabled: true, bevelThickness: 0.0016, bevelSize: 0.0014, bevelSegments: 2 }),
@@ -836,7 +878,7 @@ function buildSnowboardBindings(THREE, equipment, type, dims, aoTex, accentMat) 
     aLever.rotation.x = st.side * 0.62;
     fg.add(aLever);
 
-    // 3D curved cap toe strap + matching toe ladder tongue + flush forged aluminum toe ratchet
+    // 3D curved flat cap toe strap + matching toe ladder tongue + flush forged aluminum toe ratchet
     const toeCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(0.076, -0.064, 0.015),
       new THREE.Vector3(0.094, -0.036, 0.034),
@@ -844,7 +886,7 @@ function buildSnowboardBindings(THREE, equipment, type, dims, aoTex, accentMat) 
       new THREE.Vector3(0.094, 0.036, 0.034),
       new THREE.Vector3(0.076, 0.064, 0.015),
     ]);
-    const toeStrap = new THREE.Mesh(new THREE.TubeGeometry(toeCurve, 20, 0.009, 8, false), rubberMat);
+    const toeStrap = new THREE.Mesh(buildStrapRibbon(toeCurve, 0.024, 0.0055, 22), rubberMat);
     fg.add(toeStrap);
 
     const tMountT = st.side > 0 ? 0.74 : 0.26;
@@ -854,7 +896,7 @@ function buildSnowboardBindings(THREE, equipment, type, dims, aoTex, accentMat) 
       tMountPt.clone().add(new THREE.Vector3(0.001, st.side * 0.007, -0.003)),
       new THREE.Vector3(0.076, st.side * 0.064, 0.016),
     ]);
-    fg.add(new THREE.Mesh(new THREE.TubeGeometry(tLadderCurve, 10, 0.0035, 6, false), rubberMat));
+    fg.add(new THREE.Mesh(buildStrapRibbon(tLadderCurve, 0.013, 0.003, 10), rubberMat));
 
     const tRatchet = new THREE.Mesh(
       new THREE.ExtrudeGeometry(ratchetShape, { depth: 0.008, bevelEnabled: true, bevelThickness: 0.0014, bevelSize: 0.0012, bevelSegments: 2 }),
@@ -1229,9 +1271,9 @@ export async function createSki3DViewer(container) {
   });
 
   // High-contrast studio 3-point lighting with buttery soft-penumbra shadows (no cardboard cutout floor edges!)
-  const amb = new THREE.HemisphereLight('#ffffff', '#94a3b8', 0.56);
+  const amb = new THREE.HemisphereLight('#ffffff', '#94a3b8', 0.60);
   scene.add(amb);
-  const key = new THREE.DirectionalLight('#ffffff', 1.78);
+  const key = new THREE.DirectionalLight('#ffffff', 1.38);
   key.position.set(1.3, 4.6, 3.6);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
@@ -1330,8 +1372,8 @@ export async function createSki3DViewer(container) {
     if (!active) return;
     rafId = requestAnimationFrame(animate);
     if (targetCamPos) {
-      camera.position.lerp(targetCamPos, 0.1);
-      if (camera.position.distanceTo(targetCamPos) < 0.015) targetCamPos = null;
+      camera.position.lerp(targetCamPos, 0.20);
+      if (camera.position.distanceTo(targetCamPos) < 0.012) targetCamPos = null;
     }
     controls.update();
     renderer.render(scene, camera);
@@ -1370,9 +1412,9 @@ export async function createSki3DViewer(container) {
         m.metalness = spec.glitter !== 'none' ? 0.18 : 0.04;
         m.roughness = spec.matte ? 0.78 : (spec.rigid ? 0.40 : 0.11);
         m.clearcoat = spec.matte ? 0.0 : 1.0;
-        m.clearcoatRoughness = spec.glitter !== 'none' ? 0.045 : 0.065;
+        m.clearcoatRoughness = spec.glitter !== 'none' ? 0.08 : 0.11;
         m.iridescence = 0;
-        m.envMapIntensity = spec.matte ? 0.55 : 1.22;
+        m.envMapIntensity = spec.matte ? 0.55 : 0.96;
       }
       m.needsUpdate = true;
     }
@@ -1519,7 +1561,7 @@ export async function createSki3DViewer(container) {
     controls.autoRotate = false;
     container.dispatchEvent(new CustomEvent('odzzi3d:spin', { detail: { spinning: false } }));
     if (preset === 'front') targetCamPos = new THREE.Vector3(heroDist * 0.30, 0.22, heroDist * 0.94);
-    else if (preset === 'side') targetCamPos = new THREE.Vector3(heroDist * 0.96, 0.10, heroDist * 0.32);
+    else if (preset === 'side') targetCamPos = new THREE.Vector3(heroDist * 0.98, 0.08, heroDist * 0.14);
     else if (preset === 'back') targetCamPos = new THREE.Vector3(-heroDist * 0.28, 0.18, -heroDist * 0.94);
   }
 

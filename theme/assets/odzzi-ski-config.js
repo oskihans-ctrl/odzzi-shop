@@ -1321,10 +1321,6 @@
         }
         if (this.i18n.errors?.sbLength) this.i18n.errors.length = this.i18n.errors.sbLength;
         if (this.i18n.errors?.sbWidth) this.i18n.errors.width = this.i18n.errors.sbWidth;
-        this.querySelectorAll('[data-sgroup="pairMode"], [data-sgroup="textTarget"]').forEach((g) => {
-          const row = g.closest('.odzzi-wstudio__row');
-          if (row) row.hidden = true;
-        });
       }
       if (this.equipment === 'snowboard') {
         const eqProp = document.createElement('input');
@@ -1333,6 +1329,10 @@
         eqProp.setAttribute('form', this.formId);
         eqProp.value = 'Snowboard';
         this.appendChild(eqProp);
+        this.querySelectorAll('[data-sgroup="pairMode"], [data-sgroup="textTarget"]').forEach((g) => {
+          const row = g.closest('.odzzi-wstudio__row');
+          if (row) row.hidden = true;
+        });
       }
       this.limits = LIMITS[this.equipment];
       this.types = TYPES[this.equipment];
@@ -2049,7 +2049,7 @@
     }
 
     buildStudioQuery(u) {
-      if (this.equipment === 'snowboard' && this.dataset.equipment !== 'snowboard') u.searchParams.set('typ', 'snowboard');
+      if (this.equipment === 'snowboard') u.searchParams.set('typ', 'snowboard');
       const finVal = String(this.option('finishIndex') || '');
       if (/^(mat|opac)/i.test(finVal.trim())) u.searchParams.set('fin', '1');
       else u.searchParams.delete('fin');
