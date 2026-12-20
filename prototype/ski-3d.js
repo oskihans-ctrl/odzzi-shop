@@ -397,14 +397,22 @@ function createBindingAoTexture(THREE) {
 
 // Builds a sculpted, flat-mounted two-piece 3D Marker Griffon 13 alpine ski binding aligned to local camber slope
 // (beveled ExtrudeGeometry shells, baked topsheet AO footprint, recessed stainless screws, stepped spring collar, titanium jaws, stainless AFD, tubular chrome brakes & sloped heel turret).
-function buildSkiBinding(THREE, equipment, type, dims, aoTex) {
+function pickBindingAccent(colours) {
+  const valid = (colours || []).filter((c) => /^#[0-9a-f]{6}$/i.test(c));
+  const c2 = valid[1];
+  if (c2 && hexLum(c2) > 0.07 && hexLum(c2) < 0.93) return c2;
+  const pick = valid.find((c) => hexLum(c) > 0.09 && hexLum(c) < 0.90);
+  return pick || c2 || '#be0405';
+}
+
+function buildSkiBinding(THREE, equipment, type, dims, aoTex, accentMat) {
   const len = dims.length / 100;
   const group = new THREE.Group();
   const nylonMat = new THREE.MeshPhysicalMaterial({ color: 0x2b3443, roughness: 0.34, metalness: 0.16, clearcoat: 0.30, clearcoatRoughness: 0.32 });
   const anodizedMat = new THREE.MeshStandardMaterial({ color: 0x3b4759, roughness: 0.26, metalness: 0.78 });
   const titaniumMat = new THREE.MeshStandardMaterial({ color: 0xe6ecf3, roughness: 0.18, metalness: 0.94 });
   const rubberMat = new THREE.MeshStandardMaterial({ color: 0x141922, roughness: 0.84, metalness: 0.04 });
-  const dinRedMat = new THREE.MeshStandardMaterial({ color: 0xc81e1e, roughness: 0.30, metalness: 0.14 });
+  const dinRedMat = accentMat || new THREE.MeshStandardMaterial({ color: 0xc81e1e, roughness: 0.26, metalness: 0.58 });
   const aoMat = aoTex ? new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }) : null;
 
   const mountU = type.wp;
@@ -470,9 +478,9 @@ function buildSkiBinding(THREE, equipment, type, dims, aoTex) {
   collar.position.set(0, 0.018, 0.022);
   toeGrp.add(collar);
   for (const s of [-1, 1]) {
-    const endCap = new THREE.Mesh(new THREE.CylinderGeometry(0.0112, 0.0112, 0.0055, 16), titaniumMat);
+    const endCap = new THREE.Mesh(new THREE.CylinderGeometry(0.0116, 0.0116, 0.0062, 16), dinRedMat);
     endCap.rotation.z = Math.PI / 2;
-    endCap.position.set(s * 0.0365, 0.018, 0.022);
+    endCap.position.set(s * 0.0368, 0.018, 0.022);
     toeGrp.add(endCap);
   }
 
@@ -602,6 +610,11 @@ function buildSkiBinding(THREE, equipment, type, dims, aoTex) {
   towerGeo.rotateZ(Math.PI / 2);
   const tower = new THREE.Mesh(towerGeo, nylonMat);
   heelGrp.add(tower);
+  for (const s of [-1, 1]) {
+    const hTrim = new THREE.Mesh(new THREE.BoxGeometry(0.0032, 0.044, 0.0055), dinRedMat);
+    hTrim.position.set(s * 0.023, -0.016, 0.036);
+    heelGrp.add(hTrim);
+  }
 
   // Sculpted beveled brushed-titanium front heel hold-down jaw
   const hJawShape = new THREE.Shape();
@@ -670,14 +683,14 @@ function buildSkiBinding(THREE, equipment, type, dims, aoTex) {
 // Builds full adult-scale sculpted 3D Union Force snowboard strap bindings aligned to local camber slope
 // (edge-to-edge baseplate, baked topsheet AO footprint, sandblasted gunmetal aluminum heelcup tucked flush beneath highback,
 // SOLID 6.5mm thick beveled crescent highback with EVA top lip, 3D curved padded ankle & toe straps with toothed ladder tongues + gleaming aluminum ratchets, 4-screw mini-disc).
-function buildSnowboardBindings(THREE, equipment, type, dims, aoTex) {
+function buildSnowboardBindings(THREE, equipment, type, dims, aoTex, accentMat) {
   const len = dims.length / 100;
   const group = new THREE.Group();
   const nylonMat = new THREE.MeshPhysicalMaterial({ color: 0x28313f, roughness: 0.36, metalness: 0.14, clearcoat: 0.28, clearcoatRoughness: 0.34 });
   const gunmetalMat = new THREE.MeshStandardMaterial({ color: 0x7b8798, roughness: 0.32, metalness: 0.86 });
   const rubberMat = new THREE.MeshStandardMaterial({ color: 0x151a23, roughness: 0.84, metalness: 0.04 });
   const metalMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.14, metalness: 0.95 });
-  const redAccent = new THREE.MeshStandardMaterial({ color: 0xc81e1e, roughness: 0.30, metalness: 0.15 });
+  const redAccent = accentMat || new THREE.MeshStandardMaterial({ color: 0xc81e1e, roughness: 0.26, metalness: 0.58 });
   const aoMat = aoTex ? new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }) : null;
 
   const surfaceZ = (u) => evalProfileZ(equipment, type, u) + evalThickness(equipment, u);
@@ -775,10 +788,16 @@ function buildSnowboardBindings(THREE, equipment, type, dims, aoTex) {
     const hbLip = new THREE.Mesh(hbLipGeo, rubberMat);
     hbLip.position.z = 0.156;
     hbGrp.add(hbLip);
-    // Machined aluminum forward-lean adjuster block on back spine of highback
-    const flad = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.030, 0.022), metalMat);
+    // Color-matched anodized forward-lean adjuster block & heelcup anchor bolts
+    const flad = new THREE.Mesh(new THREE.BoxGeometry(0.013, 0.032, 0.024), redAccent);
     flad.position.set(-0.066, 0, 0.098);
     hbGrp.add(flad);
+    for (const s of [-1, 1]) {
+      const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.006, 12), redAccent);
+      bolt.rotation.x = Math.PI / 2;
+      bolt.position.set(-0.042, s * 0.064, 0.018);
+      fg.add(bolt);
+    }
     fg.add(hbGrp);
 
     // 3D curved ergonomic padded ankle strap + curved ladder tongue + beveled forged aluminum ratchet buckle
@@ -1177,6 +1196,8 @@ export async function createSki3DViewer(container) {
     topMat.needsUpdate = true;
   }
 
+  const bindingAccentMat = new THREE.MeshPhysicalMaterial({ color: 0xbe0405, roughness: 0.24, metalness: 0.62, clearcoat: 0.55, clearcoatRoughness: 0.22 });
+
   function rebuildGeometry(equipment, type, dims) {
     for (let i = rootGroup.children.length - 1; i >= 0; i--) {
       const m = rootGroup.children[i];
@@ -1205,9 +1226,9 @@ export async function createSki3DViewer(container) {
       addBoardMesh(left);
       addBoardMesh(right);
 
-      const bL = buildSkiBinding(THREE, equipment, type, dims, bindingAoTex);
+      const bL = buildSkiBinding(THREE, equipment, type, dims, bindingAoTex, bindingAccentMat);
       bL.position.x = -offset;
-      const bR = buildSkiBinding(THREE, equipment, type, dims, bindingAoTex);
+      const bR = buildSkiBinding(THREE, equipment, type, dims, bindingAoTex, bindingAccentMat);
       bR.position.x = offset;
       bindingsGroup.add(bL, bR);
     } else if (type.split) {
@@ -1215,11 +1236,11 @@ export async function createSki3DViewer(container) {
       const gR = buildBoardGeometry(THREE, equipment, type, dims, 1);
       addBoardMesh(new THREE.Mesh(gL, materials));
       addBoardMesh(new THREE.Mesh(gR, materials));
-      bindingsGroup.add(buildSnowboardBindings(THREE, equipment, type, dims, bindingAoTex));
+      bindingsGroup.add(buildSnowboardBindings(THREE, equipment, type, dims, bindingAoTex, bindingAccentMat));
     } else {
       const geo = buildBoardGeometry(THREE, equipment, type, dims, 0);
       addBoardMesh(new THREE.Mesh(geo, materials));
-      bindingsGroup.add(buildSnowboardBindings(THREE, equipment, type, dims, bindingAoTex));
+      bindingsGroup.add(buildSnowboardBindings(THREE, equipment, type, dims, bindingAoTex, bindingAccentMat));
     }
     bindingsGroup.traverse((o) => {
       if (o.isMesh && !o.userData.noShadow) {
@@ -1244,6 +1265,7 @@ export async function createSki3DViewer(container) {
   async function update(state) {
     const spec = finishSpec(state.material, state.finish);
     applyMaterialProps(spec);
+    bindingAccentMat.color.set(pickBindingAccent(state.colours));
 
     const nextGeoKey = `${state.equipment}|${state.type.id}|${state.dims.length}|${state.dims.tip}|${state.dims.waist}|${state.dims.tail}`;
     if (nextGeoKey !== geoKey) {
