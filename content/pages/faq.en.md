@@ -11,8 +11,8 @@ Straight answers, no fluff. If your question isn't here, email us at **[DO UZUPE
 ### 1. What is an Ödzzi wrap?
 A made-to-order vinyl skin for your topsheet: printed, laminated and cut to the shape and size of your skis or snowboard. A fresh look in an afternoon, no new gear required.
 
-### 2. Which materials and finishes?
-On the product page you pick your base film (**regular print**, **chrome**, **gold chrome** or **holo chrome**) and the finish of the protective laminate: **gloss**, **matt**, **glitters**, **rigid**, **prizm** or **bloom**.
+### 2. Which finishes are available?
+On the product page you choose between two protective laminate finishes: **gloss** or **matt**. Both offer the same UV, snow and moisture protection—the difference is purely visual.
 
 ### 3. How durable is it?
 The laminate protects your print from UV, snow, moisture and everyday scuffs. That said, **steel edges are basically blades**—they can still cut or scratch the laminate if your skis rub or clank together while you carry them or stand in the lift line.

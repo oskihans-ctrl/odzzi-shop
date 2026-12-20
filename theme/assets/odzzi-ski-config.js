@@ -1194,7 +1194,9 @@
       setStep('photo', this.photoLater ? this.i18n.photoLaterVal : (photoFile && !errs.photo ? photoFile.name : this.i18n.notChosen), !errs.photo);
 
       const colours = this.custom ? ['z1', 'z2', 'z3'].map((s) => this.input(s).value) : this.design.palette;
-      const material = this.option('materialIndex'), finish = this.option('finishIndex');
+      const singleOpt = this.options.length === 1;
+      const material = singleOpt ? 'Zwykły nadruk' : (this.option('materialIndex') || 'Zwykły nadruk');
+      const finish = singleOpt ? (this.options[0] || 'Połysk') : (this.option('finishIndex') || 'Połysk');
       const svg = previewMarkup(this.uid, this.equipment, this.limits, shape, d, colours, material, finish, this.design.svg, this.design.tile, true, '', this.showBindings2D);
 
       this.previewSvg.setAttribute('viewBox', svg.viewBox);

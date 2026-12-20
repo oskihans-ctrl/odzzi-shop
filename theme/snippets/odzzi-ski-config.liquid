@@ -65,8 +65,13 @@
   data-equipment="{{ equipment }}"
   data-year-max="{{ year_max }}"
   data-options="{{ variant.options | json | escape }}"
-  data-material-index="{{ block.settings.material_option | default: 1 | minus: 1 }}"
-  data-finish-index="{{ block.settings.finish_option | default: 2 | minus: 1 }}"
+  {%- if product.options.size == 1 -%}
+    data-material-index="-1"
+    data-finish-index="0"
+  {%- else -%}
+    data-material-index="{{ block.settings.material_option | default: 1 | minus: 1 }}"
+    data-finish-index="{{ block.settings.finish_option | default: 2 | minus: 1 }}"
+  {%- endif -%}
   data-type-name="properties[{{ 'odzzi.config.props.type' | t | escape }}]"
   data-script-3d="{{ 'odzzi-ski-3d.js' | asset_url }}"
   {{ block.shopify_attributes }}

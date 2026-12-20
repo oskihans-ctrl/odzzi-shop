@@ -11,8 +11,8 @@ Risposte dirette, zero giri di parole. Non trovi la tua domanda? Scrivici a **[D
 ### 1. Cos’è una pellicola Ödzzi?
 Una skin in vinile su misura per il topsheet: stampata, laminata e tagliata sulla forma e sulle misure dei tuoi sci o del tuo snowboard. Un look nuovo in un pomeriggio, senza cambiare attrezzatura.
 
-### 2. Quali materiali e finiture?
-Nella pagina prodotto scegli la pellicola base (**stampa standard**, **chrome**, **gold chrome** o **holo chrome**) e la finitura del laminato protettivo: **lucido**, **opaco**, **glitters**, **rigid**, **prizm** o **bloom**.
+### 2. Quali finiture sono disponibili?
+Nella pagina prodotto scegli la finitura del laminato protettivo: **lucido** o **opaco**. Entrambe offrono la stessa protezione da UV, neve e umidità — la differenza è puramente visiva.
 
 ### 3. Quanto dura?
 Il laminato protegge la stampa da raggi UV, neve, umidità e graffi quotidiani. Ricorda però che **le lamine in acciaio tagliano come lame** — possono incidere la pellicola se gli sci sbattono tra loro in coda o durante il trasporto.

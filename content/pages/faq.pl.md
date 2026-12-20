@@ -11,8 +11,8 @@ Krótkie odpowiedzi bez lania wody. Jeśli czegoś tu nie ma, napisz na **[DO UZ
 ### 1. Czym jest okleina Ödzzi?
 To drukowana i laminowana folia winylowa (topsheet skin) robiona na zamówienie pod dokładny kształt i wymiary Twoich nart lub deski snowboardowej. Odświeżasz sprzęt w jedno popołudnie zamiast kupować nowy.
 
-### 2. Jakie materiały i wykończenia?
-Na stronie produktu wybierasz bazę (**zwykły druk**, **chrom**, **złoty chrom** lub **holo chrom**) oraz laminat wykończeniowy: **połysk (gloss)**, **mat (matt)**, **brokat (glitters)**, **rigid**, **prizm** lub **bloom**.
+### 2. Jakie wykończenia są dostępne?
+Na stronie produktu wybierasz laminat wykończeniowy: **połysk (gloss)** albo **mat (matt)**. Oba warianty mają taką samą ochronę UV i odporność na śnieg oraz wilgoć — różnią się wyłącznie efektem wizualnym.
 
 ### 3. Jak trwała jest okleina?
 Laminat ochronny zabezpiecza nadruk przed słońcem (UV), śniegiem, wilgocią i drobnymi przetarciami. Pamiętaj jednak, że **stalowe krawędzie nart działają jak noże** — potrafią przeciąć lub zarysować laminat, jeśli uderzysz nartą o nartę podczas noszenia albo w kolejce do wyciągu.

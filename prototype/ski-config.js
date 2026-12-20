@@ -908,8 +908,8 @@ const same = (a, b, msg) => console.assert(JSON.stringify(a) === JSON.stringify(
 
 // ---- prototype page (all copy comes from i18n/*.json through layout.js: t(), the theme uses its locales the same way) ----
 // Material / finish values are the canonical (Polish) option names, like product option values in the shop; labels are translated where they are words.
-const MATERIALS = ['Zwykły nadruk', 'Chrome', 'Gold Chrome', 'Holo Chrome'];
-const FINISHES = ['Połysk', 'Mat', 'Cosmic Glitter', 'Gold Glitter', 'Silver Glitter', 'Red Glitter', 'Rigid', 'Prizm', 'Bloom'];
+const DEFAULT_MATERIAL = 'Zwykły nadruk';
+const FINISHES = ['Połysk', 'Mat'];
 const OPT = { 'Zwykły nadruk': 'plain', 'Połysk': 'gloss', 'Mat': 'matte' };
 const STANDARD_VALS = new Set(['Zwykły nadruk', 'Połysk', 'Mat']);
 const COLOUR_PRESETS = ['#ffffff', '#0ea5e9', '#93c5fd', '#0f172a', '#475569', '#be0405', '#f97316', '#facc15', '#15803d', '#9333ea', '#ec4899', '#d6c7a9'];
@@ -1030,9 +1030,8 @@ i18nReady.then(async () => {
     const u = new URL(location.href);
     if (design) u.searchParams.set('wzor', design.id);
     if (TYPE === 'snowboard') u.searchParams.set('typ', 'snowboard');
-    const matIdx = MATERIALS.indexOf(checkedValue('material'));
     const finIdx = FINISHES.indexOf(checkedValue('finish'));
-    if (matIdx > 0) u.searchParams.set('mat', String(matIdx)); else u.searchParams.delete('mat');
+    u.searchParams.delete('mat');
     if (finIdx > 0) u.searchParams.set('fin', String(finIdx)); else u.searchParams.delete('fin');
     const st = selectedType();
     if (st) u.searchParams.set('ksztalt', st.id); else u.searchParams.delete('ksztalt');
@@ -1105,15 +1104,12 @@ i18nReady.then(async () => {
     $('#btn-spin').setAttribute('aria-pressed', String(on));
   });
 
-  function pills(name, field, values, label = (v) => v, withTier = false) {
-    const std = t('config.tier_standard'), prem = t('config.tier_premium');
+  function pills(name, field, values, label = (v) => v, wrapName = false) {
     form.querySelector(`.pills[data-name="${name}"]`).innerHTML = values.map((v, i) => {
-      const tier = withTier ? `<span class="opt-tier">${esc(STANDARD_VALS.has(v) ? std : prem)}</span>` : '';
-      const nameHtml = withTier ? `<span class="opt-name">${esc(label(v))}</span>${tier}` : esc(label(v));
+      const nameHtml = wrapName ? `<span class="opt-name">${esc(label(v))}</span>` : esc(label(v));
       return `<input type="radio" id="${name}-${i}" name="${esc(field)}" value="${esc(v)}"${i ? '' : ' checked'}><label for="${name}-${i}">${nameHtml}</label>`;
     }).join('');
   }
-  pills('material', prop('site.product.material'), MATERIALS, optLabel, true);
   pills('finish', prop('site.product.finish'), FINISHES, optLabel, true);
   $('#swatches').innerHTML = DESIGNS.map((d) =>
     `<input type="radio" name="design-sw" id="sw-${d.id}" value="${d.id}"><label for="sw-${d.id}" class="tile-bg" data-design="${d.id}" title="${escHtml(designName(d))}"><span class="sr-only">${escHtml(designName(d))}</span></label>`).join('');
@@ -1218,9 +1214,8 @@ i18nReady.then(async () => {
     }
 
     // Update step header summaries & checkmarks
-    const matVal = checkedValue('material'), finVal = checkedValue('finish');
+    const matVal = DEFAULT_MATERIAL, finVal = checkedValue('finish') || FINISHES[0];
     $('#val-colours').textContent = checkedValue('colours') || '';
-    $('#val-material').textContent = optLabel(matVal);
     $('#val-finish').textContent = optLabel(finVal);
     $('#val-shape').textContent = type ? t(`config.types.${type.id}.name`) : t('config.not_chosen');
     $('#step-shape').classList.toggle('is-done', !!type);
@@ -1253,8 +1248,8 @@ i18nReady.then(async () => {
     $('#preview-badge').textContent = t('config.preview_badge');
 
     // Update configuration progress bar & sticky mobile CTA bar
-    const requiredDone = 3 + (type ? 1 : 0) + (dimsDone ? 1 : 0) + (!photoErr ? 1 : 0);
-    const totalReq = 6;
+    const requiredDone = 2 + (type ? 1 : 0) + (dimsDone ? 1 : 0) + (!photoErr ? 1 : 0);
+    const totalReq = 5;
     const pct = Math.round((requiredDone / totalReq) * 100);
     $('#progress-bar').style.width = `${pct}%`;
     $('#progress-pct').textContent = `${pct}%`;
@@ -1262,7 +1257,7 @@ i18nReady.then(async () => {
       ? t('config.progress_done')
       : t('config.progress_steps', { done: requiredDone, total: totalReq });
     $('#mcta-title').textContent = customArtUrl ? t('config.custom_art_name') : designName(design);
-    $('#mcta-sub').textContent = `${optLabel(matVal)} · ${optLabel(finVal)} · ${requiredDone}/${totalReq}`;
+    $('#mcta-sub').textContent = `${optLabel(finVal)} · ${requiredDone}/${totalReq}`;
     const note = example
       ? t(later ? 'config.preview_note_later' : 'config.preview_example')
       : [`${fmt(d.length)} cm`, `${fmt(d.tip)}-${fmt(d.waist)}-${fmt(d.tail)} mm`, type && t(`config.types.${type.id}.name`)].filter(Boolean).join(' · ');
@@ -1305,9 +1300,7 @@ i18nReady.then(async () => {
     setDesign(designById(e.target.value));
   });
 
-  // Restore shared configuration state from URL query params (mat, fin, ksztalt, c)
-  const qMat = parseInt(params.get('mat'), 10);
-  if (qMat >= 0 && qMat < MATERIALS.length) $(`#material-${qMat}`).checked = true;
+  // Restore shared configuration state from URL query params (fin, ksztalt, c)
   const qFin = parseInt(params.get('fin'), 10);
   if (qFin >= 0 && qFin < FINISHES.length) $(`#finish-${qFin}`).checked = true;
   const qShape = params.get('ksztalt');

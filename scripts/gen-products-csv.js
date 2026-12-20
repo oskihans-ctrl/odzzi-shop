@@ -1,4 +1,4 @@
-// Generates content/products-import.csv (Shopify product CSV, 16 products × 36 variants = 576 rows)
+// Generates content/products-import.csv (Shopify product CSV, 16 products × 2 variants = 32 rows)
 // from content/designs/designs.json plus the custom artwork product ("wlasny-projekt").
 // Run: node scripts/gen-products-csv.js
 const fs = require('fs');
@@ -21,23 +21,9 @@ const HEADER = [
   'Variant Image', 'Variant Weight Unit', 'Variant Tax Code', 'Cost per item', 'Status',
 ];
 
-const MATERIALS = [
-  ['Zwykły nadruk', 'STD'],
-  ['Chrome', 'CHR'],
-  ['Gold Chrome', 'GCH'],
-  ['Holo Chrome', 'HCH'],
-];
-
 const FINISHES = [
   ['Połysk', 'GLS'],
   ['Mat', 'MAT'],
-  ['Cosmic Glitter', 'CGL'],
-  ['Gold Glitter', 'GGL'],
-  ['Silver Glitter', 'SGL'],
-  ['Red Glitter', 'RGL'],
-  ['Rigid', 'RGD'],
-  ['Prizm', 'PRZ'],
-  ['Bloom', 'BLM'],
 ];
 
 const CATEGORY = 'Sporting Goods > Outdoor Recreation > Winter Sports & Activities > Skiing & Snowboarding';
@@ -46,77 +32,77 @@ const CATEGORY = 'Sporting Goods > Outdoor Recreation > Winter Sports & Activiti
 const META = {
   'red-line': {
     sku: 'RED',
-    body: '<p>Klasyka, która nie znosi kompromisów: czerwone pasy i zero wymówek na stoku.</p><p>Druk na wymiar pod Twoje narty — wybierasz materiał i wykończenie, resztę dopasujemy.</p>',
-    seo: 'Okleina na narty Red Line: czerwone pasy w klasycznym stylu. Druk na wymiar pod Twój model — wybierz materiał i wykończenie.',
+    body: '<p>Klasyka, która nie znosi kompromisów: czerwone pasy i zero wymówek na stoku.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
+    seo: 'Okleina na narty Red Line: czerwone pasy w klasycznym stylu. Druk na wymiar pod Twój model — wybierz wykończenie (połysk lub mat).',
   },
   'kropka-nad-o': {
     sku: 'KRO',
-    body: '<p>Kropka nad Ö, bo nawet ulubiony znak diakrytyczny zasługuje na zjazd z charakterem.</p><p>Druk na wymiar pod Twoje narty — wybierasz materiał i wykończenie, resztę dopasujemy.</p>',
+    body: '<p>Kropka nad Ö, bo nawet ulubiony znak diakrytyczny zasługuje na zjazd z charakterem.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
     seo: 'Okleina na narty Kropka nad Ö: granat i rytmiczne kropki widoczne z wyciągu. Druk na wymiar pod Twój model.',
   },
   'lesny-duch': {
     sku: 'LES',
-    body: '<p>Geometryczne moro dla tych, którzy między drzewami czują się jak u siebie.</p><p>Druk na wymiar pod Twoje narty — wybierasz materiał i wykończenie, resztę dopasujemy.</p>',
-    seo: 'Okleina na narty Leśny Duch: geometryczne leśne moro. Druk na wymiar pod Twój model — wybierz materiał i wykończenie.',
+    body: '<p>Geometryczne moro dla tych, którzy między drzewami czują się jak u siebie.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
+    seo: 'Okleina na narty Leśny Duch: geometryczne leśne moro. Druk na wymiar pod Twój model — wybierz wykończenie (połysk lub mat).',
   },
   'szachownica': {
     sku: 'SZA',
-    body: '<p>Szachownica z pazurem: pierwszy na starcie, ostatni do zejścia z trasy.</p><p>Druk na wymiar pod Twoje narty — wybierasz materiał i wykończenie, resztę dopasujemy.</p>',
+    body: '<p>Szachownica z pazurem: pierwszy na starcie, ostatni do zejścia z trasy.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
     seo: 'Okleina na narty Szachownica: wyścigowa krata z czerwonym akcentem. Druk na wymiar pod Twój model.',
   },
   'apres-sunset': {
     sku: 'APR',
-    body: '<p>Zachód słońca w klimacie lat 80., zanim jeszcze zapniesz buty na après-ski.</p><p>Druk na wymiar pod Twoje narty — wybierasz materiał i wykończenie, resztę dopasujemy.</p>',
+    body: '<p>Zachód słońca w klimacie lat 80., zanim jeszcze zapniesz buty na après-ski.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
     seo: 'Okleina na narty Après Sunset: retro zachód słońca w mocnych kolorach. Druk na wymiar pod Twój model.',
   },
   'rys-sniezny': {
     sku: 'RYS',
-    body: '<p>Dzikie cętki na białym tle — widać Cię z kolejki, zanim w ogóle ruszysz.</p><p>Druk na wymiar pod Twoje narty — wybierasz materiał i wykończenie, resztę dopasujemy.</p>',
-    seo: 'Okleina na narty Ryś Śnieżny: drapieżny wzór w cętki. Druk na wymiar pod Twój model — wybierz materiał i wykończenie.',
+    body: '<p>Dzikie cętki na białym tle — widać Cię z kolejki, zanim w ogóle ruszysz.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
+    seo: 'Okleina na narty Ryś Śnieżny: drapieżny wzór w cętki. Druk na wymiar pod Twój model — wybierz wykończenie (połysk lub mat).',
   },
   'prad-zmienny': {
     sku: 'PRD',
-    body: '<p>Tygrysie pasy pod wysokim napięciem — ten wzór nie prosi o uwagę, po prostu ją bierze.</p><p>Druk na wymiar pod Twoje narty — wybierasz materiał i wykończenie, resztę dopasujemy.</p>',
+    body: '<p>Tygrysie pasy pod wysokim napięciem — ten wzór nie prosi o uwagę, po prostu ją bierze.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
     seo: 'Okleina na narty Prąd Zmienny: odważne tygrysie pasy w żółci i czerni. Druk na wymiar pod Twój model.',
   },
   'izohipsa': {
     sku: 'IZO',
-    body: '<p>Mapa poziomic dla tych, którzy zamiast kolejek wolą własną linię zjazdu.</p><p>Druk na wymiar pod Twoje narty — wybierasz materiał i wykończenie, resztę dopasujemy.</p>',
+    body: '<p>Mapa poziomic dla tych, którzy zamiast kolejek wolą własną linię zjazdu.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
     seo: 'Okleina na narty Izohipsa: minimalistyczne linie topograficzne. Druk na wymiar pod Twój model.',
   },
   'krysztal-lodu': {
     sku: 'KRY',
-    body: '<p>Ostre lodowcowe tafle w chłodnych błękitach — świeżo, czysto i bez zadęcia.</p><p>Druk na wymiar pod Twoje narty — wybierasz materiał i wykończenie, resztę dopasujemy.</p>',
-    seo: 'Okleina na narty Kryształ Lodu: geometryczne lodowe odłamy. Druk na wymiar pod Twój model — wybierz materiał i wykończenie.',
+    body: '<p>Ostre lodowcowe tafle w chłodnych błękitach — świeżo, czysto i bez zadęcia.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
+    seo: 'Okleina na narty Kryształ Lodu: geometryczne lodowe odłamy. Druk na wymiar pod Twój model — wybierz wykończenie (połysk lub mat).',
   },
   'karbon-hexa': {
     sku: 'KAR',
-    body: '<p>Ciemny plaster miodu i czerwony akcent — techniczny wygląd bez grama zbędnego ciężaru.</p><p>Druk na wymiar pod Twoje narty — wybierasz materiał i wykończenie, resztę dopasujemy.</p>',
+    body: '<p>Ciemny plaster miodu i czerwony akcent — techniczny wygląd bez grama zbędnego ciężaru.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
     seo: 'Okleina na narty Karbon Hexa: ciemny karbonowy plaster miodu z czerwonym detalem. Druk na wymiar pod Twój model.',
   },
   'dziki-kwiat': {
     sku: 'DZI',
-    body: '<p>Alpejskie kwiaty na głębokim granacie — wiosenna energia nawet w środku stycznia.</p><p>Druk na wymiar pod Twoje narty — wybierasz materiał i wykończenie, resztę dopasujemy.</p>',
+    body: '<p>Alpejskie kwiaty na głębokim granacie — wiosenna energia nawet w środku stycznia.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
     seo: 'Okleina na narty Dziki Kwiat: kwiatowy wzór na granatowym tle. Druk na wymiar pod Twój model.',
   },
   'szczyt-formy': {
     sku: 'SZC',
-    body: '<p>Górskie szczyty w stylu lat 90. — nostalgia, która najlepiej działa przy dużej prędkości.</p><p>Druk na wymiar pod Twoje narty — wybierasz materiał i wykończenie, resztę dopasujemy.</p>',
+    body: '<p>Górskie szczyty w stylu lat 90. — nostalgia, która najlepiej działa przy dużej prędkości.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
     seo: 'Okleina na narty Szczyt Formy: abstrakcyjne szczyty w klimacie lat 90. Druk na wymiar pod Twój model.',
   },
   'sloj-deski': {
     sku: 'SLO',
-    body: '<p>Ciepły rysunek cedrowego drewna — klasyczny rzemieślniczy styl na każdy zjazd.</p><p>Druk na wymiar pod Twoje narty — wybierasz materiał i wykończenie, resztę dopasujemy.</p>',
-    seo: 'Okleina na narty Słój Deski: organiczny wzór słojów drewna. Druk na wymiar pod Twój model — wybierz materiał i wykończenie.',
+    body: '<p>Ciepły rysunek cedrowego drewna — klasyczny rzemieślniczy styl na każdy zjazd.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
+    seo: 'Okleina na narty Słój Deski: organiczny wzór słojów drewna. Druk na wymiar pod Twój model — wybierz wykończenie (połysk lub mat).',
   },
   'pajecza-siec': {
     sku: 'PAJ',
-    body: '<p>Mroźna sieć na ciemnym tle z fioletowym blaskiem — dla fanów mroczniejszego stylu w parku.</p><p>Druk na wymiar pod Twoje narty — wybierasz materiał i wykończenie, resztę dopasujemy.</p>',
+    body: '<p>Mroźna sieć na ciemnym tle z fioletowym blaskiem — dla fanów mroczniejszego stylu w parku.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
     seo: 'Okleina na narty Pajęcza Sieć: ciemny wzór z fioletowym akcentem. Druk na wymiar pod Twój model.',
   },
   'fala-puchu': {
     sku: 'FAL',
-    body: '<p>Japońska fala zamiast sztruksu — bo głębokim śniegiem po prostu się płynie.</p><p>Druk na wymiar pod Twoje narty — wybierasz materiał i wykończenie, resztę dopasujemy.</p>',
+    body: '<p>Japońska fala zamiast sztruksu — bo głębokim śniegiem po prostu się płynie.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
     seo: 'Okleina na narty Fala Puchu: japoński motyw fal w granacie i błękicie. Druk na wymiar pod Twój model.',
   },
 };
@@ -125,8 +111,8 @@ const CUSTOM_PRODUCT = {
   handle: 'wlasny-projekt',
   title: 'Własny projekt',
   sku: 'WLA',
-  body: '<p>Masz w głowie wzór, którego nie ma nikt inny? Wyślij nam swoją grafikę, a przeniesiemy ją na okleinę pod wymiar Twoich nart.</p><p>Wybierz materiał i wykończenie, a szczegóły projektu ustalimy mailem.</p>',
-  seo: 'Własny projekt okleiny na narty: prześlij swoją grafikę, a wydrukujemy ją na wymiar. Wybierz materiał i wykończenie.',
+  body: '<p>Masz w głowie wzór, którego nie ma nikt inny? Wyślij nam swoją grafikę, a przeniesiemy ją na okleinę pod wymiar Twoich nart.</p><p>Wybierz wykończenie (połysk lub mat), a szczegóły projektu ustalimy mailem.</p>',
+  seo: 'Własny projekt okleiny na narty: prześlij swoją grafikę, a wydrukujemy ją na wymiar. Wybierz wykończenie (połysk lub mat).',
   tags: ['okleina-na-narty', 'robione-na-zamowienie', 'wlasny-projekt', 'wlasna-grafika', 'custom'],
 };
 
@@ -162,30 +148,28 @@ const rows = [HEADER.map(csvCell).join(',')];
 
 for (const p of products) {
   let first = true;
-  for (const [matName, matCode] of MATERIALS) {
-    for (const [finName, finCode] of FINISHES) {
-      const sku = `ODZ-${p.sku}-${matCode}-${finCode}`;
-      const row = first
-        ? [
-          p.handle, p.title, p.body, 'Ödzzi', CATEGORY, 'Okleina na narty', p.tags.join(', '), 'FALSE',
-          'Materiał', matName, 'Wykończenie', finName, '', '',
-          sku, '300', '', '', 'continue', 'manual', '0.00', '', 'TRUE', 'TRUE', '', '', '', '',
-          'FALSE', p.seoTitle, p.seo,
-          '', '', '', '', '', '', '', '', '', '', '',
-          '', 'g', '', '', 'draft',
-        ]
-        : [
-          p.handle, '', '', '', '', '', '', '',
-          '', matName, '', finName, '', '',
-          sku, '300', '', '', 'continue', 'manual', '0.00', '', 'TRUE', 'TRUE', '', '', '', '',
-          '', '', '',
-          '', '', '', '', '', '', '', '', '', '', '',
-          '', 'g', '', '', '',
-        ];
-      if (row.length !== HEADER.length) throw new Error(`Column mismatch on ${sku}: ${row.length}`);
-      rows.push(row.map(csvCell).join(','));
-      first = false;
-    }
+  for (const [finName, finCode] of FINISHES) {
+    const sku = `ODZ-${p.sku}-${finCode}`;
+    const row = first
+      ? [
+        p.handle, p.title, p.body, 'Ödzzi', CATEGORY, 'Okleina na narty', p.tags.join(', '), 'FALSE',
+        'Wykończenie', finName, '', '', '', '',
+        sku, '300', '', '', 'continue', 'manual', '0.00', '', 'TRUE', 'TRUE', '', '', '', '',
+        'FALSE', p.seoTitle, p.seo,
+        '', '', '', '', '', '', '', '', '', '', '',
+        '', 'g', '', '', 'draft',
+      ]
+      : [
+        p.handle, '', '', '', '', '', '', '',
+        '', finName, '', '', '', '',
+        sku, '300', '', '', 'continue', 'manual', '0.00', '', 'TRUE', 'TRUE', '', '', '', '',
+        '', '', '',
+        '', '', '', '', '', '', '', '', '', '', '',
+        '', 'g', '', '', '',
+      ];
+    if (row.length !== HEADER.length) throw new Error(`Column mismatch on ${sku}: ${row.length}`);
+    rows.push(row.map(csvCell).join(','));
+    first = false;
   }
 }
 
@@ -223,17 +207,18 @@ const [hdr, ...data] = parsed;
 const colOk = parsed.every((r) => r.length === HEADER.length);
 const skus = new Set(data.map((r) => r[14]));
 const handles = [...new Set(data.map((r) => r[0]))];
-const combos = new Set(data.map((r) => `${r[0]}|${r[9]}|${r[11]}`));
+const combos = new Set(data.map((r) => `${r[0]}|${r[9]}`));
 const expectedHandles = [...designs.map((d) => d.id), 'wlasny-projekt'];
+const expectedCount = expectedHandles.length * FINISHES.length;
 
 if (!colOk) throw new Error('Column count mismatch');
-if (data.length !== 16 * 36) throw new Error(`Expected 576 variant rows, got ${data.length}`);
-if (skus.size !== 576) throw new Error(`Duplicate SKUs: ${skus.size}/576`);
-if (combos.size !== 576) throw new Error(`Duplicate combos: ${combos.size}/576`);
+if (data.length !== expectedCount) throw new Error(`Expected ${expectedCount} variant rows, got ${data.length}`);
+if (skus.size !== expectedCount) throw new Error(`Duplicate SKUs: ${skus.size}/${expectedCount}`);
+if (combos.size !== expectedCount) throw new Error(`Duplicate combos: ${combos.size}/${expectedCount}`);
 if (JSON.stringify(handles) !== JSON.stringify(expectedHandles)) throw new Error('Handles do not match designs.json + wlasny-projekt');
 for (const p of products) {
   if (p.seoTitle.length > 70) throw new Error(`SEO Title too long (${p.seoTitle.length}): ${p.handle}`);
   if (p.seo.length > 320) throw new Error(`SEO Description too long (${p.seo.length}): ${p.handle}`);
 }
 
-console.log(`ok: ${outPath} (${handles.length} products × 36 = ${data.length} variants, ${skus.size} unique SKUs, ${hdr.length} cols, UTF-8 no BOM)`);
+console.log(`ok: ${outPath} (${handles.length} products × ${FINISHES.length} = ${data.length} variants, ${skus.size} unique SKUs, ${hdr.length} cols, UTF-8 no BOM)`);

@@ -11,8 +11,8 @@ Des réponses claires, sans blabla. Ta question n’est pas ici ? Écris-nous à
 ### 1. Qu’est-ce qu’un covering Ödzzi ?
 Une pellicule vinyle sur mesure pour le topsheet : imprimée, laminée et découpée à la forme et aux dimensions de tes skis ou de ton snowboard. Un nouveau look en un après-midi, sans changer de matériel.
 
-### 2. Quels matériaux et finitions ?
-Sur la page produit, tu choisis le film de base (**impression standard**, **chrome**, **gold chrome** ou **holo chrome**) ainsi que la finition du laminat de protection : **brillant**, **mat**, **glitters**, **rigid**, **prizm** ou **bloom**.
+### 2. Quelles finitions sont disponibles ?
+Sur la page produit, tu choisis la finition du laminat de protection : **brillant** ou **mat**. Les deux offrent la même protection UV, neige et humidité — la différence est purement visuelle.
 
 ### 3. Est-ce durable ?
 Le laminat protège l’impression contre les UV, la neige, l’humidité et les frottements du quotidien. Attention toutefois : **les carres en acier coupent comme des lames** — elles peuvent rayer ou entailler le laminat si les skis s’entrechoquent dans la file ou au transport.

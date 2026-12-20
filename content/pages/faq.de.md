@@ -11,8 +11,8 @@ Kurz und ehrlich beantwortet. Deine Frage ist nicht dabei? Schreib uns an **[DO 
 ### 1. Was ist eine Ödzzi-Folie?
 Eine bedruckte und laminierte Vinylfolie fürs Topsheet – auf Bestellung gefertigt und passgenau auf Form und Maße deiner Ski oder deines Snowboards zugeschnitten. Neuer Look an einem Nachmittag, ganz ohne neue Ausrüstung.
 
-### 2. Welche Materialien und Finishes?
-Auf der Produktseite wählst du das Basismaterial (**Regular Print**, **Chrome**, **Gold Chrome** oder **Holo Chrome**) und das Finish des Schutzlaminats: **Gloss**, **Matt**, **Glitters**, **Rigid**, **Prizm** oder **Bloom**.
+### 2. Welche Finishes gibt es?
+Auf der Produktseite wählst du das Finish des Schutzlaminats: **Glänzend (Gloss)** oder **Matt**. Beide bieten den gleichen UV-, Schnee- und Feuchtigkeitsschutz – der Unterschied ist rein optisch.
 
 ### 3. Wie haltbar ist die Folie?
 Das Laminat schützt den Druck vor UV-Strahlung, Schnee, Feuchtigkeit und normalem Abrieb. Aber: **Stahlkanten sind scharf wie Messer** – wenn die Ski beim Tragen oder in der Liftschlange aneinanderreiben oder -schlagen, können die Kanten das Laminat einschneiden oder zerkratzen.
