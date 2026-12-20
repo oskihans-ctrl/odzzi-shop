@@ -1154,6 +1154,70 @@
 
   const FIELDS = ['type', 'year', ...DIMS, 'photo'];
   const COLOUR_PRESETS = ['#ffffff', '#0ea5e9', '#93c5fd', '#0f172a', '#475569', '#be0405', '#f97316', '#facc15', '#15803d', '#9333ea', '#ec4899', '#d6c7a9'];
+  const STUDIO_DOTS = ['#ffffff', '#0f172a', '#be0405', '#f97316', '#facc15', '#15803d', '#0284c7', '#9333ea', '#ec4899'];
+  const MAX_ART_BYTES = 25 * 1024 * 1024;
+  const STUDIO_FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=JetBrains+Mono:wght@700&family=Montserrat:wght@700;800&family=Oswald:wght@700&family=Permanent+Marker&family=Playfair+Display:wght@700&family=Syncopate:wght@700&display=swap';
+
+  function loadStudioFontsOnce() {
+    if (document.getElementById('odzzi-studio-gfonts')) return;
+    const lnk = document.createElement('link');
+    lnk.id = 'odzzi-studio-gfonts';
+    lnk.rel = 'stylesheet';
+    lnk.href = STUDIO_FONTS_HREF;
+    document.head.appendChild(lnk);
+  }
+
+  function analyzeAndProxyImage(img, fileType, fallbackUrl) {
+    let hasAlpha = false, accentHex = '', imgLum = null;
+    try {
+      const sc = document.createElement('canvas');
+      sc.width = 32; sc.height = 32;
+      const sctx = sc.getContext('2d');
+      sctx.drawImage(img, 0, 0, 32, 32);
+      const data = sctx.getImageData(0, 0, 32, 32).data;
+      let bestScore = -1, transparentPx = 0, lumSum = 0, opaquePx = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] < 235) { transparentPx++; continue; }
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+        const sat = mx - mn;
+        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        lumSum += lum / 255;
+        opaquePx++;
+        const score = sat * 1.4 - Math.abs(lum - 135) * 0.45;
+        if (score > bestScore && sat > 24 && lum > 35 && lum < 230) {
+          bestScore = score;
+          accentHex = '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('');
+        }
+      }
+      hasAlpha = transparentPx > 12;
+      if (opaquePx > 0) imgLum = +(lumSum / opaquePx).toFixed(3);
+    } catch { /* ignore */ }
+    const natW = img.naturalWidth || 1200, natH = img.naturalHeight || 1200;
+    const maxDim = Math.max(natW, natH);
+    if (maxDim <= 2048) return Promise.resolve({ proxyUrl: fallbackUrl, hasAlpha, accentHex, imgLum });
+    return new Promise((resolve) => {
+      try {
+        const ratio = 2048 / maxDim;
+        const pc = document.createElement('canvas');
+        pc.width = Math.round(natW * ratio);
+        pc.height = Math.round(natH * ratio);
+        pc.getContext('2d').drawImage(img, 0, 0, pc.width, pc.height);
+        const outMime = hasAlpha || fileType === 'image/png' ? 'image/png' : 'image/webp';
+        pc.toBlob((blob) => {
+          if (blob) {
+            const pUrl = URL.createObjectURL(blob);
+            URL.revokeObjectURL(fallbackUrl);
+            resolve({ proxyUrl: pUrl, hasAlpha, accentHex, imgLum });
+          } else {
+            resolve({ proxyUrl: fallbackUrl, hasAlpha, accentHex, imgLum });
+          }
+        }, outMime, 0.90);
+      } catch {
+        resolve({ proxyUrl: fallbackUrl, hasAlpha, accentHex, imgLum });
+      }
+    });
+  }
 
   class OdzziSkiConfig extends HTMLElement {
     connectedCallback() {
@@ -1178,6 +1242,7 @@
 
       this.buildTypes();
       this.buildColourPresets();
+      this.initStudio();
       ['z1', 'z2', 'z3'].forEach((z, i) => {
         const hex = this.design.palette[i];
         this.input(z).value = hex;
@@ -1199,7 +1264,9 @@
       };
       this.previewWrap.querySelector('[data-expand]')?.addEventListener('click', this.onExpand);
       this.previewWrap.querySelector('[data-fullbtn]')?.addEventListener('click', this.onExpand);
-      this.previewWrap.querySelector('.odzzi-config__stage')?.addEventListener('click', this.onExpand);
+      this.previewWrap.querySelector('.odzzi-config__stage')?.addEventListener('click', () => {
+        if (!document.body.classList.contains('is-studio-open')) this.onExpand();
+      });
 
       // 2D / 3D interactive preview wiring
       this.is3D = false;
@@ -1265,10 +1332,349 @@
       this.removeEventListener('change', this.onChange);
       this.previewWrap?.querySelector('[data-expand]')?.removeEventListener('click', this.onExpand);
       this.previewWrap?.removeEventListener('click', this.onModeClick);
+      if (this.customArtUrl) { URL.revokeObjectURL(this.customArtUrl); this.customArtUrl = ''; }
+      document.body.classList.remove('is-studio-open');
       this.viewer3D?.dispose();
       this.mobileQuery?.removeEventListener('change', this.onMediaChange);
       document.removeEventListener('submit', this.onSubmit, true);
       this.unsubscribe?.();
+    }
+
+    initStudio() {
+      this.customArtUrl = '';
+      this._rafId = 0;
+      this.studio = {
+        imageUrl: '', imgW: 1200, imgH: 1200, imgLum: null, fileName: '',
+        bgMode: 'pattern', bgColor: '#0f172a',
+        pairMode: 'identical', fit: 'cover',
+        scale: 1, panX: 0, panY: 0, rotate: 0, opacity: 1,
+        tone: 'none', brightness: 0, saturation: 0, accentHex: '',
+        text: '', font: 'Anton', textDir: 'vertical', textTarget: 'both',
+        textSize: 26, textPosY: 26, textColor: '#ffffff', textStroke: 'dark', textSpacing: 2,
+        showSafeZone: false,
+      };
+      const box = this.$('[data-wstudio]');
+      if (!box) return;
+
+      const scheduleRender = () => {
+        if (this._rafId) return;
+        this._rafId = requestAnimationFrame(() => { this._rafId = 0; this.render(); });
+      };
+
+      const renderDots = (sel, key) => {
+        const el = this.$(sel);
+        if (!el) return;
+        el.innerHTML = STUDIO_DOTS.map((hex) =>
+          `<button type="button" class="odzzi-wstudio__dot" data-hex="${hex}" style="background:${hex}" aria-label="${hex}"></button>`).join('');
+        el.addEventListener('click', (e) => {
+          const b = e.target.closest('.odzzi-wstudio__dot');
+          if (!b) return;
+          this.studio[key] = b.dataset.hex;
+          this.syncStudioUi();
+          this.render();
+        });
+      };
+      renderDots('[data-st-bg-dots]', 'bgColor');
+      renderDots('[data-st-txt-dots]', 'textColor');
+
+      const fontsBox = this.$('[data-st-fonts]');
+      if (fontsBox) {
+        fontsBox.innerHTML = STUDIO_FONTS.map((f) =>
+          `<button type="button" class="odzzi-wstudio__font" data-sfont="${f.id}">` +
+            `<strong style="font-family:${f.family};font-weight:${f.weight}">${f.label}</strong>` +
+            `<small>${f.style}</small>` +
+          '</button>').join('');
+        fontsBox.addEventListener('click', (e) => {
+          const b = e.target.closest('.odzzi-wstudio__font');
+          if (!b) return;
+          this.studio.font = b.dataset.sfont;
+          this.syncStudioUi();
+          this.render();
+        });
+      }
+
+      const openBtn = this.$('[data-st-open]');
+      const closeBtn = this.$('[data-st-close]');
+      const setOpen = (open, tab = null) => {
+        box.hidden = !open;
+        this.studio.showSafeZone = open;
+        document.body.classList.toggle('is-studio-open', open);
+        openBtn?.classList.toggle('is-open', open);
+        openBtn?.setAttribute('aria-expanded', String(open));
+        if (open) loadStudioFontsOnce();
+        if (open && tab) {
+          this.querySelectorAll('.odzzi-wstudio__tab').forEach((b) => {
+            const on = b.dataset.stab === tab;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-selected', String(on));
+          });
+          this.querySelectorAll('.odzzi-wstudio__pane').forEach((p) => { p.hidden = p.dataset.spane !== tab; });
+        }
+        this.syncStudioUi();
+        this.render();
+      };
+      this._setStudioOpen = setOpen;
+
+      openBtn?.addEventListener('click', () => setOpen(box.hidden));
+      closeBtn?.addEventListener('click', () => setOpen(false));
+      this.querySelectorAll('.odzzi-wstudio__tab').forEach((b) => {
+        b.addEventListener('click', () => setOpen(true, b.dataset.stab));
+      });
+
+      this.querySelectorAll('[data-spreset]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const p = b.dataset.spreset;
+          if (p === 'full') {
+            Object.assign(this.studio, { fit: 'cover', scale: 1, panX: 0, panY: 0, rotate: 0, opacity: 1, pairMode: this.equipment === 'ski' ? 'panorama' : 'identical' });
+            setOpen(true, 'art');
+          } else if (p === 'logo') {
+            Object.assign(this.studio, { fit: 'contain', scale: 0.85, panX: 0, panY: -66, rotate: 0, opacity: 1, pairMode: 'identical' });
+            setOpen(true, 'art');
+          } else if (p === 'race') {
+            Object.assign(this.studio, { textDir: 'vertical', textSize: 30, textPosY: 24, textSpacing: 4, textStroke: 'dark', textTarget: 'both' });
+            if (!this.studio.text.trim()) {
+              this.studio.text = 'ÖDZZI 26';
+              const ti = this.$('[data-st-text]');
+              if (ti) ti.value = this.studio.text;
+            }
+            setOpen(true, 'text');
+          }
+        });
+      });
+
+      this.querySelectorAll('[data-sgroup]').forEach((grp) => {
+        const key = grp.dataset.sgroup;
+        grp.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-sval]');
+          if (!b) return;
+          this.studio[key] = b.dataset.sval;
+          this.syncStudioUi();
+          this.render();
+        });
+      });
+
+      this.querySelectorAll('[data-sfit]').forEach((b) => {
+        b.addEventListener('click', () => {
+          Object.assign(this.studio, { fit: b.dataset.sfit, scale: 1, panX: 0, panY: 0 });
+          this.syncStudioUi();
+          this.render();
+        });
+      });
+
+      this.$('[data-st-rot90]')?.addEventListener('click', () => {
+        this.studio.rotate = ((this.studio.rotate + 90 + 180) % 360) - 180;
+        this.syncStudioUi();
+        this.render();
+      });
+      this.$('[data-st-reset-art]')?.addEventListener('click', () => {
+        Object.assign(this.studio, { scale: 1, panX: 0, panY: 0, rotate: 0, opacity: 1, fit: 'cover', tone: 'none', brightness: 0, saturation: 0 });
+        this.syncStudioUi();
+        this.render();
+      });
+
+      this.$('[data-st-bg-color]')?.addEventListener('input', (e) => {
+        e.stopPropagation();
+        this.studio.bgColor = e.target.value;
+        this.syncStudioUi();
+        scheduleRender();
+      });
+      this.$('[data-st-txt-color]')?.addEventListener('input', (e) => {
+        e.stopPropagation();
+        this.studio.textColor = e.target.value;
+        this.syncStudioUi();
+        scheduleRender();
+      });
+      this.querySelectorAll('[data-sl]').forEach((sl) => {
+        sl.addEventListener('input', (e) => {
+          e.stopPropagation();
+          const k = sl.dataset.sl;
+          const mult = (k === 'scale' || k === 'opacity') ? 0.01 : 1;
+          this.studio[k] = Number(sl.value) * mult;
+          this.syncStudioUi();
+          scheduleRender();
+        });
+      });
+
+      const txtIn = this.$('[data-st-text]');
+      txtIn?.addEventListener('input', (e) => {
+        e.stopPropagation();
+        this.studio.text = e.target.value;
+        this.syncStudioUi();
+        scheduleRender();
+      });
+      this.$('[data-st-clear-text]')?.addEventListener('click', () => {
+        this.studio.text = '';
+        if (txtIn) txtIn.value = '';
+        this.syncStudioUi();
+        this.render();
+      });
+
+      const loadFile = (f) => {
+        const errEl = this.$('[data-st-err]');
+        if (errEl) errEl.hidden = true;
+        if (!f) return;
+        if (!f.type.startsWith('image/') || f.size > MAX_ART_BYTES) {
+          if (errEl) { errEl.textContent = this.i18n.studio?.errFile || 'Max 25 MB (PNG/JPG/WebP)'; errEl.hidden = false; }
+          setOpen(true, 'art');
+          return;
+        }
+        const rawUrl = URL.createObjectURL(f);
+        const probe = new Image();
+        probe.onerror = () => {
+          URL.revokeObjectURL(rawUrl);
+          if (errEl) { errEl.textContent = this.i18n.studio?.errFile || 'Invalid image'; errEl.hidden = false; }
+        };
+        probe.onload = async () => {
+          const natW = probe.naturalWidth || 1200, natH = probe.naturalHeight || 1200;
+          const { proxyUrl, hasAlpha, accentHex, imgLum } = await analyzeAndProxyImage(probe, f.type, rawUrl);
+          if (this.customArtUrl && this.customArtUrl !== proxyUrl) URL.revokeObjectURL(this.customArtUrl);
+          this.customArtUrl = proxyUrl;
+          Object.assign(this.studio, {
+            imageUrl: proxyUrl, imgW: natW, imgH: natH, imgLum, fileName: f.name,
+            scale: 1, panX: 0, panY: 0, rotate: 0, fit: hasAlpha ? 'contain' : 'cover', accentHex,
+          });
+          const longSide = Math.max(natW, natH);
+          const dpiEl = this.$('[data-st-dpi]');
+          if (dpiEl) {
+            const tpl = longSide >= 1600 ? this.i18n.studio?.dpiGreat : longSide >= 900 ? this.i18n.studio?.dpiGood : this.i18n.studio?.dpiLow;
+            dpiEl.textContent = (tpl || '{{ w }}×{{ h }} px').replace(/\{\{\s*w\s*\}\}/g, natW).replace(/\{\{\s*h\s*\}\}/g, natH);
+            dpiEl.classList.toggle('is-warn', longSide < 900);
+          }
+          const ulbl = this.$('[data-st-upload-lbl]');
+          if (ulbl) ulbl.textContent = f.name;
+          const dprop = this.$('[data-design-prop]');
+          if (dprop) dprop.value = `wlasny-projekt · ${f.name}`;
+          setOpen(true, 'art');
+        };
+        probe.src = rawUrl;
+      };
+
+      const clearArt = () => {
+        if (this.customArtUrl) { URL.revokeObjectURL(this.customArtUrl); this.customArtUrl = ''; }
+        Object.assign(this.studio, { imageUrl: '', imgLum: null, fileName: '', accentHex: '' });
+        const fi = this.input('custom-art');
+        if (fi) fi.value = '';
+        const ulbl = this.$('[data-st-upload-lbl]');
+        if (ulbl) ulbl.textContent = this.i18n.studio?.upload || 'Upload';
+        const dprop = this.$('[data-design-prop]');
+        if (dprop && dprop.dataset.origProp) dprop.value = dprop.dataset.origProp;
+        this.syncStudioUi();
+        this.render();
+      };
+
+      this.input('custom-art')?.addEventListener('change', (e) => { e.stopPropagation(); loadFile(e.target.files?.[0]); });
+      this.$('[data-st-clear-art]')?.addEventListener('click', clearArt);
+      this.$('[data-st-remove-art]')?.addEventListener('click', clearArt);
+
+      // Drag-and-drop on dropzone
+      const dz = this.$('[data-st-drop]');
+      if (dz) {
+        ['dragenter', 'dragover'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('is-over'); }));
+        ['dragleave', 'drop'].forEach((ev) => dz.addEventListener(ev, () => dz.classList.remove('is-over')));
+        dz.addEventListener('drop', (e) => { e.preventDefault(); loadFile(e.dataTransfer?.files?.[0]); });
+      }
+
+      // Direct pointer drag-to-reposition on 2D preview stage when Wrap Studio is open
+      const stage = this.previewWrap?.querySelector('.odzzi-config__stage');
+      if (stage) {
+        let drag = null;
+        stage.addEventListener('pointerdown', (e) => {
+          if (box.hidden || this.is3D) return;
+          const canPhoto = !!this.studio.imageUrl;
+          const canText = !!this.studio.text.trim();
+          if (!canPhoto && !canText) return;
+          const activeTab = this.$('.odzzi-wstudio__tab.is-active')?.dataset.stab || 'art';
+          const mode = (activeTab === 'text' && canText) || !canPhoto ? 'text' : 'photo';
+          drag = { id: e.pointerId, mode, sx: e.clientX, sy: e.clientY, px: this.studio.panX, py: this.studio.panY, tp: this.studio.textPosY };
+          stage.classList.add('is-dragging');
+          try { stage.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+        });
+        stage.addEventListener('pointermove', (e) => {
+          if (!drag || e.pointerId !== drag.id) return;
+          const rect = stage.getBoundingClientRect();
+          const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+          if (drag.mode === 'text') {
+            this.studio.textPosY = Math.round(Math.max(8, Math.min(90, drag.tp + (dy / Math.max(120, rect.height)) * 90)));
+          } else {
+            this.studio.panX = Math.round(Math.max(-100, Math.min(100, drag.px + (dx / Math.max(80, rect.width * 0.42)) * 100)));
+            this.studio.panY = Math.round(Math.max(-100, Math.min(100, drag.py + (dy / Math.max(140, rect.height * 0.55)) * 100)));
+          }
+          this.syncStudioUi();
+          scheduleRender();
+        });
+        const endDrag = (e) => {
+          if (!drag || e.pointerId !== drag.id) return;
+          drag = null;
+          stage.classList.remove('is-dragging');
+        };
+        stage.addEventListener('pointerup', endDrag);
+        stage.addEventListener('pointercancel', endDrag);
+      }
+
+      this.syncStudioUi();
+    }
+
+    syncStudioUi() {
+      if (!this.studio) return;
+      const st = this.studio;
+      const hasImg = !!st.imageUrl;
+      const setH = (sel, h) => { const el = this.$(sel); if (el) el.hidden = h; };
+      setH('[data-st-art-controls]', !hasImg);
+      setH('[data-st-filemeta]', !hasImg);
+      setH('[data-st-tone-controls]', !hasImg);
+      setH('[data-st-tone-empty]', hasImg);
+      setH('[data-st-bg-row]', st.bgMode !== 'solid');
+      setH('[data-st-clear-text]', !st.text.trim());
+      setH('[data-st-clear-art]', !hasImg);
+
+      const vals = {
+        scale: `${Math.round(st.scale * 100)}%`,
+        panY: `${st.panY > 0 ? '+' : ''}${st.panY}%`,
+        panX: `${st.panX > 0 ? '+' : ''}${st.panX}%`,
+        rotate: `${st.rotate}°`,
+        opacity: `${Math.round(st.opacity * 100)}%`,
+        textSize: String(st.textSize),
+        textPosY: `${st.textPosY}%`,
+        textSpacing: String(st.textSpacing),
+        brightness: `${st.brightness > 0 ? '+' : ''}${st.brightness}%`,
+        saturation: `${st.saturation > 0 ? '+' : ''}${st.saturation}%`,
+      };
+      Object.entries(vals).forEach(([k, v]) => {
+        const el = this.$(`[data-sv="${k}"]`);
+        if (el) el.textContent = v;
+        const sl = this.$(`[data-sl="${k}"]`);
+        if (sl) sl.value = String((k === 'scale' || k === 'opacity') ? Math.round(st[k] * 100) : st[k]);
+      });
+      const bgc = this.$('[data-st-bg-color]'); if (bgc) bgc.value = st.bgColor;
+      const txc = this.$('[data-st-txt-color]'); if (txc) txc.value = st.textColor;
+
+      this.querySelectorAll('[data-sgroup]').forEach((grp) => {
+        const k = grp.dataset.sgroup;
+        grp.querySelectorAll('[data-sval]').forEach((b) => b.classList.toggle('is-active', b.dataset.sval === st[k]));
+      });
+      this.querySelectorAll('[data-sfit]').forEach((b) => b.classList.toggle('is-active', b.dataset.sfit === st.fit));
+      this.querySelectorAll('.odzzi-wstudio__font').forEach((b) => b.classList.toggle('is-active', b.dataset.sfont === st.font));
+      this.querySelectorAll('[data-st-bg-dots] .odzzi-wstudio__dot').forEach((b) => b.classList.toggle('is-active', b.dataset.hex === st.bgColor.toLowerCase()));
+      this.querySelectorAll('[data-st-txt-dots] .odzzi-wstudio__dot').forEach((b) => b.classList.toggle('is-active', b.dataset.hex === st.textColor.toLowerCase()));
+
+      const parts = [];
+      if (hasImg) parts.push(`Grafika: ${st.fileName} (${st.pairMode}, ${st.fit}, ${Math.round(st.scale * 100)}%, ${st.rotate}°)`);
+      if (st.bgMode === 'solid') parts.push(`Tło: ${st.bgColor}`);
+      if (st.text.trim()) parts.push(`Napis: "${st.text.trim()}" (${st.font}, ${st.textDir}, ${st.textColor})`);
+      if (hasImg && st.tone !== 'none') parts.push(`Ton: ${st.tone}`);
+      const sp = this.$('[data-studio-prop]');
+      if (sp) sp.value = parts.join(' | ');
+      const jp = this.$('[data-studio-json-prop]');
+      if (jp) {
+        const hasCustom = hasImg || st.bgMode === 'solid' || !!st.text.trim();
+        jp.value = hasCustom ? JSON.stringify({
+          bgMode: st.bgMode, bgColor: st.bgColor, pairMode: st.pairMode, fit: st.fit,
+          scale: +st.scale.toFixed(2), panX: st.panX, panY: st.panY, rotate: st.rotate, opacity: +st.opacity.toFixed(2),
+          tone: st.tone, brightness: st.brightness, saturation: st.saturation,
+          text: st.text.trim(), font: st.font, textDir: st.textDir, textTarget: st.textTarget,
+          textSize: st.textSize, textPosY: st.textPosY, textColor: st.textColor, textStroke: st.textStroke, textSpacing: st.textSpacing,
+        }) : '';
+      }
     }
 
     setViewMode(mode) {
@@ -1442,11 +1848,11 @@
       const singleOpt = this.options.length === 1;
       const material = singleOpt ? 'Zwykły nadruk' : (this.option('materialIndex') || 'Zwykły nadruk');
       const finish = singleOpt ? (this.options[0] || 'Połysk') : (this.option('finishIndex') || 'Połysk');
-      const svg = previewMarkup(this.uid, this.equipment, this.limits, shape, d, colours, material, finish, this.design.svg, this.design.tile, true, '', this.showBindings2D);
+      const svg = previewMarkup(this.uid, this.equipment, this.limits, shape, d, colours, material, finish, this.design.svg, this.design.tile, true, this.customArtUrl || '', this.showBindings2D, this.studio ? { ...this.studio } : null);
 
       this.previewSvg.setAttribute('viewBox', svg.viewBox);
       this.previewSvg.innerHTML = svg.html;
-      this.last3DState = { equipment: this.equipment, type: shape, dims: d, colours, material, finish, designId: this.design.id, tileSvg: this.design.svg, tile: this.design.tile };
+      this.last3DState = { equipment: this.equipment, type: shape, dims: d, colours, material, finish, designId: this.design.id, tileSvg: this.design.svg, tile: this.design.tile, customImageUrl: this.customArtUrl || '', studio: this.studio ? { ...this.studio } : null };
       if (this.is3D) this.sync3D();
       this.previewBadge.hidden = !sample;
       const note = sample
@@ -1475,7 +1881,8 @@
         return;
       }
       const file = this.input('photo');
-      if (!file.disabled && file.files.length) {
+      const artFile = this.input('custom-art');
+      if ((!file.disabled && file.files.length) || (artFile && artFile.files.length)) {
         e.stopPropagation();
         e.target.enctype = 'multipart/form-data';
       }
