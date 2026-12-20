@@ -1254,6 +1254,7 @@ i18nReady.then(async () => {
     $('#z' + n).name = prop('config.props.zone_' + n);
     $('#z' + n + '-hex').placeholder = t('config.colours.hex_placeholder');
   });
+  $('#preview-card').classList.toggle('is-snowboard', TYPE === 'snowboard');
   $('#preview').setAttribute('aria-label', t(EQ.k.preview));
 
   // Expand / lock full-ski view toggle + Direct drag-to-reposition when Wrap Studio is open!
@@ -2195,6 +2196,38 @@ i18nReady.then(async () => {
     const qTc = '#' + (params.get('tc') || '').trim();
     if (HEX.test(qTc)) studio.textColor = qTc;
   }
+  // Hydrate full cart item state (uploaded artwork thumbnail, dimensions, gear) when clicking "Edytuj projekt" from koszyk.html
+  const editCartId = params.get('edit') || '';
+  if (editCartId) {
+    try {
+      const savedCart = JSON.parse(localStorage.getItem('odzzi-cart') || '[]');
+      const found = savedCart.find((it) => it && it.id === editCartId);
+      if (found) {
+        if (found.dimsLater) {
+          $('#later').checked = true;
+        } else if (found.dimsRaw) {
+          $('#later').checked = false;
+          DIMS.forEach((id) => { if (found.dimsRaw[id] != null && $('#' + id)) $('#' + id).value = String(found.dimsRaw[id]); });
+        }
+        if (found.gearRaw) {
+          if (found.gearRaw.brand) $('#brand').value = found.gearRaw.brand;
+          if (found.gearRaw.model) $('#model').value = found.gearRaw.model;
+          if (found.gearRaw.year) $('#year').value = found.gearRaw.year;
+        }
+        if (found.customArtThumb) {
+          customArtUrl = found.customArtThumb;
+          studio.imageUrl = found.customArtThumb;
+          studio.fileName = found.studio?.fileName || 'wlasna-grafika';
+          if (found.studio?.imgW) studio.imgW = found.studio.imgW;
+          if (found.studio?.imgH) studio.imgH = found.studio.imgH;
+          if (found.studio?.fit) studio.fit = found.studio.fit;
+          if (found.studio?.accentHex) studio.accentHex = found.studio.accentHex;
+          $('#st-upload-lbl').textContent = studio.fileName;
+          $('#design-prop').value = `wlasny-projekt · ${studio.fileName}`;
+        }
+      }
+    } catch { /* ignore */ }
+  }
   syncStudioUi();
   if (params.get('studio') === '1' || params.get('custom') === '1') {
     setStudioOpen(true, qTxt ? 'text' : 'art');
@@ -2239,9 +2272,12 @@ i18nReady.then(async () => {
       uShare.searchParams.set('ttgt', studio.textTarget);
       uShare.searchParams.set('tc', studio.textColor.slice(1));
     }
+    const hasStudioEdits = Boolean(customArtUrl || studio.text.trim() || studio.bgMode === 'solid');
+    if (hasStudioEdits) uShare.searchParams.set('studio', '1');
     if (LANG !== 'pl') uShare.searchParams.set('lang', LANG);
-    // Persist a lightweight <=320px data-URI thumbnail for uploaded blob: artwork so custom-photo builds stay visible in koszyk.html!
+    // Persist a lightweight <=320px data-URI thumbnail for uploaded blob:/data: artwork so custom-photo builds stay visible & editable from koszyk.html!
     const svgClone = $('#preview').cloneNode(true);
+    let savedThumbUri = (customArtUrl && customArtUrl.startsWith('data:') && customArtUrl.length < 180000) ? customArtUrl : '';
     const blobImgs = [...svgClone.querySelectorAll('image')].filter((im) => (im.getAttribute('href') || '').startsWith('blob:'));
     if (blobImgs.length) {
       let thumbUri = '';
@@ -2261,26 +2297,37 @@ i18nReady.then(async () => {
         tc.getContext('2d').drawImage(img, 0, 0, tc.width, tc.height);
         thumbUri = studio.fit === 'contain' ? tc.toDataURL('image/png') : tc.toDataURL('image/jpeg', 0.78);
       } catch { thumbUri = ''; }
+      if (thumbUri && thumbUri.length < 180000) savedThumbUri = thumbUri;
       blobImgs.forEach((im) => {
-        if (thumbUri && thumbUri.length < 180000) im.setAttribute('href', thumbUri);
+        if (savedThumbUri) im.setAttribute('href', savedThumbUri);
         else im.remove();
       });
     }
+    const itemId = editCartId || `item-${Date.now()}`;
+    uShare.searchParams.set('edit', itemId);
     const dObj = $('#later').checked ? null : dims();
+    const gearRaw = { brand: $('#brand').value.trim(), model: $('#model').value.trim(), year: $('#year').value.trim() };
     const item = {
-      id: `item-${Date.now()}`,
+      id: itemId,
       equipment: TYPE,
       designId: design.id,
       designName: customArtUrl ? t('config.custom_art_name') : designName(design),
       isCustomArt: Boolean(customArtUrl),
+      customArtThumb: savedThumbUri,
       finish: finVal,
       shapeId: st ? st.id : '',
       shape: st ? t(`config.types.${st.id}.name`) : '',
       dimsLater: Boolean($('#later').checked),
+      dimsRaw: dObj,
       dims: dObj ? `${dObj.length} cm · ${dObj.tip}-${dObj.waist}-${dObj.tail} mm` : t('config.dims.later_value'),
-      gear: [$('#brand').value.trim(), $('#model').value.trim(), $('#year').value.trim()].filter(Boolean).join(' '),
+      gearRaw,
+      gear: [gearRaw.brand, gearRaw.model, gearRaw.year].filter(Boolean).join(' '),
       studio: {
         fileName: studio.fileName,
+        imgW: studio.imgW,
+        imgH: studio.imgH,
+        fit: studio.fit,
+        accentHex: studio.accentHex,
         bgMode: studio.bgMode,
         bgColor: studio.bgColor,
         pairMode: studio.pairMode,
@@ -2294,7 +2341,13 @@ i18nReady.then(async () => {
     };
     try {
       const cart = JSON.parse(localStorage.getItem('odzzi-cart') || '[]');
-      cart.unshift(item);
+      const idx = editCartId ? cart.findIndex((it) => it && it.id === editCartId) : -1;
+      if (idx >= 0) {
+        item.qty = cart[idx].qty || 1;
+        cart[idx] = item;
+      } else {
+        cart.unshift(item);
+      }
       localStorage.setItem('odzzi-cart', JSON.stringify(cart.slice(0, 12)));
     } catch { /* storage quota fallback */ }
     window.refreshOdzziCartBadge?.();

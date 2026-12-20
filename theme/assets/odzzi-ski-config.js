@@ -1347,6 +1347,7 @@
       this.summary = this.afterBuy.querySelector('[data-summary]');
       document.getElementById(this.formId)?.closest('product-form')?.parentElement?.after(this.afterBuy);
 
+      this.previewCard?.classList.toggle('is-snowboard', this.equipment === 'snowboard');
       this.onExpand = () => {
         const full = this.previewCard.classList.toggle('is-full');
         this.previewWrap.querySelector('[data-expand]')?.setAttribute('aria-pressed', String(full));
