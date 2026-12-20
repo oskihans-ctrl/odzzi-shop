@@ -1382,6 +1382,17 @@ i18nReady.then(async () => {
     if (studio.text.trim()) parts.push(`Napis: "${studio.text.trim()}" (${studio.font}, ${studio.textDir}, ${studio.textColor})`);
     if (hasImg && studio.tone !== 'none') parts.push(`Ton: ${studio.tone}`);
     $('#studio-prop').value = parts.join(' | ');
+    const jsonEl = $('#studio-json-prop');
+    if (jsonEl) {
+      const hasCustom = hasImg || studio.bgMode === 'solid' || !!studio.text.trim();
+      jsonEl.value = hasCustom ? JSON.stringify({
+        bgMode: studio.bgMode, bgColor: studio.bgColor, pairMode: studio.pairMode, fit: studio.fit,
+        scale: +studio.scale.toFixed(2), panX: studio.panX, panY: studio.panY, rotate: studio.rotate, opacity: +studio.opacity.toFixed(2),
+        tone: studio.tone, brightness: studio.brightness, saturation: studio.saturation,
+        text: studio.text.trim(), font: studio.font, textDir: studio.textDir, textTarget: studio.textTarget,
+        textSize: studio.textSize, textPosY: studio.textPosY, textColor: studio.textColor, textStroke: studio.textStroke, textSpacing: studio.textSpacing,
+      }) : '';
+    }
   }
 
   function setStudioOpen(open, tab = null) {
