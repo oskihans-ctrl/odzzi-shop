@@ -250,7 +250,8 @@ a.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0,
   position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 2;
   font-size: 11px; font-weight: 500; color: #475569; white-space: nowrap; pointer-events: none;
 }
-.preview__meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.preview__meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.preview__actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .preview__note { font-size: 12px; color: var(--muted); text-align: left; margin: 0; min-height: 1.5em; }
 .preview__share {
   display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
@@ -403,14 +404,16 @@ body.is-studio-open .preview__stage.has-draggable { cursor: grab; touch-action: 
 body.is-studio-open .preview__stage.is-dragging { cursor: grabbing; }
 @media (max-width: 900px) {
   body.is-studio-open .product__media { position: sticky; top: calc(var(--header-h) + 6px); z-index: 6; }
-  body.is-studio-open .preview:not(.is-3d) { height: 204px; box-shadow: 0 10px 26px rgba(15, 23, 42, .14); }
-  body.is-studio-open .preview:not(.is-3d) .preview__stage { padding: 50px 0 36px; }
-  body.is-studio-open .preview:not(.is-3d) #preview { transform: scale(1.32) translateY(2%); }
+  body.is-studio-open .preview:not(.is-3d) { height: 214px; box-shadow: 0 10px 26px rgba(15, 23, 42, .14); }
+  body.is-studio-open .preview.is-3d { height: 240px; box-shadow: 0 10px 26px rgba(15, 23, 42, .14); }
+  body.is-studio-open .preview:not(.is-3d) .preview__stage { padding: 44px 0 10px; }
+  body.is-studio-open .preview:not(.is-3d) #preview { transform: scale(1.02) translateY(0); }
   body.is-studio-open .switch, body.is-studio-open .preview__meta, body.is-studio-open .mobile-cta { display: none; }
-  body.is-studio-open .wstudio { scroll-margin-top: calc(var(--header-h) + 216px); }
+  body.is-studio-open .wstudio { scroll-margin-top: calc(var(--header-h) + 226px); }
 }
 @media (max-width: 420px) {
-  body.is-studio-open .preview:not(.is-3d) { height: 188px; }
+  body.is-studio-open .preview:not(.is-3d) { height: 198px; }
+  body.is-studio-open .preview.is-3d { height: 224px; }
 }
 @media (max-width: 560px) {
   .wstudio { padding: 10px; }
@@ -702,13 +705,13 @@ body.is-studio-open .preview__stage.is-dragging { cursor: grabbing; }
   .preview__3d-bar::-webkit-scrollbar { display: none; }
   .preview__3d-bar button { padding: 6px 8px; font-size: 10.5px; }
   .preview__3d-drag { font-size: 10px; bottom: 14px; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
-  .preview__meta { flex-wrap: nowrap; justify-content: flex-end; align-items: center; gap: 8px; margin: 10px 0 -38px; position: relative; z-index: 3; pointer-events: none; }
-  .preview__meta .preview__share { pointer-events: auto; padding: 5px 11px; font-size: 11px; }
+  .preview__meta { flex-wrap: nowrap; justify-content: flex-end; align-items: center; gap: 8px; margin: 8px 0 2px; position: static; pointer-events: auto; }
+  .preview__meta .preview__share { pointer-events: auto; padding: 5px 10px; font-size: 11px; }
   .preview__note { display: none; }
   .media-specs { display: none; }
 
   /* Compact title + progress + swipeable design strip 100% visible above sticky bar! */
-  .product h1 { font-size: 22px; margin-bottom: 1px; padding-right: 112px; }
+  .product h1 { font-size: 22px; margin-bottom: 1px; }
   .price { font-size: 14px; margin-bottom: 8px; color: #475569; }
   .progress { margin-bottom: 10px; }
   .field--design {

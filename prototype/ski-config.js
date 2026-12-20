@@ -1247,13 +1247,17 @@ i18nReady.then(async () => {
     requestAnimationFrame(() => { rafPending = false; render(); });
   };
 
-  // Pointer drag on preview stage when Wrap Studio is open: moves uploaded photo (panX/panY) or text (textPosY) directly!
+  // Pointer drag on preview stage when Wrap Studio is open: moves uploaded photo (panX/panY) or text (textPosY) based on active tab!
   let dragState = null;
   const stageEl = $('.preview__stage');
   stageEl.addEventListener('pointerdown', (e) => {
     if (!document.body.classList.contains('is-studio-open') || is3D) return;
-    if (!studio.imageUrl && !studio.text.trim()) return;
-    dragState = { id: e.pointerId, x0: e.clientX, y0: e.clientY, panX0: studio.panX, panY0: studio.panY, tpos0: studio.textPosY, moved: false };
+    const canPhoto = !!studio.imageUrl;
+    const canText = !!studio.text.trim();
+    if (!canPhoto && !canText) return;
+    const activeTab = document.querySelector('.wstudio__tab.is-active')?.dataset.stab || 'art';
+    const mode = (activeTab === 'text' && canText) || !canPhoto ? 'text' : 'photo';
+    dragState = { id: e.pointerId, mode, x0: e.clientX, y0: e.clientY, panX0: studio.panX, panY0: studio.panY, tpos0: studio.textPosY, moved: false };
     stageEl.setPointerCapture?.(e.pointerId);
     stageEl.classList.add('is-dragging');
   });
@@ -1265,23 +1269,26 @@ i18nReady.then(async () => {
     studioDragged = true;
     const rect = stageEl.getBoundingClientRect();
     const h = Math.max(120, rect.height);
-    if (studio.imageUrl) {
+    if (dragState.mode === 'text') {
+      studio.textPosY = Math.max(10, Math.min(90, Math.round(dragState.tpos0 + (dy / h) * 100)));
+    } else {
       studio.panX = Math.max(-100, Math.min(100, Math.round(dragState.panX0 + (dx / Math.max(80, rect.width * 0.42)) * 100)));
       studio.panY = Math.max(-100, Math.min(100, Math.round(dragState.panY0 + (dy / (h * 0.6)) * 100)));
-    } else if (studio.text.trim()) {
-      studio.textPosY = Math.max(10, Math.min(90, Math.round(dragState.tpos0 + (dy / h) * 100)));
     }
     syncStudioUi();
     scheduleRender();
   });
   const endDrag = (e) => {
     if (!dragState || e.pointerId !== dragState.id) return;
+    const wasMoved = dragState.moved;
     stageEl.releasePointerCapture?.(e.pointerId);
     stageEl.classList.remove('is-dragging');
     dragState = null;
+    if (wasMoved) setTimeout(() => { studioDragged = false; }, 0);
   };
   stageEl.addEventListener('pointerup', endDrag);
   stageEl.addEventListener('pointercancel', endDrag);
+  stageEl.addEventListener('lostpointercapture', endDrag);
 
   // 2D hardware bindings toggle (ON by default for photorealistic studio look; hides cleanly to inspect full bare wrap)
   let showBindings2D = true;
@@ -1293,7 +1300,7 @@ i18nReady.then(async () => {
   });
 
   // ---- Minimalist Ödzzi Wrap Studio Engine (Custom Photo + 2048px Proxy + Alpha Detection + 8 Pro Fonts + Presets + i18n) ----
-  const MAX_ART_BYTES = 25 * 1024 * 1024;
+  const MAX_ART_BYTES = 20 * 1024 * 1024;
   let customArtUrl = '';
   const studio = {
     imageUrl: '', imgW: 1200, imgH: 1200, fileName: '',
@@ -1569,7 +1576,8 @@ i18nReady.then(async () => {
     const errEl = $('#st-file-err');
     errEl.hidden = true;
     if (!f) return;
-    if (!f.type.startsWith('image/') || f.size > MAX_ART_BYTES) {
+    const isImgType = (f.type && f.type.startsWith('image/')) || (!f.type && /\.(png|jpe?g|webp)$/i.test(f.name || ''));
+    if (!isImgType || f.size > MAX_ART_BYTES) {
       errEl.textContent = t('site.studio.err_file');
       errEl.hidden = false;
       openStudio('art');
@@ -1648,7 +1656,66 @@ i18nReady.then(async () => {
   dropZone.addEventListener('drop', (e) => loadUploadedFile(e.dataTransfer?.files?.[0]));
   syncStudioUi();
 
-  // Share / Save configuration link (encodes complete build + full Wrap Studio typography & background in URL!)
+  // Escape closes Wrap Studio cleanly on desktop keyboards
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('is-studio-open')) setStudioOpen(false);
+  });
+
+  // One-click PNG studio mockup export (exports live 3D WebGL view or rasterizes 2D SVG cleanly to PNG)
+  const triggerPngDownload = (dataUrl) => {
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = `odzzi-${design?.id || 'wrap'}-${TYPE}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+  $('#btn-download-png')?.addEventListener('click', async () => {
+    if (is3D && viewer3D?.capturePng) {
+      try { triggerPngDownload(viewer3D.capturePng()); return; } catch { /* fallback to 2D */ }
+    }
+    const svgEl = $('#preview');
+    const vb = (svgEl.getAttribute('viewBox') || '0 0 360 960').split(/\s+/).map(Number);
+    const clone = svgEl.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    // Inline blob: image URLs as data URLs so standalone SVG-in-Image renders user artwork without tainting
+    const blobImgs = [...clone.querySelectorAll('image')].filter((im) => (im.getAttribute('href') || '').startsWith('blob:'));
+    for (const im of blobImgs) {
+      try {
+        const res = await fetch(im.getAttribute('href'));
+        const blob = await res.blob();
+        const dataUri = await new Promise((resolve) => {
+          const fr = new FileReader();
+          fr.onload = () => resolve(fr.result);
+          fr.readAsDataURL(blob);
+        });
+        im.setAttribute('href', dataUri);
+      } catch { /* ignore */ }
+    }
+    const xml = new XMLSerializer().serializeToString(clone);
+    const svgUrl = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = 1200; c.height = 1600;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(600, 720, 40, 600, 800, 960);
+      g.addColorStop(0, '#f8fafc');
+      g.addColorStop(1, '#e8eef5');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, c.width, c.height);
+      const sw = vb[2] || 360, sh = vb[3] || 960;
+      const scale = Math.min((c.width - 140) / sw, (c.height - 120) / sh);
+      const dw = sw * scale, dh = sh * scale;
+      ctx.drawImage(img, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+      URL.revokeObjectURL(svgUrl);
+      try { triggerPngDownload(c.toDataURL('image/png')); } catch { /* ignore */ }
+    };
+    img.onerror = () => URL.revokeObjectURL(svgUrl);
+    img.src = svgUrl;
+  });
+
+  // Share / Save configuration link (encodes complete build + full Wrap Studio typography, pair mode & background in URL!)
   $('#btn-share').addEventListener('click', async () => {
     const u = new URL(location.href);
     if (design) u.searchParams.set('wzor', design.id);
@@ -1662,6 +1729,8 @@ i18nReady.then(async () => {
     else u.searchParams.delete('c');
     if (studio.bgMode === 'solid') { u.searchParams.set('bg', 'solid'); u.searchParams.set('bgc', studio.bgColor.slice(1)); }
     else { u.searchParams.delete('bg'); u.searchParams.delete('bgc'); }
+    if (studio.pairMode && studio.pairMode !== 'identical') u.searchParams.set('pair', studio.pairMode);
+    else u.searchParams.delete('pair');
     if (studio.text.trim()) {
       u.searchParams.set('txt', studio.text.trim());
       u.searchParams.set('font', studio.font);
@@ -1955,6 +2024,8 @@ i18nReady.then(async () => {
     const qBgc = '#' + (params.get('bgc') || '').trim();
     if (HEX.test(qBgc)) studio.bgColor = qBgc;
   }
+  const qPair = params.get('pair');
+  if (['identical', 'mirror', 'panorama'].includes(qPair)) studio.pairMode = qPair;
   const qTxt = params.get('txt');
   if (qTxt) {
     studio.text = qTxt.slice(0, 32);

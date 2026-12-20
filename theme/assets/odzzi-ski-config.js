@@ -1155,7 +1155,7 @@
   const FIELDS = ['type', 'year', ...DIMS, 'photo'];
   const COLOUR_PRESETS = ['#ffffff', '#0ea5e9', '#93c5fd', '#0f172a', '#475569', '#be0405', '#f97316', '#facc15', '#15803d', '#9333ea', '#ec4899', '#d6c7a9'];
   const STUDIO_DOTS = ['#ffffff', '#0f172a', '#be0405', '#f97316', '#facc15', '#15803d', '#0284c7', '#9333ea', '#ec4899'];
-  const MAX_ART_BYTES = 25 * 1024 * 1024;
+  const MAX_ART_BYTES = 20 * 1024 * 1024;
   const STUDIO_FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=JetBrains+Mono:wght@700&family=Montserrat:wght@700;800&family=Oswald:wght@700&family=Permanent+Marker&family=Playfair+Display:wght@700&family=Syncopate:wght@700&display=swap';
 
   function loadStudioFontsOnce() {
@@ -1347,6 +1347,8 @@
           const bgc = '#' + (q.get('bgc') || '').trim();
           if (HEX.test(bgc)) this.studio.bgColor = bgc;
         }
+        const qPair = q.get('pair');
+        if (['identical', 'mirror', 'panorama'].includes(qPair)) this.studio.pairMode = qPair;
         const qTxt = q.get('txt');
         if (qTxt) {
           this.studio.text = qTxt.slice(0, 32);
@@ -1388,6 +1390,7 @@
       this.viewer3D?.dispose();
       this.mobileQuery?.removeEventListener('change', this.onMediaChange);
       document.removeEventListener('submit', this.onSubmit, true);
+      if (this._onEscStudio) document.removeEventListener('keydown', this._onEscStudio);
       this.unsubscribe?.();
     }
 
@@ -1468,6 +1471,10 @@
 
       openBtn?.addEventListener('click', () => setOpen(box.hidden));
       closeBtn?.addEventListener('click', () => setOpen(false));
+      this._onEscStudio = (e) => {
+        if (e.key === 'Escape' && document.body.classList.contains('is-studio-open')) setOpen(false);
+      };
+      document.addEventListener('keydown', this._onEscStudio);
       this.querySelectorAll('.odzzi-wstudio__tab').forEach((b) => {
         b.addEventListener('click', () => setOpen(true, b.dataset.stab));
       });
@@ -1564,8 +1571,9 @@
         const errEl = this.$('[data-st-err]');
         if (errEl) errEl.hidden = true;
         if (!f) return;
-        if (!f.type.startsWith('image/') || f.size > MAX_ART_BYTES) {
-          if (errEl) { errEl.textContent = this.i18n.studio?.errFile || 'Max 25 MB (PNG/JPG/WebP)'; errEl.hidden = false; }
+        const isImgType = (f.type && f.type.startsWith('image/')) || (!f.type && /\.(png|jpe?g|webp)$/i.test(f.name || ''));
+        if (!isImgType || f.size > MAX_ART_BYTES) {
+          if (errEl) { errEl.textContent = this.i18n.studio?.errFile || 'Max 20 MB (PNG/JPG/WebP)'; errEl.hidden = false; }
           setOpen(true, 'art');
           return;
         }

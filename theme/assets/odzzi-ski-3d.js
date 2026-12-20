@@ -283,22 +283,24 @@ function buildStudioEnv(THREE, renderer) {
   const envScene = new THREE.Scene();
   envScene.background = new THREE.Color('#141c2b');
 
-  const panel = (color, w, h, x, y, z, rx = 0, ry = 0) => {
+  const panel = (color, w, h, x, y, z, rx = 0, ry = 0, intensity = 1) => {
+    const c = new THREE.Color(color);
+    if (intensity !== 1) c.multiplyScalar(intensity);
     const m = new THREE.Mesh(
       new THREE.PlaneGeometry(w, h),
-      new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }),
+      new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }),
     );
     m.position.set(x, y, z);
     m.rotation.set(rx, ry, 0);
     envScene.add(m);
   };
-  // Tall narrow vertical strip softboxes + angled overhead rocker strip to sweep a razor-crisp highlight down camber & tip bend!
-  panel('#ffffff', 9.0, 9.0, 0, 5.2, 2.2, Math.PI / 2, 0);
-  panel('#ffffff', 0.85, 11.5, -0.85, 1.3, 4.9, 0.08, 0.16);
-  panel('#ffffff', 2.4, 2.6, 0.0, 3.6, 3.8, 0.55, 0.0);
-  panel('#f8fafc', 1.3, 10.5, 1.75, 2.1, 4.4, 0.10, -0.32);
-  panel('#ffffff', 2.2, 11.0, -4.0, 0.6, 3.0, 0, Math.PI / 3.1);
-  panel('#e0f2fe', 1.9, 11.0, 4.3, 0.4, 2.8, 0, -Math.PI / 3.0);
+  // Tall narrow HDR vertical strip softboxes + angled overhead rocker strip so Połysk catches razor-crisp studio lacquer highlights under ACESFilmic!
+  panel('#ffffff', 9.0, 9.0, 0, 5.2, 2.2, Math.PI / 2, 0, 1.35);
+  panel('#ffffff', 0.85, 11.5, -0.85, 1.3, 4.9, 0.08, 0.16, 2.6);
+  panel('#ffffff', 2.4, 2.6, 0.0, 3.6, 3.8, 0.55, 0.0, 2.2);
+  panel('#f8fafc', 1.3, 10.5, 1.75, 2.1, 4.4, 0.10, -0.32, 1.85);
+  panel('#ffffff', 2.2, 11.0, -4.0, 0.6, 3.0, 0, Math.PI / 3.1, 1.45);
+  panel('#e0f2fe', 1.9, 11.0, 4.3, 0.4, 2.8, 0, -Math.PI / 3.0, 1.35);
   // Dark negative-fill flags flanking the strips so gloss contrast reads like studio photography
   panel('#020617', 1.6, 10.0, 0.55, 0.2, 4.6, 0, -0.05);
   panel('#020617', 2.0, 10.0, -2.5, 0.2, 4.0, 0, Math.PI / 5.5);
@@ -440,11 +442,12 @@ function buildSkiBinding(THREE, equipment, type, dims, aoTex, accentMat) {
   const heelY = yAt(heelU), heelZ = surfaceZ(heelU);
 
   // ---- A. MARKER GRIFFON TRIPLE-PIVOT T-BAR TOE PIECE ----
+  const aoMaxW = Math.min(0.080, Math.max(0.056, (dims.waist || 88) / 1000 - 0.006));
   const toeGrp = new THREE.Group();
   toeGrp.position.set(0, toeY, toeZ);
   toeGrp.rotation.x = slopeAt(toeU);
   if (aoMat) {
-    const toeAo = new THREE.Mesh(new THREE.PlaneGeometry(0.082, 0.120), aoMat);
+    const toeAo = new THREE.Mesh(new THREE.PlaneGeometry(aoMaxW, 0.120), aoMat);
     toeAo.position.set(-0.002, -0.002, 0.0008);
     toeAo.userData.noShadow = true;
     toeGrp.add(toeAo);
@@ -557,7 +560,7 @@ function buildSkiBinding(THREE, equipment, type, dims, aoTex, accentMat) {
   heelGrp.position.set(0, heelY, heelZ);
   heelGrp.rotation.x = slopeAt(heelU);
   if (aoMat) {
-    const heelAo = new THREE.Mesh(new THREE.PlaneGeometry(0.080, 0.155), aoMat);
+    const heelAo = new THREE.Mesh(new THREE.PlaneGeometry(aoMaxW, 0.155), aoMat);
     heelAo.position.set(-0.002, -0.012, 0.0008);
     heelAo.userData.noShadow = true;
     heelGrp.add(heelAo);
@@ -824,11 +827,11 @@ function buildSnowboardBindings(THREE, equipment, type, dims, aoTex, accentMat) 
       new THREE.ExtrudeGeometry(ratchetShape, { depth: 0.011, bevelEnabled: true, bevelThickness: 0.0018, bevelSize: 0.0015, bevelSegments: 2 }),
       metalMat,
     );
-    aRatchet.position.set(0.002, st.side * 0.044, 0.054);
+    aRatchet.position.set(0.002, st.side * 0.044, 0.068);
     aRatchet.rotation.x = st.side * 0.55;
     fg.add(aRatchet);
     const aLever = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.007, 0.005), redAccent);
-    aLever.position.set(0.004, st.side * 0.048, 0.064);
+    aLever.position.set(0.004, st.side * 0.048, 0.078);
     aLever.rotation.x = st.side * 0.55;
     fg.add(aLever);
 
@@ -1182,6 +1185,7 @@ export async function createSki3DViewer(container) {
   controls.enablePan = false;
   controls.minDistance = 1.2;
   controls.maxDistance = 6.2;
+  controls.maxPolarAngle = Math.PI * 0.54;
   controls.autoRotate = true;
   controls.autoRotateSpeed = 1.15;
   controls.target.set(0, -0.05, 0);
@@ -1510,5 +1514,10 @@ export async function createSki3DViewer(container) {
     renderer.dispose();
   }
 
-  return { update, setView, toggleSpin, toggleBindings, setActive, resize, dispose };
+  function capturePng() {
+    renderer.render(scene, camera);
+    return renderer.domElement.toDataURL('image/png');
+  }
+
+  return { update, setView, toggleSpin, toggleBindings, setActive, resize, capturePng, dispose };
 }
