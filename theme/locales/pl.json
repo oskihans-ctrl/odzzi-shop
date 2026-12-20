@@ -841,7 +841,20 @@
       "step2_t": "Dopasuj kształt i sprawdź w 3D",
       "step2_d": "Podajesz model lub wymiary — od razu oglądasz swoje narty w 2D i 3D.",
       "step3_t": "Drukujemy 1:1, naklejasz w 20 min",
-      "step3_d": "Laminat UV Połysk lub Mat odporny na mróz i krawędzie. Rakla w zestawie."
+      "step3_d": "Laminat UV Połysk lub Mat odporny na mróz i krawędzie. Rakla w zestawie.",
+      "preset_group": "Podgląd przykładowych projektów",
+      "preset_karbon": "Karbon + Napis",
+      "preset_forest": "Leśny Duch · Mat",
+      "categories": "Kategorie",
+      "designs_count": "15 wzorów",
+      "custom_title": "Własny projekt",
+      "custom_sub": "Wgraj swoją grafikę",
+      "skis": "Narty",
+      "snowboard": "Snowboard",
+      "bikes": "Rowery",
+      "soon": "Wkrótce",
+      "buy": "Kupuję",
+      "all_designs": "Wszystkie wzory"
     }
   }
 }

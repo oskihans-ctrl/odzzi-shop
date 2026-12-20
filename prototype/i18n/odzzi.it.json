@@ -283,6 +283,19 @@
     "step2_t": "Adatta la forma e guarda in 3D",
     "step2_d": "Inserisci modello o misure — controlla subito i tuoi sci in 2D e 3D.",
     "step3_t": "Stampato 1:1, applicato in 20 min",
-    "step3_d": "Laminato UV Lucido o Opaco anti-gelo e anti-lamine. Spatola inclusa."
+    "step3_d": "Laminato UV Lucido o Opaco anti-gelo e anti-lamine. Spatola inclusa.",
+    "preset_group": "Esempi di grafiche",
+    "preset_karbon": "Carbonio + Scritta",
+    "preset_forest": "Spirito del Bosco · Opaco",
+    "categories": "Categorie",
+    "designs_count": "15 grafiche",
+    "custom_title": "Progetto su misura",
+    "custom_sub": "Carica la tua grafica",
+    "skis": "Sci",
+    "snowboard": "Snowboard",
+    "bikes": "Bici",
+    "soon": "In arrivo",
+    "buy": "Acquista",
+    "all_designs": "Tutte le grafiche"
   }
 }

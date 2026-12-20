@@ -20,8 +20,6 @@
           "type": "tile",
           "settings": {
             "design_id": "red-line",
-            "title": "Narty",
-            "subtitle": "15 wzorów",
             "link": "shopify://collections/all"
           }
         },
@@ -29,26 +27,19 @@
           "type": "tile",
           "settings": {
             "design_id": "fala-puchu",
-            "title": "Snowboard",
-            "subtitle": "15 wzorów",
             "link": "shopify://collections/all"
           }
         },
         "tile_3": {
           "type": "tile",
           "settings": {
-            "design_id": "szczyt-formy",
-            "title": "Własny projekt",
-            "subtitle": "Wgraj swoją grafikę",
-            "link": "shopify://collections/all"
+            "design_id": "szczyt-formy"
           }
         },
         "tile_4": {
           "type": "tile",
           "settings": {
-            "design_id": "karbon-hexa",
-            "title": "Rowery",
-            "subtitle": "Wkrótce"
+            "design_id": "karbon-hexa"
           }
         }
       },
@@ -59,7 +50,6 @@
         "tile_4"
       ],
       "settings": {
-        "heading": "Kategorie",
         "heading_size": "h2",
         "color_scheme": "scheme-1",
         "padding_top": 64,
@@ -69,48 +59,12 @@
     "banners": {
       "type": "odzzi-pattern-banners",
       "blocks": {
-        "banner_1": {
-          "type": "banner",
-          "settings": {
-            "design_id": "red-line",
-            "button_label": "Kupuję"
-          }
-        },
-        "banner_2": {
-          "type": "banner",
-          "settings": {
-            "design_id": "kropka-nad-o",
-            "button_label": "Kupuję"
-          }
-        },
-        "banner_3": {
-          "type": "banner",
-          "settings": {
-            "design_id": "lesny-duch",
-            "button_label": "Kupuję"
-          }
-        },
-        "banner_4": {
-          "type": "banner",
-          "settings": {
-            "design_id": "szachownica",
-            "button_label": "Kupuję"
-          }
-        },
-        "banner_5": {
-          "type": "banner",
-          "settings": {
-            "design_id": "apres-sunset",
-            "button_label": "Kupuję"
-          }
-        },
-        "banner_6": {
-          "type": "banner",
-          "settings": {
-            "design_id": "prad-zmienny",
-            "button_label": "Kupuję"
-          }
-        }
+        "banner_1": { "type": "banner", "settings": { "design_id": "red-line" } },
+        "banner_2": { "type": "banner", "settings": { "design_id": "kropka-nad-o" } },
+        "banner_3": { "type": "banner", "settings": { "design_id": "lesny-duch" } },
+        "banner_4": { "type": "banner", "settings": { "design_id": "szachownica" } },
+        "banner_5": { "type": "banner", "settings": { "design_id": "apres-sunset" } },
+        "banner_6": { "type": "banner", "settings": { "design_id": "prad-zmienny" } }
       },
       "block_order": [
         "banner_1",
@@ -121,7 +75,6 @@
         "banner_6"
       ],
       "settings": {
-        "button_label": "Zobacz wszystkie wzory",
         "button_link": "shopify://collections/all",
         "color_scheme": "scheme-1"
       }

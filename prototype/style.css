@@ -198,8 +198,8 @@ a.cat:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(15, 23, 
 .studio-spot__svg { width: auto; max-width: 100%; height: 370px; display: block; animation: odzziFade .22s ease-out; }
 @media (max-width: 860px) {
   .studio-spot { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .studio-spot__stage { order: -1; min-height: 290px; max-height: 320px; }
-  .studio-spot__svg { height: 290px; }
+  .studio-spot__stage { order: -1; min-height: 296px; max-height: 320px; }
+  .studio-spot__svg { height: 268px; }
   .studio-spot__cta, .studio-spot__cta .btn { width: 100%; text-align: center; }
 }
 

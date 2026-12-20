@@ -14,16 +14,59 @@
   }
 {%- endstyle -%}
 
+{%- liquid
+  assign root_base = routes.root_url
+  unless root_base == '/'
+    assign root_base = root_base | append: '/'
+  endunless
+  assign sec_heading = section.settings.heading
+  if sec_heading == blank
+    assign sec_heading = 'odzzi.home.categories' | t
+  endif
+-%}
+
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width section-{{ section.id }}-padding">
-    {%- if section.settings.heading != blank -%}
-      <h2 class="odzzi-tiles__title {{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+    {%- if sec_heading != blank -%}
+      <h2 class="odzzi-tiles__title {{ section.settings.heading_size }}">{{ sec_heading | escape }}</h2>
     {%- endif -%}
     <ul class="odzzi-tiles__grid" role="list">
       {%- for block in section.blocks -%}
-        {%- capture design_style -%}
-          {%- render 'odzzi-design-bg', id: block.settings.design_id -%}
-        {%- endcapture -%}
+        {%- liquid
+          capture design_style
+            render 'odzzi-design-bg', id: block.settings.design_id
+          endcapture
+          assign tile_title = block.settings.title
+          assign tile_sub = block.settings.subtitle
+          assign tile_link = block.settings.link
+          if tile_title == blank
+            case block.settings.design_id
+              when 'red-line'
+                assign tile_title = 'odzzi.home.skis' | t
+                if tile_sub == blank
+                  assign tile_sub = 'odzzi.home.designs_count' | t
+                endif
+              when 'fala-puchu'
+                assign tile_title = 'odzzi.home.snowboard' | t
+                if tile_sub == blank
+                  assign tile_sub = 'odzzi.home.designs_count' | t
+                endif
+              when 'szczyt-formy'
+                assign tile_title = 'odzzi.home.custom_title' | t
+                if tile_sub == blank
+                  assign tile_sub = 'odzzi.home.custom_sub' | t
+                endif
+                if tile_link == blank
+                  assign tile_link = root_base | append: 'products/szczyt-formy?studio=1'
+                endif
+              when 'karbon-hexa'
+                assign tile_title = 'odzzi.home.bikes' | t
+                if tile_sub == blank
+                  assign tile_sub = 'odzzi.home.soon' | t
+                endif
+            endcase
+          endif
+        -%}
         {%- capture tile_inner -%}
           {%- if block.settings.image != blank -%}
             {{
@@ -37,15 +80,15 @@
             <span class="odzzi-media odzzi-ph--{{ forloop.index0 | modulo: 4 }}"></span>
           {%- endif -%}
           <span class="odzzi-tile__text">
-            {{- block.settings.title | escape -}}
-            {%- if block.settings.subtitle != blank -%}
-              <small class="odzzi-tile__sub">{{ block.settings.subtitle | escape }}</small>
+            {{- tile_title | escape -}}
+            {%- if tile_sub != blank -%}
+              <small class="odzzi-tile__sub">{{ tile_sub | escape }}</small>
             {%- endif -%}
           </span>
         {%- endcapture -%}
         <li {{ block.shopify_attributes }}>
-          {%- if block.settings.link != blank -%}
-            <a class="odzzi-tile" href="{{ block.settings.link }}">{{ tile_inner }}</a>
+          {%- if tile_link != blank -%}
+            <a class="odzzi-tile" href="{{ tile_link }}">{{ tile_inner }}</a>
           {%- else -%}
             <div class="odzzi-tile">{{ tile_inner }}</div>
           {%- endif -%}

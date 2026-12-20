@@ -1406,7 +1406,7 @@
           if (['vertical', 'stacked', 'horizontal'].includes(qDir)) this.studio.textDir = qDir;
           const qTsize = parseInt(q.get('tsize'), 10);
           if (qTsize >= 10 && qTsize <= 68) this.studio.textSize = qTsize;
-          const qTpos = parseInt(q.get('tpos'), 10);
+          const qTpos = parseInt(q.get('tpos') || q.get('ty'), 10);
           if (qTpos >= 8 && qTpos <= 92) this.studio.textPosY = qTpos;
           const qTstroke = q.get('tstroke');
           if (['none', 'dark', 'light'].includes(qTstroke)) this.studio.textStroke = qTstroke;
@@ -1420,7 +1420,7 @@
         }
         this.syncStudioUi();
         if (q.get('studio') === '1' || q.get('custom') === '1') {
-          this._setStudioOpen?.(true, 'art');
+          this._setStudioOpen?.(true, qTxt ? 'text' : 'art');
         }
       }
       this.render();

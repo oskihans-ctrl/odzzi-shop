@@ -817,7 +817,20 @@
       "step2_t": "Form anpassen & in 3D prüfen",
       "step2_d": "Modell oder Maße eingeben — sofortige 2D- und 3D-Vorschau auf deinen Ski.",
       "step3_t": "1:1 gedruckt, in 20 Min. geklebt",
-      "step3_d": "UV-Laminat in Glanz oder Matt gegen Frost, Sonne und Kanten. Inkl. Rakel."
+      "step3_d": "UV-Laminat in Glanz oder Matt gegen Frost, Sonne und Kanten. Inkl. Rakel.",
+      "preset_group": "Beispiel-Vorlagen",
+      "preset_karbon": "Karbon + Text",
+      "preset_forest": "Waldgeist · Matt",
+      "categories": "Kategorien",
+      "designs_count": "15 Designs",
+      "custom_title": "Eigenes Design",
+      "custom_sub": "Lade dein Motiv hoch",
+      "skis": "Ski",
+      "snowboard": "Snowboard",
+      "bikes": "Bikes",
+      "soon": "Demnächst",
+      "buy": "Kaufen",
+      "all_designs": "Alle Designs"
     }
   }
 }

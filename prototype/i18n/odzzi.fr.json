@@ -283,6 +283,19 @@
     "step2_t": "Ajustez la forme et vérifiez en 3D",
     "step2_d": "Saisissez votre modèle ou vos cotes — aperçu 2D et 3D en temps réel.",
     "step3_t": "Imprimé 1:1, posé en 20 min",
-    "step3_d": "Laminé UV Brillant ou Mat résistant au gel et aux carres. Raclette incluse."
+    "step3_d": "Laminé UV Brillant ou Mat résistant au gel et aux carres. Raclette incluse.",
+    "preset_group": "Exemples de projets",
+    "preset_karbon": "Carbone + Texte",
+    "preset_forest": "Esprit des Bois · Mat",
+    "categories": "Catégories",
+    "designs_count": "15 motifs",
+    "custom_title": "Projet sur mesure",
+    "custom_sub": "Importez votre visuel",
+    "skis": "Skis",
+    "snowboard": "Snowboard",
+    "bikes": "Vélos",
+    "soon": "Bientôt",
+    "buy": "Acheter",
+    "all_designs": "Tous les motifs"
   }
 }

@@ -817,7 +817,20 @@
       "step2_t": "Match your shape & view in 3D",
       "step2_d": "Enter your model or dimensions — inspect your exact topsheet in 2D and 3D.",
       "step3_t": "Printed 1:1, applied in 20 min",
-      "step3_d": "UV Gloss or Matte laminate built for frost, sun and edges. Squeegee included."
+      "step3_d": "UV Gloss or Matte laminate built for frost, sun and edges. Squeegee included.",
+      "preset_group": "Example wrap presets",
+      "preset_karbon": "Carbon + Text",
+      "preset_forest": "Forest Spirit · Matte",
+      "categories": "Categories",
+      "designs_count": "15 designs",
+      "custom_title": "Custom design",
+      "custom_sub": "Upload your artwork",
+      "skis": "Skis",
+      "snowboard": "Snowboard",
+      "bikes": "Bikes",
+      "soon": "Coming soon",
+      "buy": "Buy",
+      "all_designs": "All designs"
     }
   }
 }

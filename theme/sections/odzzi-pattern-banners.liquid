@@ -34,8 +34,12 @@
         <span class="odzzi-media odzzi-ph--{{ forloop.index0 | modulo: 6 }}"></span>
       {%- endif -%}
       <h2 class="odzzi-banner__title">{{ title | escape }}</h2>
-      {%- if block.settings.button_label != blank -%}
-        <span class="odzzi-banner__btn">{{ block.settings.button_label | escape }}</span>
+      {%- assign b_lbl = block.settings.button_label -%}
+      {%- if b_lbl == blank -%}
+        {%- assign b_lbl = 'odzzi.home.buy' | t -%}
+      {%- endif -%}
+      {%- if b_lbl != blank -%}
+        <span class="odzzi-banner__btn">{{ b_lbl | escape }}</span>
       {%- endif -%}
     {%- endcapture -%}
     {%- if link != blank -%}
@@ -45,10 +49,14 @@
     {%- endif -%}
   {%- endfor -%}
 
-  {%- if section.settings.button_label != blank -%}
+  {%- assign more_lbl = section.settings.button_label -%}
+  {%- if more_lbl == blank -%}
+    {%- assign more_lbl = 'odzzi.home.all_designs' | t -%}
+  {%- endif -%}
+  {%- if more_lbl != blank -%}
     <div class="odzzi-banners__more">
       <a class="button button--primary" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
-        {{- section.settings.button_label | escape -}}
+        {{- more_lbl | escape -}}
       </a>
     </div>
   {%- endif -%}

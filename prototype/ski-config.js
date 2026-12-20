@@ -2131,7 +2131,7 @@ i18nReady.then(async () => {
     if (['vertical', 'stacked', 'horizontal'].includes(qDir)) studio.textDir = qDir;
     const qTsize = parseInt(params.get('tsize'), 10);
     if (qTsize >= 10 && qTsize <= 68) studio.textSize = qTsize;
-    const qTpos = parseInt(params.get('tpos'), 10);
+    const qTpos = parseInt(params.get('tpos') || params.get('ty'), 10);
     if (qTpos >= 8 && qTpos <= 92) studio.textPosY = qTpos;
     const qTstroke = params.get('tstroke');
     if (['none', 'dark', 'light'].includes(qTstroke)) studio.textStroke = qTstroke;
@@ -2144,7 +2144,7 @@ i18nReady.then(async () => {
   }
   syncStudioUi();
   if (params.get('studio') === '1' || params.get('custom') === '1') {
-    setStudioOpen(true, 'art');
+    setStudioOpen(true, qTxt ? 'text' : 'art');
   }
 
   form.addEventListener('input', render);
