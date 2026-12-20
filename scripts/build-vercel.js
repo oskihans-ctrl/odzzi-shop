@@ -56,6 +56,12 @@ for (const f of fs.readdirSync(dist)) {
     const p = path.join(dist, f);
     let s = fs.readFileSync(p, 'utf8');
     s = s.replace(/(href|src)="(style\.css|layout\.js|ski-config\.js)"/g, `$1="$2?v=${v}"`);
+    if (f === 'index.html') {
+      s = s.replace(/media\/(spot-[a-z0-9-]+\.jpg)(?!\?v=)/g, (m, n) => {
+        const h = mediaHash(n);
+        return h ? `media/${n}?v=${h}` : m;
+      });
+    }
     if (f === 'index.html' && s.includes('<!-- HERO_VIDEO_SOURCES -->')) {
       const srcs = [
         webmHash ? `<source src="media/hero.webm?v=${webmHash}" type="video/webm">` : '',

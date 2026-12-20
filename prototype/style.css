@@ -76,11 +76,7 @@ a:focus-visible, summary:focus-visible, .btn:focus-visible, button:focus-visible
 .hero__media { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .hero__ambient {
   position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse 80% 60% at 50% 18%, rgba(56, 189, 248, .18) 0%, transparent 62%),
-    radial-gradient(ellipse 65% 55% at 82% 82%, rgba(190, 4, 5, .20) 0%, transparent 60%),
-    repeating-linear-gradient(-35deg, rgba(255, 255, 255, .045) 0 2px, transparent 2px 30px),
-    linear-gradient(160deg, #070b14 0%, #0f172a 52%, #182338 100%);
+  background: #0d1117;
 }
 .hero__video {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -162,45 +158,42 @@ a.cat:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(15, 23, 
 .cat--soon::before { content: attr(data-soon); position: absolute; top: 12px; right: 12px; z-index: 2; padding: 4px 10px; background: var(--dark); color: #fff; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; }
 @media (max-width: 760px) { .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .section { padding: 44px 0; } }
 
-/* Wrap Studio spotlight card with interactive live wrapped skis/snowboard stage */
+/* Wrap Studio spotlight card — clean editorial white surface (no AI gradients) */
 .studio-spot {
-  display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(240px, .82fr); align-items: center; gap: 32px;
-  padding: clamp(24px, 4vw, 44px); border-radius: 18px; color: #fff;
-  background:
-    radial-gradient(ellipse 60% 90% at 92% 20%, rgba(190, 4, 5, .28) 0%, transparent 65%),
-    radial-gradient(ellipse 55% 80% at 12% 85%, rgba(14, 165, 233, .22) 0%, transparent 60%),
-    linear-gradient(135deg, #0b1120 0%, #152238 100%);
-  border: 1px solid rgba(255, 255, 255, .10);
-  box-shadow: 0 18px 42px rgba(15, 23, 42, .16);
+  display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(240px, .82fr); align-items: center; gap: 36px;
+  padding: clamp(28px, 4.2vw, 48px); border-radius: 18px; color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, .05);
 }
 .studio-spot__copy { max-width: 620px; min-width: 0; }
 .studio-spot__kicker {
-  display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: .16em; color: #38bdf8; margin-bottom: 10px;
+  display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .16em; color: var(--accent); margin-bottom: 10px;
 }
-.studio-spot h2 { color: #fff; font-size: clamp(22px, 3vw, 34px); font-weight: 800; line-height: 1.15; margin: 0 0 12px; }
-.studio-spot p { margin: 0 0 12px; color: rgba(255, 255, 255, .82); font-size: 14.5px; }
-.studio-spot__presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 14px; }
+.studio-spot h2 { color: #0f172a; font-size: clamp(22px, 3vw, 34px); font-weight: 800; line-height: 1.14; margin: 0 0 12px; }
+.studio-spot p { margin: 0 0 12px; color: #475569; font-size: 14.5px; }
+.studio-spot__presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
 .studio-spot__chip {
-  border: 1px solid rgba(255, 255, 255, .24); background: rgba(255, 255, 255, .08); color: #e2e8f0;
+  border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
   border-radius: 999px; padding: 7px 14px; font-family: inherit; font-size: 12px; font-weight: 700;
   cursor: pointer; transition: background .15s, border-color .15s, color .15s;
 }
-.studio-spot__chip:hover { background: rgba(255, 255, 255, .16); color: #fff; }
-.studio-spot__chip.is-active { background: #fff; border-color: #fff; color: #0f172a; }
-.studio-spot__pills { font-size: 12px !important; font-weight: 700; letter-spacing: .05em; color: rgba(255, 255, 255, .64) !important; margin-bottom: 20px !important; }
+.studio-spot__chip:hover { background: #f1f5f9; border-color: #94a3b8; color: #0f172a; }
+.studio-spot__chip.is-active { background: #0f172a; border-color: #0f172a; color: #fff; }
+.studio-spot__pills { font-size: 12px !important; font-weight: 700; letter-spacing: .04em; color: #64748b !important; margin-bottom: 22px !important; }
 .studio-spot__cta { display: flex; flex-wrap: wrap; gap: 10px; }
 .studio-spot__stage {
   position: relative; overflow: hidden; justify-self: center;
   width: 100%; max-width: 340px; aspect-ratio: 2 / 3; max-height: 460px;
   border-radius: 16px; background: #1e293b;
-  border: 1px solid rgba(255, 255, 255, .14);
-  box-shadow: 0 18px 40px rgba(2, 6, 23, .45);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, .12);
   cursor: zoom-out;
 }
 .studio-spot__stage::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
-  background: linear-gradient(to top, rgba(11, 17, 32, .84) 0%, rgba(11, 17, 32, .18) 26%, rgba(11, 17, 32, 0) 48%);
+  background: linear-gradient(to top, rgba(15, 23, 42, .52) 0%, rgba(15, 23, 42, 0) 24%);
   transition: opacity .45s ease;
 }
 .studio-spot__img {
@@ -987,14 +980,14 @@ body.is-studio-open .preview__stage.is-dragging { cursor: grabbing; }
   letter-spacing: .06em; text-decoration: none; color: #475569; transition: background .15s, color .15s;
 }
 .dequip a.is-active { background: var(--dark); color: #fff; }
-.dcard--studio { padding: 7px; border-radius: 12px; border: 1.5px dashed #0369a1; background: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 100%); }
+.dcard--studio { padding: 7px; border-radius: 12px; border: 1.5px solid #e2e8f0; background: #ffffff; }
 .dcard--studio .dcard__tile {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-  background: radial-gradient(circle at 30% 25%, #0ea5e9 0%, #0f172a 78%); color: #fff; padding: 16px; text-align: center;
+  background: #111827; color: #fff; padding: 16px; text-align: center;
 }
 .dcard--studio .dcard__tile strong { font-size: 14px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
-.dcard--studio .dcard__tile small { font-size: 11px; opacity: .82; }
-.dcard--studio .dcard__sub { color: #0369a1; font-weight: 700; }
+.dcard--studio .dcard__tile small { font-size: 11px; opacity: .78; }
+.dcard--studio .dcard__sub { color: var(--accent); font-weight: 700; }
 
 /* mobile slide-out drawer */
 .menu { display: none; position: relative; }

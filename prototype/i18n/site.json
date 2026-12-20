@@ -88,7 +88,8 @@
       "custom_sub": "Wgraj swoją grafikę",
       "skis": "Narty",
       "snowboard": "Snowboard",
-      "spot_hover_hint": "Najedź, aby rozwinąć całość"
+      "spot_hover_hint": "Najedź, aby rozwinąć całość",
+      "spot_tap_hint": "Dotknij, aby zobaczyć całość"
     },
     "product": {
       "design": "Wzór",
@@ -275,7 +276,8 @@
       "custom_sub": "Upload your artwork",
       "skis": "Skis",
       "snowboard": "Snowboard",
-      "spot_hover_hint": "Hover to expand full view"
+      "spot_hover_hint": "Hover to expand full view",
+      "spot_tap_hint": "Tap to see full view"
     },
     "product": {
       "design": "Design",
@@ -462,7 +464,8 @@
       "custom_sub": "Lade dein Motiv hoch",
       "skis": "Ski",
       "snowboard": "Snowboard",
-      "spot_hover_hint": "Für Gesamtansicht fahren"
+      "spot_hover_hint": "Maus bewegen für Gesamtansicht",
+      "spot_tap_hint": "Tippen für Gesamtansicht"
     },
     "product": {
       "design": "Design",
@@ -649,7 +652,8 @@
       "custom_sub": "Importez votre visuel",
       "skis": "Skis",
       "snowboard": "Snowboard",
-      "spot_hover_hint": "Survolez pour voir en entier"
+      "spot_hover_hint": "Survolez pour voir en entier",
+      "spot_tap_hint": "Touchez pour voir en entier"
     },
     "product": {
       "design": "Motif",
@@ -836,7 +840,8 @@
       "custom_sub": "Carica la tua grafica",
       "skis": "Sci",
       "snowboard": "Snowboard",
-      "spot_hover_hint": "Passa sopra per vedere tutto"
+      "spot_hover_hint": "Passa sopra per vedere tutto",
+      "spot_tap_hint": "Tocca per vedere tutto"
     },
     "product": {
       "design": "Grafica",

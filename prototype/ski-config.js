@@ -797,6 +797,24 @@ function studioArtworkLayer(uid, st, boardIdx, equipment, x0, cy, len, hLocal, p
 }
 
 // Renders custom ski/snowboard typography INSIDE the topsheet clip (under PBT weave, grain, clearcoat sheen & bindings!)
+let _txtMeasureCtx = null;
+function measureStudioTextWidth(str, fontDef, fs, spacing) {
+  const chars = [...str];
+  const tracking = Math.max(0, chars.length - 1) * (spacing * 0.55);
+  if (typeof document !== 'undefined') {
+    if (!_txtMeasureCtx) {
+      const c = document.createElement('canvas');
+      _txtMeasureCtx = c.getContext && c.getContext('2d');
+    }
+    if (_txtMeasureCtx) {
+      _txtMeasureCtx.font = `${fontDef.weight} ${fs}px ${fontDef.family}`;
+      const w = _txtMeasureCtx.measureText(str).width;
+      if (w > 0) return w + tracking;
+    }
+  }
+  return chars.length * fs * 0.62 + tracking;
+}
+
 function studioTextLayer(st, boardIdx, equipment, x0, cy, len, hLocal, portrait) {
   const txt = st.text.trim();
   if (!txt) return '';
@@ -831,7 +849,7 @@ function studioTextLayer(st, boardIdx, equipment, x0, cy, len, hLocal, portrait)
   }
   if (st.textDir === 'vertical') {
     const maxLen = len * 0.86;
-    const estLen = [...txt].length * fs * 0.62 + Math.max(0, [...txt].length - 1) * (st.textSpacing * 0.55);
+    const estLen = measureStudioTextWidth(txt, fontDef, fs, st.textSpacing);
     const vFs = estLen > maxLen ? Math.max(7.5, fs * (maxLen / estLen)) : fs;
     const vStrokeW = st.textStroke === 'none' ? 0 : Math.max(1.4, vFs * 0.14);
     const vStrokeAttrs = st.textStroke === 'none'
@@ -848,7 +866,7 @@ function studioTextLayer(st, boardIdx, equipment, x0, cy, len, hLocal, portrait)
   }
   // Horizontal across tip/waist/tail: scale font-size proportionally (never stretch/squish glyphs with lengthAdjust!)
   const maxW = 2 * hLocal * 0.84;
-  const estW = txt.length * fs * 0.62 + Math.max(0, txt.length - 1) * (st.textSpacing * 0.55);
+  const estW = measureStudioTextWidth(txt, fontDef, fs, st.textSpacing);
   const fitFs = estW > maxW ? Math.max(7.5, fs * (maxW / estW)) : fs;
   const fitStrokeW = st.textStroke === 'none' ? 0 : Math.max(1.4, fitFs * 0.14);
   const fitStrokeAttrs = st.textStroke === 'none'
@@ -886,12 +904,14 @@ function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, 
   // Detect if customer typography reaches the tail zone so factory spec/wordmark never collides with user text!
   const hasUserTxt = !!(st && st.text && st.text.trim());
   const txtIsOnThisSki = hasUserTxt && !(equipment === 'ski' && ((st.textTarget === 'left' && (portrait ? boardIdx !== 1 : boardIdx !== 0)) || (st.textTarget === 'right' && (portrait ? boardIdx === 1 : boardIdx === 0))));
+  const txtFontDef = txtIsOnThisSki ? (STUDIO_FONT_MAP[st.font] || STUDIO_FONTS[0]) : null;
+  const txtFs = txtIsOnThisSki ? st.textSize * (equipment === 'snowboard' ? 1.55 : 0.92) : 0;
   const estTxtHalfLenFrac = txtIsOnThisSki
     ? (st.textDir === 'vertical'
-        ? (st.text.trim().length * st.textSize * 0.62) / (2 * len)
+        ? Math.min(len * 0.86, measureStudioTextWidth(st.text.trim(), txtFontDef, txtFs, st.textSpacing)) / (2 * len)
         : st.textDir === 'stacked'
-          ? (st.text.trim().length * st.textSize * 0.92) / (2 * len)
-          : (st.textSize * 0.7) / len)
+          ? ([...st.text.trim()].length * txtFs * 0.92) / (2 * len)
+          : (txtFs * 0.7) / len)
     : 0;
   const txtBottomFrac = txtIsOnThisSki ? (st.textPosY / 100) + estTxtHalfLenFrac : 0;
   const hideTailSpec = txtBottomFrac > 0.69;
@@ -1393,13 +1413,15 @@ i18nReady.then(async () => {
     const bindWarn = $('#st-bind-warn');
     if (bindWarn) {
       const txtVal = studio.text.trim();
-      const refLen = TYPE === 'snowboard' ? 380 : 400;
+      const refLen = TYPE === 'snowboard' ? 798 : 816;
+      const fontDef = STUDIO_FONT_MAP[studio.font] || STUDIO_FONTS[0];
+      const fs = studio.textSize * (TYPE === 'snowboard' ? 1.55 : 0.92);
       const halfFrac = txtVal
         ? (studio.textDir === 'vertical'
-            ? (txtVal.length * studio.textSize * (TYPE === 'snowboard' ? 1.55 : 0.92) * 0.60) / (2 * refLen)
+            ? Math.min(refLen * 0.86, measureStudioTextWidth(txtVal, fontDef, fs, studio.textSpacing)) / (2 * refLen)
             : studio.textDir === 'stacked'
-              ? (txtVal.length * studio.textSize * (TYPE === 'snowboard' ? 1.55 : 0.92) * 0.92) / (2 * refLen)
-              : (studio.textSize * 0.0012))
+              ? ([...txtVal].length * fs * 0.92) / (2 * refLen)
+              : (fs * 0.7) / refLen)
         : 0;
       const topF = studio.textPosY / 100 - halfFrac;
       const botF = studio.textPosY / 100 + halfFrac;
@@ -1407,6 +1429,12 @@ i18nReady.then(async () => {
         ? (botF > 0.405 && topF < 0.71)
         : ((botF > 0.24 && topF < 0.42) || (botF > 0.58 && topF < 0.76)));
       bindWarn.hidden = !hitsBind;
+      if (txtVal && document.fonts && typeof document.fonts.load === 'function') {
+        const spec = `${fontDef.weight} 26px ${fontDef.family}`;
+        if (!document.fonts.check(spec, txtVal)) {
+          document.fonts.load(spec, txtVal).then(() => { if (design) render(); }).catch(() => {});
+        }
+      }
     }
     const stageEl = document.querySelector('.preview__stage');
     if (stageEl) stageEl.classList.toggle('has-draggable', hasImg || !!studio.text.trim());

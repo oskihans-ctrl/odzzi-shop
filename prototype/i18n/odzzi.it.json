@@ -297,6 +297,7 @@
     "soon": "In arrivo",
     "buy": "Acquista",
     "all_designs": "Tutte le grafiche",
-    "spot_hover_hint": "Passa sopra per vedere tutto"
+    "spot_hover_hint": "Passa sopra per vedere tutto",
+    "spot_tap_hint": "Tocca per vedere tutto"
   }
 }

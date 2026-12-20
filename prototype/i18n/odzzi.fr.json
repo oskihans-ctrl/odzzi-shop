@@ -297,6 +297,7 @@
     "soon": "Bientôt",
     "buy": "Acheter",
     "all_designs": "Tous les motifs",
-    "spot_hover_hint": "Survolez pour voir en entier"
+    "spot_hover_hint": "Survolez pour voir en entier",
+    "spot_tap_hint": "Touchez pour voir en entier"
   }
 }

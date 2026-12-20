@@ -297,6 +297,7 @@
     "soon": "Coming soon",
     "buy": "Buy",
     "all_designs": "All designs",
-    "spot_hover_hint": "Hover to expand full view"
+    "spot_hover_hint": "Hover to expand full view",
+    "spot_tap_hint": "Tap to see full view"
   }
 }

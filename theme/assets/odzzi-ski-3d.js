@@ -1033,12 +1033,12 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
       const chars = [...userTxt];
       const step = fs * 0.94;
       const startY = -((chars.length - 1) * step) / 2;
-      chars.forEach((ch, idx) => drawWord(ch, 0, startY + idx * step, W * 0.88));
+      chars.forEach((ch, idx) => drawWord(ch, 0, startY + idx * step, W * 0.84));
     } else if (dir === 'vertical') {
       ctx.rotate(Math.PI / 2);
-      drawWord(userTxt, 0, 0, lenMm * pxPerMmX * 0.85);
+      drawWord(userTxt, 0, 0, lenMm * pxPerMmX * 0.86);
     } else {
-      drawWord(userTxt, 0, 0, W * 0.88);
+      drawWord(userTxt, 0, 0, W * 0.84);
     }
     ctx.restore();
   }

@@ -336,6 +336,23 @@ document.querySelectorAll('[data-spot-preset]').forEach((btn) => {
 (function initSpotExpand() {
   const stage = document.getElementById('spot-stage');
   if (!stage) return;
+  const isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+  const hintKey = isTouch ? 'site.home.spot_tap_hint' : 'site.home.spot_hover_hint';
+  const hintEl = stage.querySelector('.studio-spot__hint');
+  if (isTouch) {
+    stage.setAttribute('data-ta', `aria-label:${hintKey}`);
+    if (hintEl) hintEl.setAttribute('data-t', hintKey);
+  }
+  const syncHint = () => {
+    if (typeof t !== 'function') return;
+    const lbl = t(hintKey);
+    if (lbl && lbl !== hintKey) {
+      stage.setAttribute('aria-label', lbl);
+      if (hintEl) hintEl.textContent = lbl;
+    }
+  };
+  if (window.i18nReady && typeof window.i18nReady.then === 'function') window.i18nReady.then(syncHint);
+  else syncHint();
   const toggle = () => {
     const on = stage.classList.toggle('is-expanded');
     stage.setAttribute('aria-pressed', String(on));

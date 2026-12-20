@@ -831,7 +831,8 @@
       "soon": "Demnächst",
       "buy": "Kaufen",
       "all_designs": "Alle Designs",
-      "spot_hover_hint": "Für Gesamtansicht fahren"
+      "spot_hover_hint": "Maus bewegen für Gesamtansicht",
+      "spot_tap_hint": "Tippen für Gesamtansicht"
     }
   }
 }

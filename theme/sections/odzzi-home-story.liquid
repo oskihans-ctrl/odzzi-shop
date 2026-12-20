@@ -128,9 +128,9 @@
           </a>
         </div>
       </div>
-      <div class="odzzi-studio-spot__stage" data-sp-stage tabindex="0" role="button" aria-pressed="false" aria-label="{{ 'odzzi.home.spot_hover_hint' | t | escape }}">
+      <div class="odzzi-studio-spot__stage" data-sp-stage tabindex="0" role="button" aria-pressed="false" aria-label="{{ 'odzzi.home.spot_hover_hint' | t | escape }}" data-lbl-hover="{{ 'odzzi.home.spot_hover_hint' | t | escape }}" data-lbl-tap="{{ 'odzzi.home.spot_tap_hint' | t | escape }}">
         <img class="odzzi-studio-spot__img" data-sp-img src="{{ 'odzzi-spot-karbon.jpg' | asset_url }}" alt="Ödzzi Wrap Studio" loading="lazy">
-        <span class="odzzi-studio-spot__hint">{{ 'odzzi.home.spot_hover_hint' | t | escape }}</span>
+        <span class="odzzi-studio-spot__hint" data-sp-hint>{{ 'odzzi.home.spot_hover_hint' | t | escape }}</span>
       </div>
     </div>
 
@@ -194,6 +194,11 @@
     });
   });
   if (stage) {
+    if (window.matchMedia && window.matchMedia('(hover: none)').matches && stage.dataset.lblTap) {
+      stage.setAttribute('aria-label', stage.dataset.lblTap);
+      var hintEl = stage.querySelector('[data-sp-hint]');
+      if (hintEl) hintEl.textContent = stage.dataset.lblTap;
+    }
     var toggle = function() {
       var on = stage.classList.toggle('is-expanded');
       stage.setAttribute('aria-pressed', String(on));
