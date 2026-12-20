@@ -139,7 +139,7 @@ a:focus-visible, summary:focus-visible, .btn:focus-visible, button:focus-visible
 .hero__scroll:hover { color: #fff; transform: translate(-50%, 3px); }
 @media (max-width: 640px) {
   .hero { min-height: clamp(460px, 74svh, 600px); padding: 64px 12px 68px; }
-  .hero__eyebrow { font-size: 9.5px; letter-spacing: .12em; padding: 5px 12px; margin-bottom: 14px; }
+  .hero__eyebrow { font-size: 9px; letter-spacing: .09em; padding: 5px 11px; margin-bottom: 14px; }
   .hero__actions { flex-direction: column; align-items: stretch; max-width: 300px; margin: 26px auto 0; gap: 10px; }
   .hero__actions .btn--hero { width: 100%; padding: 14px 20px; font-size: 12px; }
   .hero__vtoggle { right: 14px; bottom: 14px; width: 36px; height: 36px; }
@@ -161,10 +161,10 @@ a.cat:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(15, 23, 
 .cat--soon::before { content: attr(data-soon); position: absolute; top: 12px; right: 12px; z-index: 2; padding: 4px 10px; background: var(--dark); color: #fff; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; }
 @media (max-width: 760px) { .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .section { padding: 44px 0; } }
 
-/* Wrap Studio spotlight card */
+/* Wrap Studio spotlight card with interactive live wrapped skis/snowboard stage */
 .studio-spot {
-  display: flex; align-items: center; justify-content: space-between; gap: 32px;
-  padding: clamp(28px, 4.5vw, 48px); border-radius: 18px; color: #fff;
+  display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(240px, .82fr); align-items: center; gap: 32px;
+  padding: clamp(24px, 4vw, 44px); border-radius: 18px; color: #fff;
   background:
     radial-gradient(ellipse 60% 90% at 92% 20%, rgba(190, 4, 5, .28) 0%, transparent 65%),
     radial-gradient(ellipse 55% 80% at 12% 85%, rgba(14, 165, 233, .22) 0%, transparent 60%),
@@ -172,17 +172,34 @@ a.cat:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(15, 23, 
   border: 1px solid rgba(255, 255, 255, .10);
   box-shadow: 0 18px 42px rgba(15, 23, 42, .16);
 }
-.studio-spot__copy { max-width: 660px; min-width: 0; }
+.studio-spot__copy { max-width: 620px; min-width: 0; }
 .studio-spot__kicker {
   display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
   letter-spacing: .16em; color: #38bdf8; margin-bottom: 10px;
 }
 .studio-spot h2 { color: #fff; font-size: clamp(22px, 3vw, 34px); font-weight: 800; line-height: 1.15; margin: 0 0 12px; }
-.studio-spot p { margin: 0 0 10px; color: rgba(255, 255, 255, .82); font-size: 14.5px; }
-.studio-spot__pills { font-size: 12px !important; font-weight: 700; letter-spacing: .05em; color: rgba(255, 255, 255, .64) !important; margin-bottom: 0 !important; }
-.studio-spot__cta { flex-shrink: 0; }
-@media (max-width: 820px) {
-  .studio-spot { flex-direction: column; align-items: flex-start; gap: 20px; }
+.studio-spot p { margin: 0 0 12px; color: rgba(255, 255, 255, .82); font-size: 14.5px; }
+.studio-spot__presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 14px; }
+.studio-spot__chip {
+  border: 1px solid rgba(255, 255, 255, .24); background: rgba(255, 255, 255, .08); color: #e2e8f0;
+  border-radius: 999px; padding: 7px 14px; font-family: inherit; font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: background .15s, border-color .15s, color .15s;
+}
+.studio-spot__chip:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+.studio-spot__chip.is-active { background: #fff; border-color: #fff; color: #0f172a; }
+.studio-spot__pills { font-size: 12px !important; font-weight: 700; letter-spacing: .05em; color: rgba(255, 255, 255, .64) !important; margin-bottom: 20px !important; }
+.studio-spot__cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.studio-spot__stage {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 360px; max-height: 410px; padding: 14px; border-radius: 14px;
+  background: radial-gradient(ellipse 75% 75% at 50% 45%, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, .02) 70%);
+  border: 1px solid rgba(255, 255, 255, .10);
+}
+.studio-spot__svg { width: auto; max-width: 100%; height: 370px; display: block; animation: odzziFade .22s ease-out; }
+@media (max-width: 860px) {
+  .studio-spot { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .studio-spot__stage { order: -1; min-height: 290px; max-height: 320px; }
+  .studio-spot__svg { height: 290px; }
   .studio-spot__cta, .studio-spot__cta .btn { width: 100%; text-align: center; }
 }
 

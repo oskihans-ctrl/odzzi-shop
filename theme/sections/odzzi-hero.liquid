@@ -1,9 +1,42 @@
 {{ 'odzzi.css' | asset_url | stylesheet_tag }}
 
-{%- assign has_video = false -%}
-{%- if section.settings.video != blank or section.settings.video_url != blank -%}
-  {%- assign has_video = true -%}
-{%- endif -%}
+{%- liquid
+  assign has_video = false
+  if section.settings.video != blank or section.settings.video_url != blank
+    assign has_video = true
+  endif
+  assign root_base = routes.root_url
+  unless root_base == '/'
+    assign root_base = root_base | append: '/'
+  endunless
+  assign hero_eyebrow = section.settings.eyebrow
+  if hero_eyebrow == blank
+    assign hero_eyebrow = 'odzzi.home.eyebrow' | t
+  endif
+  assign hero_line_1 = section.settings.line_1
+  if hero_line_1 == blank
+    assign hero_line_1 = 'odzzi.home.hero1' | t
+  endif
+  assign hero_line_2 = section.settings.line_2
+  if hero_line_2 == blank
+    assign hero_line_2 = 'odzzi.home.hero2' | t
+  endif
+  assign btn1_lbl = section.settings.button_label
+  if btn1_lbl == blank
+    assign btn1_lbl = 'odzzi.home.shop' | t
+  endif
+  assign btn1_href = section.settings.button_link | default: routes.all_products_collection_url
+  assign btn2_lbl = section.settings.button_2_label
+  if btn2_lbl == blank
+    assign btn2_lbl = 'odzzi.home.studio_cta' | t
+  endif
+  assign btn2_href = section.settings.button_2_link
+  if btn2_href == blank
+    assign btn2_href = root_base | append: 'products/red-line?studio=1'
+  endif
+  assign lbl_pause = 'odzzi.home.video_pause' | t
+  assign lbl_play = 'odzzi.home.video_play' | t
+-%}
 
 <div class="odzzi-hero{% if has_video %} odzzi-hero--video{% endif %} color-{{ section.settings.color_scheme }} gradient">
   <div class="odzzi-hero__media" aria-hidden="true">
@@ -46,48 +79,22 @@
   </div>
 
   <div class="odzzi-hero__inner page-width">
-    {%- if section.settings.eyebrow != blank -%}
-      <span class="odzzi-hero__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+    {%- if hero_eyebrow != blank -%}
+      <span class="odzzi-hero__eyebrow">{{ hero_eyebrow | escape }}</span>
     {%- endif -%}
     {%- if section.settings.heading != blank -%}
       <h1 class="odzzi-hero__title">{{ section.settings.heading | escape }}<span>.</span></h1>
     {%- endif -%}
-    {%- if section.settings.line_1 != blank -%}
-      <p class="odzzi-hero__line">{{ section.settings.line_1 }}</p>
+    {%- if hero_line_1 != blank -%}
+      <p class="odzzi-hero__line">{{ hero_line_1 }}</p>
     {%- endif -%}
-    {%- if section.settings.line_2 != blank -%}
-      <p class="odzzi-hero__line">{{ section.settings.line_2 }}</p>
+    {%- if hero_line_2 != blank -%}
+      <p class="odzzi-hero__line">{{ hero_line_2 }}</p>
     {%- endif -%}
-    {%- if section.settings.button_label != blank or section.settings.button_2_label != blank -%}
-      <div class="odzzi-hero__actions">
-        {%- if section.settings.button_label != blank -%}
-          <a
-            class="odzzi-hero__btn odzzi-hero__btn--accent"
-            {% if section.settings.button_link != blank %}
-              href="{{ section.settings.button_link }}"
-            {% else %}
-              role="link"
-              aria-disabled="true"
-            {% endif %}
-          >
-            {{- section.settings.button_label | escape -}}
-          </a>
-        {%- endif -%}
-        {%- if section.settings.button_2_label != blank -%}
-          <a
-            class="odzzi-hero__btn odzzi-hero__btn--glass"
-            {% if section.settings.button_2_link != blank %}
-              href="{{ section.settings.button_2_link }}"
-            {% else %}
-              role="link"
-              aria-disabled="true"
-            {% endif %}
-          >
-            {{- section.settings.button_2_label | escape -}}
-          </a>
-        {%- endif -%}
-      </div>
-    {%- endif -%}
+    <div class="odzzi-hero__actions">
+      <a class="odzzi-hero__btn odzzi-hero__btn--accent" href="{{ btn1_href }}">{{ btn1_lbl | escape }}</a>
+      <a class="odzzi-hero__btn odzzi-hero__btn--glass" href="{{ btn2_href }}">{{ btn2_lbl | escape }}</a>
+    </div>
   </div>
 
   {%- if has_video -%}
@@ -95,9 +102,11 @@
       type="button"
       class="odzzi-hero__vtoggle"
       data-odzzi-vtoggle
+      data-lbl-pause="{{ lbl_pause | escape }}"
+      data-lbl-play="{{ lbl_play | escape }}"
       {% if section.settings.video == blank %}hidden{% endif %}
       aria-pressed="false"
-      aria-label="Pause video"
+      aria-label="{{ lbl_pause | escape }}"
     >
       <svg class="ic-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
       <svg class="ic-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
@@ -114,7 +123,7 @@
         var sync = function() {
           btn.classList.toggle('is-paused', vid.paused);
           btn.setAttribute('aria-pressed', String(vid.paused));
-          btn.setAttribute('aria-label', vid.paused ? 'Play video' : 'Pause video');
+          btn.setAttribute('aria-label', vid.paused ? (btn.dataset.lblPlay || 'Play') : (btn.dataset.lblPause || 'Pause'));
         };
         var onReady = function() {
           if (started) return;
@@ -174,8 +183,7 @@
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow pill",
-      "default": "Okleiny na wymiar · Narty & Snowboard"
+      "label": "Eyebrow pill (blank = localized default)"
     },
     {
       "type": "text",
@@ -186,20 +194,17 @@
     {
       "type": "inline_richtext",
       "id": "line_1",
-      "label": "Line 1",
-      "default": "Jeździsz przeciętnie, <strong>wyglądasz jak pro.</strong>"
+      "label": "Line 1 (blank = localized default)"
     },
     {
       "type": "inline_richtext",
       "id": "line_2",
-      "label": "Line 2",
-      "default": "Chroni? Jasne. Bawi? <strong>Jeszcze jak.</strong>"
+      "label": "Line 2 (blank = localized default)"
     },
     {
       "type": "text",
       "id": "button_label",
-      "label": "Primary button label",
-      "default": "Odpicuj swoje deski"
+      "label": "Primary button label (blank = localized default)"
     },
     {
       "type": "url",
@@ -209,13 +214,12 @@
     {
       "type": "text",
       "id": "button_2_label",
-      "label": "Secondary button label (Wrap Studio)",
-      "default": "Wrap Studio · Własna grafika"
+      "label": "Secondary button label (blank = localized default)"
     },
     {
       "type": "url",
       "id": "button_2_link",
-      "label": "Secondary button link"
+      "label": "Secondary button link (blank = localized Wrap Studio)"
     },
     {
       "type": "color_scheme",

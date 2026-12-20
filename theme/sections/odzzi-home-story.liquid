@@ -7,57 +7,191 @@
   endunless
   assign studio_href = section.settings.studio_link
   if studio_href == blank
-    assign studio_href = root_base | append: 'products/red-line?studio=1'
+    assign studio_href = root_base | append: 'products/karbon-hexa?studio=1&txt=CHAMONIX+26&tdir=vertical&font=Anton&ty=28'
+  endif
+  assign usp1_t = section.settings.usp1_title
+  if usp1_t == blank
+    assign usp1_t = 'odzzi.home.usp1' | t
+  endif
+  assign usp1_s = section.settings.usp1_sub
+  if usp1_s == blank
+    assign usp1_s = 'odzzi.home.usp1b' | t
+  endif
+  assign usp2_t = section.settings.usp2_title
+  if usp2_t == blank
+    assign usp2_t = 'odzzi.home.usp2' | t
+  endif
+  assign usp2_s = section.settings.usp2_sub
+  if usp2_s == blank
+    assign usp2_s = 'odzzi.home.usp2b' | t
+  endif
+  assign usp3_t = section.settings.usp3_title
+  if usp3_t == blank
+    assign usp3_t = 'odzzi.home.usp4' | t
+  endif
+  assign usp3_s = section.settings.usp3_sub
+  if usp3_s == blank
+    assign usp3_s = 'odzzi.home.usp4b' | t
+  endif
+  assign usp4_t = section.settings.usp4_title
+  if usp4_t == blank
+    assign usp4_t = 'odzzi.home.usp3' | t
+  endif
+  assign usp4_s = section.settings.usp4_sub
+  if usp4_s == blank
+    assign usp4_s = 'odzzi.home.usp3b' | t
+  endif
+  assign st_kicker = section.settings.studio_kicker
+  if st_kicker == blank
+    assign st_kicker = 'odzzi.home.studio_kicker' | t
+  endif
+  assign st_title = section.settings.studio_title
+  if st_title == blank
+    assign st_title = 'odzzi.home.studio_title' | t
+  endif
+  assign st_desc = section.settings.studio_desc
+  if st_desc == blank
+    assign st_desc = 'odzzi.home.studio_desc' | t
+  endif
+  assign st_pills = section.settings.studio_pills
+  if st_pills == blank
+    assign st_pills = 'odzzi.home.studio_pills' | t
+  endif
+  assign st_btn = section.settings.studio_btn
+  if st_btn == blank
+    assign st_btn = 'odzzi.home.studio_btn' | t
+  endif
+  assign hw_title = section.settings.how_title
+  if hw_title == blank
+    assign hw_title = 'odzzi.home.how_title' | t
+  endif
+  assign s1_t = section.settings.step1_title
+  if s1_t == blank
+    assign s1_t = 'odzzi.home.step1_t' | t
+  endif
+  assign s1_d = section.settings.step1_desc
+  if s1_d == blank
+    assign s1_d = 'odzzi.home.step1_d' | t
+  endif
+  assign s2_t = section.settings.step2_title
+  if s2_t == blank
+    assign s2_t = 'odzzi.home.step2_t' | t
+  endif
+  assign s2_d = section.settings.step2_desc
+  if s2_d == blank
+    assign s2_d = 'odzzi.home.step2_d' | t
+  endif
+  assign s3_t = section.settings.step3_title
+  if s3_t == blank
+    assign s3_t = 'odzzi.home.step3_t' | t
+  endif
+  assign s3_d = section.settings.step3_desc
+  if s3_d == blank
+    assign s3_d = 'odzzi.home.step3_d' | t
   endif
 -%}
 
 <div class="odzzi-usp">
   <div class="page-width odzzi-usp__grid">
-    <div><strong>{{ section.settings.usp1_title | escape }}</strong><span>{{ section.settings.usp1_sub | escape }}</span></div>
-    <div><strong>{{ section.settings.usp2_title | escape }}</strong><span>{{ section.settings.usp2_sub | escape }}</span></div>
-    <div><strong>{{ section.settings.usp3_title | escape }}</strong><span>{{ section.settings.usp3_sub | escape }}</span></div>
-    <div><strong>{{ section.settings.usp4_title | escape }}</strong><span>{{ section.settings.usp4_sub | escape }}</span></div>
+    <div><strong>{{ usp1_t | escape }}</strong><span>{{ usp1_s | escape }}</span></div>
+    <div><strong>{{ usp2_t | escape }}</strong><span>{{ usp2_s | escape }}</span></div>
+    <div><strong>{{ usp3_t | escape }}</strong><span>{{ usp3_s | escape }}</span></div>
+    <div><strong>{{ usp4_t | escape }}</strong><span>{{ usp4_s | escape }}</span></div>
   </div>
 </div>
 
 <div class="odzzi-home-story color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width">
-    <div class="odzzi-studio-spot">
+    <div
+      class="odzzi-studio-spot"
+      data-odzzi-spot
+      data-root="{{ root_base }}"
+      data-img-karbon="{{ 'odzzi-design-karbon-hexa.svg' | asset_url }}"
+      data-img-snowboard="{{ 'odzzi-design-apres-sunset.svg' | asset_url }}"
+      data-img-redline="{{ 'odzzi-design-red-line.svg' | asset_url }}"
+      data-img-forest="{{ 'odzzi-design-lesny-duch.svg' | asset_url }}"
+    >
       <div class="odzzi-studio-spot__copy">
-        <span class="odzzi-studio-spot__kicker">{{ section.settings.studio_kicker | escape }}</span>
-        <h2>{{ section.settings.studio_title | escape }}</h2>
-        <p>{{ section.settings.studio_desc | escape }}</p>
-        <p class="odzzi-studio-spot__pills">{{ section.settings.studio_pills | escape }}</p>
+        <span class="odzzi-studio-spot__kicker">{{ st_kicker | escape }}</span>
+        <h2>{{ st_title | escape }}</h2>
+        <p>{{ st_desc | escape }}</p>
+        <div class="odzzi-studio-spot__presets" role="group" aria-label="Preset examples">
+          <button type="button" class="odzzi-studio-spot__chip is-active" data-sp-key="karbon">Karbon + Text</button>
+          <button type="button" class="odzzi-studio-spot__chip" data-sp-key="snowboard">Snowboard</button>
+          <button type="button" class="odzzi-studio-spot__chip" data-sp-key="redline">Red Line</button>
+          <button type="button" class="odzzi-studio-spot__chip" data-sp-key="forest">Leśny Duch · Mat</button>
+        </div>
+        <p class="odzzi-studio-spot__pills">{{ st_pills | escape }}</p>
+        <div class="odzzi-studio-spot__cta">
+          <a class="odzzi-hero__btn odzzi-hero__btn--accent" data-sp-cta href="{{ studio_href }}">
+            {{- st_btn | escape -}}
+          </a>
+        </div>
       </div>
-      <div class="odzzi-studio-spot__cta">
-        <a class="odzzi-hero__btn odzzi-hero__btn--accent" href="{{ studio_href }}">
-          {{- section.settings.studio_btn | escape -}}
-        </a>
-      </div>
+      <div class="odzzi-studio-spot__stage" data-sp-stage aria-hidden="true"></div>
     </div>
 
     <div class="odzzi-howto-wrap">
-      <h2 class="odzzi-tiles__title">{{ section.settings.how_title | escape }}</h2>
+      <h2 class="odzzi-tiles__title">{{ hw_title | escape }}</h2>
       <ol class="odzzi-howto">
         <li>
           <span class="odzzi-howto__num">01</span>
-          <h3>{{ section.settings.step1_title | escape }}</h3>
-          <p>{{ section.settings.step1_desc | escape }}</p>
+          <h3>{{ s1_t | escape }}</h3>
+          <p>{{ s1_d | escape }}</p>
         </li>
         <li>
           <span class="odzzi-howto__num">02</span>
-          <h3>{{ section.settings.step2_title | escape }}</h3>
-          <p>{{ section.settings.step2_desc | escape }}</p>
+          <h3>{{ s2_t | escape }}</h3>
+          <p>{{ s2_d | escape }}</p>
         </li>
         <li>
           <span class="odzzi-howto__num">03</span>
-          <h3>{{ section.settings.step3_title | escape }}</h3>
-          <p>{{ section.settings.step3_desc | escape }}</p>
+          <h3>{{ s3_t | escape }}</h3>
+          <p>{{ s3_d | escape }}</p>
         </li>
       </ol>
     </div>
   </div>
 </div>
+
+<script>
+(function() {
+  var box = document.currentScript && document.currentScript.previousElementSibling && document.currentScript.previousElementSibling.querySelector('[data-odzzi-spot]');
+  if (!box) return;
+  var stage = box.querySelector('[data-sp-stage]');
+  var cta = box.querySelector('[data-sp-cta]');
+  var root = box.dataset.root || '/';
+  var presets = {
+    karbon: { eq: 'ski', img: box.dataset.imgKarbon, finish: 'gloss', txt: 'CHAMONIX 26', tcol: '#f8fafc', path: 'products/karbon-hexa?studio=1&txt=CHAMONIX+26&tdir=vertical&font=Anton&ty=28' },
+    snowboard: { eq: 'snowboard', img: box.dataset.imgSnowboard, finish: 'gloss', txt: 'POWDER', tcol: '#ffffff', path: 'products/apres-sunset?studio=1&txt=POWDER&tdir=horizontal&font=Bebas+Neue&ty=22' },
+    redline: { eq: 'ski', img: box.dataset.imgRedline, finish: 'gloss', txt: 'ÖDZZI PRO', tcol: '#ffffff', path: 'products/red-line?studio=1&txt=%C3%96DZZI+PRO&tdir=vertical&font=Oswald&ty=26' },
+    forest: { eq: 'ski', img: box.dataset.imgForest, finish: 'matte', txt: 'FREERIDE', tcol: '#e2e8f0', path: 'products/lesny-duch?studio=1&txt=FREERIDE&tdir=vertical&font=Montserrat&ty=28' }
+  };
+  function draw(key) {
+    var p = presets[key] || presets.karbon;
+    var sheen = p.finish !== 'matte'
+      ? '<linearGradient id="osp-sh" x1="0" y1="0" x2="1" y2="0.18"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.34" stop-color="#fff" stop-opacity="0.28"/><stop offset="0.48" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#020617" stop-opacity="0.24"/></linearGradient>'
+      : '<linearGradient id="osp-sh" x1="0" y1="0" x2="1" y2="0.18"><stop offset="0" stop-color="#fff" stop-opacity="0.05"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.08"/><stop offset="1" stop-color="#020617" stop-opacity="0.18"/></linearGradient>';
+    if (p.eq === 'snowboard') {
+      var sb = 'M 150 20 C 194 20 218 46 218 96 C 218 168 206 232 206 280 C 206 328 218 392 218 464 C 218 514 194 540 150 540 C 106 540 82 514 82 464 C 82 392 94 328 94 280 C 94 232 82 168 82 96 C 82 46 106 20 150 20 Z';
+      stage.innerHTML = '<svg viewBox="0 0 300 560" class="odzzi-studio-spot__svg"><defs><pattern id="osp-pat" width="86" height="86" patternUnits="userSpaceOnUse"><image href="' + p.img + '" width="86" height="86"/></pattern><clipPath id="osp-c"><path d="' + sb + '"/></clipPath>' + sheen + '</defs><path d="' + sb + '" fill="#cbd5e1" stroke="#e2e8f0" stroke-width="4.5"/><g clip-path="url(#osp-c)"><rect x="75" y="15" width="150" height="530" fill="url(#osp-pat)"/><rect x="75" y="15" width="150" height="530" fill="url(#osp-sh)"/><text x="150" y="114" fill="' + p.tcol + '" font-family="Montserrat,sans-serif" font-weight="800" font-size="21" letter-spacing="1.5" text-anchor="middle" stroke="#090d16" stroke-width="3.8" paint-order="stroke fill">' + p.txt + '</text><rect x="106" y="168" width="88" height="44" rx="11" fill="#18202c" stroke="#475569" stroke-width="1.5" transform="rotate(-12 150 190)"/><rect x="106" y="346" width="88" height="44" rx="11" fill="#18202c" stroke="#475569" stroke-width="1.5" transform="rotate(10 150 368)"/><rect x="122" y="492" width="56" height="18" rx="9" fill="#090d16" fill-opacity="0.72"/><text x="150" y="505" fill="#fff" font-family="Montserrat,sans-serif" font-weight="800" font-size="11" text-anchor="middle">Ödzzi.</text></g></svg>';
+    } else {
+      var ski = function(cx) { return 'M ' + cx + ' 22 C ' + (cx+26) + ' 22 ' + (cx+34) + ' 52 ' + (cx+32) + ' 104 C ' + (cx+29) + ' 174 ' + (cx+23) + ' 236 ' + (cx+23) + ' 288 C ' + (cx+23) + ' 342 ' + (cx+28) + ' 418 ' + (cx+29) + ' 484 C ' + (cx+29) + ' 520 ' + (cx+18) + ' 540 ' + cx + ' 540 C ' + (cx-18) + ' 540 ' + (cx-29) + ' 520 ' + (cx-29) + ' 484 C ' + (cx-28) + ' 418 ' + (cx-23) + ' 342 ' + (cx-23) + ' 288 C ' + (cx-23) + ' 236 ' + (cx-29) + ' 174 ' + (cx-32) + ' 104 C ' + (cx-34) + ' 52 ' + (cx-26) + ' 22 ' + cx + ' 22 Z'; };
+      var pL = ski(106), pR = ski(194);
+      var bnd = function(cx) { return '<rect x="' + (cx-17) + '" y="220" width="34" height="52" rx="8" fill="#18212f" stroke="#64748b" stroke-width="1.2"/><rect x="' + (cx-12) + '" y="232" width="24" height="16" rx="3" fill="#cbd5e1"/><rect x="' + (cx-15) + '" y="302" width="30" height="62" rx="8" fill="#18212f" stroke="#64748b" stroke-width="1.2"/><path d="M ' + (cx-16) + ' 326 L ' + (cx-26) + ' 348 M ' + (cx+16) + ' 326 L ' + (cx+26) + ' 348" stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"/>'; };
+      stage.innerHTML = '<svg viewBox="0 0 300 560" class="odzzi-studio-spot__svg"><defs><pattern id="osp-pat" width="68" height="68" patternUnits="userSpaceOnUse"><image href="' + p.img + '" width="68" height="68"/></pattern><clipPath id="osp-cL"><path d="' + pL + '"/></clipPath><clipPath id="osp-cR"><path d="' + pR + '"/></clipPath>' + sheen + '</defs><path d="' + pL + '" fill="#cbd5e1" stroke="#e2e8f0" stroke-width="3.6"/><g clip-path="url(#osp-cL)"><rect x="68" y="18" width="76" height="526" fill="url(#osp-pat)"/><rect x="68" y="18" width="76" height="526" fill="url(#osp-sh)"/><g transform="translate(106 132) rotate(90)"><text x="0" y="0" fill="' + p.tcol + '" font-family="Montserrat,sans-serif" font-weight="800" font-size="16" letter-spacing="1.6" text-anchor="middle" dominant-baseline="central" stroke="#090d16" stroke-width="3.2" paint-order="stroke fill">' + p.txt + '</text></g><rect x="85" y="492" width="42" height="15" rx="7.5" fill="#090d16" fill-opacity="0.72"/><text x="106" y="503" fill="#fff" font-family="Montserrat,sans-serif" font-weight="800" font-size="9.5" text-anchor="middle">Ödzzi.</text></g>' + bnd(106) + '<path d="' + pR + '" fill="#cbd5e1" stroke="#e2e8f0" stroke-width="3.6"/><g clip-path="url(#osp-cR)"><rect x="156" y="18" width="76" height="526" fill="url(#osp-pat)"/><rect x="156" y="18" width="76" height="526" fill="url(#osp-sh)"/><g transform="translate(194 132) rotate(90)"><text x="0" y="0" fill="' + p.tcol + '" font-family="Montserrat,sans-serif" font-weight="800" font-size="16" letter-spacing="1.6" text-anchor="middle" dominant-baseline="central" stroke="#090d16" stroke-width="3.2" paint-order="stroke fill">' + p.txt + '</text></g><rect x="173" y="492" width="42" height="15" rx="7.5" fill="#090d16" fill-opacity="0.72"/><text x="194" y="503" fill="#fff" font-family="Montserrat,sans-serif" font-weight="800" font-size="9.5" text-anchor="middle">Ödzzi.</text></g>' + bnd(194) + '</svg>';
+    }
+    if (cta) cta.setAttribute('href', root + p.path);
+  }
+  box.querySelectorAll('[data-sp-key]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      box.querySelectorAll('[data-sp-key]').forEach(function(b) { b.classList.toggle('is-active', b === btn); });
+      draw(btn.dataset.spKey);
+    });
+  });
+  draw('karbon');
+})();
+</script>
 
 {% schema %}
 {
@@ -65,27 +199,27 @@
   "tag": "section",
   "class": "section",
   "settings": [
-    { "type": "text", "id": "usp1_title", "label": "USP 1 title", "default": "Na wymiar" },
-    { "type": "text", "id": "usp1_sub", "label": "USP 1 subtitle", "default": "Pod Twój model" },
-    { "type": "text", "id": "usp2_title", "label": "USP 2 title", "default": "Druk + laminat" },
-    { "type": "text", "id": "usp2_sub", "label": "USP 2 subtitle", "default": "Śnieg, słońce, mróz" },
-    { "type": "text", "id": "usp3_title", "label": "USP 3 title", "default": "Podgląd 2D i 3D" },
-    { "type": "text", "id": "usp3_sub", "label": "USP 3 subtitle", "default": "Widzisz przed drukiem" },
-    { "type": "text", "id": "usp4_title", "label": "USP 4 title", "default": "Naklejasz sam" },
-    { "type": "text", "id": "usp4_sub", "label": "USP 4 subtitle", "default": "Rakla w zestawie" },
-    { "type": "text", "id": "studio_kicker", "label": "Wrap Studio kicker", "default": "Ödzzi Wrap Studio" },
-    { "type": "text", "id": "studio_title", "label": "Wrap Studio heading", "default": "Twoje zdjęcie, logo albo napis na nartach." },
-    { "type": "textarea", "id": "studio_desc", "label": "Wrap Studio description", "default": "Wgraj grafikę PNG/JPG, ustaw panoramę na dwie narty, dobierz czcionkę i sprawdź efekt na realistycznym podglądzie 3D zanim wydrukujemy." },
-    { "type": "text", "id": "studio_pills", "label": "Wrap Studio feature line", "default": "Własne foto · 8 czcionek · Panorama / Lustro · Połysk lub Mat" },
-    { "type": "text", "id": "studio_btn", "label": "Wrap Studio button label", "default": "Otwórz Wrap Studio" },
+    { "type": "text", "id": "usp1_title", "label": "USP 1 title (blank = localized)" },
+    { "type": "text", "id": "usp1_sub", "label": "USP 1 subtitle (blank = localized)" },
+    { "type": "text", "id": "usp2_title", "label": "USP 2 title (blank = localized)" },
+    { "type": "text", "id": "usp2_sub", "label": "USP 2 subtitle (blank = localized)" },
+    { "type": "text", "id": "usp3_title", "label": "USP 3 title (blank = localized)" },
+    { "type": "text", "id": "usp3_sub", "label": "USP 3 subtitle (blank = localized)" },
+    { "type": "text", "id": "usp4_title", "label": "USP 4 title (blank = localized)" },
+    { "type": "text", "id": "usp4_sub", "label": "USP 4 subtitle (blank = localized)" },
+    { "type": "text", "id": "studio_kicker", "label": "Wrap Studio kicker (blank = localized)" },
+    { "type": "text", "id": "studio_title", "label": "Wrap Studio heading (blank = localized)" },
+    { "type": "textarea", "id": "studio_desc", "label": "Wrap Studio description (blank = localized)" },
+    { "type": "text", "id": "studio_pills", "label": "Wrap Studio feature line (blank = localized)" },
+    { "type": "text", "id": "studio_btn", "label": "Wrap Studio button label (blank = localized)" },
     { "type": "url", "id": "studio_link", "label": "Wrap Studio link (optional)" },
-    { "type": "text", "id": "how_title", "label": "How it works heading", "default": "Jak to działa" },
-    { "type": "text", "id": "step1_title", "label": "Step 1 title", "default": "Wybierz wzór lub wgraj grafikę" },
-    { "type": "textarea", "id": "step1_desc", "label": "Step 1 text", "default": "15 autorskich wzorów Ödzzi albo własne zdjęcie, logo i napis w Wrap Studio." },
-    { "type": "text", "id": "step2_title", "label": "Step 2 title", "default": "Dopasuj kształt i sprawdź w 3D" },
-    { "type": "textarea", "id": "step2_desc", "label": "Step 2 text", "default": "Podajesz model lub wymiary — od razu oglądasz swoje narty w 2D i 3D." },
-    { "type": "text", "id": "step3_title", "label": "Step 3 title", "default": "Drukujemy 1:1, naklejasz w 20 min" },
-    { "type": "textarea", "id": "step3_desc", "label": "Step 3 text", "default": "Laminat UV Połysk lub Mat odporny na mróz i krawędzie. Rakla w zestawie." },
+    { "type": "text", "id": "how_title", "label": "How it works heading (blank = localized)" },
+    { "type": "text", "id": "step1_title", "label": "Step 1 title (blank = localized)" },
+    { "type": "textarea", "id": "step1_desc", "label": "Step 1 text (blank = localized)" },
+    { "type": "text", "id": "step2_title", "label": "Step 2 title (blank = localized)" },
+    { "type": "textarea", "id": "step2_desc", "label": "Step 2 text (blank = localized)" },
+    { "type": "text", "id": "step3_title", "label": "Step 3 title (blank = localized)" },
+    { "type": "textarea", "id": "step3_desc", "label": "Step 3 text (blank = localized)" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
   ],
   "presets": [

@@ -813,6 +813,35 @@
       "drag_hint": "Przeciągnij na podglądzie, aby przesunąć",
       "prop_art": "Własna grafika",
       "prop_summary": "Edytor projektu"
+    },
+    "home": {
+      "eyebrow": "Okleiny na wymiar · Narty & Snowboard",
+      "hero1": "Jeździsz przeciętnie, <strong>wyglądasz jak pro.</strong>",
+      "hero2": "Chroni? Jasne. Bawi? <strong>Jeszcze jak.</strong>",
+      "shop": "Do sklepu",
+      "studio_cta": "Wrap Studio · Własna grafika",
+      "video_pause": "Wstrzymaj film w tle",
+      "video_play": "Odtwórz film w tle",
+      "usp1": "Na wymiar",
+      "usp1b": "Pod Twój model",
+      "usp2": "Druk + laminat",
+      "usp2b": "Śnieg, słońce, mróz",
+      "usp3": "Naklejasz sam",
+      "usp3b": "Tutorial",
+      "usp4": "Podgląd 2D i 3D",
+      "usp4b": "Widzisz przed drukiem",
+      "studio_kicker": "Ödzzi Wrap Studio",
+      "studio_title": "Twoje zdjęcie, logo albo napis na nartach.",
+      "studio_desc": "Wgraj grafikę PNG/JPG, ustaw panoramę na dwie narty, dobierz czcionkę i sprawdź efekt na realistycznym podglądzie 3D zanim wydrukujemy.",
+      "studio_pills": "Własne foto · 8 czcionek · Panorama / Lustro · Połysk lub Mat",
+      "studio_btn": "Otwórz Wrap Studio",
+      "how_title": "Jak to działa",
+      "step1_t": "Wybierz wzór lub wgraj grafikę",
+      "step1_d": "15 autorskich wzorów Ödzzi albo własne zdjęcie, logo i napis w Wrap Studio.",
+      "step2_t": "Dopasuj kształt i sprawdź w 3D",
+      "step2_d": "Podajesz model lub wymiary — od razu oglądasz swoje narty w 2D i 3D.",
+      "step3_t": "Drukujemy 1:1, naklejasz w 20 min",
+      "step3_d": "Laminat UV Połysk lub Mat odporny na mróz i krawędzie. Rakla w zestawie."
     }
   }
 }

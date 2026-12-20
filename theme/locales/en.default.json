@@ -789,6 +789,35 @@
       "prop_art": "Custom artwork",
       "prop_summary": "Wrap Studio",
       "bind_warn": "Text overlaps the binding zone — move it closer to the tip or reduce size."
+    },
+    "home": {
+      "eyebrow": "Custom-cut wraps · Skis & Snowboards",
+      "hero1": "Ride average. <strong>Look pro.</strong>",
+      "hero2": "Protection? Sure. Fun? <strong>Loads.</strong>",
+      "shop": "Shop now",
+      "studio_cta": "Wrap Studio · Custom art",
+      "video_pause": "Pause background video",
+      "video_play": "Play background video",
+      "usp1": "Custom fit",
+      "usp1b": "For your model",
+      "usp2": "Print + laminate",
+      "usp2b": "Snow, sun, frost",
+      "usp3": "Apply it yourself",
+      "usp3b": "Tutorial",
+      "usp4": "2D & 3D Preview",
+      "usp4b": "See before we print",
+      "studio_kicker": "Ödzzi Wrap Studio",
+      "studio_title": "Your photo, logo or lettering on your skis.",
+      "studio_desc": "Upload any PNG/JPG, span a panorama across both skis, pick a font and check the live 3D wrap preview before we print.",
+      "studio_pills": "Custom photo · 8 fonts · Panorama / Mirror · Gloss or Matte",
+      "studio_btn": "Open Wrap Studio",
+      "how_title": "How it works",
+      "step1_t": "Pick a pattern or upload art",
+      "step1_d": "15 signature Ödzzi designs or your own photo, logo and custom typography.",
+      "step2_t": "Match your shape & view in 3D",
+      "step2_d": "Enter your model or dimensions — inspect your exact topsheet in 2D and 3D.",
+      "step3_t": "Printed 1:1, applied in 20 min",
+      "step3_d": "UV Gloss or Matte laminate built for frost, sun and edges. Squeegee included."
     }
   }
 }
