@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wzory · Ödzzi</title>
+<meta name="description" content="Katalog 15 wzorów oklein na narty i snowboardy Ödzzi + edytor własnej grafiki i napisów Wrap Studio 2D/3D.">
+<meta property="og:title" content="Wzory oklein na narty i snowboard · Ödzzi">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='36' fill='%23fff'%3E%C3%96%3C/text%3E%3Ccircle cx='50' cy='46' r='5' fill='%23be0405'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -14,7 +18,13 @@
 <main class="wrap">
   <p class="crumbs"><a href="index.html" data-t="site.nav.home">Start</a> / <span data-t="site.nav.designs">Wzory</span></p>
   <h1 class="page-title" data-t="site.nav.designs">Wzory</h1>
-  <div class="dfilters" id="dfilters" role="group" aria-label="Filtruj wzory"></div>
+  <div class="dtop">
+    <div class="dfilters" id="dfilters" role="group" data-ta="aria-label:site.nav.designs" aria-label="Wzory"></div>
+    <div class="dequip" id="dequip">
+      <a href="wzory.html" data-eq="ski" data-t="site.nav.skis">Narty</a>
+      <a href="wzory.html?typ=snowboard" data-eq="snowboard" data-t="site.nav.snowboard">Snowboard</a>
+    </div>
+  </div>
   <ul class="dgrid" id="dgrid"></ul>
 </main>
 
@@ -29,9 +39,12 @@ const FILTER_GROUPS = [
   { id: 'dark', label: { pl: 'Ciemne & Park', en: 'Dark & Park', de: 'Dark & Park', fr: 'Sombre & Park', it: 'Dark & Park' }, match: (d) => d.tags.some((g) => ['dark', 'carbon', 'tech', 'park', 'gothic', 'bold'].includes(g)) },
 ];
 const CARD_CTA = { pl: 'Konfiguruj 2D/3D →', en: 'Configure 2D/3D →', de: '2D/3D konfigurieren →', fr: 'Configurer 2D/3D →', it: 'Configura 2D/3D →' };
+const STUDIO_CTA = { pl: 'Otwórz Wrap Studio →', en: 'Open Wrap Studio →', de: 'Wrap Studio öffnen →', fr: 'Ouvrir Wrap Studio →', it: 'Apri Wrap Studio →' };
 i18nReady.then(() => {
   document.title = `${t('site.nav.designs')} · Ödzzi`;
   const typ = new URLSearchParams(location.search).get('typ');
+  const eq = typ === 'snowboard' ? 'snowboard' : 'ski';
+  document.querySelectorAll('#dequip a').forEach((a) => a.classList.toggle('is-active', a.dataset.eq === eq));
   let active = 'all';
   const filtersEl = document.getElementById('dfilters');
   const gridEl = document.getElementById('dgrid');
@@ -46,7 +59,11 @@ i18nReady.then(() => {
     const grp = FILTER_GROUPS.find((g) => g.id === active) || FILTER_GROUPS[0];
     const items = DESIGNS.filter(grp.match);
     const sub = CARD_CTA[LANG] || CARD_CTA.pl;
-    gridEl.innerHTML = items.map((d) =>
+    const studioHref = `produkt.html?studio=1${eq === 'snowboard' ? '&typ=snowboard' : ''}`;
+    const studioCard = active === 'all'
+      ? `<li><a class="dcard dcard--studio" href="${studioHref}"><span class="dcard__tile"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><strong>${escHtml(t('site.footer.custom'))}</strong><small>${escHtml(t('site.home.artwork'))}</small></span><span class="dcard__name">${escHtml(t('site.studio.btn'))}</span><span class="dcard__sub">${escHtml(STUDIO_CTA[LANG] || STUDIO_CTA.pl)}</span></a></li>`
+      : '';
+    gridEl.innerHTML = studioCard + items.map((d) =>
       `<li><a class="dcard" href="${designHref(d.id, typ)}"><span class="dcard__tile tile-bg" data-design="${d.id}"></span><span class="dcard__name">${escHtml(designName(d))}</span><span class="dcard__sub">${escHtml(sub)}</span></a></li>`).join('');
     applyDesigns(gridEl);
     localizeLinks(gridEl);

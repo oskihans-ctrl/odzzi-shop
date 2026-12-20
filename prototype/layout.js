@@ -81,7 +81,7 @@ function buildChrome() {
     <nav class="nav" aria-label="${t('site.aria.main')}">${navLinks}</nav>
     <div class="header__tools">
       <select class="lang" aria-label="${t('site.aria.lang')}" id="lang">${LANGS.map((l) => `<option value="${l}"${l === LANG ? ' selected' : ''}>${l.toUpperCase()}</option>`).join('')}</select>
-      <a class="cart" href="#">${t('site.cart')}</a>
+      <a class="cart" href="produkt.html">${t('site.cart')}</a>
     </div>
   </div>
 </header>`;
@@ -100,8 +100,8 @@ function buildChrome() {
 <footer class="footer">
   <div class="wrap">
     <div><a class="logo" href="index.html">Ödzzi<span>.</span></a><p>${t('site.footer.tagline')}</p></div>
-    <div><h3>${t('site.footer.shop')}</h3><ul><li><a href="produkt.html">${t('site.nav.skis')}</a></li><li><a href="produkt.html?typ=snowboard">${t('site.nav.snowboard')}</a></li><li><a href="produkt.html">${t('site.footer.custom')}</a></li><li><a href="wzory.html">${t('site.nav.designs')}</a></li></ul></div>
-    <div><h3>${t('site.footer.help')}</h3><ul>${page('jak-nakleic')}${page('przewodnik-po-ksztaltach')}${page('wysylka-i-platnosci')}${page('faq')}</ul></div>
+    <div><h3>${t('site.footer.shop')}</h3><ul><li><a href="produkt.html">${t('site.nav.skis')}</a></li><li><a href="produkt.html?typ=snowboard">${t('site.nav.snowboard')}</a></li><li><a href="produkt.html?studio=1">${t('site.footer.custom')}</a></li><li><a href="wzory.html">${t('site.nav.designs')}</a></li></ul></div>
+    <div><h3>${t('site.footer.help')}</h3><ul>${page('jak-nakleic')}${page('przewodnik-po-ksztaltach')}${page('co-w-paczce')}${page('wysylka-i-platnosci')}${page('faq')}${page('o-nas')}</ul></div>
   </div>
   <p class="copy">${t('site.footer.copy')}</p>
 </footer>`;

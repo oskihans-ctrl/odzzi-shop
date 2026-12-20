@@ -6,7 +6,7 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/(.*\\.(?:html|css|js|json))",
+      "source": "/(.*\\.(?:html|css|js|json|svg))",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]

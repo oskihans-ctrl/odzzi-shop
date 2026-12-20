@@ -1970,6 +1970,9 @@ i18nReady.then(async () => {
     if (HEX.test(qTc)) studio.textColor = qTc;
   }
   syncStudioUi();
+  if (params.get('studio') === '1' || params.get('custom') === '1') {
+    setStudioOpen(true, 'art');
+  }
 
   form.addEventListener('input', render);
   form.addEventListener('change', render);

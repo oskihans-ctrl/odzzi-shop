@@ -37,6 +37,7 @@ a:focus-visible, summary:focus-visible, .btn:focus-visible, button:focus-visible
 /* header */
 .announce { background: var(--dark); color: #fff; text-align: center; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 8px 16px; }
 .header { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 10; }
+.header:has(details[open]) { z-index: 50; }
 .header .wrap { display: flex; align-items: center; gap: 24px; height: var(--header-h); }
 .logo { font-weight: 800; font-size: 30px; letter-spacing: -.02em; color: var(--dark); text-decoration: none; }
 .logo span { color: var(--accent); }
@@ -55,11 +56,6 @@ a:focus-visible, summary:focus-visible, .btn:focus-visible, button:focus-visible
   .header .wrap { gap: 8px; }
   .logo { font-size: 24px; flex-shrink: 0; }
   .header__tools { gap: 8px; min-width: 0; }
-}
-@media (max-width: 374px) {
-  .logo { font-size: 22px; }
-  .cart { font-size: 10px; padding: 5px 7px; letter-spacing: .03em; }
-  .lang { font-size: 11px; padding: 4px 5px; }
 }
 
 /* hero */
@@ -527,20 +523,9 @@ body.is-studio-open .preview__stage.is-dragging { cursor: grabbing; }
 .pills--rows .opt-tier { order: 2; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #64748b; }
 .pills--rows input:checked + label .opt-tier { color: #0369a1; }
 
-/* texture swatch gradients for materials & finishes */
-.pills--rows input[value="Zwykły nadruk"] + label::after { background: linear-gradient(135deg, #ffffff 20%, #f1f5f9 65%, #e2e8f0 100%); }
-.pills--rows input[value="Chrome"] + label::after { background: linear-gradient(130deg, #94a3b8 0%, #f8fafc 26%, #475569 50%, #f1f5f9 74%, #64748b 100%); }
-.pills--rows input[value="Gold Chrome"] + label::after { background: linear-gradient(130deg, #92670c 0%, #fef08a 26%, #b47d10 50%, #fde68a 76%, #855c08 100%); }
-.pills--rows input[value="Holo Chrome"] + label::after { background: linear-gradient(125deg, #f472b6 0%, #38bdf8 25%, #fde047 50%, #a855f7 75%, #2dd4bf 100%); }
+/* texture swatch gradients for finishes (Połysk & Mat only) */
 .pills--rows input[value="Połysk"] + label::after { background: linear-gradient(135deg, #0f172a 0%, #1e293b 42%, #64748b 50%, #0f172a 58%, #020617 100%); }
 .pills--rows input[value="Mat"] + label::after { background: linear-gradient(135deg, #2d3138 0%, #1e2126 100%); }
-.pills--rows input[value="Cosmic Glitter"] + label::after { background: radial-gradient(circle at 22% 35%, #fff 1px, transparent 1.6px), radial-gradient(circle at 65% 28%, #93c5fd 1.2px, transparent 1.8px), radial-gradient(circle at 42% 72%, #e9d5ff 1.2px, transparent 1.8px), radial-gradient(circle at 82% 65%, #fff 1px, transparent 1.6px), linear-gradient(135deg, #1e1b4b, #0f172a); }
-.pills--rows input[value="Gold Glitter"] + label::after { background: radial-gradient(circle at 25% 32%, #fffbeb 1.1px, transparent 1.7px), radial-gradient(circle at 60% 25%, #fde047 1.3px, transparent 1.9px), radial-gradient(circle at 45% 74%, #fff 1px, transparent 1.6px), radial-gradient(circle at 80% 62%, #facc15 1.2px, transparent 1.8px), linear-gradient(135deg, #451a03, #78350f); }
-.pills--rows input[value="Silver Glitter"] + label::after { background: radial-gradient(circle at 24% 34%, #fff 1.2px, transparent 1.8px), radial-gradient(circle at 62% 28%, #e2e8f0 1.2px, transparent 1.8px), radial-gradient(circle at 44% 72%, #fff 1.1px, transparent 1.7px), radial-gradient(circle at 80% 60%, #cbd5e1 1.2px, transparent 1.8px), linear-gradient(135deg, #334155, #64748b); }
-.pills--rows input[value="Red Glitter"] + label::after { background: radial-gradient(circle at 24% 34%, #fff 1.1px, transparent 1.7px), radial-gradient(circle at 62% 30%, #fca5a5 1.3px, transparent 1.9px), radial-gradient(circle at 46% 72%, #fff 1px, transparent 1.6px), radial-gradient(circle at 80% 62%, #fecaca 1.2px, transparent 1.8px), linear-gradient(135deg, #7f1d1d, #be0405); }
-.pills--rows input[value="Rigid"] + label::after { background: repeating-linear-gradient(45deg, #334155 0 3px, #1e293b 3px 6px); }
-.pills--rows input[value="Prizm"] + label::after { background: conic-gradient(from 45deg, #f43f5e, #f59e0b, #10b981, #0ea5e9, #8b5cf6, #f43f5e); }
-.pills--rows input[value="Bloom"] + label::after { background: radial-gradient(circle at 35% 35%, #ffffff 0%, #bae6fd 45%, #fbcfe8 80%, #e0e7ff 100%); }
 
 /* colour zones: preset circles + native picker + hex input (Downhill Designs style) */
 .zones { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
@@ -802,9 +787,32 @@ body.is-studio-open .preview__stage.is-dragging { cursor: grabbing; }
   .mobile-cta__btn { padding: 12px 18px; font-size: 12px; border-radius: 10px; flex-shrink: 0; min-height: 44px; }
 }
 @media (max-width: 374px) {
+  .header .wrap { gap: 6px; }
+  .logo { font-size: 21px; }
+  .header__tools { gap: 6px; }
+  .cart { font-size: 10px; padding: 5px 7px; letter-spacing: .02em; }
+  .lang { font-size: 11px; padding: 4px 5px; }
   .shapes { grid-template-columns: minmax(0, 1fr); }
   .pills--rows[data-name="finish"] { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Catalog equipment bar + Wrap Studio custom card on wzory.html */
+.dtop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.dtop .dfilters { margin-bottom: 0; }
+.dequip { display: inline-flex; gap: 4px; background: #e8eef5; padding: 3px; border-radius: 999px; }
+.dequip a {
+  padding: 6px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .06em; text-decoration: none; color: #475569; transition: background .15s, color .15s;
+}
+.dequip a.is-active { background: var(--dark); color: #fff; }
+.dcard--studio { padding: 7px; border-radius: 12px; border: 1.5px dashed #0369a1; background: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 100%); }
+.dcard--studio .dcard__tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  background: radial-gradient(circle at 30% 25%, #0ea5e9 0%, #0f172a 78%); color: #fff; padding: 16px; text-align: center;
+}
+.dcard--studio .dcard__tile strong { font-size: 14px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.dcard--studio .dcard__tile small { font-size: 11px; opacity: .82; }
+.dcard--studio .dcard__sub { color: #0369a1; font-weight: 700; }
 
 /* mobile slide-out drawer */
 .menu { display: none; position: relative; }
