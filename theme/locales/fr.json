@@ -842,7 +842,8 @@
       "bikes": "Vélos",
       "soon": "Bientôt",
       "buy": "Acheter",
-      "all_designs": "Tous les motifs"
+      "all_designs": "Tous les motifs",
+      "spot_hover_hint": "Survolez pour voir en entier"
     }
   }
 }

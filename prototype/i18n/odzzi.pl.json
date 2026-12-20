@@ -296,6 +296,7 @@
     "bikes": "Rowery",
     "soon": "Wkrótce",
     "buy": "Kupuję",
-    "all_designs": "Wszystkie wzory"
+    "all_designs": "Wszystkie wzory",
+    "spot_hover_hint": "Najedź, aby rozwinąć całość"
   }
 }

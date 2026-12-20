@@ -671,7 +671,7 @@
     { id: 'Bebas Neue', label: 'Bebas Neue', family: "'Bebas Neue', sans-serif", weight: 400, style: 'Park' },
     { id: 'Syncopate', label: 'Syncopate', family: "'Syncopate', sans-serif", weight: 700, style: 'Cyber' },
     { id: 'Playfair Display', label: 'Playfair', family: "'Playfair Display', serif", weight: 800, style: 'Alpine' },
-    { id: 'Permanent Marker', label: 'Marker', family: "'Permanent Marker', cursive", weight: 400, style: 'Street' },
+    { id: 'Caveat Brush', label: 'Brush', family: "'Caveat Brush', cursive", weight: 400, style: 'Street' },
     { id: 'JetBrains Mono', label: 'JetBrains', family: "'JetBrains Mono', monospace", weight: 700, style: 'Tech' },
   ];
   const STUDIO_FONT_MAP = Object.fromEntries(STUDIO_FONTS.map((f) => [f.id, f]));
@@ -701,7 +701,7 @@
       saturation: num(s.saturation, 0, -100, 60),
       accentHex: HEX.test(s.accentHex || '') ? s.accentHex : '',
       text: String(s.text || '').slice(0, 32),
-      font: STUDIO_FONT_MAP[s.font] ? s.font : 'Anton',
+      font: STUDIO_FONT_MAP[s.font] ? s.font : (s.font === 'Permanent Marker' ? 'Caveat Brush' : 'Anton'),
       textDir: ['vertical', 'stacked', 'horizontal'].includes(s.textDir) ? s.textDir : 'vertical',
       textTarget: ['both', 'left', 'right'].includes(s.textTarget) ? s.textTarget : 'both',
       textSize: num(s.textSize, 26, 10, 68),
@@ -1164,7 +1164,7 @@
   const COLOUR_PRESETS = ['#ffffff', '#0ea5e9', '#93c5fd', '#0f172a', '#475569', '#be0405', '#f97316', '#facc15', '#15803d', '#9333ea', '#ec4899', '#d6c7a9'];
   const STUDIO_DOTS = ['#ffffff', '#0f172a', '#be0405', '#f97316', '#facc15', '#15803d', '#0284c7', '#9333ea', '#ec4899'];
   const MAX_ART_BYTES = 20 * 1024 * 1024;
-  const STUDIO_FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=JetBrains+Mono:wght@700&family=Montserrat:wght@700;800&family=Oswald:wght@700&family=Permanent+Marker&family=Playfair+Display:wght@800&family=Syncopate:wght@700&display=swap';
+  const STUDIO_FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Caveat+Brush&family=JetBrains+Mono:wght@700&family=Montserrat:wght@700;800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Syncopate:wght@700&display=swap';
 
   const fontCssCache = new Map();
   async function inlineFontCss(families) {
@@ -1396,10 +1396,12 @@
 
       const KEEP_QUERY_KEYS = ['typ', 'studio', 'ksztalt', 'c', 'bg', 'bgc', 'pair', 'fit', 'sc', 'px', 'py', 'rot', 'op', 'tone', 'bri', 'sat', 'txt', 'font', 'tdir', 'tsize', 'tpos', 'tstroke', 'tspace', 'ttgt', 'tc'];
       this._stickyQuery = new URLSearchParams();
-      {
-        const initQ = new URLSearchParams(location.search);
-        KEEP_QUERY_KEYS.forEach((k) => { if (initQ.has(k)) this._stickyQuery.set(k, initQ.get(k)); });
-      }
+      this.syncStickyQuery = (params) => {
+        const next = new URLSearchParams();
+        KEEP_QUERY_KEYS.forEach((k) => { if (params.has(k)) next.set(k, params.get(k)); });
+        this._stickyQuery = next;
+      };
+      this.syncStickyQuery(new URLSearchParams(location.search));
       const info = this.closest('product-info');
       if (typeof subscribe === 'function' && typeof PUB_SUB_EVENTS !== 'undefined') {
         this.unsubscribe = subscribe(PUB_SUB_EVENTS.variantChange, ({ data }) => {
@@ -1701,14 +1703,27 @@
         this.render();
       });
 
+      const restoreOrClearArtInput = () => {
+        const fi = this.input('custom-art');
+        if (fi && this._lastArtFile && typeof DataTransfer !== 'undefined') {
+          try {
+            const dt = new DataTransfer();
+            dt.items.add(this._lastArtFile);
+            fi.files = dt.files;
+            return;
+          } catch { /* fall through */ }
+        }
+        if (fi) fi.value = '';
+        if (this.customArtUrl) clearArt();
+      };
+
       const loadFile = (f) => {
         const errEl = this.$('[data-st-err]');
         if (errEl) errEl.hidden = true;
         if (!f) return;
         const isImgType = (f.type && f.type.startsWith('image/')) || (!f.type && /\.(png|jpe?g|webp)$/i.test(f.name || ''));
         if (!isImgType || f.size > MAX_ART_BYTES) {
-          const fi = this.input('custom-art');
-          if (fi) fi.value = '';
+          restoreOrClearArtInput();
           if (errEl) { errEl.textContent = this.i18n.studio?.errFile || 'Max 20 MB (PNG/JPG/WebP)'; errEl.hidden = false; }
           setOpen(true, 'art');
           return;
@@ -1717,14 +1732,14 @@
         const probe = new Image();
         probe.onerror = () => {
           URL.revokeObjectURL(rawUrl);
-          const fi = this.input('custom-art');
-          if (fi) fi.value = '';
+          restoreOrClearArtInput();
           if (errEl) { errEl.textContent = this.i18n.studio?.errFile || 'Invalid image'; errEl.hidden = false; }
         };
         probe.onload = async () => {
           const natW = probe.naturalWidth || 1200, natH = probe.naturalHeight || 1200;
           const { proxyUrl, hasAlpha, accentHex, imgLum } = await analyzeAndProxyImage(probe, f.type, rawUrl);
           if (this.customArtUrl && this.customArtUrl !== proxyUrl) URL.revokeObjectURL(this.customArtUrl);
+          this._lastArtFile = f;
           this.customArtUrl = proxyUrl;
           Object.assign(this.studio, {
             imageUrl: proxyUrl, imgW: natW, imgH: natH, imgLum, fileName: f.name,
@@ -1748,6 +1763,7 @@
 
       const clearArt = () => {
         if (this.customArtUrl) { URL.revokeObjectURL(this.customArtUrl); this.customArtUrl = ''; }
+        this._lastArtFile = null;
         Object.assign(this.studio, { imageUrl: '', imgLum: null, fileName: '', accentHex: '', bgMode: 'pattern' });
         const fi = this.input('custom-art');
         if (fi) fi.value = '';
@@ -2000,6 +2016,7 @@
         ['txt', 'font', 'tdir', 'tsize', 'tpos', 'tstroke', 'tspace', 'ttgt', 'tc'].forEach((k) => u.searchParams.delete(k));
       }
       history.replaceState(null, '', u);
+      if (typeof this.syncStickyQuery === 'function') this.syncStickyQuery(u.searchParams);
       const lbl = this.previewWrap?.querySelector('[data-share-txt]');
       let copied = false;
       try { await navigator.clipboard.writeText(u.toString()); copied = true; } catch { /* ignore */ }

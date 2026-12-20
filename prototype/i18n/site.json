@@ -87,7 +87,8 @@
       "custom_title": "Własny projekt",
       "custom_sub": "Wgraj swoją grafikę",
       "skis": "Narty",
-      "snowboard": "Snowboard"
+      "snowboard": "Snowboard",
+      "spot_hover_hint": "Najedź, aby rozwinąć całość"
     },
     "product": {
       "design": "Wzór",
@@ -273,7 +274,8 @@
       "custom_title": "Custom design",
       "custom_sub": "Upload your artwork",
       "skis": "Skis",
-      "snowboard": "Snowboard"
+      "snowboard": "Snowboard",
+      "spot_hover_hint": "Hover to expand full view"
     },
     "product": {
       "design": "Design",
@@ -459,7 +461,8 @@
       "custom_title": "Eigenes Design",
       "custom_sub": "Lade dein Motiv hoch",
       "skis": "Ski",
-      "snowboard": "Snowboard"
+      "snowboard": "Snowboard",
+      "spot_hover_hint": "Für Gesamtansicht fahren"
     },
     "product": {
       "design": "Design",
@@ -645,7 +648,8 @@
       "custom_title": "Projet sur mesure",
       "custom_sub": "Importez votre visuel",
       "skis": "Skis",
-      "snowboard": "Snowboard"
+      "snowboard": "Snowboard",
+      "spot_hover_hint": "Survolez pour voir en entier"
     },
     "product": {
       "design": "Motif",
@@ -831,7 +835,8 @@
       "custom_title": "Progetto su misura",
       "custom_sub": "Carica la tua grafica",
       "skis": "Sci",
-      "snowboard": "Snowboard"
+      "snowboard": "Snowboard",
+      "spot_hover_hint": "Passa sopra per vedere tutto"
     },
     "product": {
       "design": "Grafica",

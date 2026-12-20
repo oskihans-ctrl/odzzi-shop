@@ -135,6 +135,7 @@
         var players = vB ? [vA, vB] : [vA];
         players.forEach(function(v) { v.muted = true; v.defaultMuted = true; v.playsInline = true; });
         var reel = (vA.dataset.reel || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+        if (reel.length) vA.dataset.reelUrl = reel[0];
         var failed = {};
         var curSlot = 0, reelIdx = 0, preloadedIdx = -1, started = false, userPaused = false;
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -153,6 +154,7 @@
           var nxt = nextHealthy(reelIdx);
           if (nxt < 0 || nxt === reelIdx || preloadedIdx === nxt) return;
           preloadedIdx = nxt;
+          sb.dataset.reelUrl = reel[nxt];
           sb.src = reel[nxt];
           sb.muted = true;
           sb.preload = 'auto';
@@ -179,13 +181,16 @@
           var nxt = nextHealthy(reelIdx);
           if (nxt < 0 || nxt === reelIdx) { activeVid().loop = true; activeVid().play().catch(function(){}); return; }
           var sb = standbyVid();
-          if (!sb) { reelIdx = nxt; vA.src = reel[nxt]; vA.muted = true; vA.load(); vA.play().catch(function(){}); return; }
-          if (preloadedIdx !== nxt) { preloadedIdx = nxt; sb.src = reel[nxt]; sb.muted = true; sb.load(); }
+          if (!sb) { reelIdx = nxt; vA.dataset.reelUrl = reel[nxt]; vA.src = reel[nxt]; vA.muted = true; vA.load(); vA.play().catch(function(){}); return; }
+          if (preloadedIdx !== nxt || sb.error) { preloadedIdx = nxt; sb.dataset.reelUrl = reel[nxt]; sb.src = reel[nxt]; sb.muted = true; sb.load(); }
+          var swapped = false;
           var doFade = function() {
-            if (userPaused || reduced) return;
+            if (swapped || userPaused || reduced || sb.error) return;
+            swapped = true;
             var prev = activeVid();
             curSlot = 1 - curSlot;
             reelIdx = nxt;
+            preloadedIdx = -1;
             prev.classList.remove('is-ready');
             prev.classList.add('is-under');
             sb.currentTime = 0;
@@ -202,8 +207,18 @@
               }
             }, 720);
           };
-          if (sb.readyState >= 2) doFade();
-          else sb.addEventListener('canplay', doFade, { once: true });
+          if (sb.readyState >= 2 && !sb.error) doFade();
+          else {
+            var onFail = function() {
+              if (swapped) return;
+              swapped = true;
+              if (sb.dataset.reelUrl) failed[sb.dataset.reelUrl] = true;
+              preloadedIdx = -1;
+              swapToNext();
+            };
+            sb.addEventListener('canplay', doFade, { once: true });
+            sb.addEventListener('error', onFail, { once: true });
+          }
         };
         if (vA.readyState >= 2) onReady();
         else {
@@ -215,9 +230,10 @@
           v.addEventListener('play', function() { if (slot === curSlot) sync(); });
           v.addEventListener('pause', function() { if (slot === curSlot) sync(); });
           v.addEventListener('error', function() {
-            var bad = v.currentSrc || v.getAttribute('src') || reel[reelIdx];
+            var bad = v.dataset.reelUrl || v.getAttribute('src') || reel[reelIdx];
             if (bad) failed[bad] = true;
             if (slot === curSlot) swapToNext();
+            else { preloadedIdx = -1; preloadNext(); }
           });
         });
         document.addEventListener('visibilitychange', function() {

@@ -100,7 +100,10 @@
             <a class="btn btn--accent btn--hero" id="spot-cta" href="produkt.html?wzor=karbon-hexa&studio=1&txt=CHAMONIX+26&tdir=vertical&font=Anton&tpos=28" data-t="site.home.studio_btn">Otwórz Wrap Studio</a>
           </div>
         </div>
-        <div class="studio-spot__stage" id="spot-stage" aria-hidden="true"></div>
+        <div class="studio-spot__stage" id="spot-stage" tabindex="0" role="button" aria-pressed="false" data-ta="aria-label:site.home.spot_hover_hint" aria-label="Najedź, aby rozwinąć całość">
+          <img class="studio-spot__img" id="spot-img" src="media/spot-karbon.jpg" alt="Ödzzi Wrap Studio" loading="lazy">
+          <span class="studio-spot__hint" data-t="site.home.spot_hover_hint">Najedź, aby rozwinąć całość</span>
+        </div>
       </div>
     </div>
   </section>
@@ -149,6 +152,7 @@
   const players = vB ? [vA, vB] : [vA];
   players.forEach((v) => { v.muted = true; v.defaultMuted = true; v.playsInline = true; });
   const reel = (vA.dataset.reel || '').split(',').map((s) => s.trim()).filter(Boolean);
+  if (reel.length) vA.dataset.reelUrl = reel[0];
   const failed = new Set();
   let curSlot = 0;
   let reelIdx = 0;
@@ -172,6 +176,7 @@
     const nxt = nextHealthyIdx(reelIdx);
     if (nxt < 0 || nxt === reelIdx || preloadedIdx === nxt) return;
     preloadedIdx = nxt;
+    sb.dataset.reelUrl = reel[nxt];
     sb.src = reel[nxt];
     sb.muted = true;
     sb.preload = 'auto';
@@ -206,23 +211,28 @@
     const sb = standbyVid();
     if (!sb) {
       reelIdx = nxt;
+      vA.dataset.reelUrl = reel[nxt];
       vA.src = reel[nxt];
       vA.muted = true;
       vA.load();
       vA.play().catch(() => {});
       return;
     }
-    if (preloadedIdx !== nxt) {
+    if (preloadedIdx !== nxt || sb.error) {
       preloadedIdx = nxt;
+      sb.dataset.reelUrl = reel[nxt];
       sb.src = reel[nxt];
       sb.muted = true;
       sb.load();
     }
+    let swapped = false;
     const doFade = () => {
-      if (userPaused || reduced) return;
+      if (swapped || userPaused || reduced || sb.error) return;
+      swapped = true;
       const prev = activeVid();
       curSlot = 1 - curSlot;
       reelIdx = nxt;
+      preloadedIdx = -1;
       prev.classList.remove('is-ready');
       prev.classList.add('is-under');
       sb.currentTime = 0;
@@ -239,8 +249,18 @@
         }
       }, 720);
     };
-    if (sb.readyState >= 2) doFade();
-    else sb.addEventListener('canplay', doFade, { once: true });
+    if (sb.readyState >= 2 && !sb.error) doFade();
+    else {
+      const onFail = () => {
+        if (swapped) return;
+        swapped = true;
+        if (sb.dataset.reelUrl) failed.add(sb.dataset.reelUrl);
+        preloadedIdx = -1;
+        swapToNext();
+      };
+      sb.addEventListener('canplay', doFade, { once: true });
+      sb.addEventListener('error', onFail, { once: true });
+    }
   };
   if (vA.readyState >= 2) onFirstReady();
   vA.addEventListener('loadeddata', onFirstReady, { once: true });
@@ -250,9 +270,10 @@
     v.addEventListener('play', () => { if (slot === curSlot) syncBtn(); });
     v.addEventListener('pause', () => { if (slot === curSlot) syncBtn(); });
     v.addEventListener('error', () => {
-      const badUrl = v.currentSrc || v.getAttribute('src') || reel[reelIdx];
+      const badUrl = v.dataset.reelUrl || v.getAttribute('src') || reel[reelIdx];
       if (badUrl) failed.add(badUrl);
       if (slot === curSlot) swapToNext();
+      else { preloadedIdx = -1; preloadNext(); }
     });
   });
   document.addEventListener('visibilitychange', () => {
@@ -270,97 +291,33 @@
   });
 })();
 
-// Live Interactive Wrapped Skis & Snowboard Showcase inside the Wrap Studio spotlight card
+// Photorealistic studio ski/snowboard showcase (bindings-up close-up -> expands smoothly to full skis on hover/tap)
 const SPOT_PRESETS = {
-  karbon: { eq: 'ski', id: 'karbon-hexa', finish: 'gloss', txt: 'CHAMONIX 26', tcol: '#f8fafc', tdir: 'vertical', href: 'produkt.html?wzor=karbon-hexa&studio=1&txt=CHAMONIX+26&tdir=vertical&font=Anton&tpos=28' },
-  snowboard: { eq: 'snowboard', id: 'apres-sunset', finish: 'gloss', txt: 'POWDER', tcol: '#ffffff', tdir: 'horizontal', href: 'produkt.html?typ=snowboard&wzor=apres-sunset&studio=1&txt=POWDER&tdir=horizontal&font=Bebas+Neue&tpos=22' },
-  redline: { eq: 'ski', id: 'red-line', finish: 'gloss', txt: 'ÖDZZI PRO', tcol: '#ffffff', tdir: 'vertical', href: 'produkt.html?wzor=red-line&studio=1&txt=%C3%96DZZI+PRO&tdir=vertical&font=Oswald&tpos=26' },
-  forest: { eq: 'ski', id: 'lesny-duch', finish: 'matte', txt: 'FREERIDE', tcol: '#e2e8f0', tdir: 'vertical', href: 'produkt.html?wzor=lesny-duch&studio=1&fin=1&txt=FREERIDE&tdir=vertical&font=Montserrat&tpos=28' },
+  karbon: { img: 'media/spot-karbon.jpg', alt: 'Ödzzi — Karbon Hexa + CHAMONIX 26', href: 'produkt.html?wzor=karbon-hexa&studio=1&txt=CHAMONIX+26&tdir=vertical&font=Anton&tpos=28' },
+  snowboard: { img: 'media/spot-snowboard.jpg', alt: 'Ödzzi — Après Sunset Snowboard + POWDER', href: 'produkt.html?typ=snowboard&wzor=apres-sunset&studio=1&txt=POWDER&tdir=horizontal&font=Bebas+Neue&tpos=22' },
+  redline: { img: 'media/spot-redline.jpg', alt: 'Ödzzi — Red Line + ÖDZZI PRO', href: 'produkt.html?wzor=red-line&studio=1&txt=%C3%96DZZI+PRO&tdir=vertical&font=Oswald&tpos=26' },
+  forest: { img: 'media/spot-forest.jpg', alt: 'Ödzzi — Leśny Duch Mat + FREERIDE', href: 'produkt.html?wzor=lesny-duch&studio=1&fin=1&txt=FREERIDE&tdir=vertical&font=Montserrat&tpos=28' },
 };
 
 function renderSpotShowcase(key) {
   const stage = document.getElementById('spot-stage');
+  const img = document.getElementById('spot-img');
   const cta = document.getElementById('spot-cta');
   const p = SPOT_PRESETS[key] || SPOT_PRESETS.karbon;
-  if (!stage) return;
-  const d = typeof designById === 'function' ? designById(p.id) : null;
-  const patHref = d ? `content/designs/${d.file}` : `content/designs/${p.id}.svg`;
-  const tw = d?.tile?.w || 120, th = d?.tile?.h || 120;
-  const isGloss = p.finish !== 'matte';
-  const sheen = isGloss
-    ? '<linearGradient id="sp-sheen" x1="0" y1="0" x2="1" y2="0.18"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.34" stop-color="#fff" stop-opacity="0.28"/><stop offset="0.48" stop-color="#fff" stop-opacity="0.06"/><stop offset="1" stop-color="#020617" stop-opacity="0.24"/></linearGradient>'
-    : '<linearGradient id="sp-sheen" x1="0" y1="0" x2="1" y2="0.18"><stop offset="0" stop-color="#fff" stop-opacity="0.05"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.08"/><stop offset="1" stop-color="#020617" stop-opacity="0.18"/></linearGradient>';
-
-  if (p.eq === 'snowboard') {
-    const sbPath = 'M 150 20 C 194 20 218 46 218 96 C 218 168 206 232 206 280 C 206 328 218 392 218 464 C 218 514 194 540 150 540 C 106 540 82 514 82 464 C 82 392 94 328 94 280 C 94 232 82 168 82 96 C 82 46 106 20 150 20 Z';
-    stage.innerHTML = `<svg viewBox="0 0 300 560" class="studio-spot__svg">
-      <defs>
-        <pattern id="sp-pat" width="${tw * 0.72}" height="${th * 0.72}" patternUnits="userSpaceOnUse"><image href="${patHref}" width="${tw * 0.72}" height="${th * 0.72}"/></pattern>
-        <clipPath id="sp-clip"><path d="${sbPath}"/></clipPath>
-        <filter id="sp-sh" x="-25%" y="-10%" width="150%" height="125%"><feDropShadow dx="10" dy="16" stdDeviation="12" flood-color="#020617" flood-opacity="0.58"/></filter>
-        ${sheen}
-      </defs>
-      <g filter="url(#sp-sh)">
-        <path d="${sbPath}" fill="#cbd5e1" stroke="#e2e8f0" stroke-width="4.5"/>
-        <g clip-path="url(#sp-clip)">
-          <rect x="75" y="15" width="150" height="530" fill="url(#sp-pat)"/>
-          <rect x="75" y="15" width="150" height="530" fill="url(#sp-sheen)"/>
-          <text x="150" y="114" fill="${p.tcol}" font-family="Montserrat,sans-serif" font-weight="800" font-size="16.5" letter-spacing="1" text-anchor="middle" stroke="#090d16" stroke-width="3" paint-order="stroke fill">${p.txt}</text>
-          <g opacity="0.92">
-            <rect x="106" y="168" width="88" height="44" rx="11" fill="#18202c" stroke="#475569" stroke-width="1.5" transform="rotate(-12 150 190)"/>
-            <rect x="116" y="182" width="68" height="14" rx="5" fill="#0f172a" stroke="#94a3b8" stroke-width="1" transform="rotate(-12 150 190)"/>
-            <rect x="106" y="346" width="88" height="44" rx="11" fill="#18202c" stroke="#475569" stroke-width="1.5" transform="rotate(10 150 368)"/>
-            <rect x="116" y="360" width="68" height="14" rx="5" fill="#0f172a" stroke="#94a3b8" stroke-width="1" transform="rotate(10 150 368)"/>
-          </g>
-          <rect x="122" y="492" width="56" height="18" rx="9" fill="#090d16" fill-opacity="0.72"/>
-          <text x="150" y="505" fill="#fff" font-family="Montserrat,sans-serif" font-weight="800" font-size="11" text-anchor="middle">Ödzzi.</text>
-        </g>
-        <path d="${sbPath}" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.2"/>
-      </g>
-    </svg>`;
-  } else {
-    const skiPath = (cx) => `M ${cx} 22 C ${cx + 26} 22 ${cx + 34} 52 ${cx + 32} 104 C ${cx + 29} 174 ${cx + 23} 236 ${cx + 23} 288 C ${cx + 23} 342 ${cx + 28} 418 ${cx + 29} 484 C ${cx + 29} 520 ${cx + 18} 540 ${cx} 540 C ${cx - 18} 540 ${cx - 29} 520 ${cx - 29} 484 C ${cx - 28} 418 ${cx - 23} 342 ${cx - 23} 288 C ${cx - 23} 236 ${cx - 29} 174 ${cx - 32} 104 C ${cx - 34} 52 ${cx - 26} 22 ${cx} 22 Z`;
-    const pL = skiPath(106), pR = skiPath(194);
-    const bind = (cx) => `<g opacity="0.95">
-      <rect x="${cx - 17}" y="220" width="34" height="52" rx="8" fill="#18212f" stroke="#64748b" stroke-width="1.2"/>
-      <rect x="${cx - 12}" y="232" width="24" height="16" rx="3" fill="#cbd5e1"/>
-      <rect x="${cx - 15}" y="302" width="30" height="62" rx="8" fill="#18212f" stroke="#64748b" stroke-width="1.2"/>
-      <rect x="${cx - 9}" y="314" width="18" height="28" rx="4" fill="#0f172a" stroke="#94a3b8" stroke-width="1"/>
-      <path d="M ${cx - 16} 326 L ${cx - 26} 348 M ${cx + 16} 326 L ${cx + 26} 348" stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"/>
-    </g>`;
-    stage.innerHTML = `<svg viewBox="0 0 300 560" class="studio-spot__svg">
-      <defs>
-        <pattern id="sp-pat" width="${tw * 0.56}" height="${th * 0.56}" patternUnits="userSpaceOnUse"><image href="${patHref}" width="${tw * 0.56}" height="${th * 0.56}"/></pattern>
-        <clipPath id="sp-cL"><path d="${pL}"/></clipPath>
-        <clipPath id="sp-cR"><path d="${pR}"/></clipPath>
-        <filter id="sp-sh" x="-25%" y="-10%" width="150%" height="125%"><feDropShadow dx="8" dy="14" stdDeviation="11" flood-color="#020617" flood-opacity="0.58"/></filter>
-        ${sheen}
-      </defs>
-      <g filter="url(#sp-sh)">
-        <g>
-          <path d="${pL}" fill="#cbd5e1" stroke="#e2e8f0" stroke-width="3.6"/>
-          <g clip-path="url(#sp-cL)">
-            <rect x="68" y="18" width="76" height="526" fill="url(#sp-pat)"/>
-            <rect x="68" y="18" width="76" height="526" fill="url(#sp-sheen)"/>
-            <g transform="translate(106 132) rotate(90)"><text x="0" y="0" fill="${p.tcol}" font-family="Montserrat,sans-serif" font-weight="800" font-size="16" letter-spacing="1.6" text-anchor="middle" dominant-baseline="central" stroke="#090d16" stroke-width="3.2" paint-order="stroke fill">${p.txt}</text></g>
-            <rect x="85" y="492" width="42" height="15" rx="7.5" fill="#090d16" fill-opacity="0.72"/>
-            <text x="106" y="503" fill="#fff" font-family="Montserrat,sans-serif" font-weight="800" font-size="9.5" text-anchor="middle">Ödzzi.</text>
-          </g>
-          ${bind(106)}
-        </g>
-        <g>
-          <path d="${pR}" fill="#cbd5e1" stroke="#e2e8f0" stroke-width="3.6"/>
-          <g clip-path="url(#sp-cR)">
-            <rect x="156" y="18" width="76" height="526" fill="url(#sp-pat)"/>
-            <rect x="156" y="18" width="76" height="526" fill="url(#sp-sheen)"/>
-            <g transform="translate(194 132) rotate(90)"><text x="0" y="0" fill="${p.tcol}" font-family="Montserrat,sans-serif" font-weight="800" font-size="16" letter-spacing="1.6" text-anchor="middle" dominant-baseline="central" stroke="#090d16" stroke-width="3.2" paint-order="stroke fill">${p.txt}</text></g>
-            <rect x="173" y="492" width="42" height="15" rx="7.5" fill="#090d16" fill-opacity="0.72"/>
-            <text x="194" y="503" fill="#fff" font-family="Montserrat,sans-serif" font-weight="800" font-size="9.5" text-anchor="middle">Ödzzi.</text>
-          </g>
-          ${bind(194)}
-        </g>
-      </g>
-    </svg>`;
+  if (img) {
+    img.classList.add('is-swapping');
+    const nextSrc = p.img;
+    const swap = () => {
+      img.src = nextSrc;
+      img.alt = p.alt;
+      requestAnimationFrame(() => img.classList.remove('is-swapping'));
+    };
+    if (img.getAttribute('src') === nextSrc) img.classList.remove('is-swapping');
+    else setTimeout(swap, 120);
+  }
+  if (stage) {
+    stage.classList.remove('is-expanded');
+    stage.setAttribute('aria-pressed', 'false');
   }
   if (cta) {
     const u = new URL(p.href, location.href);
@@ -375,6 +332,19 @@ document.querySelectorAll('[data-spot-preset]').forEach((btn) => {
     renderSpotShowcase(btn.dataset.spotPreset);
   });
 });
+
+(function initSpotExpand() {
+  const stage = document.getElementById('spot-stage');
+  if (!stage) return;
+  const toggle = () => {
+    const on = stage.classList.toggle('is-expanded');
+    stage.setAttribute('aria-pressed', String(on));
+  };
+  stage.addEventListener('click', toggle);
+  stage.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+})();
 
 // Full-width banners: the design tile (default palette) + its name in the current language
 const BANNERS = [['red-line'], ['kropka-nad-o'], ['lesny-duch'], ['szachownica'], ['apres-sunset', 'snowboard'], ['prad-zmienny']];

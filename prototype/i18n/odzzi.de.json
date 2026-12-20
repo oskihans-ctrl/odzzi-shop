@@ -296,6 +296,7 @@
     "bikes": "Bikes",
     "soon": "Demnächst",
     "buy": "Kaufen",
-    "all_designs": "Alle Designs"
+    "all_designs": "Alle Designs",
+    "spot_hover_hint": "Für Gesamtansicht fahren"
   }
 }

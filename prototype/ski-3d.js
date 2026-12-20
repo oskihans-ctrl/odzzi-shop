@@ -864,7 +864,7 @@ function buildSnowboardBindings(THREE, equipment, type, dims, aoTex, accentMat) 
 // Rasterises the recoloured SVG design tile + Wrap Studio custom photo, tone filters & curated Google Fonts into a high-res topsheet CanvasTexture.
 const STUDIO_FONT_WEIGHTS = {
   Montserrat: 800, Anton: 400, Oswald: 700, 'Bebas Neue': 400,
-  Syncopate: 700, 'Playfair Display': 800, 'Permanent Marker': 400, 'JetBrains Mono': 700,
+  Syncopate: 700, 'Playfair Display': 800, 'Caveat Brush': 400, 'Permanent Marker': 400, 'JetBrains Mono': 700,
 };
 
 function loadImg(url) {

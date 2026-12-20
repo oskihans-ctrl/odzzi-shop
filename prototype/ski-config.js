@@ -670,7 +670,7 @@ const STUDIO_FONTS = [
   { id: 'Bebas Neue', label: 'Bebas Neue', family: "'Bebas Neue', sans-serif", weight: 400, style: 'Park' },
   { id: 'Syncopate', label: 'Syncopate', family: "'Syncopate', sans-serif", weight: 700, style: 'Cyber' },
   { id: 'Playfair Display', label: 'Playfair', family: "'Playfair Display', serif", weight: 800, style: 'Alpine' },
-  { id: 'Permanent Marker', label: 'Marker', family: "'Permanent Marker', cursive", weight: 400, style: 'Street' },
+  { id: 'Caveat Brush', label: 'Brush', family: "'Caveat Brush', cursive", weight: 400, style: 'Street' },
   { id: 'JetBrains Mono', label: 'JetBrains', family: "'JetBrains Mono', monospace", weight: 700, style: 'Tech' },
 ];
 const STUDIO_FONT_MAP = Object.fromEntries(STUDIO_FONTS.map((f) => [f.id, f]));
@@ -700,7 +700,7 @@ function normalizeStudio(customImgUrl, studio) {
     saturation: num(s.saturation, 0, -100, 60),
     accentHex: HEX.test(s.accentHex || '') ? s.accentHex : '',
     text: String(s.text || '').slice(0, 32),
-    font: STUDIO_FONT_MAP[s.font] ? s.font : 'Anton',
+    font: STUDIO_FONT_MAP[s.font] ? s.font : (s.font === 'Permanent Marker' ? 'Caveat Brush' : 'Anton'),
     textDir: ['vertical', 'stacked', 'horizontal'].includes(s.textDir) ? s.textDir : 'vertical',
     textTarget: ['both', 'left', 'right'].includes(s.textTarget) ? s.textTarget : 'both',
     textSize: num(s.textSize, 26, 10, 68),
@@ -1598,14 +1598,27 @@ i18nReady.then(async () => {
   });
 
   // Natural image loader: validates size/format, builds <=2048px preview proxy, detects real PNG alpha & samples binding accent!
+  let lastValidArtFile = null;
+  function restoreOrClearArtInput() {
+    const fi = $('#custom-art-file');
+    if (fi && lastValidArtFile && typeof DataTransfer !== 'undefined') {
+      try {
+        const dt = new DataTransfer();
+        dt.items.add(lastValidArtFile);
+        fi.files = dt.files;
+        return;
+      } catch { /* fall through */ }
+    }
+    if (fi) fi.value = '';
+    if (customArtUrl) clearCustomArt();
+  }
   function loadUploadedFile(f) {
     const errEl = $('#st-file-err');
     errEl.hidden = true;
     if (!f) return;
     const isImgType = (f.type && f.type.startsWith('image/')) || (!f.type && /\.(png|jpe?g|webp)$/i.test(f.name || ''));
     if (!isImgType || f.size > MAX_ART_BYTES) {
-      const fi = $('#custom-art-file');
-      if (fi) fi.value = '';
+      restoreOrClearArtInput();
       errEl.textContent = t('site.studio.err_file');
       errEl.hidden = false;
       openStudio('art');
@@ -1615,8 +1628,7 @@ i18nReady.then(async () => {
     const probe = new Image();
     probe.onerror = () => {
       URL.revokeObjectURL(rawUrl);
-      const fi = $('#custom-art-file');
-      if (fi) fi.value = '';
+      restoreOrClearArtInput();
       errEl.textContent = t('site.studio.err_file');
       errEl.hidden = false;
       openStudio('art');
@@ -1625,6 +1637,7 @@ i18nReady.then(async () => {
       const natW = probe.naturalWidth || 1200, natH = probe.naturalHeight || 1200;
       const { proxyUrl, hasAlpha, accentHex, imgLum } = await analyzeAndProxyImage(probe, f.type, rawUrl);
       if (customArtUrl && customArtUrl !== proxyUrl) URL.revokeObjectURL(customArtUrl);
+      lastValidArtFile = f;
       customArtUrl = proxyUrl;
       studio.imageUrl = proxyUrl;
       studio.imgW = natW;
@@ -1657,6 +1670,7 @@ i18nReady.then(async () => {
 
   function clearCustomArt() {
     if (customArtUrl) { URL.revokeObjectURL(customArtUrl); customArtUrl = ''; }
+    lastValidArtFile = null;
     studio.imageUrl = '';
     studio.imgLum = null;
     studio.fileName = '';

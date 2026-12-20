@@ -830,7 +830,8 @@
       "bikes": "Bikes",
       "soon": "Coming soon",
       "buy": "Buy",
-      "all_designs": "All designs"
+      "all_designs": "All designs",
+      "spot_hover_hint": "Hover to expand full view"
     }
   }
 }
