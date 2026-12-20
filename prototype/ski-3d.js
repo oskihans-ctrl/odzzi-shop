@@ -1104,11 +1104,13 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
       const hideSpec3D = txtBottomFrac3D > 0.69;
       const hideBadge3D = txtBottomFrac3D > 0.80;
 
+      const isSplit = !!state.type?.split;
+      const wmX = isSplit ? W * 0.27 : W / 2;
       const wmY = H * (state.type?.tail === 'swallow' ? 0.825 : 0.895);
       let localLum = hexLum(safeCols[0]);
       try {
-        const sw = Math.max(8, Math.round(W * 0.45)), sh = Math.max(8, Math.round(W * 0.14));
-        const px = ctx.getImageData(Math.round((W - sw) / 2), Math.max(0, Math.round(wmY - sh / 2)), sw, sh).data;
+        const sw = Math.max(8, Math.round(W * (isSplit ? 0.30 : 0.45))), sh = Math.max(8, Math.round(W * 0.14));
+        const px = ctx.getImageData(Math.max(0, Math.round(wmX - sw / 2)), Math.max(0, Math.round(wmY - sh / 2)), sw, sh).data;
         let sum = 0, n = 0;
         for (let i = 0; i < px.length; i += 16) {
           sum += (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
@@ -1119,7 +1121,7 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
       const ink = localLum > 0.46 ? '#0f172a' : '#ffffff';
       const pillBg = ink === '#ffffff' ? 'rgba(11, 15, 23, 0.72)' : 'rgba(255, 255, 255, 0.74)';
       ctx.save();
-      const fontSize = Math.round(W * 0.13);
+      const fontSize = Math.round(W * (isSplit ? 0.095 : 0.13));
       ctx.font = `800 ${fontSize}px Montserrat, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -1127,15 +1129,15 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
       if (!hideBadge3D) {
         ctx.fillStyle = pillBg;
         ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(W / 2 - pw / 2, wmY - ph / 2, pw, ph, pr);
-        else ctx.rect(W / 2 - pw / 2, wmY - ph / 2, pw, ph);
+        if (ctx.roundRect) ctx.roundRect(wmX - pw / 2, wmY - ph / 2, pw, ph, pr);
+        else ctx.rect(wmX - pw / 2, wmY - ph / 2, pw, ph);
         ctx.fill();
         ctx.fillStyle = ink;
         ctx.globalAlpha = 0.96;
-        ctx.fillText('Ödzzi.', W / 2, wmY);
+        ctx.fillText('Ödzzi.', wmX, wmY);
       }
-      // Factory sidecut spec micro-typography in matching knockout pill above tail badge (updates live with dimensions!)
-      if (state.dims && !hideSpec3D) {
+      // Factory sidecut spec micro-typography in matching knockout pill above tail badge (hidden on Splitboard so center seam never slices it!)
+      if (state.dims && !hideSpec3D && !isSplit) {
         const specTxt = `${Math.round(state.dims.length)} CM · ${Math.round(state.dims.tip)}/${Math.round(state.dims.waist)}/${Math.round(state.dims.tail)}`;
         const specSize = Math.max(11, Math.round(W * 0.044));
         ctx.font = `700 ${specSize}px Montserrat, sans-serif`;
@@ -1428,9 +1430,8 @@ export async function createSki3DViewer(container) {
     }
 
     const stKey = state.studio ? JSON.stringify(state.studio) : '';
-    const nextTexKey = `${state.designId}|${state.customImageUrl || ''}|${stKey}|${state.colours.join(',')}|${spec.glitter}|${spec.rigid}|${state.equipment}|${state.type.tail}|${state.dims.length}|${state.dims.tip}`;
+    const nextTexKey = `${state.designId}|${state.customImageUrl || ''}|${stKey}|${state.colours.join(',')}|${spec.glitter}|${spec.rigid}|${state.equipment}|${state.type.tail}|${state.type.split ? 1 : 0}|${state.dims.length}|${state.dims.tip}`;
     if (nextTexKey !== texKey) {
-      texKey = nextTexKey;
       const mySeq = ++texSeq;
       const st = state.studio || {};
       const splitPair = state.equipment === 'ski' && (
@@ -1450,6 +1451,7 @@ export async function createSki3DViewer(container) {
           renderTopsheetCanvas({ ...state, spec }, 'right'),
         ]);
         if (mySeq !== texSeq || !active) return;
+        texKey = nextTexKey;
         const nL = makeTex(cL), nR = makeTex(cR);
         if (topTexR && topTexR !== topTex) topTexR.dispose();
         if (topTex) topTex.dispose();
@@ -1459,6 +1461,7 @@ export async function createSki3DViewer(container) {
       } else {
         const canvas = await renderTopsheetCanvas({ ...state, spec }, 'both');
         if (mySeq !== texSeq || !active) return;
+        texKey = nextTexKey;
         const nextTex = makeTex(canvas);
         if (topTexR && topTexR !== topTex) topTexR.dispose();
         if (topTex) topTex.dispose();

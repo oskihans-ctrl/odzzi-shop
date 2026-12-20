@@ -249,24 +249,24 @@
           <label class="odzzi-wstudio__slider"><span><em>{{ 'odzzi.studio.pany' | t }}</em> <strong data-sv="panY">0%</strong></span><input type="range" data-sl="panY" min="-100" max="100" value="0"></label>
           <label class="odzzi-wstudio__slider"><span><em>{{ 'odzzi.studio.panx' | t }}</em> <strong data-sv="panX">0%</strong></span><input type="range" data-sl="panX" min="-100" max="100" value="0"></label>
           <label class="odzzi-wstudio__slider"><span><em>{{ 'odzzi.studio.rot' | t }}</em> <strong data-sv="rotate">0°</strong></span><input type="range" data-sl="rotate" min="-180" max="180" value="0"></label>
-          <label class="odzzi-wstudio__slider"><span><em>{{ 'odzzi.studio.op' | t }}</em> <strong data-sv="opacity">100%</strong></span><input type="range" data-sl="opacity" min="15" max="100" value="100"></label>
+          <label class="odzzi-wstudio__slider"><span><em>{{ 'odzzi.studio.opacity' | t }}</em> <strong data-sv="opacity">100%</strong></span><input type="range" data-sl="opacity" min="15" max="100" value="100"></label>
         </div>
-        <p class="odzzi-wstudio__dragtip">{{ 'odzzi.studio.drag_tip' | t }}</p>
+        <p class="odzzi-wstudio__dragtip">{{ 'odzzi.studio.drag_hint' | t }}</p>
       </div>
     </div>
 
     <div class="odzzi-wstudio__pane" data-spane="text" hidden>
       <div class="odzzi-wstudio__txtbox">
-        <input type="text" data-st-text maxlength="32" autocomplete="off" placeholder="{{ 'odzzi.studio.text_ph' | t | escape }}">
+        <input type="text" data-st-text maxlength="32" autocomplete="off" placeholder="{{ 'odzzi.studio.txt_ph' | t | escape }}">
         <button type="button" class="odzzi-wstudio__mini" data-st-clear-text hidden>{{ 'odzzi.studio.clear' | t }}</button>
       </div>
       <p class="odzzi-wstudio__alert" data-st-bind-warn hidden>{{ 'odzzi.studio.bind_warn' | t }}</p>
       <div class="odzzi-wstudio__row">
-        <span class="odzzi-wstudio__lbl">{{ 'odzzi.studio.font_lbl' | t }}</span>
+        <span class="odzzi-wstudio__lbl">{{ 'odzzi.studio.font' | t }}</span>
         <div class="odzzi-wstudio__fonts" data-st-fonts></div>
       </div>
       <div class="odzzi-wstudio__row">
-        <span class="odzzi-wstudio__lbl">{{ 'odzzi.studio.dir_lbl' | t }}</span>
+        <span class="odzzi-wstudio__lbl">{{ 'odzzi.studio.dir' | t }}</span>
         <div class="odzzi-wstudio__seg" data-sgroup="textDir">
           <button type="button" class="is-active" data-sval="vertical">{{ 'odzzi.studio.dir_v' | t }}</button>
           <button type="button" data-sval="stacked">{{ 'odzzi.studio.dir_s' | t }}</button>
@@ -275,7 +275,7 @@
       </div>
       {%- unless equipment == 'snowboard' -%}
         <div class="odzzi-wstudio__row">
-          <span class="odzzi-wstudio__lbl">{{ 'odzzi.studio.tgt_lbl' | t }}</span>
+          <span class="odzzi-wstudio__lbl">{{ 'odzzi.studio.target' | t }}</span>
           <div class="odzzi-wstudio__seg" data-sgroup="textTarget">
             <button type="button" class="is-active" data-sval="both">{{ 'odzzi.studio.tgt_both' | t }}</button>
             <button type="button" data-sval="left">{{ 'odzzi.studio.tgt_left' | t }}</button>
@@ -308,10 +308,10 @@
         <div class="odzzi-wstudio__row">
           <span class="odzzi-wstudio__lbl">{{ 'odzzi.studio.tone_lbl' | t }}</span>
           <div class="odzzi-wstudio__seg" data-sgroup="tone">
-            <button type="button" class="is-active" data-sval="none">{{ 'odzzi.studio.tone_orig' | t }}</button>
-            <button type="button" data-sval="alpine">{{ 'odzzi.studio.tone_alp' | t }}</button>
-            <button type="button" data-sval="bw">{{ 'odzzi.studio.tone_bw' | t }}</button>
-            <button type="button" data-sval="vintage">{{ 'odzzi.studio.tone_film' | t }}</button>
+            <button type="button" class="is-active" data-sval="none">{{ 'odzzi.studio.t_none' | t }}</button>
+            <button type="button" data-sval="alpine">{{ 'odzzi.studio.t_alpine' | t }}</button>
+            <button type="button" data-sval="bw">{{ 'odzzi.studio.t_bw' | t }}</button>
+            <button type="button" data-sval="vintage">{{ 'odzzi.studio.t_vintage' | t }}</button>
           </div>
         </div>
         <div class="odzzi-wstudio__sliders">
