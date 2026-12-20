@@ -830,10 +830,18 @@ function studioTextLayer(st, boardIdx, equipment, x0, cy, len, hLocal, portrait)
     return `<g transform="${uprightTx}">${lines}</g>`;
   }
   if (st.textDir === 'vertical') {
+    const maxLen = len * 0.86;
+    const estLen = [...txt].length * fs * 0.62 + Math.max(0, [...txt].length - 1) * (st.textSpacing * 0.55);
+    const vFs = estLen > maxLen ? Math.max(7.5, fs * (maxLen / estLen)) : fs;
+    const vStrokeW = st.textStroke === 'none' ? 0 : Math.max(1.4, vFs * 0.14);
+    const vStrokeAttrs = st.textStroke === 'none'
+      ? ''
+      : ` stroke="${strokeCol}" stroke-width="${f(vStrokeW)}" stroke-linejoin="round" paint-order="stroke fill"`;
+    const vAttrs = `fill="${st.textColor}" font-family="${fontDef.family}" font-weight="${fontDef.weight}" font-size="${f(vFs)}" letter-spacing="${f(st.textSpacing * 0.55 * (vFs / fs))}" text-anchor="middle" dominant-baseline="central"${vStrokeAttrs}`;
     return (
       `<g transform="${uprightTx}">` +
         `<g transform="translate(0 ${f(posV)}) rotate(90)">` +
-          `<text x="0" y="0" ${baseAttrs}>${esc(txt)}</text>` +
+          `<text x="0" y="0" ${vAttrs}>${esc(txt)}</text>` +
         '</g>' +
       '</g>'
     );
@@ -1727,6 +1735,8 @@ i18nReady.then(async () => {
     const vb = (svgEl.getAttribute('viewBox') || '0 0 360 960').split(/\s+/).map(Number);
     const clone = svgEl.cloneNode(true);
     clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    clone.setAttribute('width', String(Math.round((vb[2] || 360) * 4)));
+    clone.setAttribute('height', String(Math.round((vb[3] || 960) * 4)));
     // Inline active Google Fonts (Montserrat + active Wrap Studio font) so SVG-in-Image never falls back to system sans-serif
     try {
       const activeFamily = STUDIO_FONT_MAP[studio.font]?.family?.split(',')[0]?.replace(/['"]/g, '').trim() || '';
@@ -2209,8 +2219,11 @@ i18nReady.then(async () => {
       equipment: TYPE,
       designId: design.id,
       designName: customArtUrl ? t('config.custom_art_name') : designName(design),
+      isCustomArt: Boolean(customArtUrl),
       finish: finVal,
+      shapeId: st ? st.id : '',
       shape: st ? t(`config.types.${st.id}.name`) : '',
+      dimsLater: Boolean($('#later').checked),
       dims: dObj ? `${dObj.length} cm · ${dObj.tip}-${dObj.waist}-${dObj.tail} mm` : t('config.dims.later_value'),
       gear: [$('#brand').value.trim(), $('#model').value.trim(), $('#year').value.trim()].filter(Boolean).join(' '),
       studio: {

@@ -1,17 +1,56 @@
 {{ 'odzzi.css' | asset_url | stylesheet_tag }}
 
-<div class="odzzi-hero color-{{ section.settings.color_scheme }} gradient">
-  {%- if section.settings.image != blank -%}
-    {{
-      section.settings.image
-      | image_url: width: 2000
-      | image_tag: class: 'odzzi-media', widths: '750, 1100, 1500, 2000', sizes: '100vw', loading: 'eager', alt: ''
-    }}
-    <div class="odzzi-hero__overlay" style="opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }}"></div>
-  {%- endif -%}
+{%- assign has_video = false -%}
+{%- if section.settings.video != blank or section.settings.video_url != blank -%}
+  {%- assign has_video = true -%}
+{%- endif -%}
+
+<div class="odzzi-hero{% if has_video %} odzzi-hero--video{% endif %} color-{{ section.settings.color_scheme }} gradient">
+  <div class="odzzi-hero__media" aria-hidden="true">
+    <div class="odzzi-hero__ambient"></div>
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 2000
+        | image_tag: class: 'odzzi-media', widths: '750, 1100, 1500, 2000', sizes: '100vw', loading: 'eager', alt: ''
+      }}
+    {%- endif -%}
+    {%- if section.settings.video != blank -%}
+      {{
+        section.settings.video
+        | video_tag:
+          autoplay: true,
+          loop: true,
+          muted: true,
+          controls: false,
+          playsinline: true,
+          preload: 'metadata',
+          class: 'odzzi-hero__video is-ready',
+          image_size: '1600x'
+      }}
+    {%- elsif section.settings.video_url != blank -%}
+      <video
+        class="odzzi-hero__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        {% if section.settings.image != blank %}poster="{{ section.settings.image | image_url: width: 1600 }}"{% endif %}
+        onloadeddata="this.classList.add('is-ready')"
+      >
+        <source src="{{ section.settings.video_url | escape }}" type="video/mp4">
+      </video>
+    {%- endif -%}
+    <div class="odzzi-hero__overlay" style="--odzzi-ov: {{ section.settings.overlay_opacity | divided_by: 100.0 }}"></div>
+  </div>
+
   <div class="odzzi-hero__inner page-width">
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="odzzi-hero__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+    {%- endif -%}
     {%- if section.settings.heading != blank -%}
-      <h1 class="odzzi-hero__title">{{ section.settings.heading | escape }}</h1>
+      <h1 class="odzzi-hero__title">{{ section.settings.heading | escape }}<span>.</span></h1>
     {%- endif -%}
     {%- if section.settings.line_1 != blank -%}
       <p class="odzzi-hero__line">{{ section.settings.line_1 }}</p>
@@ -19,20 +58,62 @@
     {%- if section.settings.line_2 != blank -%}
       <p class="odzzi-hero__line">{{ section.settings.line_2 }}</p>
     {%- endif -%}
-    {%- if section.settings.button_label != blank -%}
-      <a
-        class="button button--secondary"
-        {% if section.settings.button_link != blank %}
-          href="{{ section.settings.button_link }}"
-        {% else %}
-          role="link"
-          aria-disabled="true"
-        {% endif %}
-      >
-        {{- section.settings.button_label | escape -}}
-      </a>
+    {%- if section.settings.button_label != blank or section.settings.button_2_label != blank -%}
+      <div class="odzzi-hero__actions">
+        {%- if section.settings.button_label != blank -%}
+          <a
+            class="odzzi-hero__btn odzzi-hero__btn--accent"
+            {% if section.settings.button_link != blank %}
+              href="{{ section.settings.button_link }}"
+            {% else %}
+              role="link"
+              aria-disabled="true"
+            {% endif %}
+          >
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.button_2_label != blank -%}
+          <a
+            class="odzzi-hero__btn odzzi-hero__btn--glass"
+            {% if section.settings.button_2_link != blank %}
+              href="{{ section.settings.button_2_link }}"
+            {% else %}
+              role="link"
+              aria-disabled="true"
+            {% endif %}
+          >
+            {{- section.settings.button_2_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
     {%- endif -%}
   </div>
+
+  {%- if has_video -%}
+    <button type="button" class="odzzi-hero__vtoggle" data-odzzi-vtoggle aria-pressed="false" aria-label="Pause / Play video">
+      <svg class="ic-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+      <svg class="ic-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+    </button>
+    <script>
+      (function() {
+        var root = document.currentScript && document.currentScript.parentElement;
+        if (!root) return;
+        var vid = root.querySelector('video');
+        var btn = root.querySelector('[data-odzzi-vtoggle]');
+        if (!vid || !btn) return;
+        var sync = function() {
+          btn.classList.toggle('is-paused', vid.paused);
+          btn.setAttribute('aria-pressed', String(vid.paused));
+        };
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) vid.pause();
+        vid.addEventListener('play', sync);
+        vid.addEventListener('pause', sync);
+        btn.addEventListener('click', function() { if (vid.paused) vid.play().catch(function(){}); else vid.pause(); });
+        sync();
+      })();
+    </script>
+  {%- endif -%}
 </div>
 
 {% schema %}
@@ -42,10 +123,22 @@
   "class": "section",
   "settings": [
     {
+      "type": "video",
+      "id": "video",
+      "label": "Background video (Shopify Files)",
+      "info": "Loops muted behind the headline & buttons. Recommended: MP4 1080p, 8–20s."
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "External MP4 video URL (optional)",
+      "info": "Used only when no Shopify video above is selected."
+    },
+    {
       "type": "image_picker",
       "id": "image",
-      "label": "Background image (optional)",
-      "info": "Without an image a striped pattern is shown."
+      "label": "Poster / fallback image (optional)",
+      "info": "Shown while the video loads or when no video is selected."
     },
     {
       "type": "range",
@@ -54,8 +147,14 @@
       "max": 90,
       "step": 5,
       "unit": "%",
-      "label": "Image overlay opacity",
-      "default": 40
+      "label": "Scrim overlay opacity",
+      "default": 45
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow pill",
+      "default": "Okleiny na wymiar · Narty & Snowboard"
     },
     {
       "type": "text",
@@ -78,13 +177,24 @@
     {
       "type": "text",
       "id": "button_label",
-      "label": "Button label",
+      "label": "Primary button label",
       "default": "Odpicuj swoje deski"
     },
     {
       "type": "url",
       "id": "button_link",
-      "label": "Button link"
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Secondary button label (Wrap Studio)",
+      "default": "Wrap Studio · Własna grafika"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Secondary button link"
     },
     {
       "type": "color_scheme",

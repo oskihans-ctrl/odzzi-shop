@@ -194,10 +194,15 @@ i18nReady.then(() => {
     const listHtml = items.map((it, idx) => {
       const eqLabel = it.equipment === 'snowboard' ? t('site.nav.snowboard') : t('site.nav.skis');
       const st = it.studio || {};
+      const resolvedDesign = (it.isCustomArt || st.fileName)
+        ? t('config.custom_art_name')
+        : (it.designId && typeof designById === 'function' ? designName(designById(it.designId)) : (it.designName || it.designId || 'Ödzzi'));
+      const resolvedShape = it.shapeId ? t(`config.types.${it.shapeId}.name`) : (it.shape || '');
+      const resolvedDims = it.dimsLater ? t('config.dims.later_value') : (it.dims || '');
       const meta = [
         `<li><strong>${escCart(ci.finish)}:</strong> ${escCart(finishLabel(it.finish))}</li>`,
-        it.shape ? `<li><strong>${escCart(ci.shape)}:</strong> ${escCart(it.shape)}</li>` : '',
-        it.dims ? `<li><strong>${escCart(ci.dims)}:</strong> ${escCart(it.dims)}</li>` : '',
+        resolvedShape ? `<li><strong>${escCart(ci.shape)}:</strong> ${escCart(resolvedShape)}</li>` : '',
+        resolvedDims ? `<li><strong>${escCart(ci.dims)}:</strong> ${escCart(resolvedDims)}</li>` : '',
         it.gear ? `<li><strong>${escCart(ci.gear)}:</strong> ${escCart(it.gear)}</li>` : '',
         st.fileName ? `<li><strong>${escCart(ci.artwork)}:</strong> ${escCart(st.fileName)}</li>` : '',
         st.bgMode === 'solid' ? `<li><strong>${escCart(ci.bgSolid)}:</strong> <span class="cart-dot" style="background:${escCart(st.bgColor)}"></span>${escCart(st.bgColor)}</li>` : '',
@@ -218,7 +223,7 @@ i18nReady.then(() => {
           <div class="cart-item__body">
             <div class="cart-item__top">
               <span class="cart-item__badge">${escCart(eqLabel)}</span>
-              <h2>${escCart(it.designName || it.designId || 'Ödzzi')}</h2>
+              <h2>${escCart(resolvedDesign)}</h2>
             </div>
             <ul class="cart-item__meta">${meta}</ul>
             <div class="cart-item__foot">

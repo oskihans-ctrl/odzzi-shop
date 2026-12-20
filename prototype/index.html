@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='36' fill='%23fff'%3E%C3%96%3C/text%3E%3Ccircle cx='50' cy='46' r='5' fill='%23be0405'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -17,20 +18,51 @@
 <div id="site-header"></div>
 
 <main>
-  <section class="hero">
-    <h1>Ödzzi</h1>
-    <p data-th="site.home.hero1">Jeździsz przeciętnie, <strong>wyglądasz jak pro.</strong></p>
-    <p data-th="site.home.hero2">Chroni? Jasne. Bawi? <strong>Jeszcze jak.</strong></p>
-    <div class="hero__actions">
-      <a class="btn btn--accent" href="produkt.html" data-t="site.home.shop">Do sklepu</a>
-      <a class="btn btn--ghost" href="wzory.html" data-t="site.nav.designs">Wzory</a>
+  <section class="hero hero--video" aria-label="Ödzzi">
+    <div class="hero__media" aria-hidden="true">
+      <div class="hero__ambient"></div>
+      <video
+        class="hero__video"
+        id="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="media/hero-poster.jpg"
+      >
+        <source src="media/hero.webm" type="video/webm">
+        <source src="media/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero__scrim"></div>
     </div>
+
+    <div class="hero__inner wrap">
+      <span class="hero__eyebrow" data-t="site.home.eyebrow">Okleiny na wymiar · Narty &amp; Snowboard</span>
+      <h1>Ödzzi<span>.</span></h1>
+      <p data-th="site.home.hero1">Jeździsz przeciętnie, <strong>wyglądasz jak pro.</strong></p>
+      <p data-th="site.home.hero2">Chroni? Jasne. Bawi? <strong>Jeszcze jak.</strong></p>
+      <div class="hero__actions">
+        <a class="btn btn--accent btn--hero" href="produkt.html" data-t="site.home.shop">Do sklepu</a>
+        <a class="btn btn--glass btn--hero" href="produkt.html?studio=1" data-t="site.home.studio_cta">Wrap Studio · Własna grafika</a>
+      </div>
+    </div>
+
+    <button type="button" class="hero__vtoggle" id="hero-vtoggle" hidden aria-pressed="false" aria-label="Wstrzymaj film w tle">
+      <svg class="ic-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+      <svg class="ic-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+    </button>
+
+    <a class="hero__scroll" href="#sklep" aria-label="Przewiń niżej">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </a>
   </section>
 
   <section class="usp">
     <div class="wrap">
       <div><strong data-t="site.home.usp1">Na wymiar</strong><span data-t="site.home.usp1b">Pod Twój model</span></div>
       <div><strong data-t="site.home.usp2">Druk + laminat</strong><span data-t="site.home.usp2b">Śnieg, słońce, mróz</span></div>
+      <div><strong data-t="site.home.usp4">Podgląd 2D i 3D</strong><span data-t="site.home.usp4b">Widzisz przed drukiem</span></div>
       <div><strong data-t="site.home.usp3">Naklejasz sam</strong><span><a href="strona.html?p=jak-nakleic" data-t="site.home.usp3b">Tutorial</a></span></div>
     </div>
   </section>
@@ -41,9 +73,48 @@
       <div class="cats">
         <a class="cat tile-bg" data-design="red-line" href="produkt.html"><span><span data-t="site.nav.skis">Narty</span><small data-t="site.home.designs">Wzory</small></span></a>
         <a class="cat tile-bg" data-design="fala-puchu" href="produkt.html?typ=snowboard"><span><span data-t="site.nav.snowboard">Snowboard</span><small data-t="site.home.designs">Wzory</small></span></a>
-        <a class="cat tile-bg" data-design="szczyt-formy" href="produkt.html?studio=1"><span><span data-t="site.footer.custom">Własny projekt</span><small data-t="site.home.artwork">Twoja grafika</small></span></a>
+        <a class="cat tile-bg cat--studio" data-design="szczyt-formy" href="produkt.html?studio=1"><span><span data-t="site.footer.custom">Własny projekt</span><small data-t="site.home.artwork">Twoja grafika</small></span></a>
         <span class="cat tile-bg cat--soon" data-design="karbon-hexa" data-ta="data-soon:site.home.soon" aria-disabled="true"><span><span data-t="site.home.bikes">Rowery</span></span></span>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="studio-spot">
+        <div class="studio-spot__copy">
+          <span class="studio-spot__kicker" data-t="site.home.studio_kicker">Ödzzi Wrap Studio</span>
+          <h2 data-t="site.home.studio_title">Twoje zdjęcie, logo albo napis na nartach.</h2>
+          <p data-t="site.home.studio_desc">Wgraj grafikę PNG/JPG, ustaw panoramę na dwie narty, dobierz czcionkę i sprawdź efekt na realistycznym podglądzie 3D zanim wydrukujemy.</p>
+          <p class="studio-spot__pills" data-t="site.home.studio_pills">Własne foto · 8 czcionek · Panorama / Lustro · Połysk lub Mat</p>
+        </div>
+        <div class="studio-spot__cta">
+          <a class="btn btn--accent btn--hero" href="produkt.html?studio=1" data-t="site.home.studio_btn">Otwórz Wrap Studio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section__title" data-t="site.home.how_title">Jak to działa</h2>
+      <ol class="howto">
+        <li>
+          <span class="howto__num">01</span>
+          <h3 data-t="site.home.step1_t">Wybierz wzór lub wgraj grafikę</h3>
+          <p data-t="site.home.step1_d">15 autorskich wzorów Ödzzi albo własne zdjęcie, logo i napis w Wrap Studio.</p>
+        </li>
+        <li>
+          <span class="howto__num">02</span>
+          <h3 data-t="site.home.step2_t">Dopasuj kształt i sprawdź w 3D</h3>
+          <p data-t="site.home.step2_d">Podajesz model lub wymiary — od razu oglądasz swoje narty w 2D i 3D.</p>
+        </li>
+        <li>
+          <span class="howto__num">03</span>
+          <h3 data-t="site.home.step3_t">Drukujemy 1:1, naklejasz w 20 min</h3>
+          <p data-t="site.home.step3_d">Laminat UV Połysk lub Mat odporny na mróz i krawędzie. Rakla w zestawie.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -59,13 +130,47 @@
 <div id="site-footer"></div>
 <script src="layout.js"></script>
 <script>
-// full-width banners: the design tile (default palette) + its name in the current language
+// Full-bleed background video controller (graceful fallback until hero.mp4 / hero.webm is uploaded)
+(function initHeroVideo() {
+  const vid = document.getElementById('hero-video');
+  const btn = document.getElementById('hero-vtoggle');
+  if (!vid || !btn) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const syncBtn = () => {
+    const paused = vid.paused;
+    btn.classList.toggle('is-paused', paused);
+    btn.setAttribute('aria-pressed', String(paused));
+    if (typeof t === 'function') {
+      btn.setAttribute('aria-label', paused ? t('site.home.video_play') : t('site.home.video_pause'));
+    }
+  };
+  const onReady = () => {
+    vid.classList.add('is-ready');
+    btn.hidden = false;
+    if (reduced) vid.pause();
+    else vid.play().catch(() => {});
+    syncBtn();
+  };
+  vid.addEventListener('loadeddata', onReady, { once: true });
+  vid.addEventListener('canplay', onReady, { once: true });
+  vid.addEventListener('play', syncBtn);
+  vid.addEventListener('pause', syncBtn);
+  btn.addEventListener('click', () => {
+    if (vid.paused) vid.play().catch(() => {});
+    else vid.pause();
+  });
+})();
+
+// Full-width banners: the design tile (default palette) + its name in the current language
 const BANNERS = [['red-line'], ['kropka-nad-o'], ['lesny-duch'], ['szachownica'], ['apres-sunset', 'snowboard'], ['prad-zmienny']];
 i18nReady.then(() => {
   document.getElementById('banners').innerHTML = BANNERS.map(([id, typ]) =>
     `<a class="banner tile-bg" data-design="${id}" href="${designHref(id, typ)}"><h2>${escHtml(designName(designById(id)))}</h2><span class="btn btn--accent">${t('site.home.buy')}</span></a>`).join('');
   applyDesigns();
   localizeLinks();
+  const btn = document.getElementById('hero-vtoggle');
+  const vid = document.getElementById('hero-video');
+  if (btn && vid) btn.setAttribute('aria-label', vid.paused ? t('site.home.video_play') : t('site.home.video_pause'));
 });
 </script>
 </body>

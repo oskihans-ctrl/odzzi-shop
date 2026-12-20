@@ -3,13 +3,16 @@
     "hero": {
       "type": "odzzi-hero",
       "settings": {
+        "eyebrow": "Okleiny na wymiar · Narty & Snowboard",
         "heading": "Ödzzi",
         "line_1": "Jeździsz przeciętnie, <strong>wyglądasz jak pro.</strong>",
         "line_2": "Chroni? Jasne. Bawi? <strong>Jeszcze jak.</strong>",
         "button_label": "Odpicuj swoje deski",
         "button_link": "shopify://collections/all",
+        "button_2_label": "Wrap Studio · Własna grafika",
+        "button_2_link": "shopify://collections/all",
         "color_scheme": "scheme-3",
-        "overlay_opacity": 40
+        "overlay_opacity": 45
       }
     },
     "tiles": {

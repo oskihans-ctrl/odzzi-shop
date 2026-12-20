@@ -26,15 +26,81 @@
 
 .odzzi-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-/* hero */
-.odzzi-hero { position: relative; overflow: hidden; text-align: center; padding: 96px 16px; color: rgb(var(--color-foreground)); }
-.odzzi-hero::before { content: ""; position: absolute; inset: 0; opacity: .12; background: repeating-linear-gradient(-35deg, currentColor 0 2px, transparent 2px 28px); }
-.odzzi-hero__overlay { position: absolute; inset: 0; background: #000; }
-.odzzi-hero__inner { position: relative; }
-.odzzi-hero__title { font-size: clamp(56px, 11vw, 140px); letter-spacing: -.03em; line-height: 1.05; margin: 0; }
-.odzzi-hero__line { font-size: clamp(15px, 2vw, 20px); text-transform: uppercase; letter-spacing: .1em; margin: 10px 0; font-weight: 400; color: inherit; opacity: .9; }
-.odzzi-hero__line strong { font-weight: 800; }
-.odzzi-hero .button { margin-top: 32px; }
+/* hero — full-bleed cinema video backdrop behind headline & buttons */
+.odzzi-hero {
+  position: relative; overflow: hidden; text-align: center;
+  padding: clamp(88px, 12vh, 140px) 16px clamp(72px, 10vh, 110px);
+  min-height: clamp(500px, 78svh, 760px);
+  display: flex; align-items: center; justify-content: center;
+  background: #090e18; color: #fff;
+}
+.odzzi-hero__media { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.odzzi-hero__ambient {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 18%, rgba(56, 189, 248, .18) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 55% at 82% 82%, rgba(190, 4, 5, .20) 0%, transparent 60%),
+    repeating-linear-gradient(-35deg, rgba(255, 255, 255, .045) 0 2px, transparent 2px 30px),
+    linear-gradient(160deg, #070b14 0%, #0f172a 52%, #182338 100%);
+}
+.odzzi-hero__video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  opacity: 0; transition: opacity .65s ease;
+}
+.odzzi-hero__video.is-ready { opacity: 1; }
+.odzzi-hero__overlay {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 48%, rgba(7, 11, 20, calc(var(--odzzi-ov, .45) * .75)) 0%, rgba(7, 11, 20, calc(var(--odzzi-ov, .45) + .24)) 100%),
+    linear-gradient(180deg, rgba(7, 11, 20, .42) 0%, rgba(7, 11, 20, .20) 44%, rgba(7, 11, 20, .74) 100%);
+}
+.odzzi-hero__inner { position: relative; z-index: 2; max-width: 860px; }
+.odzzi-hero__eyebrow {
+  display: inline-block; margin-bottom: 1.8rem; padding: .6rem 1.6rem; border-radius: 999px;
+  background: rgba(255, 255, 255, .10); border: 1px solid rgba(255, 255, 255, .22);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; color: rgba(255, 255, 255, .92);
+}
+.odzzi-hero__title {
+  color: #fff; font-size: clamp(60px, 11.5vw, 146px); font-weight: 800;
+  letter-spacing: -.035em; line-height: .98; margin: 0 0 1.8rem;
+  text-shadow: 0 8px 34px rgba(0, 0, 0, .42);
+}
+.odzzi-hero__title span { color: var(--odzzi-accent); }
+.odzzi-hero__line {
+  font-size: clamp(15px, 2vw, 20px); text-transform: uppercase; letter-spacing: .11em;
+  margin: 8px 0; font-weight: 400; color: rgba(255, 255, 255, .90);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .45);
+}
+.odzzi-hero__line strong { font-weight: 800; color: #fff; }
+.odzzi-hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; margin-top: 3.2rem; }
+.odzzi-hero__btn {
+  display: inline-block; padding: 1.5rem 3rem; border-radius: 999px; text-decoration: none;
+  text-transform: uppercase; letter-spacing: .1em; font-weight: 700; font-size: 1.3rem;
+  border: 2px solid transparent; transition: background .15s, color .15s, border-color .15s, transform .15s;
+}
+.odzzi-hero__btn--accent { background: var(--odzzi-accent); border-color: var(--odzzi-accent); color: #fff; }
+.odzzi-hero__btn--accent:hover { background: var(--odzzi-accent-dark); border-color: var(--odzzi-accent-dark); color: #fff; }
+.odzzi-hero__btn--glass {
+  background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .42); color: #fff;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.odzzi-hero__btn--glass:hover { background: #fff; border-color: #fff; color: #0f172a; }
+.odzzi-hero__vtoggle {
+  position: absolute; right: 20px; bottom: 20px; z-index: 3;
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .28); background: rgba(7, 11, 20, .52); color: #fff;
+  backdrop-filter: blur(8px); display: grid; place-items: center; cursor: pointer;
+}
+.odzzi-hero__vtoggle .ic-play { display: none; }
+.odzzi-hero__vtoggle.is-paused .ic-pause { display: none; }
+.odzzi-hero__vtoggle.is-paused .ic-play { display: block; }
+@media (max-width: 640px) {
+  .odzzi-hero { min-height: clamp(460px, 74svh, 600px); padding: 64px 12px 68px; }
+  .odzzi-hero__actions { flex-direction: column; max-width: 300px; margin: 2.6rem auto 0; }
+  .odzzi-hero__btn { width: 100%; padding: 1.4rem 2rem; font-size: 1.2rem; }
+}
 
 /* category tiles */
 .odzzi-tiles__title { text-align: center; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; font-size: clamp(22px, 3vw, 30px); margin: 0 0 32px; }
@@ -447,7 +513,8 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
 .odzzi-wstudio__tabs { display: flex; gap: 4px; background: #e2e8f0; padding: 3px; border-radius: 10px; flex: 1; min-width: 0; }
 .odzzi-wstudio__tab {
   flex: 1; min-width: 0; border: 0; background: transparent; color: #475569; font-family: inherit;
-  font-size: 1.1rem; font-weight: 700; padding: .6rem .4rem; border-radius: 7px; cursor: pointer; white-space: nowrap;
+  font-size: 1.1rem; font-weight: 700; padding: .6rem .4rem; border-radius: 7px; cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .odzzi-wstudio__tab.is-active { background: #fff; color: #0f172a; box-shadow: 0 1px 4px rgba(15, 23, 42, .12); }
 .odzzi-wstudio__close {
@@ -487,7 +554,8 @@ a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); 
 .odzzi-wstudio__seg { display: flex; gap: 4px; background: #e2e8f0; padding: 3px; border-radius: 9px; }
 .odzzi-wstudio__seg button {
   flex: 1; min-width: 0; border: 0; background: transparent; color: #475569; font-family: inherit;
-  font-size: 1.15rem; font-weight: 700; padding: .6rem .8rem; border-radius: 7px; cursor: pointer;
+  font-size: 1.15rem; font-weight: 700; padding: .6rem .5rem; border-radius: 7px; cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .odzzi-wstudio__seg button.is-active { background: #0f172a; color: #fff; }
 .odzzi-wstudio__seg--sm { flex: 1 0 100%; min-width: 0; }
@@ -534,6 +602,10 @@ body.is-studio-open .odzzi-config__stage.is-dragging { cursor: grabbing; }
   .odzzi-wstudio { padding: 1rem; }
   .odzzi-wstudio__sliders { grid-template-columns: minmax(0, 1fr); }
   .odzzi-wstudio__txtbox input { font-size: 1.6rem; }
+}
+@media (max-width: 400px) {
+  .odzzi-wstudio__tab { font-size: 1.05rem; padding: .55rem .35rem; }
+  .odzzi-wstudio__seg button { font-size: 1.05rem; padding: .55rem .35rem; white-space: normal; line-height: 1.15; }
 }
 
 @media (prefers-reduced-motion: reduce) {
