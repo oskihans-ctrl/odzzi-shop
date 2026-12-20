@@ -38,11 +38,13 @@ for (const f of ['style.css', 'layout.js', 'ski-config.js', 'ski-3d.js']) {
 }
 const v = hash.digest('hex').slice(0, 8);
 
-// Auto-wire hero background video sources ONLY for media files that actually exist (zero 404s before video upload!)
+// Auto-wire hero background video reel ONLY for media files that actually exist (zero 404s before video upload!)
 const mediaDir = path.join(dist, 'media');
 const hasPoster = fs.existsSync(path.join(mediaDir, 'hero-poster.jpg'));
 const hasWebm = fs.existsSync(path.join(mediaDir, 'hero.webm'));
-const hasMp4 = fs.existsSync(path.join(mediaDir, 'hero.mp4'));
+const reelClips = ['hero.mp4', 'hero-2.mp4', 'hero-3.mp4']
+  .filter((name) => fs.existsSync(path.join(mediaDir, name)))
+  .map((name) => `media/${name}?v=${v}`);
 
 for (const f of fs.readdirSync(dist)) {
   if (f.endsWith('.html')) {
@@ -52,9 +54,14 @@ for (const f of fs.readdirSync(dist)) {
     if (f === 'index.html' && s.includes('<!-- HERO_VIDEO_SOURCES -->')) {
       const srcs = [
         hasWebm ? `<source src="media/hero.webm?v=${v}" type="video/webm">` : '',
-        hasMp4 ? `<source src="media/hero.mp4?v=${v}" type="video/mp4">` : '',
+        reelClips[0] ? `<source src="${reelClips[0]}" type="video/mp4">` : '',
       ].filter(Boolean).join('');
-      if (hasPoster) s = s.replace('preload="metadata"', `preload="metadata" poster="media/hero-poster.jpg?v=${v}"`);
+      const attrs = [
+        'preload="auto"',
+        hasPoster ? `poster="media/hero-poster.jpg?v=${v}"` : '',
+        reelClips.length > 1 ? `data-reel="${reelClips.join(',')}"` : '',
+      ].filter(Boolean).join(' ');
+      s = s.replace('preload="metadata"', attrs);
       s = s.replace('<!-- HERO_VIDEO_SOURCES -->', srcs);
     }
     fs.writeFileSync(p, s, 'utf8');

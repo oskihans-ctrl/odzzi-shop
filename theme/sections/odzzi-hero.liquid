@@ -62,17 +62,20 @@
           image_size: '1600x'
       }}
     {%- elsif section.settings.video_url != blank -%}
+      {%- assign reel_urls = section.settings.video_url | split: ',' -%}
+      {%- assign first_url = reel_urls[0] | strip -%}
       <video
         class="odzzi-hero__video"
         autoplay
         muted
-        loop
+        {% if reel_urls.size == 1 %}loop{% endif %}
         playsinline
-        preload="metadata"
+        preload="auto"
+        data-reel="{{ section.settings.video_url | escape }}"
         {% if section.settings.image != blank %}poster="{{ section.settings.image | image_url: width: 1600 }}"{% endif %}
         onloadeddata="this.classList.add('is-ready')"
       >
-        <source src="{{ section.settings.video_url | escape }}" type="video/mp4">
+        <source src="{{ first_url | escape }}" type="video/mp4">
       </video>
     {%- endif -%}
     <div class="odzzi-hero__overlay" style="--odzzi-ov: {{ section.settings.overlay_opacity | divided_by: 100.0 }}"></div>
@@ -119,6 +122,11 @@
         var btn = root.querySelector('[data-odzzi-vtoggle]');
         if (!vid || !btn) return;
         var started = false;
+        var userPaused = false;
+        vid.muted = true;
+        vid.defaultMuted = true;
+        var reel = (vid.dataset.reel || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+        var reelIdx = 0;
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var sync = function() {
           btn.classList.toggle('is-paused', vid.paused);
@@ -130,16 +138,33 @@
           started = true;
           vid.classList.add('is-ready');
           btn.hidden = false;
-          if (reduced) vid.pause();
+          if (reduced || userPaused) vid.pause();
           else vid.play().catch(function(){});
           sync();
         };
         if (vid.readyState >= 2) onReady();
         else vid.addEventListener('loadeddata', onReady, { once: true });
+        vid.addEventListener('ended', function() {
+          if (reel.length <= 1 || userPaused || reduced) return;
+          reelIdx = (reelIdx + 1) % reel.length;
+          vid.classList.remove('is-ready');
+          setTimeout(function() {
+            vid.src = reel[reelIdx];
+            vid.muted = true;
+            vid.load();
+            vid.addEventListener('loadeddata', function() {
+              vid.classList.add('is-ready');
+              if (!userPaused) vid.play().catch(function(){});
+            }, { once: true });
+          }, 240);
+        });
         vid.addEventListener('error', function() { btn.hidden = true; });
         vid.addEventListener('play', sync);
         vid.addEventListener('pause', sync);
-        btn.addEventListener('click', function() { if (vid.paused) vid.play().catch(function(){}); else vid.pause(); });
+        btn.addEventListener('click', function() {
+          if (vid.paused) { userPaused = false; vid.play().catch(function(){}); }
+          else { userPaused = true; vid.pause(); }
+        });
         sync();
       })();
     </script>

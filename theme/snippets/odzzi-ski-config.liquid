@@ -85,6 +85,7 @@
       "summary": {{ 'odzzi.config.summary' | t | json }},
       "previewLabel": {{ k_preview | t | json }},
       "fullBtn": {{ k_full_btn | t | json }},
+      "sbFullBtn": {{ 'odzzi.config.sb.preview_full_btn' | t | json }},
       "zoomBtn": {{ 'odzzi.config.preview_zoom_btn' | t | json }},
       "notChosen": {{ 'odzzi.config.not_chosen' | t | json }},
       "optionalShort": {{ 'odzzi.config.optional_short' | t | json }},
@@ -98,13 +99,16 @@
         "photo_bad": {{ 'odzzi.config.errors.photo_bad' | t | json }},
         "length": {{ k_err_length | t | json }},
         "width": {{ k_err_width | t | json }},
+        "sbLength": {{ 'odzzi.config.sb.errors.length' | t | json }},
+        "sbWidth": {{ 'odzzi.config.sb.errors.width' | t | json }},
         "required": {{ 'odzzi.config.errors.required' | t | json }},
         "year": {{ 'odzzi.config.errors.year' | t: max: year_max | json }},
         "tip": {{ 'odzzi.config.errors.tip' | t | json }},
         "tail": {{ 'odzzi.config.errors.tail' | t | json }}
       },
       "types": {
-        {%- for id in type_ids -%}
+        {%- assign all_type_ids = 'ski_classic,ski_round_twin,ski_tapered,ski_freeride_twin,ski_pin_tail,ski_touring,ski_unknown,sb_twin,sb_directional_twin,sb_directional,sb_swallowtail,sb_splitboard,sb_unknown' | split: ',' -%}
+        {%- for id in all_type_ids -%}
           {%- assign key = 'odzzi.config.types.' | append: id -%}
           {{ id | json }}: { "name": {{ key | append: '.name' | t | json }}, "desc": {{ key | append: '.desc' | t | json }} }{% unless forloop.last %},{% endunless %}
         {%- endfor -%}

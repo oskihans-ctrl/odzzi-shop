@@ -133,11 +133,17 @@
 <div id="site-footer"></div>
 <script src="layout.js"></script>
 <script>
-// Full-bleed background video controller (graceful fallback until hero.mp4 / hero.webm is uploaded)
+// Full-bleed muted background video reel controller (cycles seamlessly through hero.mp4 -> hero-2.mp4 -> hero-3.mp4)
 (function initHeroVideo() {
   const vid = document.getElementById('hero-video');
   const btn = document.getElementById('hero-vtoggle');
-  if (!vid || !btn || !vid.querySelector('source')) return;
+  if (!vid || !btn || (!vid.querySelector('source') && !vid.dataset.reel)) return;
+  vid.muted = true;
+  vid.defaultMuted = true;
+  const reel = (vid.dataset.reel || '').split(',').map((s) => s.trim()).filter(Boolean);
+  let reelIdx = 0;
+  let userPaused = false;
+  if (reel.length > 1) vid.loop = false;
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let started = false;
   const syncBtn = () => {
@@ -153,17 +159,32 @@
     started = true;
     vid.classList.add('is-ready');
     btn.hidden = false;
-    if (reduced) vid.pause();
+    if (reduced || userPaused) vid.pause();
     else vid.play().catch(() => {});
     syncBtn();
   };
+  if (vid.readyState >= 2) onReady();
   vid.addEventListener('loadeddata', onReady, { once: true });
   vid.addEventListener('canplay', onReady, { once: true });
+  vid.addEventListener('ended', () => {
+    if (reel.length <= 1 || userPaused || reduced) return;
+    reelIdx = (reelIdx + 1) % reel.length;
+    vid.classList.remove('is-ready');
+    setTimeout(() => {
+      vid.src = reel[reelIdx];
+      vid.muted = true;
+      vid.load();
+      vid.addEventListener('loadeddata', () => {
+        vid.classList.add('is-ready');
+        if (!userPaused) vid.play().catch(() => {});
+      }, { once: true });
+    }, 240);
+  });
   vid.addEventListener('play', syncBtn);
   vid.addEventListener('pause', syncBtn);
   btn.addEventListener('click', () => {
-    if (vid.paused) vid.play().catch(() => {});
-    else vid.pause();
+    if (vid.paused) { userPaused = false; vid.play().catch(() => {}); }
+    else { userPaused = true; vid.pause(); }
   });
 })();
 

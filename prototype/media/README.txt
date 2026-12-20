@@ -1,7 +1,7 @@
-Miejsce na film tła strony startowej (Ödzzi Hero Video):
-- hero.mp4        (zalecane: H.264 MP4, 1080p, 16:9, wyciszone, 8–20 s pętla, ~4–12 MB)
-- hero.webm       (opcjonalnie: VP9/AV1 WebM dla jeszcze szybszego ładowania)
-- hero-poster.jpg (opcjonalnie: pierwsza klatka filmu wyświetlana podczas ładowania)
+Darmowe filmy tła strony startowej Ödzzi (licencja Mixkit Stock Video Free License — bez znaków wodnych, do użytku komercyjnego):
+- hero.mp4        — Mixkit #3338 (Narciarz zjeżdżający alpejskim stokiem wśród ośnieżonych świerków, 720p HD, 4.06 MB)
+- hero-2.mp4      — Mixkit #12009 (Snowboardzista carvingujący leśną trasą w puchu, 720p HD, 2.79 MB)
+- hero-3.mp4      — Mixkit #3362 (Rider na alpejskim szczycie nad morzem chmur, 720p HD, 4.12 MB)
+- hero-poster.jpg — Klatka startowa dla natychmiastowego załadowania (0.17 MB)
 
-Po wrzuceniu plików do tego folderu (`prototype/media/`) i uruchomieniu `node scripts/build-vercel.js`,
-film automatycznie pojawi się za napisem i guzikami na stronie głównej.
+Aby podmienić na własny film: zastąp hero.mp4 (oraz opcjonalnie usuń hero-2.mp4 / hero-3.mp4) i uruchom `node scripts/build-vercel.js`.

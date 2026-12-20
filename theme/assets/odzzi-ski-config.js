@@ -1253,7 +1253,24 @@
       this.uid = this.dataset.uid;
       this.options = JSON.parse(this.dataset.options || '[]');
       this.design = JSON.parse(this.querySelector('[data-design-data]').textContent);
-      this.equipment = this.dataset.equipment === 'snowboard' ? 'snowboard' : 'ski';
+      const qInit = new URLSearchParams(location.search);
+      const qTyp = qInit.get('typ');
+      this.equipment = (qTyp === 'snowboard' || (qTyp !== 'ski' && this.dataset.equipment === 'snowboard')) ? 'snowboard' : 'ski';
+      if (this.equipment === 'snowboard' && this.dataset.equipment !== 'snowboard') {
+        if (this.i18n.sbFullBtn) this.i18n.fullBtn = this.i18n.sbFullBtn;
+        if (this.i18n.errors?.sbLength) this.i18n.errors.length = this.i18n.errors.sbLength;
+        if (this.i18n.errors?.sbWidth) this.i18n.errors.width = this.i18n.errors.sbWidth;
+        const eqProp = document.createElement('input');
+        eqProp.type = 'hidden';
+        eqProp.name = 'properties[Snowboard]';
+        eqProp.setAttribute('form', this.formId);
+        eqProp.value = 'Snowboard';
+        this.appendChild(eqProp);
+        this.querySelectorAll('[data-sgroup="pairMode"], [data-sgroup="textTarget"]').forEach((g) => {
+          const row = g.closest('.odzzi-wstudio__row');
+          if (row) row.hidden = true;
+        });
+      }
       this.limits = LIMITS[this.equipment];
       this.types = TYPES[this.equipment];
       this.yearMax = parseInt(this.dataset.yearMax, 10);
@@ -1357,8 +1374,33 @@
           this.render();
         });
       }
-      // Restore shared Wrap Studio / configurator URL parameters (?studio=1, ?ksztalt, ?c, ?bg, ?bgc, ?txt, ?font, ?tdir, ?tsize, ?tpos, ?tstroke, ?tspace, ?ttgt, ?tc)
+      // Restore shared Wrap Studio / configurator URL parameters (?fin, ?studio=1, ?ksztalt, ?c, ?bg, ?bgc, ?txt, ?font, ?tdir, ?tsize, ?tpos, ?tstroke, ?tspace, ?ttgt, ?tc)
       const q = new URLSearchParams(location.search);
+      if (q.has('fin') && !q.has('variant')) {
+        const qFin = parseInt(q.get('fin'), 10);
+        const finIdx = Number(this.dataset.finishIndex);
+        const vs = info?.querySelector('variant-selects');
+        if (Number.isInteger(qFin) && qFin >= 0 && finIdx >= 0 && vs) {
+          const groups = [...vs.querySelectorAll('fieldset, .product-form__input')];
+          const grp = groups[finIdx];
+          if (grp) {
+            const radios = [...grp.querySelectorAll('input[type="radio"]')];
+            const sel = grp.querySelector('select');
+            const savedSearch = location.search;
+            if (radios[qFin]) {
+              radios[qFin].checked = true;
+              this.options[finIdx] = radios[qFin].value;
+              radios[qFin].dispatchEvent(new Event('change', { bubbles: true }));
+              queueMicrotask(() => { if (location.search !== savedSearch) history.replaceState(null, '', location.pathname + savedSearch); });
+            } else if (sel && sel.options[qFin]) {
+              sel.selectedIndex = qFin;
+              this.options[finIdx] = sel.options[qFin].value;
+              sel.dispatchEvent(new Event('change', { bubbles: true }));
+              queueMicrotask(() => { if (location.search !== savedSearch) history.replaceState(null, '', location.pathname + savedSearch); });
+            }
+          }
+        }
+      }
       const qShape = q.get('ksztalt');
       if (qShape) {
         const sIn = this.$(`input[data-shape="${CSS.escape(qShape)}"]`);
@@ -1619,6 +1661,8 @@
         if (!f) return;
         const isImgType = (f.type && f.type.startsWith('image/')) || (!f.type && /\.(png|jpe?g|webp)$/i.test(f.name || ''));
         if (!isImgType || f.size > MAX_ART_BYTES) {
+          const fi = this.input('custom-art');
+          if (fi) fi.value = '';
           if (errEl) { errEl.textContent = this.i18n.studio?.errFile || 'Max 20 MB (PNG/JPG/WebP)'; errEl.hidden = false; }
           setOpen(true, 'art');
           return;
@@ -1627,6 +1671,8 @@
         const probe = new Image();
         probe.onerror = () => {
           URL.revokeObjectURL(rawUrl);
+          const fi = this.input('custom-art');
+          if (fi) fi.value = '';
           if (errEl) { errEl.textContent = this.i18n.studio?.errFile || 'Invalid image'; errEl.hidden = false; }
         };
         probe.onload = async () => {
@@ -1871,6 +1917,10 @@
 
     async shareDesign() {
       const u = new URL(location.href);
+      if (this.equipment === 'snowboard' && this.dataset.equipment !== 'snowboard') u.searchParams.set('typ', 'snowboard');
+      const finVal = String(this.option('finishIndex') || '');
+      if (/^(mat|opac)/i.test(finVal.trim())) u.searchParams.set('fin', '1');
+      else u.searchParams.delete('fin');
       const st = this.type;
       if (st) u.searchParams.set('ksztalt', st.id); else u.searchParams.delete('ksztalt');
       if (this.custom) u.searchParams.set('c', ['z1', 'z2', 'z3'].map((s) => this.input(s).value.slice(1)).join(','));

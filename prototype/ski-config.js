@@ -1604,6 +1604,8 @@ i18nReady.then(async () => {
     if (!f) return;
     const isImgType = (f.type && f.type.startsWith('image/')) || (!f.type && /\.(png|jpe?g|webp)$/i.test(f.name || ''));
     if (!isImgType || f.size > MAX_ART_BYTES) {
+      const fi = $('#custom-art-file');
+      if (fi) fi.value = '';
       errEl.textContent = t('site.studio.err_file');
       errEl.hidden = false;
       openStudio('art');
@@ -1613,6 +1615,8 @@ i18nReady.then(async () => {
     const probe = new Image();
     probe.onerror = () => {
       URL.revokeObjectURL(rawUrl);
+      const fi = $('#custom-art-file');
+      if (fi) fi.value = '';
       errEl.textContent = t('site.studio.err_file');
       errEl.hidden = false;
       openStudio('art');
