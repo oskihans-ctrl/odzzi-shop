@@ -1217,13 +1217,36 @@
     return css;
   }
 
-  function loadStudioFontsOnce() {
-    if (document.getElementById('odzzi-studio-gfonts')) return;
-    const lnk = document.createElement('link');
-    lnk.id = 'odzzi-studio-gfonts';
-    lnk.rel = 'stylesheet';
-    lnk.href = STUDIO_FONTS_HREF;
-    document.head.appendChild(lnk);
+  const studioFontListeners = new Set();
+  function notifyStudioFontsReady() {
+    for (const fn of studioFontListeners) {
+      try { fn(); } catch { /* ignore */ }
+    }
+  }
+  function loadStudioFontsOnce(onReady) {
+    if (typeof onReady === 'function') studioFontListeners.add(onReady);
+    let lnk = document.getElementById('odzzi-studio-gfonts');
+    if (!lnk) {
+      lnk = document.createElement('link');
+      lnk.id = 'odzzi-studio-gfonts';
+      lnk.rel = 'stylesheet';
+      lnk.href = STUDIO_FONTS_HREF;
+      document.head.appendChild(lnk);
+    }
+    if (!lnk.dataset.odzziBound) {
+      lnk.dataset.odzziBound = '1';
+      lnk.addEventListener('load', () => {
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(notifyStudioFontsReady).catch(notifyStudioFontsReady);
+        } else {
+          notifyStudioFontsReady();
+        }
+      });
+    }
+    if (!window._odzziFontDoneBound && document.fonts && typeof document.fonts.addEventListener === 'function') {
+      window._odzziFontDoneBound = true;
+      document.fonts.addEventListener('loadingdone', notifyStudioFontsReady);
+    }
   }
 
   function analyzeAndProxyImage(img, fileType, fallbackUrl) {
@@ -1558,7 +1581,7 @@
           if (['both', 'left', 'right'].includes(qTtgt)) this.studio.textTarget = qTtgt;
           const qTc = '#' + (q.get('tc') || '').trim();
           if (HEX.test(qTc)) this.studio.textColor = qTc;
-          loadStudioFontsOnce();
+          loadStudioFontsOnce(this._onFontsReady);
         }
         this.syncStudioUi();
         if (q.get('studio') === '1' || q.get('custom') === '1') {
@@ -1571,6 +1594,7 @@
     disconnectedCallback() {
       this.removeEventListener('input', this.onInput);
       this.removeEventListener('change', this.onChange);
+      if (this._onFontsReady) studioFontListeners.delete(this._onFontsReady);
       this.previewWrap?.querySelector('[data-expand]')?.removeEventListener('click', this.onExpand);
       this.previewWrap?.removeEventListener('click', this.onModeClick);
       if (this.customArtUrl) { URL.revokeObjectURL(this.customArtUrl); this.customArtUrl = ''; }
@@ -1635,6 +1659,11 @@
         });
       }
 
+      this._onFontsReady = () => {
+        if (!this.isConnected || !this.studio?.text?.trim()) return;
+        this.render();
+        if (this.viewer3D && this.last3DState) this.viewer3D.update(this.last3DState, { forceTex: true });
+      };
       const openBtn = this.$('[data-st-open]');
       const closeBtn = this.$('[data-st-close]');
       const setOpen = (open, tab = null) => {
@@ -1643,7 +1672,7 @@
         document.body.classList.toggle('is-studio-open', open);
         openBtn?.classList.toggle('is-open', open);
         openBtn?.setAttribute('aria-expanded', String(open));
-        if (open) loadStudioFontsOnce();
+        if (open) loadStudioFontsOnce(this._onFontsReady);
         if (open && tab) {
           this.querySelectorAll('.odzzi-wstudio__tab').forEach((b) => {
             const on = b.dataset.stab === tab;

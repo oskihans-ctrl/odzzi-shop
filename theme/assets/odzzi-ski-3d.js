@@ -1262,10 +1262,11 @@ export async function createSki3DViewer(container) {
   controls.autoRotateSpeed = 1.15;
   controls.target.set(0, -0.05, 0);
 
-  // Stop auto-rotate the moment the user interacts manually
+  // Stop auto-rotate & cancel any camera preset lerp the moment the user interacts manually
   let userPaused = false;
   controls.addEventListener('start', () => {
     userPaused = true;
+    targetCamPos = null;
     controls.autoRotate = false;
     container.dispatchEvent(new CustomEvent('odzzi3d:spin', { detail: { spinning: false } }));
   });
@@ -1410,11 +1411,11 @@ export async function createSki3DViewer(container) {
         m.envMapIntensity = 1.3;
       } else {
         m.metalness = spec.glitter !== 'none' ? 0.18 : 0.04;
-        m.roughness = spec.matte ? 0.78 : (spec.rigid ? 0.40 : 0.11);
+        m.roughness = spec.matte ? 0.80 : (spec.rigid ? 0.40 : 0.09);
         m.clearcoat = spec.matte ? 0.0 : 1.0;
-        m.clearcoatRoughness = spec.glitter !== 'none' ? 0.08 : 0.11;
+        m.clearcoatRoughness = spec.matte ? 0.55 : (spec.glitter !== 'none' ? 0.06 : 0.042);
         m.iridescence = 0;
-        m.envMapIntensity = spec.matte ? 0.55 : 0.96;
+        m.envMapIntensity = spec.matte ? 0.48 : 1.32;
       }
       m.needsUpdate = true;
     }
@@ -1496,7 +1497,27 @@ export async function createSki3DViewer(container) {
     }
   }
 
-  async function update(state) {
+  let lastState = null;
+
+  function checkStudioFontReady(st) {
+    const userTxt = String(st?.text || '').trim().slice(0, 32);
+    if (!userTxt || typeof document === 'undefined' || !document.fonts?.check) return true;
+    const fontName = STUDIO_FONT_WEIGHTS[st.font] ? st.font : 'Anton';
+    const fontW = STUDIO_FONT_WEIGHTS[fontName] || 700;
+    try { return document.fonts.check(`${fontW} 24px "${fontName}"`, userTxt); } catch { return true; }
+  }
+
+  const onFontsLoaded = () => {
+    if (active && lastState && String(lastState.studio?.text || '').trim()) {
+      update(lastState);
+    }
+  };
+  if (typeof document !== 'undefined' && document.fonts?.addEventListener) {
+    document.fonts.addEventListener('loadingdone', onFontsLoaded);
+  }
+
+  async function update(state, opts) {
+    lastState = state;
     const spec = finishSpec(state.material, state.finish);
     applyMaterialProps(spec);
     bindingAccentMat.color.set(state.studio?.accentHex || pickBindingAccent(state.colours));
@@ -1508,8 +1529,9 @@ export async function createSki3DViewer(container) {
     }
 
     const stKey = state.studio ? JSON.stringify(state.studio) : '';
-    const nextTexKey = `${state.designId}|${state.customImageUrl || ''}|${stKey}|${state.colours.join(',')}|${spec.matte ? 1 : 0}|${spec.glitter}|${spec.rigid}|${state.equipment}|${state.type.tail}|${state.type.split ? 1 : 0}|${state.dims.length}|${state.dims.tip}|${state.dims.waist}|${state.dims.tail}`;
-    if (nextTexKey !== texKey) {
+    const baseTexKey = `${state.designId}|${state.customImageUrl || ''}|${stKey}|${state.colours.join(',')}|${spec.matte ? 1 : 0}|${spec.glitter}|${spec.rigid}|${state.equipment}|${state.type.tail}|${state.type.split ? 1 : 0}|${state.dims.length}|${state.dims.tip}|${state.dims.waist}|${state.dims.tail}`;
+    const nextTexKey = `${baseTexKey}|fr:${checkStudioFontReady(state.studio) ? 1 : 0}`;
+    if (opts?.forceTex || nextTexKey !== texKey) {
       const mySeq = ++texSeq;
       const st = state.studio || {};
       const splitPair = state.equipment === 'ski' && (
@@ -1529,7 +1551,7 @@ export async function createSki3DViewer(container) {
           renderTopsheetCanvas({ ...state, spec }, 'right'),
         ]);
         if (mySeq !== texSeq || !active) return;
-        texKey = nextTexKey;
+        texKey = `${baseTexKey}|fr:${checkStudioFontReady(state.studio) ? 1 : 0}`;
         const nL = makeTex(cL), nR = makeTex(cR);
         if (topTexR && topTexR !== topTex) topTexR.dispose();
         if (topTex) topTex.dispose();
@@ -1539,7 +1561,7 @@ export async function createSki3DViewer(container) {
       } else {
         const canvas = await renderTopsheetCanvas({ ...state, spec }, 'both');
         if (mySeq !== texSeq || !active) return;
-        texKey = nextTexKey;
+        texKey = `${baseTexKey}|fr:${checkStudioFontReady(state.studio) ? 1 : 0}`;
         const nextTex = makeTex(canvas);
         if (topTexR && topTexR !== topTex) topTexR.dispose();
         if (topTex) topTex.dispose();
@@ -1588,6 +1610,9 @@ export async function createSki3DViewer(container) {
     active = false;
     cancelAnimationFrame(rafId);
     ro.disconnect();
+    if (typeof document !== 'undefined' && document.fonts?.removeEventListener) {
+      document.fonts.removeEventListener('loadingdone', onFontsLoaded);
+    }
     controls.dispose();
     const seenMats = new Set();
     scene.traverse((o) => {
