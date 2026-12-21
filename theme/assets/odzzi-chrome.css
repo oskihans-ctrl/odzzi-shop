@@ -112,3 +112,28 @@ div.odzzi-home-story.gradient { padding: 0; background: none; }
   .odzzi-cart { padding: 6px 10px; font-size: 11px; }
   .odzzi-lang { padding: 5px 6px; font-size: 12px; }
 }
+
+/* content pages (prototype .page / .rte / .rte-table) */
+.odzzi-page { max-width: 720px; padding-bottom: 64px; color: #4d4d4d; font-size: 15px; line-height: 1.6; }
+.odzzi-page .odzzi-crumbs { font-size: 12px; color: #6b6b6b; margin: 0; padding: 18px 0 14px; }
+.odzzi-page .odzzi-crumbs a { text-decoration: none; color: inherit; }
+.odzzi-page__title { font-size: clamp(28px, 4vw, 38px); font-weight: 800; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 16px; color: #252525; line-height: 1.15; }
+.odzzi-rte { font-size: 15px; letter-spacing: 0; }
+.odzzi-rte h2, .odzzi-rte h3 { color: #252525; line-height: 1.15; letter-spacing: normal; }
+.odzzi-rte h2 { font-size: 20px; font-weight: 800; margin: 2em 0 .5em; padding-bottom: 8px; border-bottom: 1px solid #ebebeb; }
+.odzzi-rte h3 { font-size: 16px; font-weight: 700; margin: 1.6em 0 .5em; padding-top: 16px; border-top: 1px solid #ebebeb; }
+.odzzi-rte p, .odzzi-rte li { max-width: 65ch; }
+.odzzi-rte p { margin: 1em 0; }
+.odzzi-rte ul, .odzzi-rte ol { list-style-position: outside; padding-left: 40px; margin: 1em 0; }
+.odzzi-rte li { margin: 0; padding: 0; }
+.odzzi-rte li::marker { color: inherit; }
+.odzzi-rte > :first-child { margin-top: 0; }
+.odzzi-rte strong { color: #252525; }
+.odzzi-rte mark { background: #efefef; color: #252525; padding: 1px 6px; border-radius: 2px; font-style: italic; }
+.odzzi-rte blockquote { display: block; margin: 1em 0; padding: 12px 16px; background: #f6f5f5; border-left: 3px solid #be0405; font-style: normal; color: inherit; }
+.odzzi-rte a { color: #252525; }
+.odzzi-rte-table { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.2em 0; border: 1px solid #ebebeb; border-radius: 10px; }
+.odzzi-rte-table table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 440px; margin: 0; border: 0; table-layout: auto; }
+.odzzi-rte .odzzi-rte-table th, .odzzi-rte .odzzi-rte-table td { text-align: left; padding: 10px 12px; border: 0; border-bottom: 1px solid #ebebeb; }
+.odzzi-rte-table th { background: #f6f5f5; color: #252525; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.odzzi-rte-table tr:last-child td { border-bottom: 0; }

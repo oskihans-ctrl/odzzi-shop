@@ -1,0 +1,26 @@
+{%- comment -%} Content page like prototype/strona.html: crumbs, uppercase title, 720px .rte column {%- endcomment -%}
+<div class="odzzi-wrap odzzi-page">
+  <p class="odzzi-crumbs"><a href="{{ routes.root_url }}">{{ 'odzzi.product.start' | t }}</a> / <span>{{ page.title | escape }}</span></p>
+  <h1 class="odzzi-page__title">{{ page.title | escape }}</h1>
+  <article class="rte odzzi-rte">{{ page.content }}</article>
+</div>
+
+<script>
+  // tables scroll sideways on phones (prototype wraps them in .rte-table)
+  document.querySelectorAll('.odzzi-rte table').forEach(function (tbl) {
+    if (tbl.parentElement.classList.contains('odzzi-rte-table')) return;
+    var box = document.createElement('div');
+    box.className = 'odzzi-rte-table';
+    box.tabIndex = 0;
+    tbl.replaceWith(box);
+    box.appendChild(tbl);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Ödzzi page",
+  "tag": "section",
+  "class": "section"
+}
+{% endschema %}
