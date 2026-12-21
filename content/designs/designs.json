@@ -559,5 +559,95 @@
       "ski",
       "snowboard"
     ]
+  },
+  {
+    "id": "wyciag",
+    "file": "wyciag.svg",
+    "name": {
+      "pl": "Wyciąg",
+      "en": "Chairlift",
+      "de": "Sessellift",
+      "fr": "Télésiège",
+      "it": "Seggiovia"
+    },
+    "theme": "line-art",
+    "tags": [
+      "lift",
+      "mono",
+      "alpine"
+    ],
+    "palette": {
+      "c1": "#ffffff",
+      "c2": "#be0405",
+      "c3": "#111318"
+    },
+    "tile": {
+      "w": 120,
+      "h": 360
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "rekin",
+    "file": "rekin.svg",
+    "name": {
+      "pl": "Rekin",
+      "en": "Shark Bite",
+      "de": "Haifisch",
+      "fr": "Requin",
+      "it": "Squalo"
+    },
+    "theme": "nose-art",
+    "tags": [
+      "metal",
+      "retro",
+      "bold"
+    ],
+    "palette": {
+      "c1": "#aeb4ba",
+      "c2": "#c4161c",
+      "c3": "#f4f1ea"
+    },
+    "tile": {
+      "w": 120,
+      "h": 240
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "numer-77",
+    "file": "numer-77.svg",
+    "name": {
+      "pl": "Numer 77",
+      "en": "Race No. 77",
+      "de": "Startnummer 77",
+      "fr": "Numéro 77",
+      "it": "Numero 77"
+    },
+    "theme": "racing",
+    "tags": [
+      "racing",
+      "retro",
+      "stripes"
+    ],
+    "palette": {
+      "c1": "#14533f",
+      "c2": "#f3ead3",
+      "c3": "#c8372d"
+    },
+    "tile": {
+      "w": 120,
+      "h": 240
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
   }
 ]

@@ -30,6 +30,36 @@ const CATEGORY = 'Sporting Goods > Outdoor Recreation > Winter Sports & Activiti
 
 // Short playful Polish copy per design (1-2 sentences, no invented specs) + unique 3-letter SKU prefix.
 const META = {
+  'alpejskie-trasy': {
+    sku: 'ALP',
+    body: '<p>Znaki tras naklejone byle jak, jeden na drugim — jakby cały sezon został na deskach.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
+    seo: 'Okleina na narty Alpejskie Trasy: nachodzące na siebie znaki tras w kolorach stoku. Druk na wymiar pod Twój model.',
+  },
+  'czarna-trasa': {
+    sku: 'CZA',
+    body: '<p>Czarna trasa, czarne krążki i trochę czerwieni na dokładkę.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
+    seo: 'Okleina na narty Czarna Trasa: nachodzące na siebie czarne znaki tras z czerwonym akcentem. Druk na wymiar pod Twój model.',
+  },
+  'trasa-czerwona': {
+    sku: 'TRC',
+    body: '<p>Granatowa noc, czerwone i niebieskie znaki tras jak naklejki z całego sezonu.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
+    seo: 'Okleina na narty Trasa Czerwona: ciemne tło i kolorowe znaki tras. Druk na wymiar pod Twój model.',
+  },
+  'wyciag': {
+    sku: 'WYC',
+    body: '<p>Rysunek wyciągu: liny, krzesełka i trochę kreski w kolorze.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
+    seo: 'Okleina na narty Wyciąg: czarno-biały rysunek wyciągu krzesełkowego. Druk na wymiar pod Twój model.',
+  },
+  'rekin': {
+    sku: 'REK',
+    body: '<p>Blacha z nitami i szczęki rekina — ostrzeż kolegów z wyciągu.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
+    seo: 'Okleina na narty Rekin: nitowana blacha i pasy rekinich zębów. Druk na wymiar pod Twój model.',
+  },
+  'numer-77': {
+    sku: 'NUM',
+    body: '<p>Wyścigowa zieleń, kremowe pasy i numer startowy w kółku.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
+    seo: 'Okleina na narty Numer 77: wyścigowa zieleń, pasy i numery startowe. Druk na wymiar pod Twój model.',
+  },
   'red-line': {
     sku: 'RED',
     body: '<p>Klasyka, która nie znosi kompromisów: czerwone pasy i zero wymówek na stoku.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
