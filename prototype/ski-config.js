@@ -690,7 +690,7 @@ function normalizeStudio(customImgUrl, studio) {
     bgColor: HEX.test(s.bgColor || '') ? s.bgColor : '#0f172a',
     pairMode: s.pairMode === 'mirror' || s.pairMode === 'panorama' ? s.pairMode : 'identical',
     fit: s.fit === 'contain' ? 'contain' : 'cover',
-    scale: num(s.scale, 1, 0.35, 3.0),
+    scale: num(s.scale, 1, 0.25, 3.0),
     panX: num(s.panX, 0, -100, 100),
     panY: num(s.panY, 0, -100, 100),
     rotate: num(s.rotate, 0, -180, 180),
@@ -1910,7 +1910,12 @@ i18nReady.then(async () => {
     if (!is3D || !last3DState) return;
     if (!viewer3D && !loading3D) {
       loading3D = true;
-      $('#preview-3d-loading').hidden = false;
+      const loadEl = $('#preview-3d-loading');
+      if (loadEl) {
+        if (!loadEl.dataset.defaultTxt) loadEl.dataset.defaultTxt = loadEl.textContent;
+        loadEl.textContent = loadEl.dataset.defaultTxt;
+        loadEl.hidden = false;
+      }
       try {
         const mod = await import('./ski-3d.js');
         viewer3D = await mod.createSki3DViewer($('#preview-3d-canvas'));
@@ -1920,7 +1925,17 @@ i18nReady.then(async () => {
         });
       } catch (err) {
         console.error('3D preview error:', err);
-        $('#preview-3d-loading').textContent = 'WebGL unavailable';
+        if (loadEl) {
+          const lc = (document.documentElement.lang || 'pl').slice(0, 2).toLowerCase();
+          const msg3d = {
+            pl: 'Podgląd 3D chwilowo niedostępny — kliknij 3D, aby spróbować ponownie',
+            en: '3D preview temporarily unavailable — click 3D to retry',
+            de: '3D-Vorschau vorübergehend nicht verfügbar — erneut versuchen',
+            fr: 'Aperçu 3D temporairement indisponible — réessayez',
+            it: 'Anteprima 3D temporaneamente non disponibile — riprova',
+          };
+          loadEl.textContent = msg3d[lc] || msg3d.en;
+        }
         loading3D = false;
         return;
       }
@@ -2134,8 +2149,8 @@ i18nReady.then(async () => {
     design = d;
     tileSvg = svg;
     const name = designName(d);
-    const coveredByPhoto = !!studio.imageUrl && studio.fit === 'cover' && studio.opacity >= 0.95;
-    if (!coveredByPhoto) {
+    const hasCustomArt = Boolean(studio.imageUrl);
+    if (!hasCustomArt) {
       $('#title').textContent = $('#crumb-design').textContent = name;
       document.title = `${name} · ${catName} · Ödzzi`;
       $('#design-prop').value = `${d.id} · ${d.name.pl}`;

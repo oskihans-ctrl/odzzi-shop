@@ -691,7 +691,7 @@
       bgColor: HEX.test(s.bgColor || '') ? s.bgColor : '#0f172a',
       pairMode: s.pairMode === 'mirror' || s.pairMode === 'panorama' ? s.pairMode : 'identical',
       fit: s.fit === 'contain' ? 'contain' : 'cover',
-      scale: num(s.scale, 1, 0.35, 3.0),
+      scale: num(s.scale, 1, 0.25, 3.0),
       panX: num(s.panX, 0, -100, 100),
       panY: num(s.panY, 0, -100, 100),
       rotate: num(s.rotate, 0, -180, 180),
@@ -2153,7 +2153,11 @@
       const canvasBox = this.previewWrap.querySelector('[data-preview-3d-canvas]');
       if (!this.viewer3D && !this.loading3D) {
         this.loading3D = true;
-        if (loadingEl) loadingEl.hidden = false;
+        if (loadingEl) {
+          if (!loadingEl.dataset.defaultTxt) loadingEl.dataset.defaultTxt = loadingEl.textContent;
+          loadingEl.textContent = loadingEl.dataset.defaultTxt;
+          loadingEl.hidden = false;
+        }
         try {
           const mod = await import(this.dataset.script3d);
           this.viewer3D = await mod.createSki3DViewer(canvasBox);
@@ -2164,7 +2168,17 @@
           });
         } catch (err) {
           console.error('3D preview error:', err);
-          if (loadingEl) loadingEl.textContent = 'WebGL unavailable';
+          if (loadingEl) {
+            const lc = (document.documentElement.lang || 'pl').slice(0, 2).toLowerCase();
+            const msg3d = {
+              pl: 'Podgląd 3D chwilowo niedostępny — kliknij 3D, aby spróbować ponownie',
+              en: '3D preview temporarily unavailable — click 3D to retry',
+              de: '3D-Vorschau vorübergehend nicht verfügbar — erneut versuchen',
+              fr: 'Aperçu 3D temporairement indisponible — réessayez',
+              it: 'Anteprima 3D temporaneamente non disponibile — riprova',
+            };
+            loadingEl.textContent = msg3d[lc] || msg3d.en;
+          }
           this.loading3D = false;
           return;
         }

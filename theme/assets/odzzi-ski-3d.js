@@ -2,16 +2,46 @@
 // Builds real sculpted 3D geometry (exact sidecut, rocker/camber profile, woodcore thickness taper,
 // crowned topsheet, angled ABS sidewall, steel edges, sintered graphite base) with live PBR wrap textures.
 
-const THREE_URL = 'https://esm.sh/three@0.170.0';
-const ORBIT_URL = 'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+const THREE_CDNS = [
+  [
+    'https://esm.sh/three@0.170.0',
+    'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js',
+  ],
+  [
+    'https://cdn.jsdelivr.net/npm/three@0.170.0/+esm',
+    'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js/+esm',
+  ],
+];
+
+function importWithTimeout(url, ms = 9000) {
+  let tid;
+  return Promise.race([
+    import(url),
+    new Promise((_, rej) => { tid = setTimeout(() => rej(new Error(`CDN timeout: ${url}`)), ms); }),
+  ]).finally(() => clearTimeout(tid));
+}
 
 let libsPromise = null;
 function loadThree() {
   if (!libsPromise) {
-    libsPromise = Promise.all([import(THREE_URL), import(ORBIT_URL)]).then(([THREE, { OrbitControls }]) => ({
-      THREE,
-      OrbitControls,
-    }));
+    libsPromise = (async () => {
+      let lastErr;
+      for (const [threeUrl, orbitUrl] of THREE_CDNS) {
+        try {
+          const [THREE, { OrbitControls }] = await Promise.all([
+            importWithTimeout(threeUrl, 9000),
+            importWithTimeout(orbitUrl, 9000),
+          ]);
+          return { THREE, OrbitControls };
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error('Failed to load Three.js');
+    })().catch((err) => {
+      libsPromise = null;
+      throw err;
+    });
   }
   return libsPromise;
 }
@@ -1241,6 +1271,10 @@ export async function createSki3DViewer(container) {
   renderer.domElement.style.width = '100%';
   renderer.domElement.style.height = '100%';
   renderer.domElement.style.display = 'block';
+  const onCtxLost = (e) => { e.preventDefault(); cancelAnimationFrame(rafId); };
+  const onCtxRestored = () => { if (active) { resize(); animate(); } };
+  renderer.domElement.addEventListener('webglcontextlost', onCtxLost, false);
+  renderer.domElement.addEventListener('webglcontextrestored', onCtxRestored, false);
 
   const scene = new THREE.Scene();
   const envRT = buildStudioEnv(THREE, renderer);
@@ -1613,6 +1647,8 @@ export async function createSki3DViewer(container) {
     if (typeof document !== 'undefined' && document.fonts?.removeEventListener) {
       document.fonts.removeEventListener('loadingdone', onFontsLoaded);
     }
+    renderer.domElement.removeEventListener('webglcontextlost', onCtxLost, false);
+    renderer.domElement.removeEventListener('webglcontextrestored', onCtxRestored, false);
     controls.dispose();
     const seenMats = new Set();
     scene.traverse((o) => {
