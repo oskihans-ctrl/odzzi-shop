@@ -16,6 +16,18 @@ const fmt = (n) => {
   const s = (Math.round(n * 10) / 10).toFixed(1);
   return s.endsWith('.0') ? s.slice(0, -2) : s;
 };
+const fmt2 = (n) => {
+  const s = (Math.round(n * 100) / 100).toFixed(2);
+  return s.replace(/\.?0+$/, '');
+};
+
+// Translate / scale an emblem SVG fragment around (cx, cy) without distorting aspect ratio
+function placeEmblem(svg, { dx = 0, dy = 0, scale = 1, cx = 60, cy = 450 } = {}) {
+  const ops = [];
+  if (dx || dy) ops.push(`translate(${fmt(dx)} ${fmt(dy)})`);
+  if (scale !== 1) ops.push(`translate(${fmt(cx)} ${fmt(cy)}) scale(${fmt2(scale)}) translate(${fmt(-cx)} ${fmt(-cy)})`);
+  return ops.length ? `<g transform="${ops.join(' ')}">${svg}</g>` : svg;
+}
 
 // 5-pointed upright star centered at (cx, cy) with outer radius R and inner radius r
 function starPath(cx, cy, R, r = R * 0.382) {
@@ -72,24 +84,30 @@ function buildGb() {
 }
 
 function buildGr() {
+  // 9 equal stripes across full 120 width (official Greek 5:9 canton ratio)
   const sw = W / 9;
+  const cw = sw * 5; // 66.67 (stripes 0..4)
   let s = `<rect width="${W}" height="${H}" fill="var(--c1)"/>`;
   for (let i = 1; i < 9; i += 2) {
-    s += `<rect x="${fmt(i * sw)}" y="0" width="${fmt(sw)}" height="${H}" fill="var(--c2)"/>`;
+    s += `<rect x="${fmt2(i * sw)}" y="0" width="${fmt2(sw)}" height="${H}" fill="var(--c2)"/>`;
   }
-  // Blue canton covering first 5 stripes (x=0..66.7) at tip y=0..250 with upright white cross centered at (36, 175)
-  const cw = sw * 5;
-  s += `<rect x="0" y="0" width="${fmt(cw)}" height="250" fill="var(--c1)"/>`;
-  s += `<rect x="30" y="149" width="12" height="52" fill="var(--c2)"/>`;
-  s += `<rect x="10" y="169" width="52" height="12" fill="var(--c2)"/>`;
+  // Blue canton covering first 5 stripes at tip (y=0..250) with centered full-width white cross (arm = 1 stripe)
+  // Exact 5x5 square cross (66.67 x 66.67) spanning full canton width, centered at x = cw/2 (33.33),
+  // with 2 stripes (26.67) blue margin below the horizontal bar
+  const crossBot = 250;
+  const barY = crossBot - 3 * sw; // 210..223.33
+  const vX = 2 * sw;              // 26.67..40 (exact center of 5 stripes!)
+  s += `<rect x="0" y="0" width="${fmt2(cw)}" height="${fmt2(crossBot)}" fill="var(--c1)"/>`;
+  s += `<rect x="${fmt2(vX)}" y="${fmt2(barY - 2 * sw)}" width="${fmt2(sw)}" height="${fmt2(cw)}" fill="var(--c2)"/>`;
+  s += `<rect x="0" y="${fmt2(barY)}" width="${fmt2(cw)}" height="${fmt2(sw)}" fill="var(--c2)"/>`;
   return s;
 }
 
 function buildCh() {
-  // Swiss cross: 5 equal 24x24 squares centered at (60, 450)
+  // Official Swiss cross: width 20/32 * 120 = 75, arm thickness 6/32 * 120 = 22.5, centered at (60, 450)
   let s = `<rect width="${W}" height="${H}" fill="var(--c1)"/>`;
-  s += `<rect x="48" y="414" width="24" height="72" fill="var(--c2)"/>`;
-  s += `<rect x="24" y="438" width="72" height="24" fill="var(--c2)"/>`;
+  s += `<rect x="48.75" y="412.5" width="22.5" height="75" fill="var(--c2)"/>`;
+  s += `<rect x="22.5" y="438.75" width="75" height="22.5" fill="var(--c2)"/>`;
   return s;
 }
 
@@ -122,16 +140,22 @@ function buildMk() {
 }
 
 function buildBa() {
-  // Bosnia & Herzegovina: blue field, yellow triangle in forebody, 7 upright white stars along hypotenuse
+  // Bosnia & Herzegovina: blue field, yellow triangle in forebody, 7 upright white stars strictly parallel to hypotenuse
+  const x1 = 26, y1 = 270, x2 = 120, y2 = 590;
   let s = `<rect width="${W}" height="${H}" fill="var(--c1)"/>`;
-  s += `<polygon points="20,270 120,270 120,610" fill="var(--c2)"/>`;
+  s += `<polygon points="${x1},${y1} ${x2},${y1} ${x2},${y2}" fill="var(--c2)"/>`;
+  const dx = x2 - x1, dy = y2 - y1;
+  const len = Math.hypot(dx, dy);
+  // Outward unit normal pointing left-down away from the triangle
+  const nx = -dy / len, ny = dx / len;
+  const offset = 12;
   let stars = '';
   const n = 7;
   for (let i = 0; i < n; i++) {
-    const t = i / (n - 1);
-    const x = 14 + t * 92;
-    const y = 290 + t * 313;
-    stars += starPath(x, y, 8.5);
+    const t = 0.03 + (i / (n - 1)) * 0.94;
+    const x = x1 + t * dx + nx * offset;
+    const y = y1 + t * dy + ny * offset;
+    stars += starPath(x, y, 8);
   }
   s += `<path d="${stars}" fill="var(--c3)"/>`;
   return s;
@@ -150,7 +174,7 @@ function buildMe() {
 
 function buildBy() {
   let s = bands([[0, 80, 'var(--c1)'], [80, 40, 'var(--c2)']]);
-  s += `<rect x="0" y="210" width="${W}" height="27.5" fill="var(--c1)"/>`;
+  s += `<rect x="0" y="208.5" width="${W}" height="29" fill="var(--c1)"/>`;
   s += EMBLEMS.by;
   return s;
 }
@@ -203,7 +227,7 @@ const FLAGS = [
     iso: 'pt',
     name: { pl: 'Portugalia', en: 'Portugal', de: 'Portugal', fr: 'Portugal', it: 'Portogallo' },
     palette: { c1: '#da291c', c2: '#006600', c3: '#ffff00' },
-    body: () => bands([[0, 48, 'var(--c2)'], [48, 72, 'var(--c1)']]) + EMBLEMS.pt,
+    body: () => bands([[0, 48, 'var(--c2)'], [48, 72, 'var(--c1)']]) + placeEmblem(EMBLEMS.pt, { dx: -4 }),
   },
   {
     iso: 'gb',
@@ -239,31 +263,36 @@ const FLAGS = [
     iso: 'dk',
     name: { pl: 'Dania', en: 'Denmark', de: 'Dänemark', fr: 'Danemark', it: 'Danimarca' },
     palette: { c1: '#c8102e', c2: '#ffffff', c3: '#ffffff' },
-    body: () => nordic(16, 0, 450),
+    // Official ratio 28:37, cross bar 4 -> 4/28 * 120 = 17.1
+    body: () => nordic(17.1, 0, 450),
   },
   {
     iso: 'no',
     name: { pl: 'Norwegia', en: 'Norway', de: 'Norwegen', fr: 'Norvège', it: 'Norvegia' },
     palette: { c1: '#ba0c2f', c2: '#ffffff', c3: '#00205b' },
-    body: () => nordic(26, 14, 450),
+    // Official ratio 16:22, outer white 4, inner blue 2 -> 30 / 15
+    body: () => nordic(30, 15, 450),
   },
   {
     iso: 'se',
     name: { pl: 'Szwecja', en: 'Sweden', de: 'Schweden', fr: 'Suède', it: 'Svezia' },
     palette: { c1: '#005293', c2: '#fecb00', c3: '#fecb00' },
-    body: () => nordic(20, 0, 450),
+    // Official ratio 10:16, cross bar 2 -> 2/10 * 120 = 24
+    body: () => nordic(24, 0, 450),
   },
   {
     iso: 'fi',
     name: { pl: 'Finlandia', en: 'Finland', de: 'Finnland', fr: 'Finlande', it: 'Finlandia' },
     palette: { c1: '#ffffff', c2: '#002f6c', c3: '#002f6c' },
-    body: () => nordic(26, 0, 450),
+    // Official ratio 11:18, cross bar 3 -> 3/11 * 120 = 32.7
+    body: () => nordic(32.7, 0, 450),
   },
   {
     iso: 'is',
     name: { pl: 'Islandia', en: 'Iceland', de: 'Island', fr: 'Islande', it: 'Islanda' },
     palette: { c1: '#003897', c2: '#ffffff', c3: '#d72828' },
-    body: () => nordic(26, 14, 450),
+    // Official ratio 18:25, outer white 4, inner red 2 -> 26.7 / 13.3
+    body: () => nordic(26.7, 13.3, 450),
   },
   {
     iso: 'cz',
@@ -329,7 +358,7 @@ const FLAGS = [
     iso: 'xk',
     name: { pl: 'Kosowo', en: 'Kosovo', de: 'Kosovo', fr: 'Kosovo', it: 'Kosovo' },
     palette: { c1: '#244aa5', c2: '#d0a650', c3: '#ffffff' },
-    body: () => `<rect width="${W}" height="${H}" fill="var(--c1)"/>` + EMBLEMS.xk,
+    body: () => `<rect width="${W}" height="${H}" fill="var(--c1)"/>` + placeEmblem(EMBLEMS.xk, { scale: 1.18 }),
   },
   {
     iso: 'gr',
@@ -395,13 +424,13 @@ const FLAGS = [
     iso: 'cy',
     name: { pl: 'Cypr', en: 'Cyprus', de: 'Zypern', fr: 'Chypre', it: 'Cipro' },
     palette: { c1: '#ffffff', c2: '#d47600', c3: '#435125' },
-    body: () => `<rect width="${W}" height="${H}" fill="var(--c1)"/>` + EMBLEMS.cy,
+    body: () => `<rect width="${W}" height="${H}" fill="var(--c1)"/>` + placeEmblem(EMBLEMS.cy, { scale: 1.08 }),
   },
   {
     iso: 'mt',
     name: { pl: 'Malta', en: 'Malta', de: 'Malta', fr: 'Malte', it: 'Malta' },
     palette: { c1: '#ffffff', c2: '#cf142b', c3: '#cf142b' },
-    body: () => bands([[0, 60, 'var(--c1)'], [60, 60, 'var(--c2)']]) + EMBLEMS.mt,
+    body: () => bands([[0, 60, 'var(--c1)'], [60, 60, 'var(--c2)']]) + placeEmblem(EMBLEMS.mt, { dx: -6 }),
   },
   {
     iso: 'ad',
@@ -419,7 +448,7 @@ const FLAGS = [
     iso: 'li',
     name: { pl: 'Liechtenstein', en: 'Liechtenstein', de: 'Liechtenstein', fr: 'Liechtenstein', it: 'Liechtenstein' },
     palette: { c1: '#002b7f', c2: '#ce1126', c3: '#ffd83d' },
-    body: () => bands([[0, 60, 'var(--c1)'], [60, 60, 'var(--c2)']]) + EMBLEMS.li,
+    body: () => bands([[0, 60, 'var(--c1)'], [60, 60, 'var(--c2)']]) + placeEmblem(EMBLEMS.li, { dx: -6 }),
   },
   {
     iso: 'sm',
@@ -431,7 +460,7 @@ const FLAGS = [
     iso: 'va',
     name: { pl: 'Watykan', en: 'Vatican City', de: 'Vatikanstadt', fr: 'Vatican', it: 'Città del Vaticano' },
     palette: { c1: '#ffffff', c2: '#ffe000', c3: '#a88d37' },
-    body: () => bands([[0, 60, 'var(--c2)'], [60, 60, 'var(--c1)']]) + EMBLEMS.va,
+    body: () => bands([[0, 60, 'var(--c2)'], [60, 60, 'var(--c1)']]) + placeEmblem(EMBLEMS.va, { dx: 5 }),
   },
   {
     iso: 'tr',
