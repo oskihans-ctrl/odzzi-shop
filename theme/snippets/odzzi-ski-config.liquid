@@ -195,7 +195,7 @@
       <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l4 4-9 9H3v-4l9-9z"/></svg>
       <span>{{ 'odzzi.studio.btn' | t }}</span>
     </button>
-    <input type="file" id="{{ uid }}-custom-art" name="properties[{{ 'odzzi.studio.prop_art' | t | escape }}]" form="{{ product_form_id }}" accept="image/png,image/jpeg,image/webp" class="visually-hidden" data-i="custom-art">
+    <input type="file" id="{{ uid }}-custom-art" aria-label="{{ 'odzzi.studio.upload' | t | escape }}" name="properties[{{ 'odzzi.studio.prop_art' | t | escape }}]" form="{{ product_form_id }}" accept="image/png,image/jpeg,image/webp" class="visually-hidden" data-i="custom-art">
     <button type="button" class="odzzi-wstudio-clear" data-st-clear-art hidden>{{ 'odzzi.studio.remove' | t }}</button>
   </div>
 
