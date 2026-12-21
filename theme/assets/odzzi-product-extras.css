@@ -107,3 +107,11 @@
 .product--odzzi .product__accordion summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 18px; font-weight: 400; line-height: 1; color: #6b6b6b; }
 .product--odzzi .product__accordion details[open] summary::after { content: "–"; color: #be0405; }
 .product--odzzi .product__accordion .accordion__content { padding: 0 0 16px; font-size: 14px; }
+
+/* error lines keep their space like prototype .error (min-height: 1em), so the page doesn't jump when one appears */
+.product--odzzi .odzzi-error { display: block; margin: 6px 0 0; font-size: 12px; font-weight: 500; }
+.product--odzzi .odzzi-error:empty { margin: 0; }
+/* one reserved line per prototype error slot: shape, year, photo; dimensions reserve theirs under the hint (prototype has one shared #err-dims line there) */
+.product--odzzi [data-step="dims"] fieldset > .odzzi-hint:not(.odzzi-hint--warn):not([hidden]) { padding-bottom: 18px; }
+.product--odzzi :is([data-e="type"], [data-e="year"], [data-e="photo"]).odzzi-error { min-height: 1em; margin: 6px 0 0; font-size: 12px; font-weight: 500; }
+.product--odzzi .odzzi-step--finish .product-form__input { margin-bottom: 0; }
