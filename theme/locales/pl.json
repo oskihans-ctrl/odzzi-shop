@@ -864,7 +864,43 @@
       "buy": "Zobacz",
       "all_designs": "Wszystkie wzory",
       "spot_hover_hint": "Najedź, aby rozwinąć całość",
-      "spot_tap_hint": "Dotknij, aby zobaczyć całość"
+      "spot_tap_hint": "Dotknij, aby zobaczyć całość",
+      "scroll_down": "Przewiń niżej"
+    },
+    "chrome": {
+      "nav": {
+        "home": "Start",
+        "designs": "Wzory",
+        "skis": "Narty",
+        "snowboard": "Snowboard",
+        "howto": "Naklejanie",
+        "faq": "FAQ",
+        "about": "O nas"
+      },
+      "footer": {
+        "tagline": "Okleiny na narty i snowboardy. Na wymiar.",
+        "shop": "Sklep",
+        "help": "Pomoc",
+        "custom": "Własny projekt",
+        "rights": "Wszelkie prawa zastrzeżone"
+      },
+      "pages": {
+        "jak-nakleic": "Naklejanie",
+        "przewodnik-po-ksztaltach": "Kształty",
+        "faq": "FAQ",
+        "o-nas": "O nas",
+        "wysylka-i-platnosci": "Dostawa",
+        "co-w-paczce": "Zestaw",
+        "zwroty": "Zwroty"
+      },
+      "aria": {
+        "menu": "Menu",
+        "main": "Główne menu",
+        "mobile": "Menu mobilne",
+        "lang": "Język",
+        "close": "Zamknij"
+      },
+      "cart": "Koszyk"
     }
   }
 }

@@ -840,7 +840,43 @@
       "buy": "View",
       "all_designs": "All designs",
       "spot_hover_hint": "Hover to expand full view",
-      "spot_tap_hint": "Tap to see full view"
+      "spot_tap_hint": "Tap to see full view",
+      "scroll_down": "Scroll down"
+    },
+    "chrome": {
+      "nav": {
+        "home": "Home",
+        "designs": "Designs",
+        "skis": "Skis",
+        "snowboard": "Snowboards",
+        "howto": "How-to",
+        "faq": "FAQ",
+        "about": "About"
+      },
+      "footer": {
+        "tagline": "Wraps for skis and snowboards. Made to measure.",
+        "shop": "Shop",
+        "help": "Help",
+        "custom": "Custom design",
+        "rights": "All rights reserved"
+      },
+      "pages": {
+        "jak-nakleic": "How-to",
+        "przewodnik-po-ksztaltach": "Shapes",
+        "faq": "FAQ",
+        "o-nas": "About",
+        "wysylka-i-platnosci": "Shipping",
+        "co-w-paczce": "In the box",
+        "zwroty": "Returns"
+      },
+      "aria": {
+        "menu": "Menu",
+        "main": "Main menu",
+        "mobile": "Mobile menu",
+        "lang": "Language",
+        "close": "Close"
+      },
+      "cart": "Cart"
     }
   }
 }

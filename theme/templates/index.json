@@ -13,7 +13,9 @@
     },
     "story": {
       "type": "odzzi-home-story",
-      "settings": {}
+      "settings": {
+        "part": "studio"
+      }
     },
     "tiles": {
       "type": "odzzi-category-tiles",
@@ -61,12 +63,42 @@
     "banners": {
       "type": "odzzi-pattern-banners",
       "blocks": {
-        "banner_1": { "type": "banner", "settings": { "design_id": "red-line" } },
-        "banner_2": { "type": "banner", "settings": { "design_id": "kropka-nad-o" } },
-        "banner_3": { "type": "banner", "settings": { "design_id": "lesny-duch" } },
-        "banner_4": { "type": "banner", "settings": { "design_id": "szachownica" } },
-        "banner_5": { "type": "banner", "settings": { "design_id": "apres-sunset" } },
-        "banner_6": { "type": "banner", "settings": { "design_id": "prad-zmienny" } }
+        "banner_1": {
+          "type": "banner",
+          "settings": {
+            "design_id": "red-line"
+          }
+        },
+        "banner_2": {
+          "type": "banner",
+          "settings": {
+            "design_id": "kropka-nad-o"
+          }
+        },
+        "banner_3": {
+          "type": "banner",
+          "settings": {
+            "design_id": "lesny-duch"
+          }
+        },
+        "banner_4": {
+          "type": "banner",
+          "settings": {
+            "design_id": "szachownica"
+          }
+        },
+        "banner_5": {
+          "type": "banner",
+          "settings": {
+            "design_id": "apres-sunset"
+          }
+        },
+        "banner_6": {
+          "type": "banner",
+          "settings": {
+            "design_id": "prad-zmienny"
+          }
+        }
       },
       "block_order": [
         "banner_1",
@@ -80,12 +112,19 @@
         "button_link": "shopify://collections/all",
         "color_scheme": "scheme-1"
       }
+    },
+    "usp": {
+      "type": "odzzi-home-story",
+      "settings": {
+        "part": "usp"
+      }
     }
   },
   "order": [
     "hero",
-    "story",
+    "usp",
     "tiles",
+    "story",
     "banners"
   ]
 }

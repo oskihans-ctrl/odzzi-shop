@@ -1,0 +1,74 @@
+{%- liquid
+  assign root_base = routes.root_url
+  unless root_base == '/'
+    assign root_base = root_base | append: '/'
+  endunless
+-%}
+
+{%- capture nav_links -%}
+  <a href="{{ routes.root_url }}"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>{{ 'odzzi.chrome.nav.home' | t }}</a>
+  <a href="{{ routes.all_products_collection_url }}"{% if request.page_type == 'collection' %} aria-current="page"{% endif %}>{{ 'odzzi.chrome.nav.designs' | t }}</a>
+  <a href="{{ root_base }}products/red-line">{{ 'odzzi.chrome.nav.skis' | t }}</a>
+  <a href="{{ root_base }}products/fala-puchu">{{ 'odzzi.chrome.nav.snowboard' | t }}</a>
+  <a href="{{ root_base }}pages/jak-nakleic"{% if request.path contains '/pages/jak-nakleic' %} aria-current="page"{% endif %}>{{ 'odzzi.chrome.nav.howto' | t }}</a>
+  <a href="{{ root_base }}pages/faq"{% if request.path contains '/pages/faq' %} aria-current="page"{% endif %}>{{ 'odzzi.chrome.nav.faq' | t }}</a>
+  <a href="{{ root_base }}pages/o-nas"{% if request.path contains '/pages/o-nas' %} aria-current="page"{% endif %}>{{ 'odzzi.chrome.nav.about' | t }}</a>
+{%- endcapture -%}
+
+<a class="skip-to-content-link button visually-hidden" href="#MainContent">{{ 'accessibility.skip_to_text' | t }}</a>
+
+<header class="odzzi-header" id="odzzi-header">
+  <div class="odzzi-wrap">
+    <details class="odzzi-menu" id="odzzi-mobile-menu">
+      <summary aria-label="{{ 'odzzi.chrome.aria.menu' | t | escape }}"><span></span><span></span><span></span></summary>
+      <div class="odzzi-menu__backdrop" data-menu-close aria-hidden="true"></div>
+      <div class="odzzi-menu__drawer">
+        <div class="odzzi-menu__top">
+          <a class="odzzi-logo" href="{{ routes.root_url }}">Ödzzi<span>.</span></a>
+          <button type="button" class="odzzi-menu__close" data-menu-close aria-label="{{ 'odzzi.chrome.aria.close' | t | escape }}">×</button>
+        </div>
+        <nav class="odzzi-menu__panel" aria-label="{{ 'odzzi.chrome.aria.mobile' | t | escape }}">{{ nav_links }}</nav>
+      </div>
+    </details>
+
+    <a class="odzzi-logo" href="{{ routes.root_url }}">Ödzzi<span>.</span></a>
+    <nav class="odzzi-nav" aria-label="{{ 'odzzi.chrome.aria.main' | t | escape }}">{{ nav_links }}</nav>
+
+    <div class="odzzi-header__tools">
+      {%- if localization.available_languages.size > 1 -%}
+        {%- form 'localization', id: 'OdzziLangForm', class: 'odzzi-lang-form' -%}
+          <select class="odzzi-lang" name="language_code" aria-label="{{ 'odzzi.chrome.aria.lang' | t | escape }}" onchange="this.form.submit()">
+            {%- for language in localization.available_languages -%}
+              <option value="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} selected{% endif %}>{{ language.iso_code | upcase }}</option>
+            {%- endfor -%}
+          </select>
+        {%- endform -%}
+      {%- endif -%}
+      <a class="odzzi-cart" id="cart-icon-bubble" href="{{ routes.cart_url }}">
+        {%- render 'odzzi-cart-label' -%}
+      </a>
+    </div>
+  </div>
+</header>
+
+{%- if settings.cart_type == 'notification' -%}
+  {%- render 'cart-notification', color_scheme: 'scheme-1', desktop_menu_type: 'dropdown' -%}
+{%- endif -%}
+
+<script>
+  (function () {
+    var menu = document.getElementById('odzzi-mobile-menu');
+    if (!menu) return;
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('[data-menu-close], .odzzi-menu__panel a')) menu.open = false;
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) menu.open = false; });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Ödzzi header",
+  "class": "odzzi-header-section"
+}
+{% endschema %}

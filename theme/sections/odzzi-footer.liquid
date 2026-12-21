@@ -1,0 +1,52 @@
+{%- liquid
+  assign root_base = routes.root_url
+  unless root_base == '/'
+    assign root_base = root_base | append: '/'
+  endunless
+-%}
+
+<footer class="odzzi-footer">
+  <div class="odzzi-wrap odzzi-footer__grid">
+    <div>
+      <a class="odzzi-logo" href="{{ routes.root_url }}">Ödzzi<span>.</span></a>
+      <p>{{ 'odzzi.chrome.footer.tagline' | t }}</p>
+    </div>
+    <div>
+      <h3>{{ 'odzzi.chrome.footer.shop' | t }}</h3>
+      <ul>
+        <li><a href="{{ root_base }}products/red-line">{{ 'odzzi.chrome.nav.skis' | t }}</a></li>
+        <li><a href="{{ root_base }}products/fala-puchu">{{ 'odzzi.chrome.nav.snowboard' | t }}</a></li>
+        <li><a href="{{ root_base }}products/wlasny-projekt?studio=1">{{ 'odzzi.chrome.footer.custom' | t }}</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}">{{ 'odzzi.chrome.nav.designs' | t }}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>{{ 'odzzi.chrome.footer.help' | t }}</h3>
+      <ul>
+        <li><a href="{{ root_base }}pages/jak-nakleic">{{ 'odzzi.chrome.pages.jak-nakleic' | t }}</a></li>
+        <li><a href="{{ root_base }}pages/przewodnik-po-ksztaltach">{{ 'odzzi.chrome.pages.przewodnik-po-ksztaltach' | t }}</a></li>
+        <li><a href="{{ root_base }}pages/co-w-paczce">{{ 'odzzi.chrome.pages.co-w-paczce' | t }}</a></li>
+        <li><a href="{{ root_base }}pages/wysylka-i-platnosci">{{ 'odzzi.chrome.pages.wysylka-i-platnosci' | t }}</a></li>
+        <li><a href="{{ root_base }}pages/faq">{{ 'odzzi.chrome.pages.faq' | t }}</a></li>
+        <li><a href="{{ root_base }}pages/o-nas">{{ 'odzzi.chrome.pages.o-nas' | t }}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="odzzi-wrap odzzi-footer__copy">
+    {%- if shop.policies.size > 0 -%}
+      <ul class="odzzi-footer__policies">
+        {%- for policy in shop.policies -%}
+          <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    <p>© {{ 'now' | date: '%Y' }} Ödzzi · {{ 'odzzi.chrome.footer.rights' | t }}</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Ödzzi footer",
+  "class": "odzzi-footer-section"
+}
+{% endschema %}

@@ -1,0 +1,80 @@
+/* Ödzzi site chrome: header, footer and base typography, mirroring prototype/style.css (px values, not Dawn's 10px rem). */
+:root {
+  --odzzi-line-soft: #ebebeb;
+  --odzzi-header-h: 72px;
+}
+@media (max-width: 560px) { :root { --odzzi-header-h: 64px; } }
+
+/* base typography: Dawn adds letter-spacing and tall line-height that the prototype does not have */
+body { letter-spacing: 0; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+h1, h2, h3, h4, h5, h6, .h0, .h1, .h2, .h3, .h4, .h5 { letter-spacing: normal; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* the header group is the sticky element (the section wrapper is as tall as the header itself) */
+.shopify-section-group-header-group:has(.odzzi-header) { position: sticky; top: 0; z-index: 20; }
+.shopify-section-group-header-group:has(.odzzi-header[open], details[open]) { z-index: 50; }
+
+.odzzi-wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 3.5vw, 40px); }
+
+/* header */
+.odzzi-header { border-bottom: 1px solid var(--odzzi-line-soft); background: #fff; font-family: var(--font-body-family); }
+.odzzi-header .odzzi-wrap { display: flex; align-items: center; gap: 24px; height: var(--odzzi-header-h); }
+.odzzi-logo { font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: -.02em; color: #252525; text-decoration: none; white-space: nowrap; }
+.odzzi-logo span { color: #be0405; }
+.odzzi-nav { display: flex; gap: 24px; margin-left: auto; }
+.odzzi-nav a { position: relative; padding: 6px 0; text-decoration: none; text-transform: uppercase; font-size: 13px; letter-spacing: .1em; font-weight: 600; color: #252525; }
+.odzzi-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #be0405; transform: scaleX(0); transition: transform .18s ease; }
+.odzzi-nav a:hover::after, .odzzi-nav a[aria-current="page"]::after { transform: scaleX(1); }
+.odzzi-header__tools { display: flex; align-items: center; gap: 16px; }
+.odzzi-lang-form { margin: 0; }
+.odzzi-lang { border: 1px solid var(--odzzi-line-soft); background: #fff; font-family: inherit; font-size: 13px; padding: 6px 8px; border-radius: 4px; color: #252525; }
+.odzzi-cart { font-weight: 700; font-size: 12px; line-height: 1.6; text-transform: uppercase; letter-spacing: .06em; text-decoration: none; border: 1px solid var(--odzzi-line-soft); padding: 7px 12px; border-radius: 4px; color: #252525; transition: border-color .15s; white-space: nowrap; }
+.odzzi-cart:hover { border-color: #252525; }
+.odzzi-header a:focus-visible, .odzzi-header summary:focus-visible, .odzzi-header select:focus-visible, .odzzi-header button:focus-visible { outline: 2px solid #be0405; outline-offset: 2px; border-radius: 2px; }
+@media (max-width: 860px) { .odzzi-nav { display: none; } .odzzi-header__tools { margin-left: auto; } }
+@media (max-width: 560px) {
+  .odzzi-header .odzzi-wrap { gap: 8px; }
+  .odzzi-logo { font-size: 24px; flex-shrink: 0; }
+  .odzzi-header__tools { gap: 8px; min-width: 0; }
+}
+
+/* mobile slide-out drawer */
+.odzzi-menu { display: none; position: relative; }
+.odzzi-menu summary { list-style: none; cursor: pointer; width: 42px; height: 42px; display: grid; align-content: center; gap: 5px; padding: 8px; margin-left: -8px; border-radius: 8px; }
+.odzzi-menu summary::-webkit-details-marker { display: none; }
+.odzzi-menu summary span { display: block; height: 2px; background: #252525; border-radius: 1px; }
+.odzzi-menu__backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); backdrop-filter: blur(2px); z-index: 40; }
+.odzzi-menu__drawer { position: fixed; top: 0; left: 0; bottom: 0; width: min(310px, 84vw); background: #fff; box-shadow: 12px 0 32px rgba(15, 23, 42, .18); display: flex; flex-direction: column; z-index: 41; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.odzzi-menu__top { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid var(--odzzi-line-soft); }
+.odzzi-menu__close { width: 40px; height: 40px; border: 0; background: transparent; font-size: 28px; line-height: 1; color: #252525; cursor: pointer; border-radius: 8px; display: grid; place-items: center; }
+.odzzi-menu__close:hover { background: #f6f5f5; }
+.odzzi-menu__panel { display: grid; padding: 8px 0; overflow-y: auto; }
+.odzzi-menu__panel a { display: flex; align-items: center; min-height: 48px; padding: 12px 20px; text-decoration: none; text-transform: uppercase; font-size: 13.5px; letter-spacing: .1em; font-weight: 700; color: #252525; border-left: 3px solid transparent; }
+.odzzi-menu__panel a[aria-current="page"] { color: #be0405; background: #fff5f5; border-left-color: #be0405; }
+@media (max-width: 860px) { .odzzi-menu { display: block; } }
+
+/* hero scroll-down chevron + USP tutorial link (prototype .hero__scroll / .usp a) */
+.odzzi-hero__scroll { position: absolute; left: 50%; bottom: 18px; z-index: 3; transform: translateX(-50%); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: rgba(255, 255, 255, .72); transition: color .15s, transform .2s; }
+.odzzi-hero__scroll:hover { color: #fff; transform: translate(-50%, 3px); }
+@media (max-width: 640px) { .odzzi-hero__scroll { bottom: 12px; } }
+.odzzi-usp a { color: inherit; }
+
+/* footer */
+.odzzi-footer { background: #252525; color: #bbb; padding: 48px 0 24px; font-size: 13px; line-height: 1.6; font-family: var(--font-body-family); }
+.odzzi-footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+.odzzi-footer .odzzi-logo { color: #fff; }
+.odzzi-footer p { margin: 8px 0 0; }
+.odzzi-footer h3 { color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; margin: 0 0 12px; }
+.odzzi-footer ul { list-style: none; padding: 0; margin: 0; }
+.odzzi-footer li { margin-bottom: 6px; }
+.odzzi-footer a { text-decoration: none; color: inherit; }
+.odzzi-footer a:hover { color: #fff; }
+.odzzi-footer__copy { text-align: center; border-top: 1px solid #3a3a3a; margin-top: 32px; padding-top: 16px; font-size: 12px; }
+.odzzi-footer__policies { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin-bottom: 8px !important; }
+.odzzi-footer__policies li { margin: 0; }
+.odzzi-footer__copy p { margin: 0; }
+@media (max-width: 700px) {
+  .odzzi-footer__grid { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .odzzi-footer__grid > :first-child { grid-column: 1 / -1; }
+}

@@ -193,7 +193,10 @@
     "szczyt-formy": "Vetta 90",
     "sloj-deski": "Venatura Cedro",
     "pajecza-siec": "Rete di Gelo",
-    "fala-puchu": "Onda di Powder"
+    "fala-puchu": "Onda di Powder",
+    "wyciag": "Seggiovia",
+    "rekin": "Squalo",
+    "numer-99": "Numero 99"
   },
   "studio": {
     "btn": "Editor · Grafica e testo",
@@ -303,6 +306,42 @@
     "buy": "Scopri",
     "all_designs": "Tutte le grafiche",
     "spot_hover_hint": "Passa sopra per vedere tutto",
-    "spot_tap_hint": "Tocca per vedere tutto"
+    "spot_tap_hint": "Tocca per vedere tutto",
+    "scroll_down": "Scorri in basso"
+  },
+  "chrome": {
+    "nav": {
+      "home": "Home",
+      "designs": "Grafiche",
+      "skis": "Sci",
+      "snowboard": "Snowboard",
+      "howto": "Applicazione",
+      "faq": "FAQ",
+      "about": "Chi siamo"
+    },
+    "footer": {
+      "tagline": "Pellicole e wrap per sci e snowboard. Su misura.",
+      "shop": "Negozio",
+      "help": "Aiuto",
+      "custom": "Grafica personalizzata",
+      "rights": "Tutti i diritti riservati"
+    },
+    "pages": {
+      "jak-nakleic": "Applicazione",
+      "przewodnik-po-ksztaltach": "Forme",
+      "faq": "FAQ",
+      "o-nas": "Chi siamo",
+      "wysylka-i-platnosci": "Spedizione",
+      "co-w-paczce": "Nella scatola",
+      "zwroty": "Resi"
+    },
+    "aria": {
+      "menu": "Menu",
+      "main": "Menu principale",
+      "mobile": "Menu mobile",
+      "lang": "Lingua",
+      "close": "Chiudi"
+    },
+    "cart": "Carrello"
   }
 }

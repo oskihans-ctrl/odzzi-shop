@@ -193,7 +193,10 @@
     "szczyt-formy": "Gipfel-Retro",
     "sloj-deski": "Holzmaser",
     "pajecza-siec": "Frostnetz",
-    "fala-puchu": "Powder-Welle"
+    "fala-puchu": "Powder-Welle",
+    "wyciag": "Sessellift",
+    "rekin": "Haifisch",
+    "numer-99": "Startnummer 99"
   },
   "studio": {
     "btn": "Editor · Grafik & Text",
@@ -303,6 +306,42 @@
     "buy": "Ansehen",
     "all_designs": "Alle Designs",
     "spot_hover_hint": "Maus bewegen für Gesamtansicht",
-    "spot_tap_hint": "Tippen für Gesamtansicht"
+    "spot_tap_hint": "Tippen für Gesamtansicht",
+    "scroll_down": "Nach unten scrollen"
+  },
+  "chrome": {
+    "nav": {
+      "home": "Start",
+      "designs": "Designs",
+      "skis": "Ski",
+      "snowboard": "Snowboard",
+      "howto": "Anleitung",
+      "faq": "FAQ",
+      "about": "Über uns"
+    },
+    "footer": {
+      "tagline": "Folien für Ski und Snowboards. Nach Maß.",
+      "shop": "Shop",
+      "help": "Hilfe",
+      "custom": "Eigenes Design",
+      "rights": "Alle Rechte vorbehalten"
+    },
+    "pages": {
+      "jak-nakleic": "Anleitung",
+      "przewodnik-po-ksztaltach": "Formen",
+      "faq": "FAQ",
+      "o-nas": "Über uns",
+      "wysylka-i-platnosci": "Versand",
+      "co-w-paczce": "Lieferumfang",
+      "zwroty": "Rückgabe"
+    },
+    "aria": {
+      "menu": "Menü",
+      "main": "Hauptmenü",
+      "mobile": "Mobiles Menü",
+      "lang": "Sprache",
+      "close": "Schließen"
+    },
+    "cart": "Warenkorb"
   }
 }

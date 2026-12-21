@@ -193,7 +193,10 @@
     "szczyt-formy": "Sommet 90",
     "sloj-deski": "Veine de Cèdre",
     "pajecza-siec": "Toile de Givre",
-    "fala-puchu": "Houle de Poudre"
+    "fala-puchu": "Houle de Poudre",
+    "wyciag": "Télésiège",
+    "rekin": "Requin",
+    "numer-99": "Numéro 99"
   },
   "studio": {
     "btn": "Éditeur · Visuel & texte",
@@ -303,6 +306,42 @@
     "buy": "Voir",
     "all_designs": "Tous les motifs",
     "spot_hover_hint": "Survolez pour voir en entier",
-    "spot_tap_hint": "Touchez pour voir en entier"
+    "spot_tap_hint": "Touchez pour voir en entier",
+    "scroll_down": "Défiler vers le bas"
+  },
+  "chrome": {
+    "nav": {
+      "home": "Accueil",
+      "designs": "Motifs",
+      "skis": "Skis",
+      "snowboard": "Snowboard",
+      "howto": "Pose",
+      "faq": "FAQ",
+      "about": "À propos"
+    },
+    "footer": {
+      "tagline": "Stickers et coverings pour skis et snowboards. Sur mesure.",
+      "shop": "Boutique",
+      "help": "Aide",
+      "custom": "Design perso",
+      "rights": "Tous droits réservés"
+    },
+    "pages": {
+      "jak-nakleic": "Pose",
+      "przewodnik-po-ksztaltach": "Formes",
+      "faq": "FAQ",
+      "o-nas": "À propos",
+      "wysylka-i-platnosci": "Livraison",
+      "co-w-paczce": "Dans la boîte",
+      "zwroty": "Retours"
+    },
+    "aria": {
+      "menu": "Menu",
+      "main": "Menu principal",
+      "mobile": "Menu mobile",
+      "lang": "Langue",
+      "close": "Fermer"
+    },
+    "cart": "Panier"
   }
 }

@@ -91,15 +91,19 @@
   endif
 -%}
 
+{%- assign part = section.settings.part | default: 'all' -%}
+{%- unless part == 'studio' -%}
 <div class="odzzi-usp">
   <div class="page-width odzzi-usp__grid">
     <div><strong>{{ usp1_t | escape }}</strong><span>{{ usp1_s | escape }}</span></div>
     <div><strong>{{ usp2_t | escape }}</strong><span>{{ usp2_s | escape }}</span></div>
     <div><strong>{{ usp3_t | escape }}</strong><span>{{ usp3_s | escape }}</span></div>
-    <div><strong>{{ usp4_t | escape }}</strong><span>{{ usp4_s | escape }}</span></div>
+    <div><strong>{{ usp4_t | escape }}</strong><span><a href="{{ root_base }}pages/jak-nakleic">{{ usp4_s | escape }}</a></span></div>
   </div>
 </div>
+{%- endunless -%}
 
+{%- unless part == 'usp' -%}
 <div class="odzzi-home-story color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width">
     <div
@@ -210,6 +214,7 @@
   }
 })();
 </script>
+{%- endunless -%}
 
 {% schema %}
 {
@@ -238,6 +243,7 @@
     { "type": "textarea", "id": "step2_desc", "label": "Step 2 text (blank = localized)" },
     { "type": "text", "id": "step3_title", "label": "Step 3 title (blank = localized)" },
     { "type": "textarea", "id": "step3_desc", "label": "Step 3 text (blank = localized)" },
+    { "type": "select", "id": "part", "label": "Show", "options": [ { "value": "all", "label": "USP + Wrap Studio + How it works" }, { "value": "usp", "label": "USP strip only" }, { "value": "studio", "label": "Wrap Studio + How it works only" } ], "default": "all" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
   ],
   "presets": [
