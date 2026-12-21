@@ -115,3 +115,63 @@
 .product--odzzi [data-step="dims"] fieldset > .odzzi-hint:not(.odzzi-hint--warn):not([hidden]) { padding-bottom: 18px; }
 .product--odzzi :is([data-e="type"], [data-e="year"], [data-e="photo"]).odzzi-error { min-height: 1em; margin: 6px 0 0; font-size: 12px; font-weight: 500; }
 .product--odzzi .odzzi-step--finish .product-form__input { margin-bottom: 0; }
+
+/* inputs: prototype uses line-height normal (40px high), Dawn forces 22.4px (44px) */
+.product--odzzi .odzzi-input input:not([type="file"]):not([type="checkbox"]) { line-height: normal; }
+
+/* design field + studio panel like prototype .custom-art__btn / .wstudio (34px trigger, 12px gap to the panel, 12px padding, 1px border) */
+.odzzi-design-head .odzzi-wstudio-trigger { min-height: 34px; }
+.product--odzzi .odzzi-wstudio { margin: -6px 0 18px; padding: 12px; border: 1px solid #dbe3ee; }
+.product--odzzi .odzzi-wstudio[hidden] { display: none; }
+.product--odzzi .odzzi-wstudio__row { margin-bottom: 9px; }
+
+/* Dawn's .product__info-container > * adds a 15px bottom margin; prototype: price 14px, progress 18px (desktop) */
+@media (min-width: 900px) {
+  .product--odzzi .product__info-container > .odzzi-price-soon { margin-bottom: 14px; }
+  .product--odzzi .product__info-container > .odzzi-progress { margin-bottom: 18px; }
+}
+
+/* buy area spacing like prototype: 20px above the CTA, CTA 54px (2px border, normal line-height), 41.6px (toast slot) before the pills */
+.product--odzzi product-form.product-form { margin: 20px 0 41.6px; }
+.product--odzzi .product-form__submit { border-width: 2px; line-height: normal; }
+.product--odzzi .odzzi-trust__payments { height: 20.8px; display: flex; align-items: center; }
+.product--odzzi .odzzi-trust__payments .list-payment { margin: 0; padding: 0; flex-wrap: nowrap; gap: 4px; }
+.product--odzzi .odzzi-trust__payments .icon { height: 20px; width: auto; }
+.product--odzzi .product__accordion .accordion__title { line-height: 1.6; }
+
+/* phone: 10px above the 2D/3D switch (hidden while the studio is open, like prototype .switch) and above the preview; 14px below it */
+@media (max-width: 899px) {
+  .product--odzzi .odzzi-media-extras { padding-top: 10px; }
+  body.is-studio-open .product--odzzi .odzzi-media-extras { display: none; }
+  .product--odzzi .odzzi-config__preview-wrap { margin: 10px 0 16px; }
+  body.is-studio-open .product--odzzi .odzzi-config__preview-wrap { margin-bottom: 24px; }
+  .product--odzzi .odzzi-config__note { display: none; }
+  .product--odzzi .odzzi-config__meta { flex-wrap: nowrap; justify-content: flex-end; gap: 8px; margin: 8px 0 2px; }
+  .product--odzzi .odzzi-config__share { padding: 5px 10px; font-size: 11px; line-height: 16px; min-height: 0; }
+  .product--odzzi .product__info-container > .odzzi-price-soon { margin-bottom: 8px; }
+  .product--odzzi .product__info-container > .odzzi-progress { margin-bottom: 10px; }
+}
+
+/* phone: step bodies 12px, studio panel docks where the prototype's in-card panel does (10px padding) */
+@media (max-width: 899px) {
+  .product--odzzi .odzzi-step__body { padding-top: 12px; }
+  .product--odzzi .odzzi-wstudio { margin: -13px 0 25px; padding: 10px; }
+  .product--odzzi .odzzi-wstudio__tabs { min-height: 31px; }
+}
+
+/* Dawn's .accordion adds its own bottom border on top of the details' one (+1px per tab) */
+.product--odzzi .product__accordion { border-bottom: 0; }
+
+/* phone (prototype @media 900): finish rows 6px, 16px above the CTA, stacked white risk pills, white trust box, accordions as one card */
+@media (max-width: 900px) {
+  .product--odzzi .odzzi-step--finish .product-form__input--pill { padding-top: 6px; padding-bottom: 6px; }
+  .product--odzzi product-form.product-form { margin-top: 16px; }
+  .product--odzzi .odzzi-step[data-step="photo"], .product--odzzi .odzzi-config { margin-bottom: 16px; }
+  .odzzi-risk-pills { grid-template-columns: 1fr; }
+  .odzzi-risk-pills li { text-align: left; padding: 10px 12px; background: #fff; }
+  .product--odzzi .odzzi-trust { background: #fff; border: 1px solid #e2e8f0; border-left: 3px solid #252525; }
+  .product--odzzi .product__accordion { background: #fff; border: solid #e2e8f0; border-width: 0 1px; padding: 0 14px; }
+  .product--odzzi .odzzi-after-buy + .product__accordion { margin-top: 16px; border-top-width: 1px; border-radius: 14px 14px 0 0; }
+  .product--odzzi .product__accordion:not(:has(~ .product__accordion)) { border-bottom-width: 1px; border-radius: 0 0 14px 14px; }
+  .product--odzzi .product__accordion:not(:has(~ .product__accordion)) details { border-bottom: 0; }
+}
