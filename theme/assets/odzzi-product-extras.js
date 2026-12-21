@@ -63,6 +63,11 @@
     }
     cfg.querySelectorAll('.odzzi-step__num').forEach((n, i) => { n.textContent = String(i + 1); });
 
+    // risk pills sit between the buy button and the trust box (the configurator moves the trust box under the form)
+    const pills = document.querySelector('.odzzi-risk-pills');
+    const afterBuy = document.querySelector('[data-after-buy]');
+    if (pills && afterBuy) afterBuy.before(pills);
+
     // gear placeholders (np. Atomic / np. Bent 100 / np. 2024)
     const ph = document.querySelector('[data-odzzi-gear-ph]');
     if (ph) ['brand', 'model', 'year'].forEach((k) => { const i = cfg.querySelector('[data-i="' + k + '"]'); if (i && !i.placeholder) i.placeholder = ph.dataset[k]; });

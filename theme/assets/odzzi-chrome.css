@@ -6,7 +6,7 @@
 @media (max-width: 560px) { :root { --odzzi-header-h: 64px; } }
 
 /* base typography: Dawn adds letter-spacing and tall line-height that the prototype does not have */
-body { letter-spacing: 0; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+body { letter-spacing: 0; line-height: 1.6; font-size: 15px; -webkit-text-size-adjust: 100%; }
 h1, h2, h3, h4, h5, h6, .h0, .h1, .h2, .h3, .h4, .h5 { letter-spacing: normal; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
