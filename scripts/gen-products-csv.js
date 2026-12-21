@@ -55,10 +55,10 @@ const META = {
     body: '<p>Blacha z nitami i szczęki rekina — ostrzeż kolegów z wyciągu.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
     seo: 'Okleina na narty Rekin: nitowana blacha i pasy rekinich zębów. Druk na wymiar pod Twój model.',
   },
-  'numer-77': {
+  'numer-99': {
     sku: 'NUM',
-    body: '<p>Wyścigowa zieleń, kremowe pasy i numer startowy w kółku.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
-    seo: 'Okleina na narty Numer 77: wyścigowa zieleń, pasy i numery startowe. Druk na wymiar pod Twój model.',
+    body: '<p>Wyścigowe barwy, białe pasy i numer startowy — dwie narty, razem 99.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
+    seo: 'Okleina na narty Numer 99: wyścigowe barwy, pomarańczowe panele i numer startowy. Druk na wymiar pod Twój model.',
   },
   'red-line': {
     sku: 'RED',

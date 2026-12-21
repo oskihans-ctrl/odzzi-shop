@@ -578,12 +578,13 @@
     ],
     "palette": {
       "c1": "#ffffff",
-      "c2": "#be0405",
+      "c2": "#111318",
       "c3": "#111318"
     },
     "tile": {
       "w": 120,
-      "h": 360
+      "h": 1700,
+      "fit": true
     },
     "suits": [
       "ski",
@@ -607,13 +608,14 @@
       "bold"
     ],
     "palette": {
-      "c1": "#aeb4ba",
-      "c2": "#c4161c",
-      "c3": "#f4f1ea"
+      "c1": "#a7adb3",
+      "c2": "#c8161d",
+      "c3": "#f6f3ec"
     },
     "tile": {
       "w": 120,
-      "h": 240
+      "h": 1700,
+      "fit": true
     },
     "suits": [
       "ski",
@@ -621,14 +623,14 @@
     ]
   },
   {
-    "id": "numer-77",
-    "file": "numer-77.svg",
+    "id": "numer-99",
+    "file": "numer-99.svg",
     "name": {
-      "pl": "Numer 77",
-      "en": "Race No. 77",
-      "de": "Startnummer 77",
-      "fr": "Numéro 77",
-      "it": "Numero 77"
+      "pl": "Numer 99",
+      "en": "Race No. 99",
+      "de": "Startnummer 99",
+      "fr": "Numéro 99",
+      "it": "Numero 99"
     },
     "theme": "racing",
     "tags": [
@@ -637,13 +639,14 @@
       "stripes"
     ],
     "palette": {
-      "c1": "#14533f",
-      "c2": "#f3ead3",
-      "c3": "#c8372d"
+      "c1": "#9fcbe6",
+      "c2": "#f26a1f",
+      "c3": "#ffffff"
     },
     "tile": {
       "w": 120,
-      "h": 240
+      "h": 1700,
+      "fit": true
     },
     "suits": [
       "ski",

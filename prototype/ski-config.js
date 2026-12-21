@@ -87,7 +87,9 @@ function designTile(svg, colours) { // inner markup of the tile with the zone co
   const c = colours.map((x) => (HEX.test(x) ? x : '#000000'));
   return svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/var\(--c([123])\)/g, (m, n) => c[n - 1]);
 }
-function designPattern(id, svg, tile, colours) { // tile = { w, h } from designs.json
+function designPattern(id, svg, tile, colours) { // tile = { w, h, fit? } from designs.json
+  // fit: a full-length artwork (tip at the top) stretched once over the ski/board box instead of a repeating tile
+  if (tile.fit) return `<pattern id="${id}" width="1" height="1" patternUnits="objectBoundingBox" viewBox="0 0 ${tile.w} ${tile.h}" preserveAspectRatio="none">${designTile(svg, colours)}</pattern>`;
   return `<pattern id="${id}" width="${tile.w * TILE_SCALE}" height="${tile.h * TILE_SCALE}" viewBox="0 0 ${tile.w} ${tile.h}" patternUnits="userSpaceOnUse">${designTile(svg, colours)}</pattern>`;
 }
 
@@ -853,7 +855,7 @@ function studioTextLayer(st, boardIdx, equipment, x0, cy, len, hLocal, portrait)
   );
 }
 
-function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, hWaist, hTail, ink, spec, portrait, showBindings, dims, accent, st) {
+function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, hWaist, hTail, ink, spec, portrait, showBindings, dims, accent, st, fit = false) {
   const ps = pieces(type, x0, cy, len, hTip, hWaist, hTail, PREVIEW_GAP);
   const hLocal = Math.max(hTip, hWaist, hTail) + (type.split ? PREVIEW_GAP : 0);
   const box = `x="${(x0 - 1).toFixed(1)}" y="${(cy - hLocal - 1).toFixed(1)}" width="${(len + 2).toFixed(1)}" height="${(2 * hLocal + 2).toFixed(1)}"`;
@@ -862,10 +864,14 @@ function previewBoardSvg(uid, id, boardIdx, equipment, type, x0, cy, len, hTip, 
 
   // Render pattern strictly UPRIGHT in screen space (1:1 parity with 3D WebGL, catalog & CMYK PDF — never rotated 90° sideways or flipped upside-down!)
   const cxBoard = x0 + len / 2;
-  const patUprightTx = portrait
+  const patUprightTx = fit
+    ? ` translate(${cxBoard.toFixed(1)} ${cy.toFixed(1)}) rotate(-90)` // artwork frame: tip at the top, box = the board
+    : portrait
     ? ` translate(${cxBoard.toFixed(1)} ${cy.toFixed(1)}) rotate(-90) translate(${(-hLocal).toFixed(1)} ${boardIdx === 1 ? 94 : 0})`
     : (boardIdx === 1 ? ' translate(94 0)' : '');
-  const patRect = portrait
+  const patRect = fit
+    ? `x="${(-hLocal).toFixed(1)}" y="${(-len / 2).toFixed(1)}" width="${(2 * hLocal).toFixed(1)}" height="${len.toFixed(1)}"`
+    : portrait
     ? `x="-80" y="${(-len / 2 - 140).toFixed(1)}" width="${(2 * hLocal + 200).toFixed(1)}" height="${(len + 280).toFixed(1)}"`
     : `x="${(x0 - 140).toFixed(1)}" y="${(cy - hLocal - 40).toFixed(1)}" width="${(len + 280).toFixed(1)}" height="${(2 * hLocal + 80).toFixed(1)}"`;
   // Upright minimalist tail wordmark (clean editorial graphic proof, zero pill box / zero spec clutter!)
@@ -947,7 +953,7 @@ function previewMarkup(uid, equipment, lim, type, d, colours, material, finish, 
   const toneDef = studioToneFilterDef(uid, st);
   const defs = `<defs>${patDef}${toneDef}${previewFinishDefs(uid, spec, portrait, accent)}</defs>`;
   const boards = layout.cys.map((cy, i) =>
-    previewBoardSvg(uid, `${uid}-board${i}`, i, equipment, type, layout.x0, cy, layout.len, layout.hTip, layout.hWaist, layout.hTail, ink, spec, portrait, showBindings, d, accent, st),
+    previewBoardSvg(uid, `${uid}-board${i}`, i, equipment, type, layout.x0, cy, layout.len, layout.hTip, layout.hWaist, layout.hTail, ink, spec, portrait, showBindings, d, accent, st, Boolean(tile && tile.fit)),
   ).join('');
   const body = layout.transform ? `<g transform="${layout.transform}">${boards}</g>` : boards;
   return { viewBox: layout.viewBox, html: defs + body };
@@ -1049,6 +1055,7 @@ const same = (a, b, msg) => console.assert(JSON.stringify(a) === JSON.stringify(
   same(designTile(tile, ['#aaaaaa', '#bbbbbb', '#cccccc']), '<rect fill="#aaaaaa"/><path stroke="#cccccc" fill="#bbbbbb"/><circle fill="#aaaaaa"/>', 'designTile recolour');
   console.assert(!/var\(|<svg|style=/.test(designTile(tile, ['#aaaaaa', '#bbbbbb', '#cccccc'])), 'designTile leaves a variable or the outer svg');
   console.assert(!designTile(tile, ['"/><script>', '#bbb', 'red']).includes('<script'), 'designTile accepts a non-hex colour');
+  console.assert(designPattern('f', tile, { w: 120, h: 1700, fit: true }, ['#aaaaaa', '#bbbbbb', '#cccccc']).startsWith('<pattern id="f" width="1" height="1" patternUnits="objectBoundingBox"'), 'designPattern fit');
   const pat = designPattern('p', tile, { w: 120, h: 80 }, ['#aaaaaa', '#bbbbbb', '#cccccc']);
   console.assert(pat.startsWith(`<pattern id="p" width="${120 * TILE_SCALE}" height="${80 * TILE_SCALE}" viewBox="0 0 120 80" patternUnits="userSpaceOnUse">`) && pat.endsWith('</pattern>'), 'designPattern');
   // contrast ink picks dark on light bases and white on dark bases

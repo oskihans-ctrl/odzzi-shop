@@ -1004,7 +1004,8 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
       const tileMmH = (tile.h * tileScale) / previewScale;
       const drawW = Math.max(24, tileMmW * pxPerMmX);
       const drawH = Math.max(24, tileMmH * pxPerMmY);
-      for (let y = 0; y < H + drawH; y += drawH) {
+      if (tile.fit) ctx.drawImage(patImg, 0, 0, W, H); // full-length artwork, tip at y = 0
+      else for (let y = 0; y < H + drawH; y += drawH) {
         for (let x = 0; x < W + drawW; x += drawW) ctx.drawImage(patImg, x, y, drawW, drawH);
       }
     }

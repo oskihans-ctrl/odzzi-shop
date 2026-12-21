@@ -65,8 +65,15 @@ i18nReady.then(() => {
       : '';
     const isSb = eq === 'snowboard';
     const outlinePaths = isSb
-      ? '<path d="M100 12 C136 12 159 32 159 68 C159 118 150 176 150 220 C150 264 159 322 159 372 C159 408 136 428 100 428 C64 428 41 408 41 372 C41 322 50 264 50 220 C50 176 41 118 41 68 C41 32 64 12 100 12 Z"/>'
-      : '<path d="M64 10 C82 10 91 22 91 44 L90 95 C87 165 85 205 85 235 C85 280 88 335 89 396 C89 418 81 430 64 430 C47 430 39 418 39 396 C40 335 43 280 43 235 C43 205 41 165 38 95 L37 44 C37 22 46 10 64 10 Z"/><path d="M136 10 C154 10 163 22 163 44 L162 95 C159 165 157 205 157 235 C157 280 160 335 161 396 C161 418 153 430 136 430 C119 430 111 418 111 396 C112 335 115 280 115 235 C115 205 113 165 110 95 L109 44 C109 22 118 10 136 10 Z"/>';
+      ? '<path d="M100 12 C122 12 138 32 138 68 C138 118 131 176 131 220 C131 264 138 322 138 372 C138 408 122 428 100 428 C78 428 62 408 62 372 C62 322 69 264 69 220 C69 176 62 118 62 68 C62 32 78 12 100 12 Z"/>'
+      : '<path d="M76 10 C88 10 93 22 93 44 L92.5 95 C90 165 89 205 89 235 C89 280 91 335 91.5 396 C91.5 418 86 430 76 430 C66 430 60.5 418 60.5 396 C61 335 63 280 63 235 C63 205 62 165 59.5 95 L59 44 C59 22 64 10 76 10 Z"/><path d="M124 10 C136 10 141 22 141 44 L140.5 95 C138 165 137 205 137 235 C137 280 139 335 139.5 396 C139.5 418 134 430 124 430 C114 430 108.5 418 108.5 396 C109 335 111 280 111 235 C111 205 110 165 107.5 95 L107 44 C107 22 112 10 124 10 Z"/>';
+    // full-length artworks (tile.fit): one stretched copy per ski/board, clipped to the outline
+    const fitArt = (d) => {
+      const src = `content/designs/${d.file}`;
+      const one = (i, path, x, w) => `<clipPath id="fc-${d.id}-${i}"><path d="${path}"/></clipPath><image href="${src}" x="${x}" y="10" width="${w}" height="420" preserveAspectRatio="none" clip-path="url(#fc-${d.id}-${i})"/>`;
+      const paths = [...outlinePaths.matchAll(/d="([^"]+)"/g)].map((m) => m[1]);
+      return isSb ? one(0, paths[0], 62, 76) : one(0, paths[0], 59, 34) + one(1, paths[1], 107, 34);
+    };
     const cardInk = (d) => {
       const hex = (d.palette?.c1 || '#111111').replace('#', '');
       const r = parseInt(hex.slice(0, 2), 16) || 0, g = parseInt(hex.slice(2, 4), 16) || 0, b = parseInt(hex.slice(4, 6), 16) || 0;
@@ -74,10 +81,11 @@ i18nReady.then(() => {
     };
     gridEl.innerHTML = studioCard + items.map((d) => {
       const ink = cardInk(d);
+      const fit = Boolean(d.tile && d.tile.fit); // full-length artwork: drawn once per ski, clipped to its outline
       const wm = isSb
-        ? `<text x="100" y="388" fill="${ink}" fill-opacity=".68" font-family="'Montserrat',sans-serif" font-weight="700" font-size="11" letter-spacing=".8" text-anchor="middle">Ödzzi.</text>`
-        : `<text x="64" y="396" fill="${ink}" fill-opacity=".68" font-family="'Montserrat',sans-serif" font-weight="700" font-size="8.5" letter-spacing=".5" text-anchor="middle">Ödzzi.</text><text x="136" y="396" fill="${ink}" fill-opacity=".68" font-family="'Montserrat',sans-serif" font-weight="700" font-size="8.5" letter-spacing=".5" text-anchor="middle">Ödzzi.</text>`;
-      return `<li><a class="dcard" href="${designHref(d.id, typ)}"><span class="dcard__tile dcard__tile--board"><span class="dcard__shape${isSb ? ' dcard__shape--sb' : ''} tile-bg" data-design="${d.id}"></span><svg class="dcard__line" viewBox="0 0 200 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="none" stroke="#0f172a" stroke-opacity=".09" stroke-width="1.2">${outlinePaths}</g>${wm}</svg></span><span class="dcard__name">${escHtml(designName(d))}</span><span class="dcard__sub">${escHtml(sub)}</span></a></li>`;
+        ? `<text x="100" y="388" fill="${ink}" fill-opacity=".68" font-family="'Montserrat',sans-serif" font-weight="700" font-size="9" letter-spacing=".6" text-anchor="middle">Ödzzi.</text>`
+        : `<text x="76" y="396" fill="${ink}" fill-opacity=".68" font-family="'Montserrat',sans-serif" font-weight="700" font-size="6.5" letter-spacing=".3" text-anchor="middle">Ödzzi.</text><text x="124" y="396" fill="${ink}" fill-opacity=".68" font-family="'Montserrat',sans-serif" font-weight="700" font-size="6.5" letter-spacing=".3" text-anchor="middle">Ödzzi.</text>`;
+      return `<li><a class="dcard" href="${designHref(d.id, typ)}"><span class="dcard__tile dcard__tile--board"><span class="dcard__shape${isSb ? ' dcard__shape--sb' : ''}${fit ? '' : ' tile-bg'}" data-design="${d.id}"></span><svg class="dcard__line" viewBox="0 0 200 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${fit ? fitArt(d) : ''}<g fill="none" stroke="#0f172a" stroke-opacity=".09" stroke-width="1.2">${outlinePaths}</g>${wm}</svg></span><span class="dcard__name">${escHtml(designName(d))}</span><span class="dcard__sub">${escHtml(sub)}</span></a></li>`;
     }).join('');
     applyDesigns(gridEl);
     localizeLinks(gridEl);

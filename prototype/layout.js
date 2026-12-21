@@ -137,9 +137,11 @@ const designHref = (id, typ) => `produkt.html?wzor=${id}${typ === 'snowboard' ? 
 function applyDesigns(root = document) {
   root.querySelectorAll('[data-design]').forEach((el) => {
     const d = designById(el.dataset.design);
+    if (d.tile.fit && el.classList.contains('dcard__shape')) return; // catalog draws full-length art per ski itself
     el.style.backgroundImage = `url(content/designs/${d.file})`;
     el.style.setProperty('--tw', d.tile.w);
     el.style.setProperty('--th', d.tile.h);
+    if (d.tile.fit) { el.style.backgroundSize = '100% auto'; el.style.backgroundPosition = 'center top'; } // full-length art: show the tip part
   });
 }
 
