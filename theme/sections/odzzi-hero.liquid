@@ -92,21 +92,13 @@
   </div>
 
   <div class="odzzi-hero__inner page-width">
-    {%- if hero_eyebrow != blank -%}
-      <span class="odzzi-hero__eyebrow">{{ hero_eyebrow | escape }}</span>
-    {%- endif -%}
     {%- if section.settings.heading != blank -%}
       <h1 class="odzzi-hero__title">{{ section.settings.heading | escape }}<span>.</span></h1>
     {%- endif -%}
-    {%- if hero_line_1 != blank -%}
-      <p class="odzzi-hero__line">{{ hero_line_1 }}</p>
-    {%- endif -%}
-    {%- if hero_line_2 != blank -%}
-      <p class="odzzi-hero__line">{{ hero_line_2 }}</p>
-    {%- endif -%}
     <div class="odzzi-hero__actions">
-      <a class="odzzi-hero__btn odzzi-hero__btn--accent" href="{{ btn1_href }}">{{ btn1_lbl | escape }}</a>
-      <a class="odzzi-hero__btn odzzi-hero__btn--glass" href="{{ btn2_href }}">{{ btn2_lbl | escape }}</a>
+      <a class="odzzi-hero__btn odzzi-hero__btn--accent odzzi-hero__btn--arrow" href="{{ btn1_href }}" aria-label="{{ btn1_lbl | escape }}">
+        <svg class="odzzi-ski-arrow" width="44" height="18" viewBox="0 0 44 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6.5H35.4"/><path d="M2.5 11.5H35.4"/><path d="M29 2.5L41 9L29 15.5"/></svg>
+      </a>
     </div>
   </div>
 

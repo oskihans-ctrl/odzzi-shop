@@ -34,13 +34,9 @@
         <span class="odzzi-media odzzi-ph--{{ forloop.index0 | modulo: 6 }}"></span>
       {%- endif -%}
       <h2 class="odzzi-banner__title">{{ title | escape }}</h2>
-      {%- assign b_lbl = block.settings.button_label -%}
-      {%- if b_lbl == blank -%}
-        {%- assign b_lbl = 'odzzi.home.buy' | t -%}
-      {%- endif -%}
-      {%- if b_lbl != blank -%}
-        <span class="odzzi-banner__btn">{{ b_lbl | escape }}</span>
-      {%- endif -%}
+      <span class="odzzi-banner__btn odzzi-banner__btn--arrow" aria-hidden="true">
+        <svg class="odzzi-ski-arrow" width="40" height="16" viewBox="0 0 44 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6.5H35.4"/><path d="M2.5 11.5H35.4"/><path d="M29 2.5L41 9L29 15.5"/></svg>
+      </span>
     {%- endcapture -%}
     {%- if link != blank -%}
       <a class="odzzi-banner" href="{{ link }}" {{ block.shopify_attributes }}>{{ banner_inner }}</a>

@@ -41,13 +41,11 @@
     </div>
 
     <div class="hero__inner wrap">
-      <span class="hero__eyebrow" data-t="site.home.eyebrow">Okleiny na wymiar · Narty &amp; Snowboard</span>
       <h1>Ödzzi<span>.</span></h1>
-      <p data-th="site.home.hero1">Jeździsz przeciętnie, <strong>wyglądasz jak pro.</strong></p>
-      <p data-th="site.home.hero2">Chroni? Jasne. Bawi? <strong>Jeszcze jak.</strong></p>
       <div class="hero__actions">
-        <a class="btn btn--accent btn--hero" href="produkt.html" data-t="site.home.shop">Do sklepu</a>
-        <a class="btn btn--glass btn--hero" href="produkt.html?studio=1" data-t="site.home.studio_cta">Wrap Studio · Własna grafika</a>
+        <a class="btn btn--accent btn--hero btn--arrow" href="produkt.html" data-ta="aria-label:site.home.shop" aria-label="Do sklepu">
+          <svg class="ic-ski-arrow" width="44" height="18" viewBox="0 0 44 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6.5H35.4"/><path d="M2.5 11.5H35.4"/><path d="M29 2.5L41 9L29 15.5"/></svg>
+        </a>
       </div>
     </div>
 
@@ -365,10 +363,11 @@ document.querySelectorAll('[data-spot-preset]').forEach((btn) => {
 
 // Full-width banners: the design tile (default palette) + its name in the current language
 const BANNERS = [['red-line'], ['kropka-nad-o'], ['lesny-duch'], ['szachownica'], ['apres-sunset', 'snowboard'], ['prad-zmienny']];
+const SKI_ARROW_SVG = '<svg class="ic-ski-arrow" width="40" height="16" viewBox="0 0 44 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6.5H35.4"/><path d="M2.5 11.5H35.4"/><path d="M29 2.5L41 9L29 15.5"/></svg>';
 i18nReady.then(() => {
   renderSpotShowcase('karbon');
   document.getElementById('banners').innerHTML = BANNERS.map(([id, typ]) =>
-    `<a class="banner tile-bg" data-design="${id}" href="${designHref(id, typ)}"><h2>${escHtml(designName(designById(id)))}</h2><span class="btn btn--accent">${t('site.home.buy')}</span></a>`).join('');
+    `<a class="banner tile-bg" data-design="${id}" href="${designHref(id, typ)}"><h2>${escHtml(designName(designById(id)))}</h2><span class="btn btn--accent btn--arrow" aria-hidden="true">${SKI_ARROW_SVG}</span></a>`).join('');
   applyDesigns();
   localizeLinks();
   window._syncHeroVideoLabel?.();
