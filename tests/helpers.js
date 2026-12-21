@@ -4,8 +4,15 @@ const ERROR_TEXTS = ['Nie udało się wczytać treści.', 'Nie ma takiej strony.
 // Wait until a strona.html fragment finished loading (or failed).
 async function settle(page) {
   await page.waitForLoadState('load');
-  if (new URL(page.url()).pathname.endsWith('strona.html')) {
+  const path = new URL(page.url()).pathname;
+  if (path.endsWith('strona.html')) {
     await page.waitForFunction(() => document.getElementById('page-body').textContent.trim() !== 'Wczytywanie…', null, { timeout: 5000 }).catch(() => {});
+  }
+  // body stays hidden until layout.js has the strings (innerText is empty before that), and some pages render main from JS
+  await page.waitForFunction(() => document.body.classList.contains('i18n-ready'), null, { timeout: 5000 }).catch(() => {});
+  {
+    // the configurator renders its main content after JS init — wait for it before judging emptiness
+    await page.waitForFunction(() => (document.querySelector('main')?.innerText || '').trim().length >= 80, null, { timeout: 5000 }).catch(() => {});
   }
 }
 

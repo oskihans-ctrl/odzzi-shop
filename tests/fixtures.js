@@ -16,11 +16,12 @@ const test = base.test.extend({
       if (url && !url.startsWith(origin)) return; // third-party noise (fonts)
       problems.push(`console.${t}: ${m.text()}`);
     });
-    page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
+    page.on('pageerror', (e) => problems.push(`pageerror: ${e.message} @ ${((e.stack || '').split(/\r?\n/)[1] || '').trim()}`)); // first stack frame tells where to fix
     page.on('response', (r) => {
       if (r.url().startsWith(origin) && r.status() >= 400) problems.push(`HTTP ${r.status()} ${r.url()}`);
     });
     page.on('requestfailed', (r) => {
+      if (r.failure()?.errorText === 'net::ERR_ABORTED') return; // navigation cancels in-flight prefetch (design tiles) — not a site fault
       if (r.url().startsWith(origin)) problems.push(`request failed ${r.url()} (${r.failure()?.errorText})`);
     });
 

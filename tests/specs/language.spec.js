@@ -10,12 +10,12 @@ const L = {
     homeTitle: /Wraps for skis/i,
     pages: { 'jak-nakleic': 'How-to', faq: 'FAQ', 'o-nas': 'About' },
     ski: {
-      legend: 'SKI TYPE', gear: 'YOUR SKIS', first: 'Race (SL/GS)', unknown: 'Not sure',
+      legend: 'Ski shape', gear: 'Your skis', first: 'Classic', unknown: 'Not sure',
       dims: ['Length (cm)', 'Tip (mm)', 'Waist (mm)', 'Tail (mm)'],
       submit: /ADD TO CART/i, badge: 'EXAMPLE', note: /Enter dimensions/i, prop: 'properties[Type]',
     },
     board: {
-      legend: 'BOARD TYPE', gear: 'YOUR SNOWBOARD', first: 'Twin', unknown: 'Not sure',
+      legend: 'Board shape', gear: 'Your snowboard', first: 'Twin', unknown: 'Not sure',
       dims: ['Length (cm)', 'Tip (mm)', 'Waist (mm)', 'Tail (mm)'],
       submit: /ADD TO CART/i, badge: 'EXAMPLE', note: /Enter dimensions/i, prop: 'properties[Type]',
     },
@@ -25,12 +25,12 @@ const L = {
     homeTitle: /Folien für Ski/i,
     pages: { 'jak-nakleic': 'Anleitung', faq: 'FAQ', 'o-nas': 'Über uns' },
     ski: {
-      legend: 'SKITYP', gear: 'DEINE SKI', first: 'Race (SL/RS)', unknown: 'Weiß nicht',
+      legend: 'Skiform', gear: 'Deine Ski', first: 'Classic', unknown: 'Weiß nicht',
       dims: ['Länge (cm)', 'Schaufel (mm)', 'Taille (mm)', 'Ende (mm)'],
       submit: /IN DEN WARENKORB/i, badge: 'BEISPIEL', note: /Maße eingeben/i, prop: 'properties[Typ]',
     },
     board: {
-      legend: 'BOARDTYP', gear: 'DEIN SNOWBOARD', first: 'Twin', unknown: 'Weiß nicht',
+      legend: 'Boardform', gear: 'Dein Snowboard', first: 'Twin', unknown: 'Weiß nicht',
       dims: ['Länge (cm)', 'Schaufel (mm)', 'Taille (mm)', 'Ende (mm)'],
       submit: /IN DEN WARENKORB/i, badge: 'BEISPIEL', note: /Maße eingeben/i, prop: 'properties[Typ]',
     },
@@ -39,13 +39,14 @@ const L = {
 
 const badLangLinks = (page, lang) => page.$$eval('a[href]', (as, l) => as
   .map((a) => a.getAttribute('href'))
-  .filter((h) => /^(index|produkt|strona)\.html/.test(h))
-  .filter((h) => { try { return new URL(h, location.href).searchParams.get('lang') !== l; } catch { return true; } }), lang);
+  .filter((h) => /^(index|produkt|strona|wzory|koszyk)\.html/.test(h))
+  .filter((h) => { try { const q = new URL(h, location.href).searchParams.get('lang'); return l === 'pl' ? q !== null : q !== l; /* Polish keeps clean URLs */ } catch { return true; } }), lang);
 const plDiacritics = async (page) => ((await page.locator('body').innerText()).replace(PLACEHOLDER, ' ').match(PL_DIACRITICS) || []);
 
 async function assertProduct(page, kind, lang) {
   const E = L[lang][kind];
-  const n = kind === 'ski' ? 9 : 6;
+  await expect(page.locator('#preview path').first()).toBeAttached(); // design tile loaded, preview + badge rendered
+  const n = kind === 'ski' ? 7 : 6;
   expect(await page.locator('html').getAttribute('lang'), `Konfigurator (${kind}, ${lang}) ma złe <html lang>.`).toBe(lang);
   await expect(page.locator('#shapes input')).toHaveCount(n);
   expect((await page.locator('#shape-legend').innerText()).trim(), `Legenda typu (${kind}, ${lang}) nie jest przetłumaczona.`).toBe(E.legend);
@@ -56,7 +57,7 @@ async function assertProduct(page, kind, lang) {
   expect(labels.some((t) => t.includes(E.unknown)), `Brak przetłumaczonej karty „${E.unknown}” (${kind}, ${lang}).`).toBe(true);
   const dimLabels = await page.$$eval('#dims label, #config label', (els) => els.map((e) => e.innerText.trim()));
   for (const d of E.dims) expect(dimLabels, `Brak przetłumaczonej etykiety wymiaru „${d}” (${lang}).`).toContain(d);
-  await expect(page.getByRole('button', { name: E.submit }), `Przycisk dodania do koszyka nie jest przetłumaczony (${lang}).`).toBeVisible();
+  await expect(page.locator('#config').getByRole('button', { name: E.submit }), `Przycisk dodania do koszyka nie jest przetłumaczony (${lang}).`).toBeVisible();
   expect((await page.locator('#preview-badge').innerText()).trim(), `Plakietka przykładu nie jest przetłumaczona (${lang}).`).toBe(E.badge);
   expect((await page.locator('#preview-note').innerText()).trim(), `Podpowiedź podglądu nie jest przetłumaczona (${lang}).`).toMatch(E.note);
   expect(await badLangLinks(page, lang), `Część linków wewnętrznych na produkcie (${kind}, ${lang}) gubi język.`).toEqual([]);
@@ -70,7 +71,8 @@ for (const lang of ['en', 'de']) {
       await page.waitForSelector('body.i18n-ready');
       expect(await page.locator('html').getAttribute('lang')).toBe(lang);
       await expect(page).toHaveTitle(L[lang].homeTitle);
-      expect(await page.locator('header.header').textContent(), `Menu na stronie głównej (${lang}) nie jest przetłumaczone.`).toContain(L[lang].navSkis);
+      // the header renders nav items in uppercase (CSS text-transform) — compare case-insensitively
+      expect((await page.locator('header.header').textContent()).toLowerCase(), `Menu na stronie głównej (${lang}) nie jest przetłumaczone.`).toContain(L[lang].navSkis.toLowerCase());
       expect(await badLangLinks(page, lang), `Linki na stronie głównej (${lang}) gubią język.`).toEqual([]);
       expect(await plDiacritics(page), `Na stronie głównej (${lang}) została polska treść.`).toEqual([]);
 

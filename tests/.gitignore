@@ -2,3 +2,6 @@ node_modules/
 test-results/
 playwright-report/
 results.json
+fail-detail.txt
+run-live-*.txt
+run-output.txt

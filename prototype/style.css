@@ -507,7 +507,7 @@ a.cat:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(15, 23, 
 .custom-art { display: flex; align-items: center; gap: 6px; }
 .custom-art__btn {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 12px; border-radius: 999px; border: 1.5px solid #0369a1;
+  padding: 6px 12px; min-height: 34px; border-radius: 999px; border: 1.5px solid #0369a1; /* comfortable tap target */
   background: #f0f9ff; color: #0369a1; font-family: inherit; font-size: 11.5px; font-weight: 700;
   cursor: pointer; transition: background .15s, color .15s, box-shadow .15s;
 }

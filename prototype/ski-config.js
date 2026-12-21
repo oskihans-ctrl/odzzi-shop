@@ -2023,6 +2023,7 @@ i18nReady.then(async () => {
     const example = skip || !!dimErr;
     const shape = type || KINDS[0]; // default to Classic / Twin silhouette until chosen
     const d = example ? dimsOf(shape) : dCur;
+    if (!design) return problems; // design tile still loading (setDesign re-renders when it arrives)
     const colours = own ? ['#z1', '#z2', '#z3'].map((s) => $(s).value) : Object.values(design.palette); // palette = c1, c2, c3
     // Portrait vertical skis on BOTH desktop AND mobile (zoomed in from bindings up, smoothly zooms out on hover/button)
     const svg = previewMarkup('p', TYPE, LIM, shape, d, colours, matVal, finVal, tileSvg, design.tile, true, customArtUrl, showBindings2D, studio);
@@ -2186,6 +2187,7 @@ i18nReady.then(async () => {
     e.preventDefault();
     attempted = true;
     const problems = render();
+    if (!design) return; // tile not loaded yet: nothing to add to the cart
     if (problems.length) {
       const first = $(problems[0]);
       const det = first.closest('details.step');

@@ -36,7 +36,7 @@ test.describe('Dostępność', () => {
   test('produkt: axe po otwarciu własnych kolorów i błędów walidacji', async ({ page }) => {
     await page.goto(PROTO + 'produkt.html');
     await page.locator('.pills[data-name="colours"] label').nth(1).click();
-    await page.getByRole('button', { name: /koszyk/i }).click();
+    await page.locator('#config').getByRole('button', { name: /koszyk/i }).click();
     const { violations } = await new AxeBuilder({ page }).analyze();
     const bad = violations.filter((v) => ['serious', 'critical'].includes(v.impact));
     expect(bad.map((v) => `[${v.impact}] ${v.id}: ${v.help} (${v.nodes.length}×)`), 'Stan z błędami walidacji i strefami kolorów ma poważne bariery dostępności.').toEqual([]);

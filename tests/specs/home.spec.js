@@ -29,16 +29,20 @@ test.describe('Strona główna', () => {
 
   test('kafle kategorii prowadzą do właściwego typu produktu', async ({ page }) => {
     const cases = [
-      ['Narty', /produkt\.html$/, 'ski'],
-      ['Snowboard', /produkt\.html\?typ=snowboard$/, 'snowboard'],
-      ['Własny projekt', /produkt\.html$/, 'ski'],
+      ['Narty', { typ: null, studio: null }, 'ski'],
+      ['Snowboard', { typ: 'snowboard', studio: null }, 'snowboard'],
+      ['Własny projekt', { typ: null, studio: '1' }, 'ski'],
     ];
-    for (const [label, urlRe, type] of cases) {
+    for (const [label, want, type] of cases) {
       await page.goto(PROTO + 'index.html');
       const tile = page.locator('.cats a.cat', { hasText: label });
       await expect(tile, `Brak kafla „${label}” jako linku`).toHaveCount(1);
       await tile.click();
-      await expect(page, `Kafel „${label}” prowadzi w złe miejsce`).toHaveURL(urlRe);
+      await expect(page.locator('#shapes input'), `Kafel „${label}” nie prowadzi do konfiguratora.`).toHaveCount(type === 'snowboard' ? 6 : 7);
+      const u = new URL(page.url());
+      expect(u.pathname.endsWith('/produkt.html'), `Kafel „${label}” prowadzi w złe miejsce: ${u.pathname}`).toBe(true);
+      expect(u.searchParams.get('typ'), `Kafel „${label}” nie wskazuje oczekiwanego typu sprzętu (${want.typ}).`).toBe(want.typ);
+      expect(u.searchParams.get('studio'), `Kafel „${label}” nie wskazuje oczekiwanego trybu studio (${want.studio}).`).toBe(want.studio);
       const legend = type === 'snowboard' ? /deski/i : /nart/i;
       await expect(page.locator('#shape-legend'), `Po kliknięciu kafla „${label}” użytkownik widzi konfigurator innego typu sprzętu niż oczekiwał`).toHaveText(legend);
       await expect(page.locator('#shapes input'), `Konfigurator po kliknięciu kafla „${label}” ma złą liczbę typów.`).toHaveCount(type === 'snowboard' ? 6 : 7);
@@ -48,6 +52,7 @@ test.describe('Strona główna', () => {
 
   test('banery: „Après Sunset” → snowboard, pozostałe → narty', async ({ page }) => {
     await page.goto(PROTO + 'index.html');
+    await page.locator('a.banner').first().waitFor(); // banners are rendered by JS after the strings load
     const hrefs = await page.$$eval('a.banner', (as) => as.map((a) => [a.querySelector('h2').textContent.trim(), a.getAttribute('href')]));
     const wrong = hrefs.filter(([name, href]) => (name === 'Après Sunset') !== href.includes('typ=snowboard'));
     expect(wrong, 'Baner prowadzi do konfiguratora złego typu sprzętu.').toEqual([]);
@@ -90,8 +95,17 @@ test.describe('Strona główna', () => {
     const box = await panel.boundingBox();
     expect(box.x + box.width, 'Panel menu wystaje poza ekran telefonu.').toBeLessThanOrEqual(390 + 1);
 
+    // the open menu covers the header with a backdrop — close it with the × button
+    await page.locator('.menu__close').click();
+    await expect(panel, 'Przycisk × nie zamyka menu mobilnego.').toBeHidden();
+
+    // and with the backdrop
     await menu.locator('summary').click();
-    await expect(panel, 'Drugi klik w hamburger nie zamyka menu.').toBeHidden();
+    await expect(panel, 'Menu mobilne nie otwiera się drugi raz.').toBeVisible();
+    // the drawer slides in from the left: click the uncovered backdrop on the right edge
+    const vw = page.viewportSize().width;
+    await page.locator('.menu__backdrop').click({ position: { x: vw - 6, y: 400 } });
+    await expect(panel, 'Klik w tło pod menu nie zamyka menu.').toBeHidden();
 
     for (const [label, href] of links) {
       await page.goto(PROTO + 'index.html');

@@ -25,12 +25,14 @@ const TYPES = {
   },
 };
 
-const GROUPS = { material: 4, finish: 9, colours: 2 };
+const GROUPS = { finish: 2, colours: 2 };
+const DESIGNS = require('../../prototype/content/designs/designs.json');
 
 // ---------- helpers ----------
 const go = async (page, T, query = '') => {
   await page.goto(PROTO + T.url + (query ? (T.url.includes('?') ? '&' : '?') + query : ''));
   await expect(page.locator('#shapes input').first()).toBeAttached();
+  await expect(page.locator('#preview path').first(), 'Podgląd nie narysował się (wzór się nie wczytał).').toBeAttached(); // design tile loaded
 };
 const setDims = async (page, d) => { for (const k of DIMS) if (k in d) await page.locator('#' + k).fill(String(d[k])); };
 const previewD = (page) => page.$$eval('#preview clipPath path', (ps) => ps.map((p) => p.getAttribute('d')).join('|'));
@@ -38,9 +40,14 @@ const invalid = (page) => page.$$eval(DIMS.map((k) => '#' + k).join(','), (els) 
 const errDims = (page) => page.locator('#err-dims').innerText();
 const pickShape = (page, i = 0) => page.locator('#shapes label').nth(i).click();
 const pickType = (page, id) => page.locator(`#shapes label[for="shape-${id}"]`).click();
-const submit = (page) => page.getByRole('button', { name: /koszyk/i }).click();
+const submit = (page) => page.locator('#config button[type="submit"]').click();
 const activeId = (page) => page.evaluate(() => document.activeElement?.id);
 const toast = async (page) => ({ cls: await page.locator('#toast').getAttribute('class'), text: (await page.locator('#toast').innerText()).trim() });
+// palette of the currently selected design (from designs.json)
+const designPalette = async (page) => {
+  const id = await page.locator('#swatches input:checked').getAttribute('value');
+  return DESIGNS.find((d) => d.id === id)?.palette || {};
+};
 async function fillValid(page, T, { photo = 'later' } = {}) {
   await pickShape(page);
   await setDims(page, T.ok);
@@ -191,11 +198,14 @@ for (const [type, T] of Object.entries(TYPES)) {
       expect(await page.locator('#preview').innerHTML()).not.toMatch(/NaN/);
     });
 
-    test('podgląd: zmiana materiału/wykończenia zmienia wygląd, ale nie kształt', async ({ page }) => {
+    test('podgląd: zmiana wykończenia (połysk/mat) zmienia wygląd, ale nie kształt', async ({ page }) => {
       const defs0 = await page.locator('#preview defs').innerHTML();
-      await page.locator('.pills[data-name="material"] label').nth(1).click();
-      await page.locator('.pills[data-name="finish"] label').nth(2).click();
-      expect(await page.locator('#preview defs').innerHTML(), 'Wybór chromu/brokatu nie zmienia podglądu.').not.toBe(defs0);
+      const shape0 = await previewD(page);
+      await page.locator('.pills[data-name="finish"] label').nth(1).click();
+      expect(await page.locator('#preview defs').innerHTML(), 'Zmiana wykończenia (mat) nie zmienia podglądu.').not.toBe(defs0);
+      expect(await previewD(page), 'Zmiana wykończenia zmienia kształt deski — powinna tylko zmienić wygląd powierzchni.').toBe(shape0);
+      await page.locator('.pills[data-name="finish"] label').nth(0).click();
+      expect(await page.locator('#preview defs').innerHTML(), 'Powrót do połysku nie odtwarza pierwotnego podglądu.').toBe(defs0);
     });
 
     if (type === 'snowboard') {
@@ -218,7 +228,7 @@ for (const [type, T] of Object.entries(TYPES)) {
             expect(pieces[0].t).toBe('translate(0 -5)');
             expect(pieces[1].t, `${label}: druga część nie jest odbiciem (scale(1 -1)).`).toMatch(/scale\(1 -1\)$/);
           }
-          const outline = await page.$$eval('#preview > path', (ps) => ps.map((p) => p.getAttribute('d') || ''));
+          const outline = await page.$$eval('#preview > g > g > path', (ps) => ps.map((p) => p.getAttribute('d') || ''));
           expect(outline.length, `${label}: obrys splitboardu nie ma 2 części na deskę.`).toBe(2 * T.boards);
           for (const d of outline) expect(d.trim().endsWith('Z'), `${label}: obrys części splitboardu nie jest zamknięty.`).toBe(true);
         };
@@ -402,26 +412,33 @@ for (const [type, T] of Object.entries(TYPES)) {
     // ---------- colour zones ----------
     test('kolory: strefy ukryte i wyłączone dla oryginalnych, widoczne i aktywne dla własnych', async ({ page }) => {
       const zones = page.locator('#zones');
-      const inputs = zones.locator('input');
+      const inputs = zones.locator('input[type="color"]'); // colour pickers carry properties[Strefa N]
       await expect(zones).toBeHidden();
       await expect(inputs).toHaveCount(3);
       for (let i = 0; i < 3; i++) await expect(inputs.nth(i), 'Ukryta strefa koloru jest aktywna — trafi do zamówienia mimo oryginalnych kolorów.').toBeDisabled();
-      const orig = await page.$$eval('#design > rect', (r) => r.map((x) => x.getAttribute('fill')));
-      expect(orig).toEqual(['#f6f5f5', '#be0405', '#252525']);
+      const defs = () => page.locator('#preview defs').innerHTML();
+      const palette = await designPalette(page);
+      const hexes = [palette.c1, palette.c2, palette.c3].filter(Boolean).map((h) => h.toLowerCase());
+      expect(hexes.length, 'Wybrany wzór nie ma palety kolorów (c1–c3).').toBeGreaterThanOrEqual(1);
+      const orig = (await defs()).toLowerCase();
+      for (const hex of hexes) expect(orig, `Oryginalny kolor wzoru ${hex} nie trafia do podglądu.`).toContain(hex);
 
       await page.locator('.pills[data-name="colours"] label').nth(1).click();
       await expect(zones, 'Wybór „Własne kolory” nie pokazuje wyboru kolorów.').toBeVisible();
       for (let i = 0; i < 3; i++) await expect(inputs.nth(i)).toBeEnabled();
       await page.locator('#z1').fill('#00ff00');
       await page.locator('#z3').fill('#0000ff');
-      const own = await page.$$eval('#design > rect', (r) => r.map((x) => x.getAttribute('fill')));
-      expect(own[0], 'Zmiana koloru tła nie zmienia podglądu.').toBe('#00ff00');
-      expect(own[2], 'Zmiana koloru wzoru nie zmienia podglądu.').toBe('#0000ff');
+      const own = (await defs()).toLowerCase();
+      expect(own, 'Zmiana koloru tła nie zmienia podglądu.').toContain('#00ff00');
+      expect(own, 'Zmiana koloru wzoru nie zmienia podglądu.').toContain('#0000ff');
+      if (palette.c1) expect(own, 'Oryginalne kolory zostają w podglądzie po wybraniu własnych.').not.toContain(palette.c1.toLowerCase());
 
       await page.locator('.pills[data-name="colours"] label').nth(0).click();
       await expect(zones, 'Po powrocie do oryginalnych kolorów strefy zostają widoczne.').toBeHidden();
       for (let i = 0; i < 3; i++) await expect(inputs.nth(i)).toBeDisabled();
-      expect(await page.$$eval('#design > rect', (r) => r.map((x) => x.getAttribute('fill'))), 'Podgląd nie wraca do oryginalnych kolorów.').toEqual(orig);
+      const back = (await defs()).toLowerCase();
+      for (const hex of hexes) expect(back, 'Podgląd nie wraca do oryginalnych kolorów wzoru.').toContain(hex);
+      expect(back, 'Własne kolory zostają w podglądzie po powrocie do oryginalnych.').not.toContain('#00ff00');
     });
 
     test('dane formularza: ukryte strefy i wyłączone wymiary nie trafiają do zamówienia', async ({ page }) => {
@@ -575,6 +592,7 @@ for (const [type, T] of Object.entries(TYPES)) {
         expect((await page.locator('#warn-dims').innerText()).trim(), 'Ostrzeżenie znika po wysłaniu (nie powinno blokować, ale może zostać).').not.toBe('');
       }
       // a hard type errors on the same dims; warning disappears
+      await setDims(page, { ...T.ok, tip: T.ok.waist }); // tip = waist → hard types must reject it
       await pickShape(page, 0);
       expect(await errDims(page), 'Dla zwykłego typu przód = środek powinien być błędem.').not.toBe('');
       expect(await invalid(page)).toEqual(['tip']);
