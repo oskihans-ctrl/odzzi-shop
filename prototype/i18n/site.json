@@ -187,6 +187,9 @@
       "rights_note": "Wgrywając plik, potwierdzasz, że masz prawo do jego użycia.",
       "bind_warn": "Napis zachodzi na strefę wiązań — przesuń go bliżej dziobu lub zmniejsz rozmiar.",
       "drag_hint": "Przeciągnij na podglądzie, aby przesunąć"
+    },
+    "catalog": {
+      "flags": "Flagi"
     }
   },
   "en": {
@@ -377,6 +380,9 @@
       "rights_note": "By uploading a file, you confirm you have the right to use it.",
       "drag_hint": "Drag on preview to reposition",
       "bind_warn": "Text overlaps the binding zone — move it closer to the tip or reduce size."
+    },
+    "catalog": {
+      "flags": "Flags"
     }
   },
   "de": {
@@ -567,6 +573,9 @@
       "rights_note": "Mit dem Hochladen bestätigst du, dass du das Nutzungsrecht an der Datei besitzt.",
       "drag_hint": "In der Vorschau ziehen zum Verschieben",
       "bind_warn": "Text überlappt die Bindungszone — näher zur Spitze schieben oder verkleinern."
+    },
+    "catalog": {
+      "flags": "Flaggen"
     }
   },
   "fr": {
@@ -757,6 +766,9 @@
       "rights_note": "En téléversant un fichier, tu confirmes détenir les droits d’utilisation.",
       "drag_hint": "Glisse sur l’aperçu pour déplacer",
       "bind_warn": "Le texte chevauche la zone de fixation — décale-le vers la spatule ou réduis la taille."
+    },
+    "catalog": {
+      "flags": "Drapeaux"
     }
   },
   "it": {
@@ -947,6 +959,9 @@
       "rights_note": "Caricando un file confermi di avere il diritto di utilizzarlo.",
       "drag_hint": "Trascina sull’anteprima per spostare",
       "bind_warn": "Il testo copre la zona attacchi — spostalo verso la punta o riduci la dimensione."
+    },
+    "catalog": {
+      "flags": "Bandiere"
     }
   }
 }

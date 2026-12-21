@@ -37,6 +37,7 @@ const FILTER_GROUPS = [
   { id: 'retro', label: { pl: 'Retro & Race', en: 'Retro & Race', de: 'Retro & Race', fr: 'Rétro & Race', it: 'Retrò & Race' }, match: (d) => d.tags.some((g) => ['retro', 'race', '80s', '90s', 'checkerboard', 'stripes', 'playful'].includes(g)) },
   { id: 'freeride', label: { pl: 'Freeride & Natura', en: 'Freeride & Nature', de: 'Freeride & Natur', fr: 'Freeride & Nature', it: 'Freeride & Natura' }, match: (d) => d.tags.some((g) => ['freeride', 'powder', 'forest', 'wood', 'alpine', 'touring', 'waves', 'ice', 'flowers', 'wild'].includes(g)) },
   { id: 'dark', label: { pl: 'Ciemne & Park', en: 'Dark & Park', de: 'Dark & Park', fr: 'Sombre & Park', it: 'Dark & Park' }, match: (d) => d.tags.some((g) => ['dark', 'carbon', 'tech', 'park', 'gothic', 'bold'].includes(g)) },
+  { id: 'flags', label: () => t('site.catalog.flags'), match: (d) => d.theme === 'flags' },
 ];
 const CARD_CTA = { pl: 'Konfiguruj 2D/3D →', en: 'Configure 2D/3D →', de: '2D/3D konfigurieren →', fr: 'Configurer 2D/3D →', it: 'Configura 2D/3D →' };
 const STUDIO_CTA = { pl: 'Otwórz Wrap Studio →', en: 'Open Wrap Studio →', de: 'Wrap Studio öffnen →', fr: 'Ouvrir Wrap Studio →', it: 'Apri Wrap Studio →' };
@@ -52,7 +53,8 @@ i18nReady.then(() => {
     filtersEl.innerHTML = FILTER_GROUPS.map((g) => {
       const cnt = DESIGNS.filter(g.match).length;
       const on = g.id === active;
-      return `<button type="button" class="dchip${on ? ' is-active' : ''}" data-filter="${g.id}" aria-pressed="${on}">${escHtml(g.label[LANG] || g.label.pl)} <span>${cnt}</span></button>`;
+      const lbl = typeof g.label === 'function' ? g.label() : (g.label[LANG] || g.label.pl);
+      return `<button type="button" class="dchip${on ? ' is-active' : ''}" data-filter="${g.id}" aria-pressed="${on}">${escHtml(lbl)} <span>${cnt}</span></button>`;
     }).join('');
   }
   function renderGrid() {

@@ -150,7 +150,11 @@ const asciiTag = (s) => String(s).toLowerCase().replace(/[^a-z0-9-]+/g, '-').rep
 
 const products = [
   ...designs.map((d) => {
-    const m = META[d.id];
+    const m = META[d.id] || (d.theme === 'flags' ? {
+      sku: `FL${d.id.replace(/^flaga-/, '').toUpperCase()}`,
+      body: `<p>Barwy narodowe ${d.name.pl} w wyścigowym stylu — pełnowymiarowy wzór flagi od dziobu po piętkę.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>`,
+      seo: `Okleina na narty ${d.name.pl}: flaga narodowa na całą długość nart. Druk na wymiar pod Twój model.`,
+    } : null);
     if (!m) throw new Error(`Missing META for design: ${d.id}`);
     const tagSet = new Set(['okleina-na-narty', 'robione-na-zamowienie', asciiTag(d.id), asciiTag(d.theme), ...d.tags.map(asciiTag)].filter(Boolean));
     return {

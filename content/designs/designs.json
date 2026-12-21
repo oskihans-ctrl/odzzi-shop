@@ -652,5 +652,1415 @@
       "ski",
       "snowboard"
     ]
+  },
+  {
+    "id": "flaga-pl",
+    "file": "flaga-pl.svg",
+    "name": {
+      "pl": "Polska",
+      "en": "Poland",
+      "de": "Polen",
+      "fr": "Pologne",
+      "it": "Polonia"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffffff",
+      "c2": "#dc143c",
+      "c3": "#dc143c"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-de",
+    "file": "flaga-de.svg",
+    "name": {
+      "pl": "Niemcy",
+      "en": "Germany",
+      "de": "Deutschland",
+      "fr": "Allemagne",
+      "it": "Germania"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#dd0000",
+      "c2": "#ffcc00",
+      "c3": "#000000"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-at",
+    "file": "flaga-at.svg",
+    "name": {
+      "pl": "Austria",
+      "en": "Austria",
+      "de": "Österreich",
+      "fr": "Autriche",
+      "it": "Austria"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffffff",
+      "c2": "#c8102e",
+      "c3": "#c8102e"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-ch",
+    "file": "flaga-ch.svg",
+    "name": {
+      "pl": "Szwajcaria",
+      "en": "Switzerland",
+      "de": "Schweiz",
+      "fr": "Suisse",
+      "it": "Svizzera"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#da291c",
+      "c2": "#ffffff",
+      "c3": "#ffffff"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-it",
+    "file": "flaga-it.svg",
+    "name": {
+      "pl": "Włochy",
+      "en": "Italy",
+      "de": "Italien",
+      "fr": "Italie",
+      "it": "Italia"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffffff",
+      "c2": "#ce2b37",
+      "c3": "#009246"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-fr",
+    "file": "flaga-fr.svg",
+    "name": {
+      "pl": "Francja",
+      "en": "France",
+      "de": "Frankreich",
+      "fr": "France",
+      "it": "Francia"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffffff",
+      "c2": "#ce1126",
+      "c3": "#002654"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-es",
+    "file": "flaga-es.svg",
+    "name": {
+      "pl": "Hiszpania",
+      "en": "Spain",
+      "de": "Spanien",
+      "fr": "Espagne",
+      "it": "Spagna"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#f1bf00",
+      "c2": "#aa151b",
+      "c3": "#005bbf"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-pt",
+    "file": "flaga-pt.svg",
+    "name": {
+      "pl": "Portugalia",
+      "en": "Portugal",
+      "de": "Portugal",
+      "fr": "Portugal",
+      "it": "Portogallo"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#da291c",
+      "c2": "#006600",
+      "c3": "#ffff00"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-gb",
+    "file": "flaga-gb.svg",
+    "name": {
+      "pl": "Wielka Brytania",
+      "en": "United Kingdom",
+      "de": "Vereinigtes Königreich",
+      "fr": "Royaume-Uni",
+      "it": "Regno Unito"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#012169",
+      "c2": "#ffffff",
+      "c3": "#c8102e"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-ie",
+    "file": "flaga-ie.svg",
+    "name": {
+      "pl": "Irlandia",
+      "en": "Ireland",
+      "de": "Irland",
+      "fr": "Irlande",
+      "it": "Irlanda"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffffff",
+      "c2": "#ff883e",
+      "c3": "#169b62"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-nl",
+    "file": "flaga-nl.svg",
+    "name": {
+      "pl": "Holandia",
+      "en": "Netherlands",
+      "de": "Niederlande",
+      "fr": "Pays-Bas",
+      "it": "Paesi Bassi"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffffff",
+      "c2": "#ae1c28",
+      "c3": "#21468b"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-be",
+    "file": "flaga-be.svg",
+    "name": {
+      "pl": "Belgia",
+      "en": "Belgium",
+      "de": "Belgien",
+      "fr": "Belgique",
+      "it": "Belgio"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffd90c",
+      "c2": "#f31830",
+      "c3": "#000000"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-lu",
+    "file": "flaga-lu.svg",
+    "name": {
+      "pl": "Luksemburg",
+      "en": "Luxembourg",
+      "de": "Luxemburg",
+      "fr": "Luxembourg",
+      "it": "Lussemburgo"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffffff",
+      "c2": "#ed2939",
+      "c3": "#00a1de"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-dk",
+    "file": "flaga-dk.svg",
+    "name": {
+      "pl": "Dania",
+      "en": "Denmark",
+      "de": "Dänemark",
+      "fr": "Danemark",
+      "it": "Danimarca"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#c8102e",
+      "c2": "#ffffff",
+      "c3": "#ffffff"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-no",
+    "file": "flaga-no.svg",
+    "name": {
+      "pl": "Norwegia",
+      "en": "Norway",
+      "de": "Norwegen",
+      "fr": "Norvège",
+      "it": "Norvegia"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ba0c2f",
+      "c2": "#ffffff",
+      "c3": "#00205b"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-se",
+    "file": "flaga-se.svg",
+    "name": {
+      "pl": "Szwecja",
+      "en": "Sweden",
+      "de": "Schweden",
+      "fr": "Suède",
+      "it": "Svezia"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#005293",
+      "c2": "#fecb00",
+      "c3": "#fecb00"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-fi",
+    "file": "flaga-fi.svg",
+    "name": {
+      "pl": "Finlandia",
+      "en": "Finland",
+      "de": "Finnland",
+      "fr": "Finlande",
+      "it": "Finlandia"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffffff",
+      "c2": "#002f6c",
+      "c3": "#002f6c"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-is",
+    "file": "flaga-is.svg",
+    "name": {
+      "pl": "Islandia",
+      "en": "Iceland",
+      "de": "Island",
+      "fr": "Islande",
+      "it": "Islanda"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#003897",
+      "c2": "#ffffff",
+      "c3": "#d72828"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-cz",
+    "file": "flaga-cz.svg",
+    "name": {
+      "pl": "Czechy",
+      "en": "Czechia",
+      "de": "Tschechien",
+      "fr": "Tchéquie",
+      "it": "Cechia"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffffff",
+      "c2": "#d7141a",
+      "c3": "#11457e"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-sk",
+    "file": "flaga-sk.svg",
+    "name": {
+      "pl": "Słowacja",
+      "en": "Slovakia",
+      "de": "Slowakei",
+      "fr": "Slovaquie",
+      "it": "Slovacchia"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#0b4ea2",
+      "c2": "#ee1c25",
+      "c3": "#ffffff"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-hu",
+    "file": "flaga-hu.svg",
+    "name": {
+      "pl": "Węgry",
+      "en": "Hungary",
+      "de": "Ungarn",
+      "fr": "Hongrie",
+      "it": "Ungheria"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffffff",
+      "c2": "#ce2939",
+      "c3": "#477050"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-si",
+    "file": "flaga-si.svg",
+    "name": {
+      "pl": "Słowenia",
+      "en": "Slovenia",
+      "de": "Slowenien",
+      "fr": "Slovénie",
+      "it": "Slovenia"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#0000bf",
+      "c2": "#d50000",
+      "c3": "#ffffff"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-hr",
+    "file": "flaga-hr.svg",
+    "name": {
+      "pl": "Chorwacja",
+      "en": "Croatia",
+      "de": "Kroatien",
+      "fr": "Croatie",
+      "it": "Croazia"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffffff",
+      "c2": "#d62612",
+      "c3": "#171796"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-ba",
+    "file": "flaga-ba.svg",
+    "name": {
+      "pl": "Bośnia i Hercegowina",
+      "en": "Bosnia and Herzegovina",
+      "de": "Bosnien und Herzegowina",
+      "fr": "Bosnie-Herzégovine",
+      "it": "Bosnia ed Erzegovina"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#002395",
+      "c2": "#fecb00",
+      "c3": "#ffffff"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-rs",
+    "file": "flaga-rs.svg",
+    "name": {
+      "pl": "Serbia",
+      "en": "Serbia",
+      "de": "Serbien",
+      "fr": "Serbie",
+      "it": "Serbia"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#0c4076",
+      "c2": "#c6363c",
+      "c3": "#ffffff"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-me",
+    "file": "flaga-me.svg",
+    "name": {
+      "pl": "Czarnogóra",
+      "en": "Montenegro",
+      "de": "Montenegro",
+      "fr": "Monténégro",
+      "it": "Montenegro"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#c40308",
+      "c2": "#d4af3a",
+      "c3": "#1d5e91"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-mk",
+    "file": "flaga-mk.svg",
+    "name": {
+      "pl": "Macedonia Północna",
+      "en": "North Macedonia",
+      "de": "Nordmazedonien",
+      "fr": "Macédoine du Nord",
+      "it": "Macedonia del Nord"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#d20000",
+      "c2": "#ffe600",
+      "c3": "#ffe600"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-al",
+    "file": "flaga-al.svg",
+    "name": {
+      "pl": "Albania",
+      "en": "Albania",
+      "de": "Albanien",
+      "fr": "Albanie",
+      "it": "Albania"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#e41e20",
+      "c2": "#000000",
+      "c3": "#000000"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-xk",
+    "file": "flaga-xk.svg",
+    "name": {
+      "pl": "Kosowo",
+      "en": "Kosovo",
+      "de": "Kosovo",
+      "fr": "Kosovo",
+      "it": "Kosovo"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#244aa5",
+      "c2": "#d0a650",
+      "c3": "#ffffff"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-gr",
+    "file": "flaga-gr.svg",
+    "name": {
+      "pl": "Grecja",
+      "en": "Greece",
+      "de": "Griechenland",
+      "fr": "Grèce",
+      "it": "Grecia"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#0d5eaf",
+      "c2": "#ffffff",
+      "c3": "#0d5eaf"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-bg",
+    "file": "flaga-bg.svg",
+    "name": {
+      "pl": "Bułgaria",
+      "en": "Bulgaria",
+      "de": "Bulgarien",
+      "fr": "Bulgarie",
+      "it": "Bulgaria"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#00966e",
+      "c2": "#d62612",
+      "c3": "#ffffff"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-ro",
+    "file": "flaga-ro.svg",
+    "name": {
+      "pl": "Rumunia",
+      "en": "Romania",
+      "de": "Rumänien",
+      "fr": "Roumanie",
+      "it": "Romania"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#fcd116",
+      "c2": "#ce1126",
+      "c3": "#002b7f"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-md",
+    "file": "flaga-md.svg",
+    "name": {
+      "pl": "Mołdawia",
+      "en": "Moldova",
+      "de": "Moldau",
+      "fr": "Moldavie",
+      "it": "Moldavia"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffd200",
+      "c2": "#cc092f",
+      "c3": "#0046ae"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-ua",
+    "file": "flaga-ua.svg",
+    "name": {
+      "pl": "Ukraina",
+      "en": "Ukraine",
+      "de": "Ukraine",
+      "fr": "Ukraine",
+      "it": "Ucraina"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#0057b7",
+      "c2": "#ffd700",
+      "c3": "#ffd700"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-by",
+    "file": "flaga-by.svg",
+    "name": {
+      "pl": "Białoruś",
+      "en": "Belarus",
+      "de": "Belarus",
+      "fr": "Biélorussie",
+      "it": "Bielorussia"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ce1720",
+      "c2": "#007c30",
+      "c3": "#ffffff"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-ru",
+    "file": "flaga-ru.svg",
+    "name": {
+      "pl": "Rosja",
+      "en": "Russia",
+      "de": "Russland",
+      "fr": "Russie",
+      "it": "Russia"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#0039a6",
+      "c2": "#d52b1e",
+      "c3": "#ffffff"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-ee",
+    "file": "flaga-ee.svg",
+    "name": {
+      "pl": "Estonia",
+      "en": "Estonia",
+      "de": "Estland",
+      "fr": "Estonie",
+      "it": "Estonia"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#000000",
+      "c2": "#0072ce",
+      "c3": "#ffffff"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-lv",
+    "file": "flaga-lv.svg",
+    "name": {
+      "pl": "Łotwa",
+      "en": "Latvia",
+      "de": "Lettland",
+      "fr": "Lettonie",
+      "it": "Lettonia"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffffff",
+      "c2": "#981e32",
+      "c3": "#981e32"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-lt",
+    "file": "flaga-lt.svg",
+    "name": {
+      "pl": "Litwa",
+      "en": "Lithuania",
+      "de": "Litauen",
+      "fr": "Lituanie",
+      "it": "Lituania"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#006a44",
+      "c2": "#c1272d",
+      "c3": "#fdb913"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-cy",
+    "file": "flaga-cy.svg",
+    "name": {
+      "pl": "Cypr",
+      "en": "Cyprus",
+      "de": "Zypern",
+      "fr": "Chypre",
+      "it": "Cipro"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffffff",
+      "c2": "#d47600",
+      "c3": "#435125"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-mt",
+    "file": "flaga-mt.svg",
+    "name": {
+      "pl": "Malta",
+      "en": "Malta",
+      "de": "Malta",
+      "fr": "Malte",
+      "it": "Malta"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffffff",
+      "c2": "#cf142b",
+      "c3": "#cf142b"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-ad",
+    "file": "flaga-ad.svg",
+    "name": {
+      "pl": "Andora",
+      "en": "Andorra",
+      "de": "Andorra",
+      "fr": "Andorre",
+      "it": "Andorra"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#fedf00",
+      "c2": "#d0103a",
+      "c3": "#0018a8"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-mc",
+    "file": "flaga-mc.svg",
+    "name": {
+      "pl": "Monako",
+      "en": "Monaco",
+      "de": "Monaco",
+      "fr": "Monaco",
+      "it": "Monaco"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffffff",
+      "c2": "#ce1126",
+      "c3": "#ce1126"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-li",
+    "file": "flaga-li.svg",
+    "name": {
+      "pl": "Liechtenstein",
+      "en": "Liechtenstein",
+      "de": "Liechtenstein",
+      "fr": "Liechtenstein",
+      "it": "Liechtenstein"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#002b7f",
+      "c2": "#ce1126",
+      "c3": "#ffd83d"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-sm",
+    "file": "flaga-sm.svg",
+    "name": {
+      "pl": "San Marino",
+      "en": "San Marino",
+      "de": "San Marino",
+      "fr": "Saint-Marin",
+      "it": "San Marino"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffffff",
+      "c2": "#19b6ef",
+      "c3": "#d4af3a"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-va",
+    "file": "flaga-va.svg",
+    "name": {
+      "pl": "Watykan",
+      "en": "Vatican City",
+      "de": "Vatikanstadt",
+      "fr": "Vatican",
+      "it": "Città del Vaticano"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#ffffff",
+      "c2": "#ffe000",
+      "c3": "#a88d37"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "flaga-tr",
+    "file": "flaga-tr.svg",
+    "name": {
+      "pl": "Turcja",
+      "en": "Turkey",
+      "de": "Türkei",
+      "fr": "Turquie",
+      "it": "Turchia"
+    },
+    "theme": "flags",
+    "tags": [
+      "flag",
+      "europe"
+    ],
+    "palette": {
+      "c1": "#e30a17",
+      "c2": "#ffffff",
+      "c3": "#ffffff"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
   }
 ]
