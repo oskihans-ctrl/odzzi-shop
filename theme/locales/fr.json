@@ -962,7 +962,8 @@
         "all": "Tous",
         "retro": "Rétro & Race",
         "freeride": "Freeride & Nature",
-        "dark": "Sombre & Park"
+        "dark": "Sombre & Park",
+        "flags": "Drapeaux"
       },
       "cta": "Configurer 2D/3D →",
       "studio_title": "Design perso",

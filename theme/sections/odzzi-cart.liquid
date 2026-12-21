@@ -1,0 +1,323 @@
+{%- comment -%}
+  Ödzzi cart page (port of prototype/koszyk.html): line cards (thumbnail, equipment badge, design name, configurator
+  properties summarised like the prototype, qty, edit/remove), summary aside, empty state. Plain forms and links to
+  /cart/change, /cart/clear and the checkout, so it works without JS.
+{%- endcomment -%}
+{{ 'odzzi-cart.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign ski_a = 'M76 10 C88 10 93 22 93 44 L92.5 95 C90 165 89 205 89 235 C89 280 91 335 91.5 396 C91.5 418 86 430 76 430 C66 430 60.5 418 60.5 396 C61 335 63 280 63 235 C63 205 62 165 59.5 95 L59 44 C59 22 64 10 76 10 Z'
+  assign ski_b = 'M124 10 C136 10 141 22 141 44 L140.5 95 C138 165 137 205 137 235 C137 280 139 335 139.5 396 C139.5 418 134 430 124 430 C114 430 108.5 418 108.5 396 C109 335 111 280 111 235 C111 205 110 165 107.5 95 L107 44 C107 22 112 10 124 10 Z'
+  assign sb_path = 'M100 12 C122 12 138 32 138 68 C138 118 131 176 131 220 C131 264 138 322 138 372 C138 408 122 428 100 428 C78 428 62 408 62 372 C62 322 69 264 69 220 C69 176 62 118 62 68 C62 32 78 12 100 12 Z'
+  # property names are translated with the storefront language (see snippets/odzzi-ski-config.liquid)
+  assign k_type = 'odzzi.config.props.type' | t
+  assign k_design = 'odzzi.config.props.design' | t
+  assign k_dims = 'odzzi.config.props.dims' | t
+  assign k_photo = 'odzzi.config.props.photo' | t
+  assign k_colours = 'odzzi.config.props.colours' | t
+  assign k_z1 = 'odzzi.config.props.zone_1' | t
+  assign k_z2 = 'odzzi.config.props.zone_2' | t
+  assign k_z3 = 'odzzi.config.props.zone_3' | t
+  assign k_len = 'odzzi.config.dims.length' | t
+  assign k_tip = 'odzzi.config.dims.tip' | t
+  assign k_waist = 'odzzi.config.dims.waist' | t
+  assign k_tail = 'odzzi.config.dims.tail' | t
+  assign k_brand = 'odzzi.config.ski.brand' | t
+  assign k_model = 'odzzi.config.ski.model' | t
+  assign k_year = 'odzzi.config.ski.year' | t
+  assign k_art = 'odzzi.studio.prop_art' | t
+  assign k_summary = 'odzzi.studio.prop_summary' | t
+  assign cart_word = 'odzzi.chrome.cart' | t
+  assign studio_url = routes.root_url | append: '/products/wlasny-projekt' | replace: '//', '/'
+  assign browse_url = routes.root_url | append: '/collections/all' | replace: '//', '/'
+-%}
+<div class="odzzi-wrap odzzi-cartp">
+  <p class="odzzi-crumbs"><a href="{{ routes.root_url }}">{{ 'odzzi.chrome.nav.home' | t }}</a> / <span>{{ cart_word }}</span></p>
+  <h1 class="odzzi-page-title">{{ cart_word }}</h1>
+
+  {%- if cart.item_count == 0 -%}
+    <div class="cart-empty">
+      <h2>{{ 'odzzi.cart.empty_title' | t }}</h2>
+      <p>{{ 'odzzi.cart.empty_sub' | t }}</p>
+      <div class="cart-empty__actions">
+        <a class="odzzi-btn odzzi-btn--accent" href="{{ browse_url }}">{{ 'odzzi.cart.browse' | t }}</a>
+        <a class="odzzi-btn" href="{{ studio_url }}?studio=1">{{ 'odzzi.cart.studio' | t }}</a>
+      </div>
+    </div>
+  {%- else -%}
+    <div class="cart-grid">
+      <div class="cart-list">
+        {%- for item in cart.items -%}
+          {%- liquid
+            assign type_val = ''
+            assign dims_later = ''
+            assign d_len = ''
+            assign d_tip = ''
+            assign d_waist = ''
+            assign d_tail = ''
+            assign gear = ''
+            assign photo = ''
+            assign colours = ''
+            assign zones = ''
+            assign art = ''
+            assign sj = ''
+            assign extra = ''
+            for p in item.properties
+              assign pname = p.first
+              assign pval = p.last
+              if pval == blank
+                continue
+              endif
+              case pname
+                when k_type
+                  assign type_val = pval
+                when k_dims
+                  assign dims_later = pval
+                when k_len
+                  assign d_len = pval
+                when k_tip
+                  assign d_tip = pval
+                when k_waist
+                  assign d_waist = pval
+                when k_tail
+                  assign d_tail = pval
+                when k_brand, k_model, k_year
+                  assign gear = gear | append: ' ' | append: pval | strip
+                when k_photo
+                  assign photo = pval
+                when k_colours
+                  assign colours = pval
+                when k_z1, k_z2, k_z3
+                  assign zones = zones | append: pval | append: ','
+                when k_art
+                  assign art = pval
+                when '_studio_json'
+                  assign sj = pval
+                when k_design, k_summary
+                  # design = the product itself; the studio summary is shown from _studio_json below
+                else
+                  assign first_char = pname | slice: 0
+                  unless first_char == '_'
+                    assign extra = extra | append: '<li><strong>' | append: pname | escape | append: ':</strong> ' | append: pval | escape | append: '</li>'
+                  endunless
+              endcase
+            endfor
+
+            # equipment is not a property: snowboard types have their own (Polish) names; "Nie wiem" by width
+            assign sb = false
+            assign type_id = ''
+            case type_val
+              when 'Classic'
+                assign type_id = 'ski_classic'
+              when 'Round twin'
+                assign type_id = 'ski_round_twin'
+              when 'Tapered'
+                assign type_id = 'ski_tapered'
+              when 'Freeride twin'
+                assign type_id = 'ski_freeride_twin'
+              when 'Pin tail'
+                assign type_id = 'ski_pin_tail'
+              when 'Touring'
+                assign type_id = 'ski_touring'
+              when 'Twin'
+                assign type_id = 'sb_twin'
+              when 'Directional twin'
+                assign type_id = 'sb_directional_twin'
+              when 'Directional'
+                assign type_id = 'sb_directional'
+              when 'Swallowtail'
+                assign type_id = 'sb_swallowtail'
+              when 'Splitboard'
+                assign type_id = 'sb_splitboard'
+              when 'Nie wiem'
+                assign waist_num = d_waist | replace: ',', '.' | plus: 0
+                if waist_num > 160
+                  assign type_id = 'sb_unknown'
+                else
+                  assign type_id = 'ski_unknown'
+                endif
+            endcase
+            if type_id contains 'sb_'
+              assign sb = true
+            endif
+            if type_id != blank
+              assign shape_key = 'odzzi.config.types.' | append: type_id | append: '.name'
+              assign shape = shape_key | t
+            else
+              assign shape = type_val
+            endif
+
+            if dims_later != blank
+              assign dims = dims_later
+            elsif d_len != blank
+              assign dims = d_len | append: ' cm · ' | append: d_tip | append: '-' | append: d_waist | append: '-' | append: d_tail | append: ' mm'
+            else
+              assign dims = ''
+            endif
+
+            # _studio_json is flat JSON written by odzzi-ski-config.js; shortcut: string split, breaks on a \" inside the text
+            assign st_text = ''
+            assign st_font = ''
+            assign st_bg = ''
+            assign st_pair = ''
+            if sj contains '"text":"'
+              assign st_text = sj | split: '"text":"' | last | split: '"' | first
+              assign st_font = sj | split: '"font":"' | last | split: '"' | first
+            endif
+            if sj contains '"bgMode":"solid"'
+              assign st_bg = sj | split: '"bgColor":"' | last | split: '"' | first
+            endif
+            if sj contains '"pairMode":"'
+              assign st_pair = sj | split: '"pairMode":"' | last | split: '"' | first
+            endif
+            assign art_name = art | split: '/' | last | split: '?' | first
+
+            if art != blank
+              assign title = 'odzzi.config.custom_art_name' | t
+            else
+              assign title = item.product.title
+            endif
+            assign edit_url = item.url
+            if sb
+              assign edit_url = edit_url | append: '&view=snowboard'
+            endif
+
+            assign design_id = item.product.handle
+            capture data
+              render 'odzzi-design-data', id: design_id
+            endcapture
+            if data == blank
+              assign design_id = 'red-line'
+              capture data
+                render 'odzzi-design-data', id: design_id
+              endcapture
+            endif
+            assign tile_w = data | split: '"tile":{"w":' | last | split: ',' | first | plus: 0
+            assign tile_h = data | split: '"h":' | last | split: ',' | first | split: '}' | first | plus: 0
+            assign tile_src = 'odzzi-design-' | append: design_id | append: '.svg' | asset_url
+            assign fit = false
+            if data contains '"fit":true'
+              assign fit = true
+            endif
+            if art != blank
+              assign fit = true
+              assign tile_src = art
+            endif
+            assign pid = 'ct' | append: forloop.index
+          -%}
+          <article class="cart-item">
+            <div class="cart-item__thumb">
+              <svg viewBox="{% if sb %}58 8 84 424{% else %}55 6 90 428{% endif %}" aria-hidden="true">
+                <defs>
+                  {%- if fit -%}
+                    {%- if sb -%}
+                      <clipPath id="{{ pid }}-0"><path d="{{ sb_path }}"/></clipPath>
+                    {%- else -%}
+                      <clipPath id="{{ pid }}-0"><path d="{{ ski_a }}"/></clipPath>
+                      <clipPath id="{{ pid }}-1"><path d="{{ ski_b }}"/></clipPath>
+                    {%- endif -%}
+                  {%- else -%}
+                    {%- liquid
+                      # tile drawn at about the catalog card scale (catalog: 1 tile px ≈ 1.1 outline units)
+                      assign pw = tile_w | times: 1.1
+                      assign ph = tile_h | times: 1.1
+                    -%}
+                    <pattern id="{{ pid }}-p" patternUnits="userSpaceOnUse" width="{{ pw }}" height="{{ ph }}"><image href="{{ tile_src }}" width="{{ pw }}" height="{{ ph }}" preserveAspectRatio="none"/></pattern>
+                  {%- endif -%}
+                </defs>
+                {%- if fit -%}
+                  {%- assign par = 'none' -%}
+                  {%- if art != blank -%}{%- assign par = 'xMidYMid slice' -%}{%- endif -%}
+                  {%- if sb -%}
+                    <image href="{{ tile_src }}" x="62" y="10" width="76" height="420" preserveAspectRatio="{{ par }}" clip-path="url(#{{ pid }}-0)"/>
+                  {%- else -%}
+                    <image href="{{ tile_src }}" x="59" y="10" width="34" height="420" preserveAspectRatio="{{ par }}" clip-path="url(#{{ pid }}-0)"/>
+                    <image href="{{ tile_src }}" x="107" y="10" width="34" height="420" preserveAspectRatio="{{ par }}" clip-path="url(#{{ pid }}-1)"/>
+                  {%- endif -%}
+                  <g fill="none" stroke="#0f172a" stroke-opacity=".12" stroke-width="1.2">
+                {%- else -%}
+                  <g fill="url(#{{ pid }}-p)" stroke="#0f172a" stroke-opacity=".12" stroke-width="1.2">
+                {%- endif -%}
+                  {%- if sb -%}<path d="{{ sb_path }}"/>{%- else -%}<path d="{{ ski_a }}"/><path d="{{ ski_b }}"/>{%- endif -%}
+                </g>
+              </svg>
+              {%- if art != blank -%}<span class="cart-item__photo-note" title="{{ art_name | escape }}">{{ art_name | escape }}</span>{%- endif -%}
+            </div>
+            <div class="cart-item__body">
+              <div class="cart-item__top">
+                <span class="cart-item__badge">{% if sb %}{{ 'odzzi.chrome.nav.snowboard' | t }}{% else %}{{ 'odzzi.chrome.nav.skis' | t }}{% endif %}</span>
+                <h2>{{ title | escape }}</h2>
+              </div>
+              <ul class="cart-item__meta">
+                {%- unless item.product.has_only_default_variant -%}<li><strong>{{ 'odzzi.cart.finish' | t }}:</strong> {{ item.variant.title | escape }}</li>{%- endunless -%}
+                {%- if shape != blank -%}<li><strong>{{ 'odzzi.cart.shape' | t }}:</strong> {{ shape | escape }}</li>{%- endif -%}
+                {%- if dims != blank -%}<li><strong>{{ 'odzzi.cart.dims' | t }}:</strong> {{ dims | escape }}</li>{%- endif -%}
+                {%- if gear != blank -%}<li><strong>{{ 'odzzi.cart.gear' | t }}:</strong> {{ gear | escape }}</li>{%- endif -%}
+                {%- if art != blank -%}<li><strong>{{ 'odzzi.cart.artwork' | t }}:</strong> <a href="{{ art | escape }}" target="_blank" rel="noopener">{{ art_name | escape }}</a></li>{%- endif -%}
+                {%- if st_bg != blank -%}<li><strong>{{ 'odzzi.cart.bg_solid' | t }}:</strong> <span class="cart-dot" style="background:{{ st_bg | escape }}"></span>{{ st_bg | escape }}</li>{%- endif -%}
+                {%- if sb == false and st_pair != blank and st_pair != 'identical' -%}
+                  {%- if st_pair == 'panorama' -%}{%- assign pair_key = 'odzzi.studio.pair_pan' -%}{%- else -%}{%- assign pair_key = 'odzzi.studio.pair_mir' -%}{%- endif -%}
+                  <li><strong>{{ 'odzzi.cart.pair' | t }}:</strong> {{ pair_key | t }}</li>
+                {%- endif -%}
+                {%- if st_text != blank -%}<li><strong>{{ 'odzzi.cart.text' | t }}:</strong> „{{ st_text | escape }}” ({{ st_font | default: 'Anton' | escape }})</li>{%- endif -%}
+                {%- if zones != blank -%}
+                  <li><strong>{{ k_colours }}:</strong> {% assign zone_list = zones | split: ',' %}{% for z in zone_list %}<span class="cart-dot" style="background:{{ z | escape }}"></span>{% endfor %}{{ colours | escape }}</li>
+                {%- endif -%}
+                {%- if photo != blank -%}
+                  {%- if photo contains '://' -%}
+                    <li><strong>{{ k_photo }}:</strong> <a href="{{ photo | escape }}" target="_blank" rel="noopener">{{ photo | split: '/' | last | split: '?' | first | escape }}</a></li>
+                  {%- else -%}
+                    <li><strong>{{ k_photo }}:</strong> {{ photo | escape }}</li>
+                  {%- endif -%}
+                {%- endif -%}
+                {{- extra -}}
+              </ul>
+              <div class="cart-item__foot">
+                <div class="cart-qty">
+                  <form action="{{ routes.cart_change_url }}" method="post">
+                    <input type="hidden" name="line" value="{{ forloop.index }}">
+                    <input type="hidden" name="quantity" value="{{ item.quantity | minus: 1 }}">
+                    <button type="submit" aria-label="{{ 'products.product.quantity.decrease' | t: product: item.product.title | escape }}">−</button>
+                  </form>
+                  <span>{{ item.quantity }}</span>
+                  <form action="{{ routes.cart_change_url }}" method="post">
+                    <input type="hidden" name="line" value="{{ forloop.index }}">
+                    <input type="hidden" name="quantity" value="{{ item.quantity | plus: 1 }}">
+                    <button type="submit" aria-label="{{ 'products.product.quantity.increase' | t: product: item.product.title | escape }}">+</button>
+                  </form>
+                </div>
+                <div class="cart-item__links">
+                  <a href="{{ edit_url }}">{{ 'odzzi.cart.edit' | t }}</a>
+                  <a class="cart-item__rm" href="{{ item.url_to_remove }}">{{ 'odzzi.cart.remove' | t }}</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+      <aside class="cart-summary">
+        <h2>{{ 'odzzi.cart.summary' | t }}</h2>
+        <dl>
+          <div><dt>{{ 'odzzi.cart.items' | t }}</dt><dd>{{ cart.item_count }}</dd></div>
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <div><dt>{{ discount.title | escape }}</dt><dd>−{{ discount.total_allocated_amount | money }}</dd></div>
+          {%- endfor -%}
+          <div><dt>{{ 'odzzi.cart.price' | t }}</dt><dd>{{ cart.total_price | money_with_currency }}</dd></div>
+        </dl>
+        <p class="cart-summary__ship">{{ 'odzzi.cart.shipping' | t }}</p>
+        <form action="{{ routes.cart_url }}" method="post">
+          <button type="submit" name="checkout" class="odzzi-btn odzzi-btn--accent odzzi-btn--block">{{ 'odzzi.cart.checkout' | t }}</button>
+        </form>
+        <a class="cart-clear" href="{{ routes.cart_clear_url }}">{{ 'odzzi.cart.clear' | t }}</a>
+      </aside>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Ödzzi cart",
+  "tag": "section",
+  "class": "section",
+  "settings": []
+}
+{% endschema %}

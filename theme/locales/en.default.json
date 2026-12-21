@@ -950,7 +950,8 @@
         "all": "All",
         "retro": "Retro & Race",
         "freeride": "Freeride & Nature",
-        "dark": "Dark & Park"
+        "dark": "Dark & Park",
+        "flags": "Flags"
       },
       "cta": "Configure 2D/3D →",
       "studio_title": "Custom design",

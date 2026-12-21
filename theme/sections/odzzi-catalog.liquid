@@ -1,0 +1,194 @@
+{%- comment -%}
+  Ödzzi design catalog (port of prototype/wzory.html): crumbs, title, filter chips with counts, Narty/Snowboard toggle,
+  a card per product drawing its design (product.handle = design id) on a ski pair / snowboard outline, plus the
+  Wrap Studio card. Both outlines are in the markup; ?typ=snowboard puts .is-sb on the root (inline script below).
+{%- endcomment -%}
+{{ 'odzzi-catalog.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign ski_a = 'M76 10 C88 10 93 22 93 44 L92.5 95 C90 165 89 205 89 235 C89 280 91 335 91.5 396 C91.5 418 86 430 76 430 C66 430 60.5 418 60.5 396 C61 335 63 280 63 235 C63 205 62 165 59.5 95 L59 44 C59 22 64 10 76 10 Z'
+  assign ski_b = 'M124 10 C136 10 141 22 141 44 L140.5 95 C138 165 137 205 137 235 C137 280 139 335 139.5 396 C139.5 418 134 430 124 430 C114 430 108.5 418 108.5 396 C109 335 111 280 111 235 C111 205 110 165 107.5 95 L107 44 C107 22 112 10 124 10 Z'
+  assign sb = 'M100 12 C122 12 138 32 138 68 C138 118 131 176 131 220 C131 264 138 322 138 372 C138 408 122 428 100 428 C78 428 62 408 62 372 C62 322 69 264 69 220 C69 176 62 118 62 68 C62 32 78 12 100 12 Z'
+  # same groups as FILTER_GROUPS in prototype/wzory.html (matched against the product tags = design tags)
+  assign g_retro = 'retro,race,80s,90s,checkerboard,stripes,playful' | split: ','
+  assign g_freeride = 'freeride,powder,forest,wood,alpine,touring,waves,ice,flowers,wild' | split: ','
+  assign g_dark = 'dark,carbon,tech,park,gothic,bold' | split: ','
+  if collection.handle == 'all' or collection.handle == blank
+    assign page_title = 'odzzi.chrome.nav.designs' | t
+  else
+    assign page_title = collection.title
+  endif
+  assign wm_style = 'font-family:var(--font-body-family);font-weight:700'
+  assign cta = 'odzzi.catalog.cta' | t | escape
+  assign studio_url = routes.root_url | append: '/products/wlasny-projekt' | replace: '//', '/'
+-%}
+<div class="odzzi-wrap odzzi-cat" data-odzzi-catalog>
+  <p class="odzzi-crumbs"><a href="{{ routes.root_url }}">{{ 'odzzi.chrome.nav.home' | t }}</a> / <span>{{ page_title | escape }}</span></p>
+  <h1 class="odzzi-page-title">{{ page_title | escape }}</h1>
+  {%- paginate collection.products by 250 -%}
+    {%- liquid
+      assign n_all = 0
+      assign n_retro = 0
+      assign n_freeride = 0
+      assign n_dark = 0
+      assign n_flags = 0
+      # "all" has no manual order; products were created in designs.json order, which is the prototype's order
+      assign items = collection.products
+      if collection.handle == 'all'
+        assign items = collection.products | sort: 'created_at'
+      endif
+      capture cards
+        for product in items
+          if product.handle == 'wlasny-projekt'
+            continue
+          endif
+          assign groups = ''
+          for tag in product.tags
+            if g_retro contains tag
+              assign groups = groups | append: ' retro'
+            endif
+            if g_freeride contains tag
+              assign groups = groups | append: ' freeride'
+            endif
+            if g_dark contains tag
+              assign groups = groups | append: ' dark'
+            endif
+            if tag == 'flags'
+              assign groups = groups | append: ' flags'
+            endif
+          endfor
+          assign n_all = n_all | plus: 1
+          if groups contains 'retro'
+            assign n_retro = n_retro | plus: 1
+          endif
+          if groups contains 'freeride'
+            assign n_freeride = n_freeride | plus: 1
+          endif
+          if groups contains 'dark'
+            assign n_dark = n_dark | plus: 1
+          endif
+          if groups contains 'flags'
+            assign n_flags = n_flags | plus: 1
+          endif
+          assign design_id = product.handle
+          capture data
+            render 'odzzi-design-data', id: design_id
+          endcapture
+          if data == blank
+            assign design_id = 'red-line'
+            capture data
+              render 'odzzi-design-data', id: design_id
+            endcapture
+          endif
+          capture bg
+            render 'odzzi-design-bg', id: design_id
+          endcapture
+          assign c1 = data | split: '"palette":["' | last | slice: 0, 7
+          assign art = 'odzzi-design-' | append: design_id | append: '.svg' | asset_url
+          assign fit = false
+          if data contains '"fit":true'
+            assign fit = true
+          endif
+          echo '<li data-groups="' | append: groups | append: '"><a class="dcard" href="' | append: product.url | append: '" data-card-link>'
+          echo '<span class="dcard__tile dcard__tile--board">'
+          if fit
+            echo '<span class="dcard__shape"></span>'
+          else
+            echo '<span class="dcard__shape odzzi-bg" style="' | append: bg | append: '"></span>'
+          endif
+          echo '<svg class="dcard__line" viewBox="0 0 200 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true" data-c1="' | append: c1 | append: '">'
+          if fit
+            echo '<g class="dcard__ski"><clipPath id="fc-' | append: design_id | append: '-0"><path d="' | append: ski_a | append: '"/></clipPath>'
+            echo '<image href="' | append: art | append: '" x="59" y="10" width="34" height="420" preserveAspectRatio="none" clip-path="url(#fc-' | append: design_id | append: '-0)"/>'
+            echo '<clipPath id="fc-' | append: design_id | append: '-1"><path d="' | append: ski_b | append: '"/></clipPath>'
+            echo '<image href="' | append: art | append: '" x="107" y="10" width="34" height="420" preserveAspectRatio="none" clip-path="url(#fc-' | append: design_id | append: '-1)"/></g>'
+            echo '<g class="dcard__sb"><clipPath id="fc-' | append: design_id | append: '-sb"><path d="' | append: sb | append: '"/></clipPath>'
+            echo '<image href="' | append: art | append: '" x="62" y="10" width="76" height="420" preserveAspectRatio="none" clip-path="url(#fc-' | append: design_id | append: '-sb)"/></g>'
+          endif
+          echo '<g fill="none" stroke="#0f172a" stroke-opacity=".09" stroke-width="1.2"><g class="dcard__ski"><path d="' | append: ski_a | append: '"/><path d="' | append: ski_b | append: '"/></g><g class="dcard__sb"><path d="' | append: sb | append: '"/></g></g>'
+          echo '<g class="dcard__wm" fill-opacity=".68" text-anchor="middle" style="' | append: wm_style | append: '">'
+          echo '<g class="dcard__ski" font-size="6.5" letter-spacing=".3"><text x="76" y="396">Ödzzi.</text><text x="124" y="396">Ödzzi.</text></g>'
+          echo '<g class="dcard__sb" font-size="9" letter-spacing=".6"><text x="100" y="388">Ödzzi.</text></g></g>'
+          echo '</svg></span>'
+          assign name = product.title | escape
+          echo '<span class="dcard__name">' | append: name | append: '</span>'
+          echo '<span class="dcard__sub">' | append: cta | append: '</span></a></li>'
+        endfor
+      endcapture
+    -%}
+    <div class="dtop">
+      <div class="dfilters" role="group" aria-label="{{ page_title | escape }}" data-filters>
+        {%- assign filter_ids = 'all,retro,freeride,dark,flags' | split: ',' -%}
+        {%- for g in filter_ids -%}
+          {%- liquid
+            case g
+              when 'all'
+                assign cnt = n_all
+              when 'retro'
+                assign cnt = n_retro
+              when 'freeride'
+                assign cnt = n_freeride
+              when 'dark'
+                assign cnt = n_dark
+              else
+                assign cnt = n_flags
+            endcase
+            assign label_key = 'odzzi.catalog.filters.' | append: g
+          -%}
+          <button type="button" class="dchip{% if forloop.first %} is-active{% endif %}" data-filter="{{ g }}" aria-pressed="{{ forloop.first }}">{{ label_key | t }} <span>{{ cnt }}</span></button>
+        {%- endfor -%}
+      </div>
+      <div class="dequip">
+        <a href="{{ collection.url }}" data-eq="ski" class="is-active">{{ 'odzzi.chrome.nav.skis' | t }}</a>
+        <a href="{{ collection.url }}?typ=snowboard" data-eq="snowboard">{{ 'odzzi.chrome.nav.snowboard' | t }}</a>
+      </div>
+    </div>
+    <ul class="dgrid" data-grid>
+      <li data-studio>
+        <a class="dcard dcard--studio" href="{{ studio_url }}?studio=1" data-card-link>
+          <span class="dcard__tile">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <strong>{{ 'odzzi.catalog.studio_title' | t }}</strong>
+            <small>{{ 'odzzi.catalog.studio_sub' | t }}</small>
+          </span>
+          <span class="dcard__name">{{ 'odzzi.catalog.studio_name' | t }}</span>
+          <span class="dcard__sub">{{ 'odzzi.catalog.studio_cta' | t }}</span>
+        </a>
+      </li>
+      {{- cards -}}
+    </ul>
+    {%- if paginate.pages > 1 -%}
+      {%- render 'pagination', paginate: paginate, anchor: '' -%}
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const sb = new URLSearchParams(location.search).get('typ') === 'snowboard';
+    root.classList.toggle('is-sb', sb);
+    root.querySelectorAll('.dequip a').forEach((a) => a.classList.toggle('is-active', (a.dataset.eq === 'snowboard') === sb));
+    if (sb) root.querySelectorAll('[data-card-link]').forEach((a) => { const u = new URL(a.href); u.searchParams.set('view', 'snowboard'); a.href = u.pathname + u.search; });
+    // wordmark ink: dark on light designs, white on dark ones (same threshold as wzory.html)
+    root.querySelectorAll('[data-c1]').forEach((svg) => {
+      const h = svg.dataset.c1.replace('#', '');
+      const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) || 0);
+      svg.querySelector('.dcard__wm').setAttribute('fill', 0.299 * r + 0.587 * g + 0.114 * b > 152 ? '#0f172a' : '#ffffff');
+    });
+    root.querySelector('[data-filters]').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      const f = btn.dataset.filter;
+      root.querySelectorAll('[data-filter]').forEach((b) => { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-pressed', b === btn); });
+      root.querySelectorAll('[data-grid] > li').forEach((li) => { li.hidden = f === 'all' ? false : li.hasAttribute('data-studio') || !(li.dataset.groups || '').includes(f); });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Ödzzi catalog",
+  "tag": "section",
+  "class": "section",
+  "settings": []
+}
+{% endschema %}
