@@ -81,7 +81,8 @@
           {%- if has_odzzi_config > 0 -%}
             <div class="odzzi-media-slot" data-odzzi-media-slot></div>
           {%- endif -%}
-          {%- if product.media.size > 0 -%}
+          {%- comment -%} configurator products show the live preview instead (prototype has no photo gallery); photos still feed cart/SEO/social {%- endcomment -%}
+          {%- if product.media.size > 0 and has_odzzi_config == 0 -%}
             {% render 'product-media-gallery', variant_images: variant_images %}
           {%- endif -%}
         </div>
