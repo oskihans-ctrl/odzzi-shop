@@ -900,7 +900,10 @@
       "all_designs": "Tous les motifs",
       "spot_hover_hint": "Survolez pour voir en entier",
       "spot_tap_hint": "Touchez pour voir en entier",
-      "scroll_down": "Défiler vers le bas"
+      "scroll_down": "Défiler vers le bas",
+      "tile_designs": "Motifs",
+      "tile_artwork": "Ton visuel",
+      "tile_soon": "Bientôt"
     },
     "chrome": {
       "nav": {
@@ -936,6 +939,58 @@
         "close": "Fermer"
       },
       "cart": "Panier"
+    },
+    "product": {
+      "price_soon": "Prix bientôt",
+      "design": "Motif",
+      "tbd": "[à compléter]",
+      "specs": {
+        "uv": "Laminat UV",
+        "uvb": "Gel et soleil",
+        "fit": "Sur mesure",
+        "fitb": "Pour ton modèle",
+        "kit": "Inclus",
+        "kitb_ski": "Paire + raclette",
+        "kitb_snowboard": "Planche + raclette"
+      },
+      "aria_specs": "Caractéristiques du film",
+      "aria_equipment": "Équipement",
+      "start": "Accueil"
+    },
+    "catalog": {
+      "filters": {
+        "all": "Tous",
+        "retro": "Rétro & Race",
+        "freeride": "Freeride & Nature",
+        "dark": "Sombre & Park"
+      },
+      "cta": "Configurer 2D/3D →",
+      "studio_title": "Design perso",
+      "studio_sub": "Ton visuel",
+      "studio_name": "Éditeur · Visuel & texte",
+      "studio_cta": "Ouvrir Wrap Studio →"
+    },
+    "cart": {
+      "empty_title": "Votre panier est vide",
+      "empty_sub": "Choisissez un motif ou créez votre propre skin dans Ödzzi Wrap Studio.",
+      "browse": "Voir les motifs",
+      "studio": "Ouvrir Wrap Studio",
+      "finish": "Finition",
+      "shape": "Forme",
+      "dims": "Dimensions",
+      "gear": "Matériel",
+      "artwork": "Visuel",
+      "text": "Texte",
+      "bg_solid": "Fond uni",
+      "pair": "Disposition",
+      "edit": "Modifier le design",
+      "remove": "Retirer",
+      "summary": "Récapitulatif",
+      "items": "Articles",
+      "price": "Prix",
+      "shipping": "Livraison offerte dès 299 PLN · sur mesure",
+      "checkout": "Commander",
+      "clear": "Vider le panier"
     }
   }
 }

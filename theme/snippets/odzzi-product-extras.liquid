@@ -1,0 +1,94 @@
+{%- doc -%}
+  Product-page pieces the prototype (prototype/produkt.html) has around the configurator that Dawn lacks.
+  Rendered from custom_liquid blocks/sections in templates/product.ski.json and product.snowboard.json;
+  assets/odzzi-product-extras.js places them (finish step, Wrap Studio button, media pieces) and drives the progress bar.
+
+  @param {string} part - crumbs | head | media | risk
+  @param {string} [section_id] - main product section id (head part hides Dawn's price when the price is 0)
+{%- enddoc -%}
+{%- liquid
+  assign is_sb = false
+  if template.suffix == 'snowboard'
+    assign is_sb = true
+  endif
+  assign root_base = routes.root_url
+  unless root_base == '/'
+    assign root_base = root_base | append: '/'
+  endunless
+-%}
+
+{%- case part -%}
+  {%- when 'crumbs' -%}
+    <div class="page-width odzzi-crumbs-wrap">
+      <p class="odzzi-crumbs">
+        <a href="{{ routes.root_url }}">{{ 'odzzi.chrome.nav.home' | t }}</a> /
+        {% if is_sb %}<a href="{{ product.url }}?view=snowboard">{{ 'odzzi.chrome.nav.snowboard' | t }}</a>{% else %}<a href="{{ product.url }}">{{ 'odzzi.chrome.nav.skis' | t }}</a>{% endif %} /
+        <span>{{ product.title | escape }}</span>
+      </p>
+    </div>
+
+  {%- when 'head' -%}
+    {%- if product.price == 0 -%}
+      {%- comment -%} prototype shows "Cena: wkrótce" until prices exist; Dawn's 0,00 price + tax line are hidden {%- endcomment -%}
+      <style>#price-{{ section_id }}, #price-{{ section_id }} + .product__tax { display: none !important; }</style>
+      <p class="odzzi-price-soon">{{ 'odzzi.product.price_soon' | t }}</p>
+    {%- endif -%}
+
+    {%- comment -%} gear placeholders like prototype/ski-config.js (#brand/#model/#year) {%- endcomment -%}
+    {%- if is_sb -%}{%- assign eg_brand = 'Burton' -%}{%- assign eg_model = 'Custom' -%}{%- else -%}{%- assign eg_brand = 'Atomic' -%}{%- assign eg_model = 'Bent 100' -%}{%- endif -%}
+    <span hidden data-odzzi-gear-ph data-brand="{{ 'odzzi.config.dims.placeholder' | t: value: eg_brand | escape }}" data-model="{{ 'odzzi.config.dims.placeholder' | t: value: eg_model | escape }}" data-year="{{ 'odzzi.config.dims.placeholder' | t: value: '2024' | escape }}"></span>
+
+    <div class="odzzi-progress" data-odzzi-progress aria-live="polite" data-steps="{{ 'odzzi.config.progress_steps' | t: done: '__D__', total: '__T__' | escape }}" data-done="{{ 'odzzi.config.progress_done' | t | escape }}">
+      <div class="odzzi-progress__top">
+        <span class="odzzi-progress__label" data-progress-label>{{ 'odzzi.config.progress_steps' | t: done: 2, total: 5 }}</span>
+        <span class="odzzi-progress__pct" data-progress-pct>40%</span>
+      </div>
+      <div class="odzzi-progress__track"><span class="odzzi-progress__bar" data-progress-bar style="width:40%"></span></div>
+    </div>
+
+    {%- unless product.handle == 'wlasny-projekt' -%}
+      <fieldset class="odzzi-design-field" data-odzzi-designs>
+        <div class="odzzi-design-head">
+          <legend>{{ 'odzzi.product.design' | t }}</legend>
+          <span class="odzzi-design-head__slot" data-studio-slot></span>
+        </div>
+        <div class="odzzi-swatches" role="list">
+          {%- comment -%} every design product, in creation order (= content/designs/designs.json order, the import runs in that order) {%- endcomment -%}
+          {%- paginate collections.all.products by 250 -%}
+          {%- assign design_products = collections.all.products | sort: 'created_at' -%}
+          {%- capture ids_csv -%}{%- for p in design_products -%}{{ p.handle }},{%- endfor -%}{%- endcapture -%}
+          {%- endpaginate -%}
+          {%- assign ids = ids_csv | split: ',' -%}
+          {%- for id in ids -%}
+            {%- capture bg -%}{%- render 'odzzi-design-bg', id: id -%}{%- endcapture -%}
+            {%- if bg != blank -%}
+              {%- assign name_key = 'odzzi.designs.' | append: id -%}
+              <a role="listitem" class="odzzi-swatch odzzi-bg{% if id == product.handle %} is-active{% endif %}" style="{{ bg }}" href="{{ root_base }}products/{{ id }}{% if is_sb %}?view=snowboard{% endif %}" title="{{ name_key | t | escape }}"{% if id == product.handle %} aria-current="true"{% endif %} data-keep-query>
+                <span class="visually-hidden">{{ name_key | t }}</span>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </fieldset>
+    {%- endunless -%}
+
+  {%- when 'media' -%}
+    <div class="odzzi-media-extras" data-odzzi-media-extras hidden>
+      <div class="odzzi-switch" role="group" aria-label="{{ 'odzzi.product.aria_equipment' | t | escape }}">
+        <a href="{{ product.url }}"{% unless is_sb %} aria-current="page"{% endunless %}>{{ 'odzzi.chrome.nav.skis' | t }}</a>
+        <a href="{{ product.url }}?view=snowboard"{% if is_sb %} aria-current="page"{% endif %}>{{ 'odzzi.chrome.nav.snowboard' | t }}</a>
+      </div>
+      <ul class="odzzi-media-specs" aria-label="{{ 'odzzi.product.aria_specs' | t | escape }}">
+        <li><strong>{{ 'odzzi.product.specs.uv' | t }}</strong><span>{{ 'odzzi.product.specs.uvb' | t }}</span></li>
+        <li><strong>{{ 'odzzi.product.specs.fit' | t }}</strong><span>{{ 'odzzi.product.specs.fitb' | t }}</span></li>
+        <li><strong>{{ 'odzzi.product.specs.kit' | t }}</strong><span>{% if is_sb %}{{ 'odzzi.product.specs.kitb_snowboard' | t }}{% else %}{{ 'odzzi.product.specs.kitb_ski' | t }}{% endif %}</span></li>
+      </ul>
+    </div>
+
+  {%- when 'risk' -%}
+    <ul class="odzzi-risk-pills">
+      <li>{{ 'odzzi.config.risk_1' | t }}</li>
+      <li>{{ 'odzzi.config.risk_2' | t }}</li>
+      <li>{{ 'odzzi.config.risk_3' | t }}</li>
+    </ul>
+{%- endcase -%}

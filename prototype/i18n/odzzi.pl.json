@@ -354,7 +354,10 @@
     "all_designs": "Wszystkie wzory",
     "spot_hover_hint": "Najedź, aby rozwinąć całość",
     "spot_tap_hint": "Dotknij, aby zobaczyć całość",
-    "scroll_down": "Przewiń niżej"
+    "scroll_down": "Przewiń niżej",
+    "tile_designs": "Wzory",
+    "tile_artwork": "Twoja grafika",
+    "tile_soon": "Wkrótce"
   },
   "chrome": {
     "nav": {

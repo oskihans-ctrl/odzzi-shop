@@ -900,7 +900,10 @@
       "all_designs": "Tutte le grafiche",
       "spot_hover_hint": "Passa sopra per vedere tutto",
       "spot_tap_hint": "Tocca per vedere tutto",
-      "scroll_down": "Scorri in basso"
+      "scroll_down": "Scorri in basso",
+      "tile_designs": "Grafiche",
+      "tile_artwork": "La tua grafica",
+      "tile_soon": "In arrivo"
     },
     "chrome": {
       "nav": {
@@ -936,6 +939,58 @@
         "close": "Chiudi"
       },
       "cart": "Carrello"
+    },
+    "product": {
+      "price_soon": "Prezzo in arrivo",
+      "design": "Grafica",
+      "tbd": "[da completare]",
+      "specs": {
+        "uv": "Laminato UV",
+        "uvb": "Gelo e sole",
+        "fit": "Su misura",
+        "fitb": "Per il tuo modello",
+        "kit": "Incluso",
+        "kitb_ski": "Paio + spatola",
+        "kitb_snowboard": "Tavola + spatola"
+      },
+      "aria_specs": "Caratteristiche pellicola",
+      "aria_equipment": "Attrezzatura",
+      "start": "Home"
+    },
+    "catalog": {
+      "filters": {
+        "all": "Tutti",
+        "retro": "Retrò & Race",
+        "freeride": "Freeride & Natura",
+        "dark": "Dark & Park"
+      },
+      "cta": "Configura 2D/3D →",
+      "studio_title": "Grafica personalizzata",
+      "studio_sub": "La tua grafica",
+      "studio_name": "Editor · Grafica e testo",
+      "studio_cta": "Apri Wrap Studio →"
+    },
+    "cart": {
+      "empty_title": "Il tuo carrello è vuoto",
+      "empty_sub": "Scegli una grafica o crea la tua pellicola su misura in Ödzzi Wrap Studio.",
+      "browse": "Vedi grafiche",
+      "studio": "Apri Wrap Studio",
+      "finish": "Finitura",
+      "shape": "Forma",
+      "dims": "Dimensioni",
+      "gear": "Attrezzatura",
+      "artwork": "Grafica",
+      "text": "Testo",
+      "bg_solid": "Sfondo tinta unita",
+      "pair": "Layout coppia",
+      "edit": "Modifica progetto",
+      "remove": "Rimuovi",
+      "summary": "Riepilogo",
+      "items": "Articoli",
+      "price": "Prezzo",
+      "shipping": "Spedizione gratuita da 299 PLN · su misura",
+      "checkout": "Checkout",
+      "clear": "Svuota carrello"
     }
   }
 }

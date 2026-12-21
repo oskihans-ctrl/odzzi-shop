@@ -21,7 +21,10 @@
           "settings": {
             "equipment": "ski",
             "material_option": "1",
-            "finish_option": "2"
+            "finish_option": "2",
+            "production_time": "[do uzupełnienia]",
+            "shape_guide_link": "shopify://pages/przewodnik-po-ksztaltach",
+            "how_to_link": "shopify://pages/jak-nakleic"
           }
         },
         "buy_buttons": {
@@ -39,21 +42,24 @@
           "type": "collapsible_tab",
           "settings": {
             "heading": "Zestaw",
-            "icon": "box"
+            "icon": "box",
+            "page": "co-w-paczce"
           }
         },
         "tab_how_to": {
           "type": "collapsible_tab",
           "settings": {
             "heading": "Naklejanie",
-            "icon": "clipboard"
+            "icon": "clipboard",
+            "page": "jak-nakleic"
           }
         },
         "tab_shipping": {
           "type": "collapsible_tab",
           "settings": {
             "heading": "Dostawa",
-            "icon": "truck"
+            "icon": "truck",
+            "page": "wysylka-i-platnosci"
           }
         },
         "tab_returns": {
@@ -63,14 +69,35 @@
             "icon": "return",
             "content": "<p>Robione na wymiar — bez zwrotu w 14 dni. Nasz błąd? Naprawimy.</p>"
           }
+        },
+        "odzzi_head": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'odzzi-product-extras', part: 'head', section_id: section.id %}"
+          }
+        },
+        "odzzi_media": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'odzzi-product-extras', part: 'media' %}"
+          }
+        },
+        "odzzi_risk": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'odzzi-product-extras', part: 'risk' %}"
+          }
         }
       },
       "block_order": [
         "title",
         "price",
+        "odzzi_head",
         "variant_picker",
         "odzzi_ski_config",
         "buy_buttons",
+        "odzzi_risk",
+        "odzzi_media",
         "description",
         "tab_in_the_box",
         "tab_how_to",
@@ -89,7 +116,7 @@
         "mobile_thumbnails": "hide",
         "hide_variants": true,
         "enable_video_looping": false,
-        "padding_top": 36,
+        "padding_top": 0,
         "padding_bottom": 12
       }
     },
@@ -116,10 +143,21 @@
         "columns_mobile": "2",
         "padding_top": 36,
         "padding_bottom": 28
+      },
+      "disabled": true
+    },
+    "crumbs": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "{{ 'odzzi-product-extras.css' | asset_url | stylesheet_tag }}<script src=\"{{ 'odzzi-product-extras.js' | asset_url }}\" defer></script>{% render 'odzzi-product-extras', part: 'crumbs' %}",
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     }
   },
   "order": [
+    "crumbs",
     "main",
     "disclosures",
     "related-products"

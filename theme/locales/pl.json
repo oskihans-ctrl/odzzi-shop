@@ -912,7 +912,10 @@
       "all_designs": "Wszystkie wzory",
       "spot_hover_hint": "Najedź, aby rozwinąć całość",
       "spot_tap_hint": "Dotknij, aby zobaczyć całość",
-      "scroll_down": "Przewiń niżej"
+      "scroll_down": "Przewiń niżej",
+      "tile_designs": "Wzory",
+      "tile_artwork": "Twoja grafika",
+      "tile_soon": "Wkrótce"
     },
     "chrome": {
       "nav": {
@@ -948,6 +951,58 @@
         "close": "Zamknij"
       },
       "cart": "Koszyk"
+    },
+    "product": {
+      "price_soon": "Cena: wkrótce",
+      "design": "Wzór",
+      "tbd": "[do uzupełnienia]",
+      "specs": {
+        "uv": "Laminat UV",
+        "uvb": "Mróz i słońce",
+        "fit": "Na wymiar",
+        "fitb": "Pod Twój model",
+        "kit": "W zestawie",
+        "kitb_ski": "Para + rakla",
+        "kitb_snowboard": "Deska + rakla"
+      },
+      "aria_specs": "Cechy okleiny",
+      "aria_equipment": "Rodzaj sprzętu",
+      "start": "Start"
+    },
+    "catalog": {
+      "filters": {
+        "all": "Wszystkie",
+        "retro": "Retro & Race",
+        "freeride": "Freeride & Natura",
+        "dark": "Ciemne & Park"
+      },
+      "cta": "Konfiguruj 2D/3D →",
+      "studio_title": "Własny projekt",
+      "studio_sub": "Twoja grafika",
+      "studio_name": "Edytor · Grafika i napis",
+      "studio_cta": "Otwórz Wrap Studio →"
+    },
+    "cart": {
+      "empty_title": "Twój koszyk jest pusty",
+      "empty_sub": "Wybierz gotowy wzór albo zaprojektuj własną okleinę w Ödzzi Wrap Studio.",
+      "browse": "Zobacz wzory",
+      "studio": "Otwórz Wrap Studio",
+      "finish": "Wykończenie",
+      "shape": "Kształt",
+      "dims": "Wymiary",
+      "gear": "Sprzęt",
+      "artwork": "Grafika",
+      "text": "Napis",
+      "bg_solid": "Tło jednolite",
+      "pair": "Układ pary",
+      "edit": "Edytuj projekt",
+      "remove": "Usuń",
+      "summary": "Podsumowanie",
+      "items": "Pozycje",
+      "price": "Cena",
+      "shipping": "Wysyłka od 299 zł gratis · druk na wymiar",
+      "checkout": "Zamówienie",
+      "clear": "Wyczyść koszyk"
     }
   }
 }

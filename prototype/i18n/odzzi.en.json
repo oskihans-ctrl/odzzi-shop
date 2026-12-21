@@ -354,7 +354,10 @@
     "all_designs": "All designs",
     "spot_hover_hint": "Hover to expand full view",
     "spot_tap_hint": "Tap to see full view",
-    "scroll_down": "Scroll down"
+    "scroll_down": "Scroll down",
+    "tile_designs": "Designs",
+    "tile_artwork": "Your artwork",
+    "tile_soon": "Coming soon"
   },
   "chrome": {
     "nav": {

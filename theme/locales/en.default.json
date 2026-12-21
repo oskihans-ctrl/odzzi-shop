@@ -888,7 +888,10 @@
       "all_designs": "All designs",
       "spot_hover_hint": "Hover to expand full view",
       "spot_tap_hint": "Tap to see full view",
-      "scroll_down": "Scroll down"
+      "scroll_down": "Scroll down",
+      "tile_designs": "Designs",
+      "tile_artwork": "Your artwork",
+      "tile_soon": "Coming soon"
     },
     "chrome": {
       "nav": {
@@ -924,6 +927,58 @@
         "close": "Close"
       },
       "cart": "Cart"
+    },
+    "product": {
+      "price_soon": "Price coming soon",
+      "design": "Design",
+      "tbd": "[to be added]",
+      "specs": {
+        "uv": "UV laminate",
+        "uvb": "Frost and sun",
+        "fit": "Custom fit",
+        "fitb": "For your model",
+        "kit": "Included",
+        "kitb_ski": "Pair + squeegee",
+        "kitb_snowboard": "Board + squeegee"
+      },
+      "aria_specs": "Wrap features",
+      "aria_equipment": "Equipment",
+      "start": "Home"
+    },
+    "catalog": {
+      "filters": {
+        "all": "All",
+        "retro": "Retro & Race",
+        "freeride": "Freeride & Nature",
+        "dark": "Dark & Park"
+      },
+      "cta": "Configure 2D/3D →",
+      "studio_title": "Custom design",
+      "studio_sub": "Your artwork",
+      "studio_name": "Editor · Art & text",
+      "studio_cta": "Open Wrap Studio →"
+    },
+    "cart": {
+      "empty_title": "Your cart is empty",
+      "empty_sub": "Pick a curated pattern or build your own ski & snowboard wrap in Ödzzi Wrap Studio.",
+      "browse": "Browse designs",
+      "studio": "Open Wrap Studio",
+      "finish": "Finish",
+      "shape": "Shape",
+      "dims": "Dimensions",
+      "gear": "Equipment",
+      "artwork": "Artwork",
+      "text": "Text",
+      "bg_solid": "Solid background",
+      "pair": "Pair layout",
+      "edit": "Edit design",
+      "remove": "Remove",
+      "summary": "Order summary",
+      "items": "Items",
+      "price": "Price",
+      "shipping": "Free shipping over 299 PLN · made to measure",
+      "checkout": "Checkout",
+      "clear": "Clear cart"
     }
   }
 }

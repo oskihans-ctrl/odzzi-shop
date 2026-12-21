@@ -39,6 +39,7 @@
           assign tile_title = block.settings.title
           assign tile_sub = block.settings.subtitle
           assign tile_link = block.settings.link
+          assign tile_soon = blank
           if tile_title == blank
             case block.settings.design_id
               when 'red-line'
@@ -47,7 +48,7 @@
                   assign tile_link = root_base | append: 'products/red-line'
                 endif
                 if tile_sub == blank
-                  assign tile_sub = 'odzzi.home.designs_count' | t
+                  assign tile_sub = 'odzzi.home.tile_designs' | t
                 endif
               when 'fala-puchu'
                 assign tile_title = 'odzzi.home.snowboard' | t
@@ -55,21 +56,19 @@
                   assign tile_link = root_base | append: 'products/fala-puchu?view=snowboard'
                 endif
                 if tile_sub == blank
-                  assign tile_sub = 'odzzi.home.designs_count' | t
+                  assign tile_sub = 'odzzi.home.tile_designs' | t
                 endif
               when 'szczyt-formy'
                 assign tile_title = 'odzzi.home.custom_title' | t
                 if tile_sub == blank
-                  assign tile_sub = 'odzzi.home.custom_sub' | t
+                  assign tile_sub = 'odzzi.home.tile_artwork' | t
                 endif
                 if tile_link == blank
                   assign tile_link = root_base | append: 'products/wlasny-projekt?studio=1'
                 endif
               when 'karbon-hexa'
                 assign tile_title = 'odzzi.home.bikes' | t
-                if tile_sub == blank
-                  assign tile_sub = 'odzzi.home.soon' | t
-                endif
+                assign tile_soon = 'odzzi.home.tile_soon' | t
             endcase
           endif
         -%}
@@ -96,7 +95,7 @@
           {%- if tile_link != blank -%}
             <a class="odzzi-tile" href="{{ tile_link }}">{{ tile_inner }}</a>
           {%- else -%}
-            <div class="odzzi-tile">{{ tile_inner }}</div>
+            <div class="odzzi-tile{% if tile_soon != blank %} odzzi-tile--soon{% endif %}"{% if tile_soon != blank %} data-soon="{{ tile_soon | escape }}" aria-disabled="true"{% endif %}>{{ tile_inner }}</div>
           {%- endif -%}
         </li>
       {%- endfor -%}

@@ -77,6 +77,13 @@
       {{ body_font_italic | font_face: font_display: 'swap' }}
       {{ body_font_bold_italic | font_face: font_display: 'swap' }}
       {{ settings.type_header_font | font_face: font_display: 'swap' }}
+      {%- comment -%} prototype loads Montserrat 300/600/800 too {%- endcomment -%}
+      {%- assign odzzi_w300 = settings.type_body_font | font_modify: 'weight', '300' -%}
+      {%- assign odzzi_w600 = settings.type_body_font | font_modify: 'weight', '600' -%}
+      {%- assign odzzi_w800 = settings.type_body_font | font_modify: 'weight', '800' -%}
+      {%- if odzzi_w300 %}{{ odzzi_w300 | font_face: font_display: 'swap' }}{% endif -%}
+      {%- if odzzi_w600 %}{{ odzzi_w600 | font_face: font_display: 'swap' }}{% endif -%}
+      {%- if odzzi_w800 %}{{ odzzi_w800 | font_face: font_display: 'swap' }}{% endif %}
 
       {% for scheme in settings.color_schemes -%}
         {% assign scheme_classes = scheme_classes | append: ', .color-' | append: scheme.id %}

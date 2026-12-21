@@ -354,7 +354,10 @@
     "all_designs": "Alle Designs",
     "spot_hover_hint": "Maus bewegen für Gesamtansicht",
     "spot_tap_hint": "Tippen für Gesamtansicht",
-    "scroll_down": "Nach unten scrollen"
+    "scroll_down": "Nach unten scrollen",
+    "tile_designs": "Designs",
+    "tile_artwork": "Dein Motiv",
+    "tile_soon": "Demnächst"
   },
   "chrome": {
     "nav": {

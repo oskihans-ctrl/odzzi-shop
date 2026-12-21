@@ -354,7 +354,10 @@
     "all_designs": "Tous les motifs",
     "spot_hover_hint": "Survolez pour voir en entier",
     "spot_tap_hint": "Touchez pour voir en entier",
-    "scroll_down": "Défiler vers le bas"
+    "scroll_down": "Défiler vers le bas",
+    "tile_designs": "Motifs",
+    "tile_artwork": "Ton visuel",
+    "tile_soon": "Bientôt"
   },
   "chrome": {
     "nav": {
