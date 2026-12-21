@@ -87,14 +87,15 @@ html { scroll-behavior: smooth; }
 
 /* home sections like prototype .section / .section--alt / .cat / .section__title */
 .odzzi-tile { border-radius: 12px; padding: 18px; }
-@media (max-width: 749px) { .odzzi-tile { border-radius: 12px; aspect-ratio: 1; } }
+.odzzi-tile__text { font-size: 15px; }
+.odzzi-tile__sub { font-weight: 500; font-size: 12px; letter-spacing: .04em; opacity: .88; }
+
 div.odzzi-home-story.gradient { padding: 0; background: none; }
 .odzzi-home-story > .page-width { max-width: none; padding: 0; }
 .odzzi-home-story .odzzi-studio-spot { max-width: 1200px; margin: 0 auto; }
 .odzzi-studio-band { background: #f8fafc; border-top: 1px solid #ebebeb; border-bottom: 1px solid #ebebeb; padding: 64px clamp(16px, 3.5vw, 40px); }
 .odzzi-home-story .odzzi-howto-wrap { margin: 0 auto; max-width: 1280px; padding: 64px clamp(16px, 3.5vw, 40px); }
-@media (max-width: 760px) { .odzzi-studio-band, .odzzi-howto-wrap { padding-top: 44px; padding-bottom: 44px; } }
-.odzzi-tiles__title, .odzzi-howto-wrap .odzzi-tiles__title { text-align: center; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; font-size: clamp(22px, 3vw, 30px); margin: 0 0 32px; color: #252525; }
+.odzzi-tiles__title, .odzzi-howto-wrap .odzzi-tiles__title { line-height: 1.15; text-align: center; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; font-size: clamp(22px, 3vw, 30px); margin: 0 0 32px; color: #252525; }
 .odzzi-banners__more .button { display: inline-block; padding: 14px 28px; min-height: 0; min-width: 0; background: #252525; color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-weight: 600; font-size: 13px; line-height: 1.6; border: 1px solid #252525; border-radius: 4px; transition: background .15s, color .15s; }
 .odzzi-banners__more .button::before, .odzzi-banners__more .button::after { display: none; }
 .odzzi-banners__more .button:hover { background: #fff; color: #252525; }
@@ -143,3 +144,21 @@ div.odzzi-home-story.gradient { padding: 0; background: none; }
 .odzzi-footer .odzzi-footer__grid p { margin: 1em 0; }
 .odzzi-footer h3 { line-height: 1.15; margin: 0 0 .5em; }
 .odzzi-footer__copy { margin-bottom: 12px; }
+
+/* phones: prototype .howto (<=760px) and .usp (<=700px) */
+@media (max-width: 760px) { .odzzi-home-story .odzzi-howto li { padding: 18px 16px; } }
+@media (max-width: 700px) {
+  .odzzi-usp .odzzi-usp__grid { padding-top: 14px; padding-bottom: 14px; line-height: 1.3; }
+  .odzzi-usp .odzzi-usp__grid strong { font-size: 10.5px; letter-spacing: .04em; margin-bottom: 2px; }
+}
+
+/* phones: prototype @media (max-width: 900px) .section / .section__title / .cat */
+@media (max-width: 900px) {
+  .odzzi-tile { padding: 12px; border-radius: 10px; aspect-ratio: 4 / 3; }
+  .odzzi-tile__text { font-size: 13px; letter-spacing: .07em; }
+  .odzzi-tile__sub { font-size: 11px; }
+  .odzzi-tiles__grid { gap: 10px; }
+  .odzzi-tiles__title, .odzzi-howto-wrap .odzzi-tiles__title { font-size: 20px; margin-bottom: 14px; }
+  .odzzi-studio-band, .odzzi-home-story .odzzi-howto-wrap { padding-top: 36px; padding-bottom: 36px; }
+  #odzzi-shop > .page-width { padding-top: 36px; padding-bottom: 36px; }
+}
