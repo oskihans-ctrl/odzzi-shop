@@ -1,0 +1,24 @@
+/* Ödzzi look for the 404 and search pages (sections/main-404.liquid, sections/main-search.liquid).
+   Mirrors prototype/style.css .btn and sections/odzzi-page.liquid. Everything is scoped to .odzzi-misc;
+   the title reuses the global .odzzi-page__title in odzzi-chrome.css (same rules). */
+
+.odzzi-misc .odzzi-crumbs { font-size: 12px; color: #6b6b6b; margin: 0; padding: 18px 0 14px; line-height: 1.6; }
+.odzzi-misc .odzzi-crumbs a { color: inherit; text-decoration: none; }
+
+.odzzi-misc__text { color: #4d4d4d; font-size: 15px; line-height: 1.6; margin: 0 0 32px; max-width: 560px; }
+.odzzi-misc__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.odzzi-misc--404 { padding-bottom: 64px; }
+
+.odzzi-misc .odzzi-btn { display: inline-block; padding: 14px 28px; border: 1px solid #252525; border-radius: 4px; font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: .12em; text-transform: uppercase; text-align: center; text-decoration: none; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.odzzi-misc .odzzi-btn::before, .odzzi-misc .odzzi-btn::after { display: none; }
+.odzzi-misc .odzzi-btn--red { background: #be0405; border-color: #be0405; color: #fff; }
+.odzzi-misc .odzzi-btn--red:hover { background: #960304; border-color: #960304; color: #fff; }
+.odzzi-misc .odzzi-btn--dark { background: #252525; border-color: #252525; color: #fff; }
+.odzzi-misc .odzzi-btn--dark:hover { background: #fff; border-color: #252525; color: #252525; }
+@media screen and (max-width: 560px) { .odzzi-misc__actions .odzzi-btn { flex: 1 1 100%; } }
+
+/* search: input + red "Szukaj" submit inside the field (Dawn positions both absolutely; keep that, just resize) */
+.odzzi-misc .search__input.field__input { padding-right: 172px; border-color: #252525; border-radius: 4px; }
+.odzzi-misc .search__button.odzzi-btn--red { width: 112px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 3px; background-color: #be0405; }
+.odzzi-misc .search__button.odzzi-btn--red:hover { background-color: #960304; }
+.odzzi-misc .reset__button { right: 113px; }

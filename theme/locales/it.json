@@ -545,6 +545,10 @@
     }
   },
   "odzzi": {
+    "page404": {
+      "title": "Pagina non trovata",
+      "text": "Questa pagina non esiste o è stata spostata."
+    },
     "config": {
       "preview_label": "Anteprima pellicola",
       "preview_note_later": "Invierai le misure via e-mail.",

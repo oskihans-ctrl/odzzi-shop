@@ -533,6 +533,10 @@
     }
   },
   "odzzi": {
+    "page404": {
+      "title": "Page not found",
+      "text": "This page doesn’t exist or has moved."
+    },
     "config": {
       "preview_label": "Wrap preview",
       "preview_note_later": "You’ll email your dimensions.",

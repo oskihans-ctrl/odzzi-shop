@@ -1,4 +1,8 @@
 {
+  "page404": {
+    "title": "Page introuvable",
+    "text": "Cette page n’existe pas ou a été déplacée."
+  },
   "config": {
     "preview_label": "Aperçu du covering",
     "preview_note_later": "Tu enverras tes dimensions par e-mail.",

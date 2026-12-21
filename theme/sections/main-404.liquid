@@ -1,23 +1,15 @@
-<style type="text/css">
-  .template-404 .title + * {
-    margin-top: 1rem;
-  }
+{{ 'odzzi-misc.css' | asset_url | stylesheet_tag }}
 
-  @media screen and (min-width: 750px) {
-    .template-404 .title + * {
-      margin-top: 2rem;
-    }
-  }
-</style>
+{%- comment -%} 404 in the Ödzzi look (same frame as sections/odzzi-page.liquid): crumbs, title, one line, two buttons {%- endcomment -%}
+{%- capture studio_url -%}{%- render 'odzzi-first-design-url' -%}{%- endcapture -%}
+{%- assign studio_url = studio_url | strip -%}
 
-<div class="template-404 page-width page-margin center">
-  <p>
-    {{ 'templates.404.subtext' | t }}
-  </p>
-  <h1 class="title">
-    {{ 'templates.404.title' | t }}
-  </h1>
-  <a href="{{ routes.all_products_collection_url }}" class="button">
-    {{ 'general.continue_shopping' | t }}
-  </a>
+<div class="odzzi-wrap odzzi-misc odzzi-misc--404">
+  <p class="odzzi-crumbs"><a href="{{ routes.root_url }}">{{ 'odzzi.product.start' | t }}</a> / <span>{{ 'odzzi.page404.title' | t }}</span></p>
+  <h1 class="odzzi-page__title">{{ 'odzzi.page404.title' | t }}</h1>
+  <p class="odzzi-misc__text">{{ 'odzzi.page404.text' | t }}</p>
+  <div class="odzzi-misc__actions">
+    <a href="{{ routes.all_products_collection_url }}" class="odzzi-btn odzzi-btn--red">{{ 'odzzi.cart.browse' | t }}</a>
+    <a href="{{ studio_url }}?studio=1" class="odzzi-btn odzzi-btn--dark">{{ 'odzzi.cart.studio' | t }}</a>
+  </div>
 </div>

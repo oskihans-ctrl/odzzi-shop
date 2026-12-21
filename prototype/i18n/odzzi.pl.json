@@ -1,4 +1,8 @@
 {
+  "page404": {
+    "title": "Nie znaleziono strony",
+    "text": "Ta strona nie istnieje albo została przeniesiona."
+  },
   "config": {
     "preview_label": "Podgląd okleiny",
     "preview_note_later": "Wymiary wyślesz mailem.",

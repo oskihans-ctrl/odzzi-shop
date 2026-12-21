@@ -533,6 +533,10 @@
     }
   },
   "odzzi": {
+    "page404": {
+      "title": "Seite nicht gefunden",
+      "text": "Diese Seite existiert nicht oder wurde verschoben."
+    },
     "config": {
       "preview_label": "Folienvorschau",
       "preview_note_later": "Maße reichst du per E-Mail nach.",
