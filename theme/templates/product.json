@@ -3,13 +3,6 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "vendor": {
-          "type": "text",
-          "settings": {
-            "text": "{{ product.vendor }}",
-            "text_style": "uppercase"
-          }
-        },
         "title": {
           "type": "title"
         },
@@ -20,38 +13,95 @@
           "type": "variant_picker",
           "settings": {
             "picker_type": "button",
-            "swatch_shape": "circle"
+            "swatch_shape": "none"
           }
         },
-        "quantity_selector": {
-          "type": "quantity_selector"
+        "odzzi_ski_config": {
+          "type": "odzzi_ski_config",
+          "settings": {
+            "equipment": "ski",
+            "material_option": "1",
+            "finish_option": "2",
+            "production_time": "[do uzupełnienia]",
+            "shape_guide_link": "shopify://pages/przewodnik-po-ksztaltach",
+            "how_to_link": "shopify://pages/jak-nakleic"
+          }
         },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false,
+            "show_physical_stores": false
           }
         },
         "description": {
           "type": "description"
         },
-        "share": {
-          "type": "share",
+        "tab_in_the_box": {
+          "type": "collapsible_tab",
           "settings": {
-            "share_label": "Share"
+            "heading": "Zestaw",
+            "icon": "box",
+            "page": "co-w-paczce"
+          }
+        },
+        "tab_how_to": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Naklejanie",
+            "icon": "clipboard",
+            "page": "jak-nakleic"
+          }
+        },
+        "tab_shipping": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Dostawa",
+            "icon": "truck",
+            "page": "wysylka-i-platnosci"
+          }
+        },
+        "tab_returns": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Zwroty",
+            "icon": "return",
+            "content": "<p>Robione na wymiar — bez zwrotu w 14 dni. Nasz błąd? Naprawimy.</p>"
+          }
+        },
+        "odzzi_head": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'odzzi-product-extras', part: 'head', section_id: section.id %}"
+          }
+        },
+        "odzzi_media": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'odzzi-product-extras', part: 'media' %}"
+          }
+        },
+        "odzzi_risk": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'odzzi-product-extras', part: 'risk' %}"
           }
         }
       },
       "block_order": [
-        "vendor",
         "title",
         "price",
+        "odzzi_head",
         "variant_picker",
-        "quantity_selector",
+        "odzzi_ski_config",
         "buy_buttons",
-        "description",
-        "share"
+        "odzzi_risk",
+        "odzzi_media",
+        "tab_in_the_box",
+        "tab_how_to",
+        "tab_shipping",
+        "tab_returns"
       ],
       "settings": {
         "enable_sticky_info": true,
@@ -65,7 +115,7 @@
         "mobile_thumbnails": "hide",
         "hide_variants": true,
         "enable_video_looping": false,
-        "padding_top": 36,
+        "padding_top": 0,
         "padding_bottom": 12
       }
     },
@@ -79,7 +129,7 @@
     "related-products": {
       "type": "related-products",
       "settings": {
-        "heading": "You may also like",
+        "heading": "Polecane",
         "heading_size": "h2",
         "products_to_show": 4,
         "columns_desktop": 4,
@@ -92,10 +142,21 @@
         "columns_mobile": "2",
         "padding_top": 36,
         "padding_bottom": 28
+      },
+      "disabled": true
+    },
+    "crumbs": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "{{ 'odzzi-product-extras.css' | asset_url | stylesheet_tag }}<script src=\"{{ 'odzzi-product-extras.js' | asset_url }}\" defer></script>{% render 'odzzi-product-extras', part: 'crumbs' %}",
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     }
   },
   "order": [
+    "crumbs",
     "main",
     "disclosures",
     "related-products"
