@@ -74,7 +74,7 @@ test.describe('Strony z treścią', () => {
   test('nieznany slug pokazuje komunikat o braku strony (bez błędów sieci)', async ({ page }) => {
     for (const slug of ['nie-ma-takiej', 'faq.pl', '../index', 'constructor', 'toString', '__proto__']) {
       await page.goto(PROTO + `strona.html?p=${encodeURIComponent(slug)}`);
-      await page.waitForTimeout(150);
+      await expect(page.locator('#page-body'), `Dla ?p=${slug} użytkownik nie widzi komunikatu „Nie ma takiej strony.”`).toHaveText('Nie ma takiej strony.');
       const text = (await page.locator('#page-body').innerText()).trim();
       expect(text, `Dla ?p=${slug} użytkownik widzi „${text}” zamiast komunikatu „Nie ma takiej strony.”`).toBe('Nie ma takiej strony.');
       const h1 = (await page.locator('#page-title').textContent()).trim();
