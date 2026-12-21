@@ -19,6 +19,10 @@
           assign root_base = root_base | append: '/'
         endunless
         assign link = root_base | append: 'products/' | append: design_id
+        # prototype BANNERS shows Après Sunset on a snowboard
+        if design_id == 'apres-sunset'
+          assign link = link | append: '?view=snowboard'
+        endif
       endif
     -%}
     {%- capture banner_inner -%}
@@ -71,8 +75,7 @@
     {
       "type": "text",
       "id": "button_label",
-      "label": "\"See all\" button label",
-      "default": "Zobacz wszystkie wzory"
+      "label": "\"See all\" button label (blank = localized)"
     },
     {
       "type": "url",
@@ -138,8 +141,7 @@
         {
           "type": "text",
           "id": "button_label",
-          "label": "Button label",
-          "default": "Zobacz"
+          "label": "Button label (blank = localized)"
         },
         {
           "type": "url",

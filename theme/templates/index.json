@@ -23,15 +23,13 @@
         "tile_1": {
           "type": "tile",
           "settings": {
-            "design_id": "red-line",
-            "link": "shopify://collections/all"
+            "design_id": "red-line"
           }
         },
         "tile_2": {
           "type": "tile",
           "settings": {
-            "design_id": "fala-puchu",
-            "link": "shopify://collections/all"
+            "design_id": "fala-puchu"
           }
         },
         "tile_3": {

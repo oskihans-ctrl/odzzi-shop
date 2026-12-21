@@ -43,11 +43,17 @@
             case block.settings.design_id
               when 'red-line'
                 assign tile_title = 'odzzi.home.skis' | t
+                if tile_link == blank
+                  assign tile_link = root_base | append: 'products/red-line'
+                endif
                 if tile_sub == blank
                   assign tile_sub = 'odzzi.home.designs_count' | t
                 endif
               when 'fala-puchu'
                 assign tile_title = 'odzzi.home.snowboard' | t
+                if tile_link == blank
+                  assign tile_link = root_base | append: 'products/fala-puchu?view=snowboard'
+                endif
                 if tile_sub == blank
                   assign tile_sub = 'odzzi.home.designs_count' | t
                 endif
@@ -57,7 +63,7 @@
                   assign tile_sub = 'odzzi.home.custom_sub' | t
                 endif
                 if tile_link == blank
-                  assign tile_link = root_base | append: 'products/szczyt-formy?studio=1'
+                  assign tile_link = root_base | append: 'products/wlasny-projekt?studio=1'
                 endif
               when 'karbon-hexa'
                 assign tile_title = 'odzzi.home.bikes' | t
@@ -108,8 +114,7 @@
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
-      "default": "Kategorie"
+      "label": "Heading (blank = localized)"
     },
     {
       "type": "select",
@@ -193,8 +198,7 @@
         {
           "type": "text",
           "id": "title",
-          "label": "Title",
-          "default": "Narty"
+          "label": "Title (blank = localized)"
         },
         {
           "type": "text",
