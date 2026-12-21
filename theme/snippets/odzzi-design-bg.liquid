@@ -9,6 +9,9 @@
   {% capture style %}{% render 'odzzi-design-bg', id: block.settings.design_id %}{% endcapture %}
 {%- enddoc -%}
 {%- case id -%}
+  {%- when 'alpejskie-trasy' -%}{%- assign tw = 120 -%}{%- assign th = 360 -%}
+  {%- when 'czarna-trasa' -%}{%- assign tw = 120 -%}{%- assign th = 360 -%}
+  {%- when 'trasa-czerwona' -%}{%- assign tw = 120 -%}{%- assign th = 360 -%}
   {%- when 'red-line' -%}{%- assign tw = 120 -%}{%- assign th = 120 -%}
   {%- when 'kropka-nad-o' -%}{%- assign tw = 120 -%}{%- assign th = 120 -%}
   {%- when 'lesny-duch' -%}{%- assign tw = 180 -%}{%- assign th = 180 -%}

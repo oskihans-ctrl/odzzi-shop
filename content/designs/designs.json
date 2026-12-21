@@ -1,5 +1,101 @@
 [
   {
+    "id": "alpejskie-trasy",
+    "file": "alpejskie-trasy.svg",
+    "name": {
+      "pl": "Alpejskie Trasy",
+      "en": "Alpine Pistes",
+      "de": "Alpenpisten",
+      "fr": "Pistes Alpines",
+      "it": "Piste Alpine"
+    },
+    "theme": "piste-markers",
+    "tags": [
+      "alpine",
+      "retro",
+      "race",
+      "freeride",
+      "playful"
+    ],
+    "palette": {
+      "c1": "#f6f7f9",
+      "c2": "#d9191f",
+      "c3": "#1344b8"
+    },
+    "tile": {
+      "w": 120,
+      "h": 360
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "czarna-trasa",
+    "file": "czarna-trasa.svg",
+    "name": {
+      "pl": "Czarna Trasa",
+      "en": "Black Run",
+      "de": "Schwarze Piste",
+      "fr": "Piste Noire",
+      "it": "Pista Nera"
+    },
+    "theme": "piste-markers",
+    "tags": [
+      "alpine",
+      "freeride",
+      "dark",
+      "bold",
+      "race"
+    ],
+    "palette": {
+      "c1": "#f5f6f8",
+      "c2": "#111318",
+      "c3": "#be0405"
+    },
+    "tile": {
+      "w": 120,
+      "h": 360
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "trasa-czerwona",
+    "file": "trasa-czerwona.svg",
+    "name": {
+      "pl": "Trasa Czerwona",
+      "en": "Red Run",
+      "de": "Rote Piste",
+      "fr": "Piste Rouge",
+      "it": "Pista Rossa"
+    },
+    "theme": "piste-markers",
+    "tags": [
+      "alpine",
+      "race",
+      "dark",
+      "park",
+      "bold"
+    ],
+    "palette": {
+      "c1": "#0f172a",
+      "c2": "#d9191f",
+      "c3": "#1d4ed8"
+    },
+    "tile": {
+      "w": 120,
+      "h": 360
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
     "id": "red-line",
     "file": "red-line.svg",
     "name": {

@@ -861,8 +861,14 @@
     const wm = wordmarkSpec(type, x0, cy, len, hTail, PREVIEW_GAP, portrait);
     const pathsHtml = ps.map((p) => `<path d="${p.d}" transform="${p.t}"/>`).join('');
 
-    // Mirror pattern phase gently across ski pair so both skis look like a matched studio pair (never staggered!)
-    const patShift = boardIdx === 1 ? ` transform="translate(64 ${(2 * cy).toFixed(1)}) scale(1 -1)"` : '';
+    // Render pattern strictly UPRIGHT in screen space (1:1 parity with 3D WebGL, catalog & CMYK PDF — never rotated 90° sideways or flipped upside-down!)
+    const cxBoard = x0 + len / 2;
+    const patUprightTx = portrait
+      ? ` translate(${cxBoard.toFixed(1)} ${cy.toFixed(1)}) rotate(-90) translate(${(-hLocal).toFixed(1)} ${boardIdx === 1 ? 94 : 0})`
+      : (boardIdx === 1 ? ' translate(94 0)' : '');
+    const patRect = portrait
+      ? `x="-80" y="${(-len / 2 - 140).toFixed(1)}" width="${(2 * hLocal + 200).toFixed(1)}" height="${(len + 280).toFixed(1)}"`
+      : `x="${(x0 - 140).toFixed(1)}" y="${(cy - hLocal - 40).toFixed(1)}" width="${(len + 280).toFixed(1)}" height="${(2 * hLocal + 80).toFixed(1)}"`;
     // Upright minimalist tail wordmark (clean editorial graphic proof, zero pill box / zero spec clutter!)
     const wmTx = portrait && type.tail !== 'swallow'
       ? `translate(${wm.x.toFixed(1)} ${wm.y.toFixed(1)}) rotate(-90)`
@@ -888,10 +894,10 @@
           `<text fill="${ink}" fill-opacity=".68" font-family="'Montserrat', sans-serif" font-weight="700" font-size="${(wm.size * 0.88).toFixed(1)}" letter-spacing=".6" text-anchor="middle" dominant-baseline="central">Ödzzi.</text>` +
         '</g>';
 
-    // Pure graphic layers: solid color or pattern, upright uploaded photo, custom typography, clean tail mark
+    // Pure graphic layers: solid color or upright pattern, upright uploaded photo, custom typography, clean tail mark
     const baseLayer = st && st.bgMode === 'solid'
       ? `<rect ${box} fill="${st.bgColor}"/>`
-      : `<g${patShift}><rect x="${(x0 - 80).toFixed(1)}" y="${(cy - hLocal - 40).toFixed(1)}" width="${(len + 160).toFixed(1)}" height="${(2 * hLocal + 80).toFixed(1)}" fill="url(#${uid}-design)"/></g>`;
+      : `<g${patUprightTx ? ` transform="${patUprightTx.trim()}"` : ''}><rect ${patRect} fill="url(#${uid}-design)"/></g>`;
     const artLayer = st ? studioArtworkLayer(uid, st, boardIdx, equipment, x0, cy, len, hLocal, portrait) : '';
     const textLayer = st ? studioTextLayer(st, boardIdx, equipment, x0, cy, len, hLocal, portrait) : '';
 

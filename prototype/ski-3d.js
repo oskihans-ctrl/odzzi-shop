@@ -1209,48 +1209,20 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
         if (n > 0) localLum = sum / n;
       } catch {}
       const ink = localLum > 0.46 ? '#0f172a' : '#ffffff';
-      const pillBg = ink === '#ffffff' ? 'rgba(11, 15, 23, 0.72)' : 'rgba(255, 255, 255, 0.74)';
-      // Apply isotropic squashY compensation so 3D tail badge & sidecut spec NEVER stretch vertically (matching 2D SVG 1:1!)
-      const fontSize = Math.round(W * (isSplit ? 0.095 : 0.135));
-      const pw = fontSize * 3.8, ph = fontSize * 1.48, pr = fontSize * 0.34;
+      // Minimalist factory-printed "Ödzzi." tail wordmark (matches clean 2D Downhill Designs style — zero UI pill box!)
+      const fontSize = Math.round(W * (isSplit ? 0.092 : 0.125));
       if (!hideBadge3D) {
         ctx.save();
         ctx.translate(wmX, wmY);
         ctx.scale(1, squashY);
-        ctx.font = `800 ${fontSize}px Montserrat, sans-serif`;
+        ctx.font = `700 ${fontSize}px Montserrat, sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillStyle = pillBg;
-        ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(-pw / 2, -ph / 2, pw, ph, pr);
-        else ctx.rect(-pw / 2, -ph / 2, pw, ph);
-        ctx.fill();
+        ctx.shadowColor = ink === '#ffffff' ? 'rgba(9, 13, 22, 0.35)' : 'rgba(255, 255, 255, 0.35)';
+        ctx.shadowBlur = 4;
         ctx.fillStyle = ink;
-        ctx.globalAlpha = 0.96;
+        ctx.globalAlpha = 0.78;
         ctx.fillText('Ödzzi.', 0, 0);
-        ctx.restore();
-      }
-      // Factory sidecut spec micro-typography in matching knockout pill above tail badge (hidden on Splitboard so center seam never slices it!)
-      if (state.dims && !hideSpec3D && !isSplit) {
-        const specTxt = `${Math.round(state.dims.length)} CM · ${Math.round(state.dims.tip)}/${Math.round(state.dims.waist)}/${Math.round(state.dims.tail)}`;
-        const specSize = Math.max(16, Math.round(W * 0.068));
-        ctx.save();
-        const sySpec = wmY - ph * squashY * 1.28;
-        ctx.translate(W / 2, sySpec);
-        ctx.scale(1, squashY);
-        ctx.font = `700 ${specSize}px Montserrat, sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        const swSpec = ctx.measureText(specTxt).width + specSize * 1.1;
-        const shSpec = specSize * 1.65;
-        ctx.fillStyle = ink === '#ffffff' ? 'rgba(11, 15, 23, 0.58)' : 'rgba(255, 255, 255, 0.64)';
-        ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(-swSpec / 2, -shSpec / 2, swSpec, shSpec, specSize * 0.32);
-        else ctx.rect(-swSpec / 2, -shSpec / 2, swSpec, shSpec);
-        ctx.fill();
-        ctx.fillStyle = ink;
-        ctx.globalAlpha = 0.88;
-        ctx.fillText(specTxt, 0, 0);
         ctx.restore();
       }
 

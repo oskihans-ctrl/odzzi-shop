@@ -710,6 +710,9 @@
       "preview_zoom_btn": "Oben zoomen"
     },
     "designs": {
+      "alpejskie-trasy": "Alpenpisten",
+      "czarna-trasa": "Schwarze Piste",
+      "trasa-czerwona": "Rote Piste",
       "red-line": "Red Line",
       "kropka-nad-o": "Umlaut Club",
       "lesny-duch": "Waldgeist",
@@ -785,6 +788,7 @@
       "bri": "Helligkeit",
       "sat": "Sättigung",
       "opaque_hint": "Foto verdeckt das Muster — Deckkraft senken oder Einpassen.",
+      "rights_note": "Mit dem Hochladen bestätigst du, dass du das Nutzungsrecht an der Datei besitzt.",
       "drag_hint": "In der Vorschau ziehen zum Verschieben",
       "prop_art": "Eigene Grafik",
       "prop_summary": "Projekt-Editor",

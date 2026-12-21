@@ -184,6 +184,7 @@
       "bri": "Jasność",
       "sat": "Nasycenie",
       "opaque_hint": "Zdjęcie zasłania wzór — zmniejsz krycie lub kliknij Dopasuj.",
+      "rights_note": "Wgrywając plik, potwierdzasz, że masz prawo do jego użycia.",
       "bind_warn": "Napis zachodzi na strefę wiązań — przesuń go bliżej dziobu lub zmniejsz rozmiar.",
       "drag_hint": "Przeciągnij na podglądzie, aby przesunąć"
     }
@@ -373,6 +374,7 @@
       "bri": "Brightness",
       "sat": "Saturation",
       "opaque_hint": "Your photo covers the pattern — lower opacity or tap Fit.",
+      "rights_note": "By uploading a file, you confirm you have the right to use it.",
       "drag_hint": "Drag on preview to reposition",
       "bind_warn": "Text overlaps the binding zone — move it closer to the tip or reduce size."
     }
@@ -562,6 +564,7 @@
       "bri": "Helligkeit",
       "sat": "Sättigung",
       "opaque_hint": "Foto verdeckt das Muster — Deckkraft senken oder Einpassen.",
+      "rights_note": "Mit dem Hochladen bestätigst du, dass du das Nutzungsrecht an der Datei besitzt.",
       "drag_hint": "In der Vorschau ziehen zum Verschieben",
       "bind_warn": "Text überlappt die Bindungszone — näher zur Spitze schieben oder verkleinern."
     }
@@ -751,6 +754,7 @@
       "bri": "Luminosité",
       "sat": "Saturation",
       "opaque_hint": "La photo couvre le motif — réduis l’opacité ou clique Ajuster.",
+      "rights_note": "En téléversant un fichier, tu confirmes détenir les droits d’utilisation.",
       "drag_hint": "Glisse sur l’aperçu pour déplacer",
       "bind_warn": "Le texte chevauche la zone de fixation — décale-le vers la spatule ou réduis la taille."
     }
@@ -940,6 +944,7 @@
       "bri": "Luminosità",
       "sat": "Saturazione",
       "opaque_hint": "La foto copre il motivo — riduci l’opacità o premi Adatta.",
+      "rights_note": "Caricando un file confermi di avere il diritto di utilizzarlo.",
       "drag_hint": "Trascina sull’anteprima per spostare",
       "bind_warn": "Il testo copre la zona attacchi — spostalo verso la punta o riduci la dimensione."
     }

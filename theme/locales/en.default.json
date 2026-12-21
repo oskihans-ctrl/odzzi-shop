@@ -710,6 +710,9 @@
       "preview_zoom_btn": "Zoom top"
     },
     "designs": {
+      "alpejskie-trasy": "Alpine Pistes",
+      "czarna-trasa": "Black Run",
+      "trasa-czerwona": "Red Run",
       "red-line": "Red Line",
       "kropka-nad-o": "Double Dot",
       "lesny-duch": "Timber Ghost",
@@ -785,6 +788,7 @@
       "bri": "Brightness",
       "sat": "Saturation",
       "opaque_hint": "Your photo covers the pattern — lower opacity or tap Fit.",
+      "rights_note": "By uploading a file, you confirm you have the right to use it.",
       "drag_hint": "Drag on preview to reposition",
       "prop_art": "Custom artwork",
       "prop_summary": "Wrap Studio",

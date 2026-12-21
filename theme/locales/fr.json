@@ -722,6 +722,9 @@
       "preview_zoom_btn": "Zoomer le haut"
     },
     "designs": {
+      "alpejskie-trasy": "Pistes Alpines",
+      "czarna-trasa": "Piste Noire",
+      "trasa-czerwona": "Piste Rouge",
       "red-line": "Red Line",
       "kropka-nad-o": "Double Point",
       "lesny-duch": "Esprit des Bois",
@@ -797,6 +800,7 @@
       "bri": "Luminosité",
       "sat": "Saturation",
       "opaque_hint": "La photo couvre le motif — réduis l’opacité ou clique Ajuster.",
+      "rights_note": "En téléversant un fichier, tu confirmes détenir les droits d’utilisation.",
       "drag_hint": "Glisse sur l’aperçu pour déplacer",
       "prop_art": "Graphisme personnalisé",
       "prop_summary": "Éditeur",

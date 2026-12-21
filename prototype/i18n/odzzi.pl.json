@@ -176,6 +176,9 @@
     "preview_zoom_btn": "Zbliż górę"
   },
   "designs": {
+    "alpejskie-trasy": "Alpejskie Trasy",
+    "czarna-trasa": "Czarna Trasa",
+    "trasa-czerwona": "Trasa Czerwona",
     "red-line": "Red Line",
     "kropka-nad-o": "Kropka nad Ö",
     "lesny-duch": "Leśny Duch",
@@ -251,6 +254,7 @@
     "bri": "Jasność",
     "sat": "Nasycenie",
     "opaque_hint": "Zdjęcie zasłania wzór — zmniejsz krycie lub kliknij Dopasuj.",
+    "rights_note": "Wgrywając plik, potwierdzasz, że masz prawo do jego użycia.",
     "bind_warn": "Napis zachodzi na strefę wiązań — przesuń go bliżej dziobu lub zmniejsz rozmiar.",
     "drag_hint": "Przeciągnij na podglądzie, aby przesunąć",
     "prop_art": "Własna grafika",

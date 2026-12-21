@@ -176,6 +176,9 @@
     "preview_zoom_btn": "Ingrandisci punta"
   },
   "designs": {
+    "alpejskie-trasy": "Piste Alpine",
+    "czarna-trasa": "Pista Nera",
+    "trasa-czerwona": "Pista Rossa",
     "red-line": "Red Line",
     "kropka-nad-o": "Doppio Punto",
     "lesny-duch": "Spirito del Bosco",
@@ -251,6 +254,7 @@
     "bri": "Luminosità",
     "sat": "Saturazione",
     "opaque_hint": "La foto copre il motivo — riduci l’opacità o premi Adatta.",
+    "rights_note": "Caricando un file confermi di avere il diritto di utilizzarlo.",
     "drag_hint": "Trascina sull’anteprima per spostare",
     "prop_art": "Grafica personalizzata",
     "prop_summary": "Editor",
