@@ -7,13 +7,18 @@ const fk = require('../odzzi-studio/node_modules/@pdf-lib/fontkit');
 const font = fk.create(fs.readFileSync('odzzi-studio/fonts/Montserrat-ExtraBold.ttf'));
 const upem = font.unitsPerEm;
 
+const fmtN = (n) => {
+  const s = (Math.round(n * 2) / 2).toFixed(1);
+  return s.endsWith('.0') ? s.slice(0, -2) : s;
+};
+
 function glyphToSvgPath(glyph, s, tx, ty, rotRad = 0) {
   const cos = Math.cos(rotRad), sin = Math.sin(rotRad);
   const pt = (gx, gy) => {
     const lx = gx * s, ly = -gy * s;
     const rx = lx * cos - ly * sin + tx;
     const ry = lx * sin + ly * cos + ty;
-    return `${rx.toFixed(1)} ${ry.toFixed(1)}`;
+    return `${fmtN(rx)} ${fmtN(ry)}`;
   };
   let out = '';
   for (const cmd of glyph.path.commands) {
@@ -87,7 +92,15 @@ function emitTile(filename, W, H, palette, items) {
     body += buildMarker(it);
     if (it.cx + it.r > W) body += buildMarker({ ...it, cx: it.cx - W });
     if (it.cx - it.r < 0) body += buildMarker({ ...it, cx: it.cx + W });
-    if (it.cy + it.r + it.poleLen > H) body += buildMarker({ ...it, cy: it.cy - H });
+    if (it.cy + it.r > H) {
+      body += buildMarker({ ...it, cy: it.cy - H });
+    } else if (it.poleLen > 0 && it.cy + it.r * 0.70 + it.poleLen > H) {
+      // Only wrap the pole stub that crosses bottom edge (zero redundant glyph duplication!)
+      const pw = Math.max(4.5, it.r * 0.21);
+      const wrapH = (it.cy + it.r * 0.70 + it.poleLen) - H;
+      const stub = `<rect x="${(it.cx - pw / 2).toFixed(1)}" y="0" width="${pw.toFixed(1)}" height="${wrapH.toFixed(1)}" rx="1.2" fill="${it.poleFill}"/>`;
+      body += it.tilt ? `<g transform="rotate(${it.tilt} ${it.cx.toFixed(1)} ${(it.cy - H).toFixed(1)})">${stub}</g>` : stub;
+    }
     if (it.cy - it.r < 0) body += buildMarker({ ...it, cy: it.cy + H });
   }
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="--c1:${palette.c1};--c2:${palette.c2};--c3:${palette.c3}">${body}</svg>\n`;
