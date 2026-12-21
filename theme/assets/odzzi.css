@@ -84,9 +84,9 @@
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
 .odzzi-hero__btn--glass:hover { background: #fff; border-color: #fff; color: #0f172a; }
-.odzzi-hero__btn--arrow { display: inline-flex; align-items: center; justify-content: center; padding: 1.6rem 3.6rem; line-height: 0; }
+.odzzi-hero__btn--arrow { display: inline-flex; align-items: center; justify-content: center; padding: 1.6rem 3.8rem; line-height: 0; }
 .odzzi-ski-arrow { display: block; transition: transform .22s cubic-bezier(.22, 1, .36, 1); }
-.odzzi-hero__btn--arrow:hover .odzzi-ski-arrow, a.odzzi-banner:hover .odzzi-banner__btn--arrow .odzzi-ski-arrow { transform: translateX(4px); }
+.odzzi-hero__btn--arrow:hover .odzzi-ski-arrow { transform: translateX(6px); }
 .odzzi-hero__vtoggle {
   position: absolute; right: 20px; bottom: 20px; z-index: 3;
   width: 40px; height: 40px; border-radius: 50%;
