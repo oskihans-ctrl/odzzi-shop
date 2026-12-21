@@ -64,7 +64,10 @@
                   assign tile_sub = 'odzzi.home.tile_artwork' | t
                 endif
                 if tile_link == blank
-                  assign tile_link = root_base | append: 'products/wlasny-projekt?studio=1'
+                  capture tile_link
+                    render 'odzzi-first-design-url'
+                  endcapture
+                  assign tile_link = tile_link | strip | append: '?studio=1'
                 endif
               when 'karbon-hexa'
                 assign tile_title = 'odzzi.home.bikes' | t

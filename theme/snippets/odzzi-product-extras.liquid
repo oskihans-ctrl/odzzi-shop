@@ -46,7 +46,6 @@
       <div class="odzzi-progress__track"><span class="odzzi-progress__bar" data-progress-bar style="width:40%"></span></div>
     </div>
 
-    {%- unless product.handle == 'wlasny-projekt' -%}
       <fieldset class="odzzi-design-field" data-odzzi-designs>
         <div class="odzzi-design-head">
           <legend>{{ 'odzzi.product.design' | t }}</legend>
@@ -70,7 +69,6 @@
           {%- endfor -%}
         </div>
       </fieldset>
-    {%- endunless -%}
 
   {%- when 'media' -%}
     <div class="odzzi-media-extras" data-odzzi-media-extras hidden>

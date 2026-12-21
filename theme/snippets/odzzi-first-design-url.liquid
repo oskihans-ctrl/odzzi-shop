@@ -1,0 +1,11 @@
+{%- doc -%}
+  URL of the first design product (designs.json order = product creation order). The prototype's "Własny projekt"
+  links open produkt.html?studio=1, i.e. the first design with Wrap Studio open; callers append ?studio=1.
+  Do not render inside another paginate block.
+{%- enddoc -%}
+{%- paginate collections.all.products by 250 -%}
+  {%- assign odzzi_ps = collections.all.products | sort: 'created_at' -%}
+  {%- for p in odzzi_ps -%}
+    {%- unless p.handle == 'wlasny-projekt' -%}{{ p.url }}{%- break -%}{%- endunless -%}
+  {%- endfor -%}
+{%- endpaginate -%}

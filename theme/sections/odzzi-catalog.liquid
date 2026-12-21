@@ -19,7 +19,10 @@
   endif
   assign wm_style = 'font-family:var(--font-body-family);font-weight:700'
   assign cta = 'odzzi.catalog.cta' | t | escape
-  assign studio_url = routes.root_url | append: '/products/wlasny-projekt' | replace: '//', '/'
+  capture studio_url
+    render 'odzzi-first-design-url'
+  endcapture
+  assign studio_url = studio_url | strip
 -%}
 <div class="odzzi-wrap odzzi-cat" data-odzzi-catalog>
   <p class="odzzi-crumbs"><a href="{{ routes.root_url }}">{{ 'odzzi.chrome.nav.home' | t }}</a> / <span>{{ page_title | escape }}</span></p>

@@ -27,7 +27,10 @@
   assign k_art = 'odzzi.studio.prop_art' | t
   assign k_summary = 'odzzi.studio.prop_summary' | t
   assign cart_word = 'odzzi.chrome.cart' | t
-  assign studio_url = routes.root_url | append: '/products/wlasny-projekt' | replace: '//', '/'
+  capture studio_url
+    render 'odzzi-first-design-url'
+  endcapture
+  assign studio_url = studio_url | strip
   assign browse_url = routes.root_url | append: '/collections/all' | replace: '//', '/'
 -%}
 <div class="odzzi-wrap odzzi-cartp">
