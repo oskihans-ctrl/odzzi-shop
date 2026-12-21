@@ -162,3 +162,6 @@ div.odzzi-home-story.gradient { padding: 0; background: none; }
   .odzzi-studio-band, .odzzi-home-story .odzzi-howto-wrap { padding-top: 36px; padding-bottom: 36px; }
   #odzzi-shop > .page-width { padding-top: 36px; padding-bottom: 36px; }
 }
+
+/* prototype keeps the last paragraph margin inside the .page padding (Dawn zeroes it) */
+.odzzi-rte > p:last-child { margin-bottom: 1em; }

@@ -175,3 +175,7 @@
   .product--odzzi .product__accordion:not(:has(~ .product__accordion)) { border-bottom-width: 1px; border-radius: 0 0 14px 14px; }
   .product--odzzi .product__accordion:not(:has(~ .product__accordion)) details { border-bottom: 0; }
 }
+
+/* space under the product like prototype .product { padding-bottom: 64px } (28px on phones) */
+product-info:has(.product--odzzi) { padding-bottom: 64px; }
+@media (max-width: 900px) { product-info:has(.product--odzzi) { padding-bottom: 28px; } }
