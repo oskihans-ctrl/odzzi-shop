@@ -101,3 +101,6 @@ div.odzzi-home-story.gradient { padding: 0; background: none; }
 
 .odzzi-tile--soon { filter: grayscale(.75); cursor: default; opacity: .88; }
 .odzzi-tile--soon::before { content: attr(data-soon); position: absolute; top: 12px; right: 12px; z-index: 2; padding: 4px 10px; background: #252525; color: #fff; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; }
+
+/* hero video cannot be paused by visitors (the toggle stays in the DOM because the reel controller expects it) */
+.odzzi-hero__vtoggle { display: none !important; }

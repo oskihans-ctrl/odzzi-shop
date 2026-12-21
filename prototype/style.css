@@ -1287,3 +1287,6 @@ body.is-studio-open .preview__stage.is-dragging { cursor: grabbing; }
   .swatches::-webkit-scrollbar { display: none; }
   .swatches label { --tk: .34; width: 46px; height: 46px; border-radius: 8px; flex-shrink: 0; scroll-snap-align: start; }
 }
+
+/* hero video cannot be paused by visitors (the toggle stays in the DOM because the reel controller expects it) */
+.hero__vtoggle { display: none !important; }
