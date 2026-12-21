@@ -137,3 +137,9 @@ div.odzzi-home-story.gradient { padding: 0; background: none; }
 .odzzi-rte .odzzi-rte-table th, .odzzi-rte .odzzi-rte-table td { text-align: left; padding: 10px 12px; border: 0; border-bottom: 1px solid #ebebeb; }
 .odzzi-rte-table th { background: #f6f5f5; color: #252525; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
 .odzzi-rte-table tr:last-child td { border-bottom: 0; }
+
+/* footer rhythm exactly like prototype (.footer .logo inline at line-height 1.6, p 1em margins, h3 .5em, .copy 32/12) */
+.odzzi-footer .odzzi-logo { line-height: 1.6; }
+.odzzi-footer .odzzi-footer__grid p { margin: 1em 0; }
+.odzzi-footer h3 { line-height: 1.15; margin: 0 0 .5em; }
+.odzzi-footer__copy { margin-bottom: 12px; }
