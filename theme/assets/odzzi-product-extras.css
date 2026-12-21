@@ -62,3 +62,23 @@
   .odzzi-switch a { padding: 8px 14px; font-size: 12px; border-radius: 999px; background: transparent; color: #475569; transition: none; }
   .odzzi-switch a[aria-current] { background: #0f172a; color: #fff; box-shadow: 0 2px 6px rgba(15, 23, 42, .16); }
 }
+
+.odzzi-mcta { display: none; }
+@media (max-width: 899px) {
+  body:has(.odzzi-mcta) { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); background: #f6f8fb; }
+  .odzzi-crumbs-wrap { display: none; }
+  .product--odzzi .product__title h1 { font-size: 22px; margin-bottom: 1px; }
+  .odzzi-price-soon { font-size: 14px; margin-bottom: 8px; color: #475569; }
+  .odzzi-media-specs { display: none; }
+  .odzzi-media-extras .odzzi-switch { margin: 0 auto 10px; }
+  .odzzi-mcta:not([hidden]) {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; width: 100%; max-width: 100%; box-sizing: border-box;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, .96); border-top: 1px solid #e2e8f0; box-shadow: 0 -6px 20px rgba(15, 23, 42, .08); backdrop-filter: blur(8px);
+  }
+  .odzzi-mcta__info { min-width: 0; flex: 1; }
+  .odzzi-mcta__title { display: block; font-size: 13px; font-weight: 800; color: #0f172a; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .odzzi-mcta__sub { display: block; font-size: 11px; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .odzzi-mcta__btn { padding: 12px 18px; font-size: 12px; border-radius: 10px; flex-shrink: 0; min-height: 44px; background: #be0405; color: #fff; border: 1px solid #be0405; font-family: inherit; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; cursor: pointer; }
+}

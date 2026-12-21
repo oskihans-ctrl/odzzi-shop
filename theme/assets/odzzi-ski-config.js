@@ -2248,7 +2248,8 @@
     }
 
     onSubmit(e) {
-      if (e.target.id !== this.formId) return;
+      // getAttribute: Dawn's product form has an <input name="id">, so form.id is that input, not the form's id
+      if (e.target.getAttribute('id') !== this.formId) return;
       const errs = this.errors();
       const first = FIELDS.find((f) => errs[f]);
 

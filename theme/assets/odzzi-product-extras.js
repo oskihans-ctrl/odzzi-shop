@@ -6,18 +6,30 @@
     if (!cfg || cfg.dataset.extrasReady) return;
     cfg.dataset.extrasReady = '1';
 
-    // media column: equipment switch + spec row under the preview
-    // the configurator moves its preview into .odzzi-media-slot itself, so wait for it before appending
+    // equipment switch + spec row: under the preview in the media column (desktop); on phones the prototype shows
+    // switch + preview above the title, so both move to the top of the info column (the configurator's own
+    // placePreview() runs first on every viewport change, this listener is registered after it)
     const extras = document.querySelector('[data-odzzi-media-extras]');
     const slot = document.querySelector('.odzzi-media-slot');
-    let tries = 0;
-    const place = () => {
-      if (!extras || !slot) return;
-      if (!slot.querySelector('.odzzi-config__preview-wrap') && tries++ < 100) { setTimeout(place, 50); return; }
-      slot.append(extras);
+    const info = document.querySelector('.product__info-container');
+    const mq = window.matchMedia('(max-width: 899px)');
+    const layout = () => {
+      const pw = document.querySelector('.odzzi-config__preview-wrap');
+      if (!extras || !pw) return;
+      if (mq.matches && info) { info.prepend(pw); info.prepend(extras); }
+      else if (slot) { if (pw.parentElement !== slot) slot.prepend(pw); slot.append(extras); }
       extras.hidden = false;
     };
-    place();
+    layout();
+    mq.addEventListener('change', layout);
+
+    // sticky bottom bar on phones (prototype .mobile-cta); body-level so Dawn's transformed columns can't trap it
+    const mcta = document.querySelector('[data-odzzi-mcta]');
+    if (mcta) {
+      document.body.append(mcta);
+      mcta.hidden = false;
+      mcta.querySelector('[data-mcta-btn]').addEventListener('click', () => document.querySelector('.product-form__submit')?.click());
+    }
 
     // design picker first inside the configurator, with the Wrap Studio button on its header row
     const designs = document.querySelector('[data-odzzi-designs]');
@@ -68,8 +80,14 @@
         bar.style.width = p + '%';
         pct.textContent = p + '%';
         label.textContent = done === total ? box.dataset.done : box.dataset.steps.replace('__D__', done).replace('__T__', total);
+        const sub = mcta && mcta.querySelector('[data-mcta-sub]');
+        if (sub) {
+          const fin = document.querySelector('variant-selects input:checked');
+          sub.textContent = (fin ? fin.value + ' · ' : '') + done + '/' + total;
+        }
       };
       update();
+      document.addEventListener('change', (e) => { if (e.target.closest && e.target.closest('variant-selects')) update(); });
       new MutationObserver(update).observe(cfg, { subtree: true, attributes: true, attributeFilter: ['class'] });
     }
 
@@ -80,7 +98,9 @@
       a.href = u.pathname + u.search;
     }));
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-  document.addEventListener('shopify:section:load', init);
+  // run only after the configurator has initialised (it looks its preview up inside itself on connect)
+  const start = () => customElements.whenDefined('odzzi-ski-config').then(() => setTimeout(init, 0));
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+  document.addEventListener('shopify:section:load', start);
 })();

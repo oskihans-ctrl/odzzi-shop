@@ -85,6 +85,14 @@
       </ul>
     </div>
 
+    <div class="odzzi-mcta" data-odzzi-mcta hidden>
+      <div class="odzzi-mcta__info">
+        <strong class="odzzi-mcta__title">{{ product.title | escape }}</strong>
+        <span class="odzzi-mcta__sub" data-mcta-sub></span>
+      </div>
+      <button type="button" class="odzzi-mcta__btn" data-mcta-btn>{{ 'products.product.add_to_cart' | t }}</button>
+    </div>
+
   {%- when 'risk' -%}
     <ul class="odzzi-risk-pills">
       <li>{{ 'odzzi.config.risk_1' | t }}</li>

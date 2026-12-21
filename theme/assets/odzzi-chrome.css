@@ -104,3 +104,11 @@ div.odzzi-home-story.gradient { padding: 0; background: none; }
 
 /* hero video cannot be paused by visitors (the toggle stays in the DOM because the reel controller expects it) */
 .odzzi-hero__vtoggle { display: none !important; }
+
+@media (max-width: 900px) {
+  :root { --odzzi-header-h: 56px; }
+  .odzzi-header .odzzi-wrap { gap: 10px; }
+  .odzzi-logo { font-size: 24px; }
+  .odzzi-cart { padding: 6px 10px; font-size: 11px; }
+  .odzzi-lang { padding: 5px 6px; font-size: 12px; }
+}
