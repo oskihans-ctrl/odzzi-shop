@@ -227,8 +227,8 @@ function buildBoardGeometry(THREE, equipment, type, dims, splitHalf = 0) {
       const absS = Math.abs(sNorm);
       const y = yBase + evalEndRecess(type, len, u, absS);
 
-      // Subtle 3D crowned bevel on the topsheet edges (catches gorgeous specular rim light)
-      const capFactor = 1 - 0.22 * Math.pow(absS, 4);
+      // Subtle 3D crowned bevel on the topsheet so front-3/4 studio lights catch a clean diagonal lacquer sweep
+      const capFactor = 1 - 0.18 * Math.pow(absS, 2.4);
       const zTop = zBase + thick * capFactor;
 
       // Planar wrap UV: 1:1 undistorted mapping across max width & full length
@@ -244,8 +244,8 @@ function buildBoardGeometry(THREE, equipment, type, dims, splitHalf = 0) {
     // Sidewall & Steel Edge strips on outer perimeter (and inner split edge if splitboard)
     const yL = yBase + evalEndRecess(type, len, u, Math.abs(clamp(xMin / hw, -1, 1)));
     const yR = yBase + evalEndRecess(type, len, u, Math.abs(clamp(xMax / hw, -1, 1)));
-    const zTopL = zBase + thick * (1 - 0.22 * Math.pow(Math.abs(clamp(xMin / hw, -1, 1)), 4));
-    const zTopR = zBase + thick * (1 - 0.22 * Math.pow(Math.abs(clamp(xMax / hw, -1, 1)), 4));
+    const zTopL = zBase + thick * (1 - 0.18 * Math.pow(Math.abs(clamp(xMin / hw, -1, 1)), 2.4));
+    const zTopR = zBase + thick * (1 - 0.18 * Math.pow(Math.abs(clamp(xMax / hw, -1, 1)), 2.4));
 
     // Left perimeter (facing -X): distinct beveled ABS sidewall + brushed stainless steel edge flange
     sideL.push([
@@ -325,15 +325,15 @@ function buildStudioEnv(THREE, renderer) {
     m.rotation.set(rx, ry, 0);
     envScene.add(m);
   };
-  // Balanced HDR studio softboxes so Połysk catches sleek lacquer gradients without clipping into pure-white glare hotspots!
+  // Balanced HDR studio softboxes + front-3/4 diagonal key strip so Połysk catches a crisp lacquer sweep without clipping
   panel('#ffffff', 9.0, 9.0, 0, 5.2, 2.2, Math.PI / 2, 0, 0.95);
   panel('#ffffff', 0.72, 11.5, -1.05, 1.3, 4.9, 0.08, 0.20, 1.25);
-  panel('#ffffff', 0.95, 2.2, 0.0, 3.9, 4.0, 0.55, 0.0, 1.05);
+  panel('#ffffff', 0.78, 8.2, 0.15, 2.3, 4.5, 0.24, -0.06, 1.18);
   panel('#f8fafc', 1.10, 10.5, 1.95, 2.1, 4.4, 0.10, -0.34, 1.15);
   panel('#ffffff', 2.0, 11.0, -4.0, 0.6, 3.0, 0, Math.PI / 3.1, 1.05);
   panel('#e0f2fe', 1.8, 11.0, 4.3, 0.4, 2.8, 0, -Math.PI / 3.0, 1.00);
   // Dark negative-fill flags flanking the strips so gloss contrast reads like studio photography
-  panel('#020617', 1.6, 10.0, 0.55, 0.2, 4.6, 0, -0.05);
+  panel('#020617', 1.3, 10.0, 1.05, 0.2, 4.6, 0, -0.14);
   panel('#020617', 2.0, 10.0, -2.5, 0.2, 4.0, 0, Math.PI / 5.5);
   panel('#64748b', 6.5, 4.5, 0, -4.4, 1.5, -Math.PI / 2, 0);
   panel('#ffffff', 2.2, 9.0, 3.5, 1.4, -3.6, 0, -Math.PI * 0.72);
@@ -688,8 +688,9 @@ function buildSkiBinding(THREE, equipment, type, dims, aoTex, accentMat) {
   hDin.position.set(0, -0.010, 0.056);
   heelGrp.add(hDin);
 
-  // Tightly tucked retracted stainless steel brake arms hugging the ski waist edges + sleek inward rubber brake pads!
-  const brakeX = Math.max(0.044, dims.waist / 2000 + 0.005);
+  // Tightly tucked retracted stainless steel brake arms hugging the actual ski waist edge (flush even on 76 mm Classic skis!)
+  const waistHalf = Math.max(0.032, dims.waist / 2000);
+  const brakeX = waistHalf - 0.0008;
   for (const s of [-1, 1]) {
     const pivot = new THREE.Mesh(new THREE.BoxGeometry(0.010, 0.014, 0.010), anodizedMat);
     pivot.position.set(s * 0.024, 0.032, 0.017);
@@ -698,15 +699,15 @@ function buildSkiBinding(THREE, equipment, type, dims, aoTex, accentMat) {
     const curve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(s * 0.020, 0.034, 0.017),
       new THREE.Vector3(s * brakeX, 0.020, 0.022),
-      new THREE.Vector3(s * (brakeX + 0.001), -0.024, 0.031),
-      new THREE.Vector3(s * (brakeX - 0.004), -0.054, 0.040),
+      new THREE.Vector3(s * brakeX, -0.024, 0.031),
+      new THREE.Vector3(s * (brakeX - 0.0055), -0.054, 0.040),
     ]);
-    const arm = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.0036, 8, false), titaniumMat);
+    const arm = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.0033, 8, false), titaniumMat);
     heelGrp.add(arm);
 
-    const spoon = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.030, 0.0075), rubberMat);
-    spoon.position.set(s * (brakeX - 0.005), -0.058, 0.041);
-    spoon.rotation.z = s * -0.10;
+    const spoon = new THREE.Mesh(new THREE.BoxGeometry(0.010, 0.028, 0.0070), rubberMat);
+    spoon.position.set(s * (brakeX - 0.0065), -0.058, 0.041);
+    spoon.rotation.z = s * -0.14;
     spoon.rotation.x = 0.22;
     heelGrp.add(spoon);
   }
@@ -1232,7 +1233,7 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
       // Factory sidecut spec micro-typography in matching knockout pill above tail badge (hidden on Splitboard so center seam never slices it!)
       if (state.dims && !hideSpec3D && !isSplit) {
         const specTxt = `${Math.round(state.dims.length)} CM · ${Math.round(state.dims.tip)}/${Math.round(state.dims.waist)}/${Math.round(state.dims.tail)}`;
-        const specSize = Math.max(12, Math.round(W * 0.048));
+        const specSize = Math.max(16, Math.round(W * 0.068));
         ctx.save();
         const sySpec = wmY - ph * squashY * 1.28;
         ctx.translate(W / 2, sySpec);

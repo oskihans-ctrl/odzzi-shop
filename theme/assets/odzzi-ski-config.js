@@ -334,41 +334,14 @@
         `<stop offset="1" stop-color="#020617" stop-opacity="${matte ? '.12' : '.14'}"/>` +
       '</linearGradient>';
 
-    // Crisp studio strip-softbox reflections ONLY where the ski physically curves in 3D:
-    // 1) Tight curved shovel-rocker catchlight band (~9..15% from tip) where upturned shovel meets overhead softbox
-    // 2) Narrow crisp longitudinal flank strip (~10% width) shifting slightly across the camber crest + tail rocker kink
-    const tipBend = matte
-      ? ''
-      : `<linearGradient id="${uid}-tipbend" x1="0.08" y1="0.94" x2="0.165" y2="0.06">` +
-          '<stop offset="0" stop-color="#ffffff" stop-opacity="0"/>' +
-          `<stop offset=".26" stop-color="#ffffff" stop-opacity="${chrome ? '.20' : '.10'}"/>` +
-          `<stop offset=".48" stop-color="#ffffff" stop-opacity="${chrome ? '.74' : '.52'}"/>` +
-          `<stop offset=".66" stop-color="#ffffff" stop-opacity="${chrome ? '.18' : '.08'}"/>` +
-          '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>' +
-        '</linearGradient>';
-
+    // Clean studio flat-lay gloss: whisper-subtle soft overhead falloff (zero AI stripes/glare bands; matte stays 100% pure flat!)
+    const tipBend = '';
     const sheen = matte
       ? ''
-      : `<linearGradient id="${uid}-sheen" x1="0.22" y1="1" x2="0.84" y2="0">` +
-          '<stop offset="0" stop-color="#ffffff" stop-opacity="0"/>' +
-          '<stop offset=".30" stop-color="#ffffff" stop-opacity="0"/>' +
-          `<stop offset=".36" stop-color="#ffffff" stop-opacity="${chrome ? '.46' : '.30'}"/>` +
-          `<stop offset=".41" stop-color="#ffffff" stop-opacity="${chrome ? '.18' : '.08'}"/>` +
-          '<stop offset=".46" stop-color="#ffffff" stop-opacity="0"/>' +
-          '<stop offset=".80" stop-color="#ffffff" stop-opacity="0"/>' +
-          `<stop offset=".86" stop-color="#ffffff" stop-opacity="${chrome ? '.44' : '.28'}"/>` +
-          '<stop offset=".91" stop-color="#ffffff" stop-opacity="0"/>' +
-          '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>' +
-        '</linearGradient>' +
-        `<linearGradient id="${uid}-sheen2" x1="0.28" y1="1" x2="0.90" y2="0">` +
-          '<stop offset="0" stop-color="#ffffff" stop-opacity="0"/>' +
-          '<stop offset=".34" stop-color="#ffffff" stop-opacity="0"/>' +
-          `<stop offset=".40" stop-color="#ffffff" stop-opacity="${chrome ? '.36' : '.22'}"/>` +
-          `<stop offset=".45" stop-color="#ffffff" stop-opacity="${chrome ? '.14' : '.06'}"/>` +
-          '<stop offset=".50" stop-color="#ffffff" stop-opacity="0"/>' +
-          '<stop offset=".82" stop-color="#ffffff" stop-opacity="0"/>' +
-          `<stop offset=".88" stop-color="#ffffff" stop-opacity="${chrome ? '.34' : '.20'}"/>` +
-          '<stop offset=".93" stop-color="#ffffff" stop-opacity="0"/>' +
+      : `<linearGradient id="${uid}-sheen" x1="0" y1="0" x2="1" y2="0">` +
+          `<stop offset="0" stop-color="#ffffff" stop-opacity="${chrome ? '.16' : '.075'}"/>` +
+          `<stop offset=".18" stop-color="#ffffff" stop-opacity="${chrome ? '.07' : '.028'}"/>` +
+          '<stop offset=".38" stop-color="#ffffff" stop-opacity="0"/>' +
           '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>' +
         '</linearGradient>';
 
@@ -885,24 +858,16 @@
     const ps = pieces(type, x0, cy, len, hTip, hWaist, hTail, PREVIEW_GAP);
     const hLocal = Math.max(hTip, hWaist, hTail) + (type.split ? PREVIEW_GAP : 0);
     const box = `x="${(x0 - 1).toFixed(1)}" y="${(cy - hLocal - 1).toFixed(1)}" width="${(len + 2).toFixed(1)}" height="${(2 * hLocal + 2).toFixed(1)}"`;
-    const maskBox = `x="${(x0 - 18).toFixed(1)}" y="${(cy - hLocal - 18).toFixed(1)}" width="${(len + 36).toFixed(1)}" height="${(2 * hLocal + 36).toFixed(1)}"`;
     const wm = wordmarkSpec(type, x0, cy, len, hTail, PREVIEW_GAP, portrait);
     const pathsHtml = ps.map((p) => `<path d="${p.d}" transform="${p.t}"/>`).join('');
 
-    // Break the "cloned twin vector" look on patterns — disable vertical stagger in Panorama mode so split horizons align pixel-perfectly!
+    // Mirror pattern phase gently across ski pair so both skis look like a matched studio pair (never staggered!)
     const patShift = boardIdx === 1 ? ` transform="translate(64 ${(2 * cy).toFixed(1)}) scale(1 -1)"` : '';
-    const isPanoMode = equipment === 'ski' && st && st.imageUrl && st.pairMode === 'panorama';
-    const stagger = portrait && equipment === 'ski' && boardIdx === 1 && !isPanoMode ? ' transform="translate(4 0)"' : '';
-    const sheenId = !spec.matte && boardIdx % 2 === 1 ? `${uid}-sheen2` : `${uid}-sheen`;
-    // Coherent screen top-left directional bevel shifts (local +x = down, local -y = right)
-    const rimLightTx = portrait ? 'translate(-0.6 0.6)' : 'translate(-0.6 -0.6)';
-    const rimDarkTx = portrait ? 'translate(0.7 -0.7)' : 'translate(0.7 0.7)';
-    const sideExtrudeTx = portrait ? 'translate(1.0 -0.9)' : 'translate(0.9 1.0)';
-    // Snowboard tail wordmark upright across the tail (when not swallowtail); skis keep classic tail orientation
-    const wmTx = equipment === 'snowboard' && portrait && type.tail !== 'swallow'
+    // Upright minimalist tail wordmark (clean editorial graphic proof, zero pill box / zero spec clutter!)
+    const wmTx = portrait && type.tail !== 'swallow'
       ? `translate(${wm.x.toFixed(1)} ${wm.y.toFixed(1)}) rotate(-90)`
       : wm.transform;
-    // Detect if customer typography reaches the tail zone so factory spec/wordmark never collides with user text!
+    // Detect if customer typography reaches the tail zone so wordmark never collides with user text!
     const hasUserTxt = !!(st && st.text && st.text.trim());
     const txtIsOnThisSki = hasUserTxt && !(equipment === 'ski' && ((st.textTarget === 'left' && (portrait ? boardIdx !== 1 : boardIdx !== 0)) || (st.textTarget === 'right' && (portrait ? boardIdx === 1 : boardIdx === 0))));
     const txtFontDef = txtIsOnThisSki ? (STUDIO_FONT_MAP[st.font] || STUDIO_FONTS[0]) : null;
@@ -915,53 +880,22 @@
             : (txtFs * 0.7) / len)
       : 0;
     const txtBottomFrac = txtIsOnThisSki ? (st.textPosY / 100) + estTxtHalfLenFrac : 0;
-    const hideTailSpec = txtBottomFrac > 0.69;
     const hideTailBadge = txtBottomFrac > 0.80;
 
-    // High-contrast studio backing pill for Ödzzi. mark (stays UNDER clearcoat & reflections so it never reads as a flat UI watermark!)
-    const badgeBg = ink === '#ffffff' ? '#0b0f17' : '#ffffff';
-    const badgeW = (wm.size * 3.85).toFixed(1);
-    const badgeH = (wm.size * 1.48).toFixed(1);
-    const badgePill = hideTailBadge
+    const tailWordmark = hideTailBadge
       ? ''
       : `<g transform="${wmTx}">` +
-          `<rect x="${(-wm.size * 1.925).toFixed(1)}" y="${(-wm.size * 0.74).toFixed(1)}" width="${badgeW}" height="${badgeH}" rx="${(wm.size * 0.34).toFixed(1)}" fill="${badgeBg}" fill-opacity=".68"/>` +
-          `<text fill="${ink}" fill-opacity=".95" font-family="'Montserrat', sans-serif" font-weight="800" font-size="${wm.size.toFixed(1)}" letter-spacing=".4" text-anchor="middle" dominant-baseline="central">Ödzzi.</text>` +
+          `<text fill="${ink}" fill-opacity=".68" font-family="'Montserrat', sans-serif" font-weight="700" font-size="${(wm.size * 0.88).toFixed(1)}" letter-spacing=".6" text-anchor="middle" dominant-baseline="central">Ödzzi.</text>` +
         '</g>';
-    // Authentic Black Crows / Faction-style under-clearcoat factory sidecut spec micro-typography in a crisp translucent knockout band!
-    const specLabel = dims ? `${Math.round(dims.length)} CM · ${Math.round(dims.tip)}/${Math.round(dims.waist)}/${Math.round(dims.tail)}` : '';
-    const specSize = equipment === 'snowboard' ? 7.0 : 4.8;
-    const specX = equipment === 'snowboard' ? (x0 + len * .805) : (x0 + len * .765);
-    const specY = equipment === 'snowboard' ? cy : (cy + (boardIdx === 0 ? hWaist * .46 : -hWaist * .46));
-    const specTx = equipment === 'snowboard' && portrait
-      ? `translate(${specX.toFixed(1)} ${cy.toFixed(1)}) rotate(-90)`
-      : `translate(${specX.toFixed(1)} ${specY.toFixed(1)})`;
-    const specW = (specLabel.length * specSize * 0.62 + 8).toFixed(1);
-    const specH = (specSize * 1.65).toFixed(1);
-    const specMark = specLabel && !type.split && !hideTailSpec
-      ? `<g transform="${specTx}">` +
-          `<rect x="${(-Number(specW) / 2).toFixed(1)}" y="${(-Number(specH) / 2).toFixed(1)}" width="${specW}" height="${specH}" rx="2" fill="${badgeBg}" fill-opacity=".56"/>` +
-          `<text fill="${ink}" fill-opacity=".86" font-family="'Montserrat', sans-serif" font-weight="700" font-size="${specSize.toFixed(1)}" letter-spacing=".55" text-anchor="middle" dominant-baseline="central">${specLabel}</text>` +
-        '</g>'
-      : '';
 
-    // Authentic Black Crows / Faction factory boot-center mounting tick marks along ski waist edges (53% length)
-    const midX = (x0 + len * .53).toFixed(1);
-    const centerTicks = equipment === 'ski'
-      ? `<g opacity=".88" stroke="${ink}" stroke-width="1.05" stroke-linecap="round">` +
-          `<line x1="${midX}" y1="${(cy - hWaist + 1.8).toFixed(1)}" x2="${midX}" y2="${(cy - hWaist + 7.2).toFixed(1)}"/>` +
-          `<line x1="${midX}" y1="${(cy + hWaist - 1.8).toFixed(1)}" x2="${midX}" y2="${(cy + hWaist - 7.2).toFixed(1)}"/>` +
-        '</g>'
-      : '';
-
-    // Base layer: solid studio color OR selected Ödzzi design pattern, THEN natural upright customer photo, THEN custom typography — ALL laminated UNDER PBT weave, grain, clearcoat & bindings!
+    // Pure graphic layers: solid color or pattern, upright uploaded photo, custom typography, clean tail mark
     const baseLayer = st && st.bgMode === 'solid'
       ? `<rect ${box} fill="${st.bgColor}"/>`
       : `<g${patShift}><rect x="${(x0 - 80).toFixed(1)}" y="${(cy - hLocal - 40).toFixed(1)}" width="${(len + 160).toFixed(1)}" height="${(2 * hLocal + 80).toFixed(1)}" fill="url(#${uid}-design)"/></g>`;
     const artLayer = st ? studioArtworkLayer(uid, st, boardIdx, equipment, x0, cy, len, hLocal, portrait) : '';
     const textLayer = st ? studioTextLayer(st, boardIdx, equipment, x0, cy, len, hLocal, portrait) : '';
 
-    // Dual-contrast dashed binding-zone safe guide when Wrap Studio is open and bindings are hidden (visible on BOTH white snow & dark photos!)
+    // Subtle dashed binding-zone guide ONLY while Wrap Studio editor is open and bindings are hidden
     const safeShapes = equipment === 'ski'
       ? `<rect x="${(x0 + len * .405).toFixed(1)}" y="${(cy - hWaist * .84).toFixed(1)}" width="${(len * .078).toFixed(1)}" height="${(hWaist * 1.68).toFixed(1)}" rx="3"/>` +
         `<rect x="${(x0 + len * .592).toFixed(1)}" y="${(cy - hWaist * .84).toFixed(1)}" width="${(len * .118).toFixed(1)}" height="${(hWaist * 1.68).toFixed(1)}" rx="3"/>`
@@ -969,8 +903,8 @@
         `<circle cx="${(x0 + len * .67).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(hWaist * .54).toFixed(1)}"/>`;
     const safeGuide = st && st.showSafeZone && !showBindings
       ? `<g fill="none" stroke-dasharray="3.5 3">` +
-          `<g stroke="#090d16" stroke-opacity=".55" stroke-width="2.1">${safeShapes}</g>` +
-          `<g stroke="#ffffff" stroke-opacity=".86" stroke-width="1.05">${safeShapes}</g>` +
+          `<g stroke="#090d16" stroke-opacity=".42" stroke-width="1.8">${safeShapes}</g>` +
+          `<g stroke="#ffffff" stroke-opacity=".82" stroke-width=".95">${safeShapes}</g>` +
         '</g>'
       : '';
 
@@ -979,53 +913,19 @@
       artLayer,
       textLayer,
       safeGuide,
-      centerTicks,
-      specMark,
-      badgePill,
-      // Subsurface PBT/fiberglass micro-weave across ALL wraps so flat ink sits inside a real laminated ski topsheet!
-      `<rect ${box} fill="url(#${uid}-pbt)" style="mix-blend-mode:overlay"/>`,
-      // Holographic & metallic mirror foil: prismatic diffraction FIRST, THEN deep dark studio troughs + clipped-white mirror streaks ON TOP!
+      tailWordmark,
       spec.metal === 'holo' || spec.prizm ? `<rect ${box} fill="url(#${uid}-metal)" opacity=".55" style="mix-blend-mode:multiply"/>` : '',
       spec.metal !== 'none' || spec.prizm || spec.bloom ? `<rect ${box} fill="url(#${uid}-metal)" style="mix-blend-mode:${spec.bloom ? 'screen' : spec.metal === 'holo' || spec.prizm ? 'overlay' : 'hard-light'}"/>` : '',
-      spec.metal === 'holo' || spec.prizm ? `<rect ${box} fill="url(#${uid}-foil-contrast)" style="mix-blend-mode:hard-light"/>` : '',
-      spec.metal === 'holo' || spec.prizm ? `<rect ${box} fill="url(#${uid}-foil-streak)" style="mix-blend-mode:screen"/>` : '',
       spec.rigid ? `<rect ${box} fill="url(#${uid}-rigid)"/>` : '',
-      // Fine monochrome micro-polycarbonate texture across ALL finishes (kills flat vector plastic feel without muddying inks!)
-      `<rect ${box} filter="url(#${uid}-grain)" style="mix-blend-mode:soft-light"/>`,
-      // Subtle 3D perimeter cap specular lighting (aligned to screen top-left key light)
-      `<g filter="url(#${uid}-bevel3d)" style="mix-blend-mode:screen">${ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="#ffffff"/>`).join('')}</g>`,
-      `<rect ${box} fill="url(#${uid}-camber)"/>`,
-      `<rect ${box} fill="url(#${uid}-length)"/>`,
-      // Curved early-rise shovel rocker specular flare + narrow crisp studio strip-softbox ribbon (gloss)
-      !spec.matte ? `<rect ${box} fill="url(#${uid}-tipbend)" style="mix-blend-mode:screen"/>` : '',
-      !spec.matte ? `<rect ${box} fill="url(#${sheenId})" style="mix-blend-mode:screen"/>` : '',
-      // Sparse anisotropic glitter star pinpricks sit on top of camber/sheen so bright specular sparkles pop without confetti noise!
+      !spec.matte ? `<rect ${box} fill="url(#${uid}-sheen)"/>` : '',
       spec.glitter !== 'none' ? `<rect ${box} fill="url(#${uid}-glitter)"/>` : '',
-      // Crisp ultra-clean inner chamfer bevels (no thick dark cartoon outline around light skis!)
-      `<g transform="${rimDarkTx}">${ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="none" stroke="#020617" stroke-opacity="${spec.matte ? '.18' : '.22'}" stroke-width=".75" stroke-linejoin="round" stroke-linecap="round"/>`).join('')}</g>`,
-      `<g transform="${rimLightTx}">${ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="none" stroke="#ffffff" stroke-opacity="${spec.matte ? '.16' : spec.chrome ? '.72' : '.54'}" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/>`).join('')}</g>`,
     ].join('');
 
-    return `<g${stagger}>` +
+    return '<g>' +
       `<clipPath id="${id}">${pathsHtml}</clipPath>` +
-      `<mask id="${id}-cmask"><rect ${maskBox} fill="url(#${uid}-contact-grad)"/></mask>` +
-      // Pass 1: Wide soft ambient floor shadow (visibly separates upturned rocker tip/tail from white cyclorama)
-      `<g filter="url(#${uid}-shadow-far)">` +
-        ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="#0f172a"/>`).join('') +
-      '</g>' +
-      // Pass 2: Tight dark contact shadow masked longitudinally to forebody/aftbody contact zones (true camber/rocker physics!)
-      `<g mask="url(#${id}-cmask)" filter="url(#${uid}-shadow-contact)">` +
-        ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="#0f172a"/>`).join('') +
-      '</g>' +
-      // Coherent screen bottom-right ABS sidewall thickness extrusion (crisp slim physical stack)
-      `<g transform="${sideExtrudeTx}" opacity=".82">` +
-        ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="#141a24"/>`).join('') +
-      '</g>' +
       `<g clip-path="url(#${id})">${layers}</g>` +
-      // Razor-fine brushed stainless steel perimeter edge (0.95px — never muddy on pure-white skis!)
-      ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="none" stroke="url(#${uid}-steel)" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round"/>`).join('') +
-      // Whisper-thin outer hairline contour separating pure-white topsheets cleanly from bright studio backdrop
-      ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="none" stroke="#0f172a" stroke-opacity=".14" stroke-width=".55" stroke-linejoin="round" stroke-linecap="round"/>`).join('') +
+      // Hair-thin crisp perimeter contour so pure-white topsheets sit cleanly on light studio backdrop (zero heavy outline / zero fake 3D shadow!)
+      ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="none" stroke="#0f172a" stroke-opacity=".09" stroke-width=".6" stroke-linejoin="round" stroke-linecap="round"/>`).join('') +
       previewBindingsSvg(uid, equipment, x0, cy, len, hWaist, showBindings, portrait, boardIdx, accent) +
     '</g>';
   }
@@ -1401,7 +1301,7 @@
 
       // 2D / 3D interactive preview wiring
       this.is3D = false;
-      this.showBindings2D = true;
+      this.showBindings2D = false;
       this.viewer3D = null;
       this.loading3D = false;
       this.last3DState = null;

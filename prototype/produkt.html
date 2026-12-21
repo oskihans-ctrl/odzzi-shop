@@ -22,7 +22,7 @@
         <div class="preview__mode" role="group" aria-label="Tryb podglądu">
           <button type="button" class="is-active" id="mode-2d" aria-pressed="true" data-t="config.view_2d">2D</button>
           <button type="button" id="mode-3d" aria-pressed="false" data-t="config.view_3d">3D</button>
-          <button type="button" class="preview__bindbtn is-active" id="btn-bindings-2d" aria-pressed="true" data-t="config.cam_bindings">Wiązania</button>
+          <button type="button" class="preview__bindbtn" id="btn-bindings-2d" aria-pressed="false" data-t="config.cam_bindings">Wiązania</button>
         </div>
         <div class="preview__stage">
           <svg id="preview" role="img" aria-label="Podgląd okleiny"></svg>
@@ -197,7 +197,7 @@
           <!-- TAB 2: Pro Ski Typography & Curated Fonts -->
           <div class="wstudio__pane" data-spane="text" hidden>
             <div class="wstudio__txtbox">
-              <input type="text" id="st-text" maxlength="32" data-ta="placeholder:site.studio.txt_ph" placeholder="Wpisz napis (np. CHAMONIX, 07, Twoje imię)" autocomplete="off">
+              <input type="text" id="st-text" maxlength="32" data-ta="placeholder:site.studio.txt_ph;aria-label:site.studio.tab_text" aria-label="Napis" placeholder="Wpisz napis (np. CHAMONIX, 07, Twoje imię)" autocomplete="off">
               <button type="button" class="wstudio__mini" id="st-clear-text" hidden data-t="site.studio.clear">Wyczyść</button>
             </div>
             <p class="wstudio__alert" id="st-bind-warn" hidden data-t="site.studio.bind_warn">Napis zachodzi na strefę wiązań — przesuń go bliżej dziobu lub zmniejsz rozmiar.</p>

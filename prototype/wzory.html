@@ -63,8 +63,22 @@ i18nReady.then(() => {
     const studioCard = active === 'all'
       ? `<li><a class="dcard dcard--studio" href="${studioHref}"><span class="dcard__tile"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><strong>${escHtml(t('site.footer.custom'))}</strong><small>${escHtml(t('site.home.artwork'))}</small></span><span class="dcard__name">${escHtml(t('site.studio.btn'))}</span><span class="dcard__sub">${escHtml(STUDIO_CTA[LANG] || STUDIO_CTA.pl)}</span></a></li>`
       : '';
-    gridEl.innerHTML = studioCard + items.map((d) =>
-      `<li><a class="dcard" href="${designHref(d.id, typ)}"><span class="dcard__tile tile-bg" data-design="${d.id}"></span><span class="dcard__name">${escHtml(designName(d))}</span><span class="dcard__sub">${escHtml(sub)}</span></a></li>`).join('');
+    const isSb = eq === 'snowboard';
+    const outlinePaths = isSb
+      ? '<path d="M100 12 C136 12 159 32 159 68 C159 118 150 176 150 220 C150 264 159 322 159 372 C159 408 136 428 100 428 C64 428 41 408 41 372 C41 322 50 264 50 220 C50 176 41 118 41 68 C41 32 64 12 100 12 Z"/>'
+      : '<path d="M64 10 C82 10 91 22 91 44 L90 95 C87 165 85 205 85 235 C85 280 88 335 89 396 C89 418 81 430 64 430 C47 430 39 418 39 396 C40 335 43 280 43 235 C43 205 41 165 38 95 L37 44 C37 22 46 10 64 10 Z"/><path d="M136 10 C154 10 163 22 163 44 L162 95 C159 165 157 205 157 235 C157 280 160 335 161 396 C161 418 153 430 136 430 C119 430 111 418 111 396 C112 335 115 280 115 235 C115 205 113 165 110 95 L109 44 C109 22 118 10 136 10 Z"/>';
+    const cardInk = (d) => {
+      const hex = (d.palette?.c1 || '#111111').replace('#', '');
+      const r = parseInt(hex.slice(0, 2), 16) || 0, g = parseInt(hex.slice(2, 4), 16) || 0, b = parseInt(hex.slice(4, 6), 16) || 0;
+      return (0.299 * r + 0.587 * g + 0.114 * b) > 152 ? '#0f172a' : '#ffffff';
+    };
+    gridEl.innerHTML = studioCard + items.map((d) => {
+      const ink = cardInk(d);
+      const wm = isSb
+        ? `<text x="100" y="388" fill="${ink}" fill-opacity=".68" font-family="'Montserrat',sans-serif" font-weight="700" font-size="11" letter-spacing=".8" text-anchor="middle">Ödzzi.</text>`
+        : `<text x="64" y="396" fill="${ink}" fill-opacity=".68" font-family="'Montserrat',sans-serif" font-weight="700" font-size="8.5" letter-spacing=".5" text-anchor="middle">Ödzzi.</text><text x="136" y="396" fill="${ink}" fill-opacity=".68" font-family="'Montserrat',sans-serif" font-weight="700" font-size="8.5" letter-spacing=".5" text-anchor="middle">Ödzzi.</text>`;
+      return `<li><a class="dcard" href="${designHref(d.id, typ)}"><span class="dcard__tile dcard__tile--board"><span class="dcard__shape${isSb ? ' dcard__shape--sb' : ''} tile-bg" data-design="${d.id}"></span><svg class="dcard__line" viewBox="0 0 200 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="none" stroke="#0f172a" stroke-opacity=".09" stroke-width="1.2">${outlinePaths}</g>${wm}</svg></span><span class="dcard__name">${escHtml(designName(d))}</span><span class="dcard__sub">${escHtml(sub)}</span></a></li>`;
+    }).join('');
     applyDesigns(gridEl);
     localizeLinks(gridEl);
   }

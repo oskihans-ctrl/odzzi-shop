@@ -147,7 +147,7 @@
       <div class="odzzi-config__mode" role="group" aria-label="{{ k_preview | t | escape }}">
         <button type="button" class="is-active" data-mode-btn="2d" aria-pressed="true">{{ 'odzzi.config.view_2d' | t }}</button>
         <button type="button" data-mode-btn="3d" aria-pressed="false">{{ 'odzzi.config.view_3d' | t }}</button>
-        <button type="button" class="odzzi-config__bindbtn is-active" data-bindings-2d aria-pressed="true">{{ 'odzzi.config.cam_bindings' | t }}</button>
+        <button type="button" class="odzzi-config__bindbtn" data-bindings-2d aria-pressed="false">{{ 'odzzi.config.cam_bindings' | t }}</button>
       </div>
       <div class="odzzi-config__stage">
         <svg data-preview role="img" aria-label="{{ k_preview | t | escape }}"></svg>
@@ -276,7 +276,7 @@
 
     <div class="odzzi-wstudio__pane" data-spane="text" hidden>
       <div class="odzzi-wstudio__txtbox">
-        <input type="text" data-st-text maxlength="32" autocomplete="off" placeholder="{{ 'odzzi.studio.txt_ph' | t | escape }}">
+        <input type="text" data-st-text maxlength="32" autocomplete="off" aria-label="{{ 'odzzi.studio.tab_text' | t | escape }}" placeholder="{{ 'odzzi.studio.txt_ph' | t | escape }}">
         <button type="button" class="odzzi-wstudio__mini" data-st-clear-text hidden>{{ 'odzzi.studio.clear' | t }}</button>
       </div>
       <p class="odzzi-wstudio__alert" data-st-bind-warn hidden>{{ 'odzzi.studio.bind_warn' | t }}</p>
@@ -369,7 +369,7 @@
               <div class="odzzi-zone__presets" data-presets="z{{ idx }}"></div>
               <div class="odzzi-zone__custom">
                 <input type="color" id="{{ uid }}-z{{ idx }}" name="properties[{{ prop_key | t | escape }}]" form="{{ product_form_id }}" value="{{ zone_defaults[forloop.index0] }}" data-i="z{{ idx }}" disabled>
-                <input type="text" class="odzzi-zone__hex" data-hex="z{{ idx }}" value="{{ zone_defaults[forloop.index0] }}" maxlength="7" autocomplete="off" spellcheck="false" placeholder="{{ 'odzzi.config.colours.hex_placeholder' | t | escape }}">
+                <input type="text" class="odzzi-zone__hex" data-hex="z{{ idx }}" value="{{ zone_defaults[forloop.index0] }}" maxlength="7" autocomplete="off" spellcheck="false" aria-label="{{ label_key | t | escape }} HEX" placeholder="{{ 'odzzi.config.colours.hex_placeholder' | t | escape }}">
               </div>
             </div>
           {%- endfor -%}
