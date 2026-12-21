@@ -84,9 +84,61 @@
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
 .odzzi-hero__btn--glass:hover { background: #fff; border-color: #fff; color: #0f172a; }
-.odzzi-hero__btn--arrow { display: inline-flex; align-items: center; justify-content: center; padding: 1.6rem 3.8rem; line-height: 0; }
-.odzzi-ski-arrow { display: block; transition: transform .22s cubic-bezier(.22, 1, .36, 1); }
-.odzzi-hero__btn--arrow:hover .odzzi-ski-arrow { transform: translateX(6px); }
+.odzzi-piste-sign {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 1rem 2.6rem 1rem 2rem;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #cf090a 0%, #be0405 48%, #a60304 100%);
+  border: 1px solid rgba(255, 255, 255, .20);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .26);
+  color: #fff;
+  text-decoration: none;
+  max-width: 100%;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.odzzi-piste-sign::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle 2.5px at 9px 9px, #f8fafc 0%, #94a3b8 65%, rgba(0, 0, 0, .38) 100%),
+    radial-gradient(circle 2.5px at 9px calc(100% - 9px), #f8fafc 0%, #94a3b8 65%, rgba(0, 0, 0, .38) 100%),
+    radial-gradient(circle 2.5px at calc(100% - 9px) 9px, #f8fafc 0%, #94a3b8 65%, rgba(0, 0, 0, .38) 100%),
+    radial-gradient(circle 2.5px at calc(100% - 9px) calc(100% - 9px), #f8fafc 0%, #94a3b8 65%, rgba(0, 0, 0, .38) 100%);
+}
+.odzzi-piste-sign:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .3);
+  color: #fff;
+}
+.odzzi-piste-sign__badges { display: inline-flex; align-items: center; gap: .5rem; flex-shrink: 0; }
+.odzzi-piste-sign__tile {
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 2px;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .22);
+}
+.odzzi-piste-sign__dot { width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--odzzi-accent); }
+.odzzi-piste-sign__tile--arrow { color: #111827; }
+.odzzi-piste-sign__svg { display: block; width: 2.2rem; height: 2.2rem; transition: transform .2s cubic-bezier(.22, 1, .36, 1); }
+.odzzi-piste-sign:hover .odzzi-piste-sign__svg { transform: translateX(2.5px); }
+.odzzi-piste-sign__label {
+  font-size: clamp(18px, 2.3vw, 24px);
+  font-weight: 800;
+  letter-spacing: -.015em;
+  line-height: 1.05;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .22);
+}
 .odzzi-hero__vtoggle {
   position: absolute; right: 20px; bottom: 20px; z-index: 3;
   width: 40px; height: 40px; border-radius: 50%;
@@ -99,9 +151,13 @@
 .odzzi-hero__vtoggle.is-paused .ic-play { display: block; }
 @media (max-width: 640px) {
   .odzzi-hero { min-height: clamp(460px, 74svh, 600px); padding: 64px 12px 68px; }
-  .odzzi-hero__actions { flex-direction: column; align-items: center; max-width: 300px; margin: 2.6rem auto 0; }
+  .odzzi-hero__actions { flex-direction: column; align-items: center; max-width: 100%; margin: 2.6rem auto 0; }
   .odzzi-hero__btn { width: 100%; padding: 1.4rem 2rem; font-size: 1.2rem; }
-  .odzzi-hero__btn--arrow { width: auto; padding: 1.4rem 3.2rem; }
+  .odzzi-piste-sign { gap: 1.1rem; padding: .8rem 2.2rem .8rem 1.8rem; }
+  .odzzi-piste-sign__tile { width: 2.8rem; height: 2.8rem; }
+  .odzzi-piste-sign__dot { width: 1.7rem; height: 1.7rem; }
+  .odzzi-piste-sign__svg { width: 1.8rem; height: 1.8rem; }
+  .odzzi-piste-sign__label { font-size: 1.7rem; }
 }
 
 /* USP strip + Wrap Studio spotlight + 3-step How It Works */
@@ -204,9 +260,13 @@ a.odzzi-banner:hover::after { background: radial-gradient(ellipse 75% 70% at cen
 .odzzi-banner > .odzzi-media { position: absolute; z-index: 0; }
 .odzzi-banner__title { color: #fff; font-size: clamp(28px, 5vw, 64px); text-transform: uppercase; letter-spacing: .02em; margin: 0 0 .5em; text-shadow: 0 2px 16px rgba(0, 0, 0, .35); }
 .odzzi-banner__btn { display: inline-block; padding: 1.4rem 2.8rem; background: var(--odzzi-accent); border: 2px solid var(--odzzi-accent); border-radius: 4px; color: #fff; text-transform: uppercase; letter-spacing: .12em; font-weight: 600; font-size: 1.3rem; transition: background .15s, border-color .15s, transform .15s; }
-.odzzi-banner__btn--arrow { display: inline-flex; align-items: center; justify-content: center; padding: 1.3rem 2.8rem; border-radius: 999px; line-height: 0; }
 a.odzzi-banner:hover .odzzi-banner__btn { background: var(--odzzi-accent-dark); border-color: var(--odzzi-accent-dark); color: #fff; transform: translateY(-1px); }
 .odzzi-banners__more { text-align: center; padding: 64px 16px; }
+
+/* Dawn product cards (collection, home, related): flat #f7f8fa editorial tile like prototype .dcard */
+.product-card-wrapper .card .card__inner { background: #f7f8fa; border: 1px solid #e6ebf1; border-radius: 12px; overflow: hidden; transition: border-color .22s ease; }
+.product-card-wrapper:hover .card .card__inner { border-color: #b8c2cf; }
+.product-card-wrapper .card__heading { text-transform: uppercase; letter-spacing: .06em; font-weight: 700; font-size: 1.3rem; line-height: 1.3; overflow-wrap: anywhere; }
 
 /* ski configurator — preview card (sticky left column on desktop with zoom-on-hover) */
 .odzzi-config { display: block; margin: 2rem 0; max-width: 100%; overflow-x: clip; }
