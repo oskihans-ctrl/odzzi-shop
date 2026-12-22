@@ -135,6 +135,16 @@ const META = {
     body: '<p>Japońska fala zamiast sztruksu — bo głębokim śniegiem po prostu się płynie.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
     seo: 'Okleina na narty Fala Puchu: japoński motyw fal w granacie i błękicie. Druk na wymiar pod Twój model.',
   },
+  'panterka': {
+    sku: 'PAN',
+    body: '<p>Klasyczna panterka w złocie i czerni — dzikie cętki, które widać z drugiego końca stoku.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
+    seo: 'Okleina na narty Panterka: złote tło i czarne cętki lamparta. Druk na wymiar pod Twój model.',
+  },
+  'chrom-lustro': {
+    sku: 'CHR',
+    body: '<p>Chrom jak lustro — srebrne refleksy i ostre odbicia światła na całej długości nart.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
+    seo: 'Okleina na narty Chrom Lustro: lustrzany, chromowany wygląd z refleksami światła. Druk na wymiar pod Twój model.',
+  },
 };
 
 const CUSTOM_PRODUCT = {

@@ -2062,5 +2062,69 @@
       "ski",
       "snowboard"
     ]
+  },
+  {
+    "id": "panterka",
+    "file": "panterka.svg",
+    "name": {
+      "pl": "Panterka",
+      "en": "Leopard",
+      "de": "Leopard",
+      "fr": "Léopard",
+      "it": "Leopardato"
+    },
+    "theme": "animal-print",
+    "tags": [
+      "animal-print",
+      "leopard",
+      "wild",
+      "bold"
+    ],
+    "palette": {
+      "c1": "#d9a04f",
+      "c2": "#b8752f",
+      "c3": "#17110c"
+    },
+    "tile": {
+      "w": 160,
+      "h": 160
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
+  },
+  {
+    "id": "chrom-lustro",
+    "file": "chrom-lustro.svg",
+    "name": {
+      "pl": "Chrom Lustro",
+      "en": "Mirror Chrome",
+      "de": "Spiegelchrom",
+      "fr": "Chrome Miroir",
+      "it": "Cromo Specchio"
+    },
+    "theme": "metallic",
+    "tags": [
+      "chrome",
+      "metal",
+      "tech",
+      "bold",
+      "minimal"
+    ],
+    "palette": {
+      "c1": "#c9ced5",
+      "c2": "#30353c",
+      "c3": "#ffffff"
+    },
+    "tile": {
+      "w": 120,
+      "h": 1700,
+      "fit": true
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
   }
 ]
