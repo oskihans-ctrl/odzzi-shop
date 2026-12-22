@@ -104,9 +104,11 @@
             <a class="btn btn--accent btn--hero" id="spot-cta" href="produkt.html?wzor=karbon-hexa&studio=1&txt=CHAMONIX+26&tdir=vertical&font=Anton&tpos=28" data-t="site.home.studio_btn">Otwórz Wrap Studio</a>
           </div>
         </div>
-        <div class="studio-spot__stage" id="spot-stage" tabindex="0" role="button" aria-pressed="false" data-ta="aria-label:site.home.spot_hover_hint" aria-label="Najedź, aby rozwinąć całość">
-          <img class="studio-spot__img" id="spot-img" src="media/spot-karbon.jpg" alt="Ödzzi Wrap Studio" loading="lazy">
-          <span class="studio-spot__hint" data-t="site.home.spot_hover_hint">Najedź, aby rozwinąć całość</span>
+        <div class="studio-spot__stage" id="spot-stage" role="img" aria-label="Ödzzi Wrap Studio">
+          <svg class="studio-spot__outline" viewBox="0 0 200 300" aria-hidden="true" focusable="false">
+            <g class="studio-spot__outline-skis"><path d="M72,12 C86,12 91,28 91,44 Q86,150 90,262 Q90,284 72,286 Q54,284 54,262 Q58,150 53,44 C53,28 58,12 72,12 Z"/><path d="M128,12 C142,12 147,28 147,44 Q142,150 146,262 Q146,284 128,286 Q110,284 110,262 Q114,150 109,44 C109,28 114,12 128,12 Z"/></g>
+            <g class="studio-spot__outline-board"><path d="M65,60 C65,30 80,25 100,25 C120,25 135,30 135,60 Q128,150 135,240 C135,270 120,275 100,275 C80,275 65,270 65,240 Q72,150 65,60 Z"/></g>
+          </svg>
         </div>
       </div>
     </div>
@@ -295,34 +297,19 @@
   });
 })();
 
-// Photorealistic studio ski/snowboard showcase (bindings-up close-up -> expands smoothly to full skis on hover/tap)
+// Wrap Studio showcase: plain ski/snowboard outline; chips switch the outline and the CTA preset
 const SPOT_PRESETS = {
-  karbon: { img: 'media/spot-karbon.jpg', alt: 'Ödzzi — Karbon Hexa + CHAMONIX 26', href: 'produkt.html?wzor=karbon-hexa&studio=1&txt=CHAMONIX+26&tdir=vertical&font=Anton&tpos=28' },
-  snowboard: { img: 'media/spot-snowboard.jpg', alt: 'Ödzzi — Après Sunset Snowboard + POWDER', href: 'produkt.html?typ=snowboard&wzor=apres-sunset&studio=1&txt=POWDER&tdir=horizontal&font=Bebas+Neue&tpos=22' },
-  redline: { img: 'media/spot-redline.jpg', alt: 'Ödzzi — Red Line + ÖDZZI PRO', href: 'produkt.html?wzor=red-line&studio=1&txt=%C3%96DZZI+PRO&tdir=vertical&font=Oswald&tpos=26' },
-  forest: { img: 'media/spot-forest.jpg', alt: 'Ödzzi — Leśny Duch Mat + FREERIDE', href: 'produkt.html?wzor=lesny-duch&studio=1&fin=1&txt=FREERIDE&tdir=vertical&font=Montserrat&tpos=28' },
+  karbon: { href: 'produkt.html?wzor=karbon-hexa&studio=1&txt=CHAMONIX+26&tdir=vertical&font=Anton&tpos=28' },
+  snowboard: { href: 'produkt.html?typ=snowboard&wzor=apres-sunset&studio=1&txt=POWDER&tdir=horizontal&font=Bebas+Neue&tpos=22' },
+  redline: { href: 'produkt.html?wzor=red-line&studio=1&txt=%C3%96DZZI+PRO&tdir=vertical&font=Oswald&tpos=26' },
+  forest: { href: 'produkt.html?wzor=lesny-duch&studio=1&fin=1&txt=FREERIDE&tdir=vertical&font=Montserrat&tpos=28' },
 };
 
 function renderSpotShowcase(key) {
   const stage = document.getElementById('spot-stage');
-  const img = document.getElementById('spot-img');
   const cta = document.getElementById('spot-cta');
   const p = SPOT_PRESETS[key] || SPOT_PRESETS.karbon;
-  if (img) {
-    img.classList.add('is-swapping');
-    const nextSrc = p.img;
-    const swap = () => {
-      img.src = nextSrc;
-      img.alt = p.alt;
-      requestAnimationFrame(() => img.classList.remove('is-swapping'));
-    };
-    if (img.getAttribute('src') === nextSrc) img.classList.remove('is-swapping');
-    else setTimeout(swap, 120);
-  }
-  if (stage) {
-    stage.classList.remove('is-expanded');
-    stage.setAttribute('aria-pressed', 'false');
-  }
+  if (stage) stage.classList.toggle('is-board', key === 'snowboard');
   if (cta) {
     const u = new URL(p.href, location.href);
     if (typeof LANG !== 'undefined' && LANG !== 'pl') u.searchParams.set('lang', LANG);
@@ -336,36 +323,6 @@ document.querySelectorAll('[data-spot-preset]').forEach((btn) => {
     renderSpotShowcase(btn.dataset.spotPreset);
   });
 });
-
-(function initSpotExpand() {
-  const stage = document.getElementById('spot-stage');
-  if (!stage) return;
-  const isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
-  const hintKey = isTouch ? 'site.home.spot_tap_hint' : 'site.home.spot_hover_hint';
-  const hintEl = stage.querySelector('.studio-spot__hint');
-  if (isTouch) {
-    stage.setAttribute('data-ta', `aria-label:${hintKey}`);
-    if (hintEl) hintEl.setAttribute('data-t', hintKey);
-  }
-  const syncHint = () => {
-    if (typeof t !== 'function') return;
-    const lbl = t(hintKey);
-    if (lbl && lbl !== hintKey) {
-      stage.setAttribute('aria-label', lbl);
-      if (hintEl) hintEl.textContent = lbl;
-    }
-  };
-  if (window.i18nReady && typeof window.i18nReady.then === 'function') window.i18nReady.then(syncHint);
-  else syncHint();
-  const toggle = () => {
-    const on = stage.classList.toggle('is-expanded');
-    stage.setAttribute('aria-pressed', String(on));
-  };
-  stage.addEventListener('click', toggle);
-  stage.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
-  });
-})();
 
 // Full-width banners: the design tile (default palette) + its name in the current language
 const BANNERS = [['red-line'], ['kropka-nad-o'], ['lesny-duch'], ['szachownica'], ['apres-sunset', 'snowboard'], ['prad-zmienny']];

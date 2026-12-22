@@ -111,10 +111,6 @@
       class="odzzi-studio-spot"
       data-odzzi-spot
       data-root="{{ root_base }}"
-      data-img-karbon="{{ 'odzzi-spot-karbon.jpg' | asset_url }}"
-      data-img-snowboard="{{ 'odzzi-spot-snowboard.jpg' | asset_url }}"
-      data-img-redline="{{ 'odzzi-spot-redline.jpg' | asset_url }}"
-      data-img-forest="{{ 'odzzi-spot-forest.jpg' | asset_url }}"
     >
       <div class="odzzi-studio-spot__copy">
         <span class="odzzi-studio-spot__kicker">{{ st_kicker | escape }}</span>
@@ -133,9 +129,11 @@
           </a>
         </div>
       </div>
-      <div class="odzzi-studio-spot__stage" data-sp-stage tabindex="0" role="button" aria-pressed="false" aria-label="{{ 'odzzi.home.spot_hover_hint' | t | escape }}" data-lbl-hover="{{ 'odzzi.home.spot_hover_hint' | t | escape }}" data-lbl-tap="{{ 'odzzi.home.spot_tap_hint' | t | escape }}">
-        <img class="odzzi-studio-spot__img" data-sp-img src="{{ 'odzzi-spot-karbon.jpg' | asset_url }}" alt="Ödzzi Wrap Studio" width="832" height="1248" loading="lazy">
-        <span class="odzzi-studio-spot__hint" data-sp-hint>{{ 'odzzi.home.spot_hover_hint' | t | escape }}</span>
+      <div class="odzzi-studio-spot__stage" data-sp-stage role="img" aria-label="Ödzzi Wrap Studio">
+        <svg class="odzzi-studio-spot__outline" viewBox="0 0 200 300" aria-hidden="true" focusable="false">
+            <g class="odzzi-studio-spot__outline-skis"><path d="M72,12 C86,12 91,28 91,44 Q86,150 90,262 Q90,284 72,286 Q54,284 54,262 Q58,150 53,44 C53,28 58,12 72,12 Z"/><path d="M128,12 C142,12 147,28 147,44 Q142,150 146,262 Q146,284 128,286 Q110,284 110,262 Q114,150 109,44 C109,28 114,12 128,12 Z"/></g>
+            <g class="odzzi-studio-spot__outline-board"><path d="M65,60 C65,30 80,25 100,25 C120,25 135,30 135,60 Q128,150 135,240 C135,270 120,275 100,275 C80,275 65,270 65,240 Q72,150 65,60 Z"/></g>
+          </svg>
       </div>
     </div>
 
@@ -168,29 +166,17 @@
   var box = document.currentScript && document.currentScript.previousElementSibling && document.currentScript.previousElementSibling.querySelector('[data-odzzi-spot]');
   if (!box) return;
   var stage = box.querySelector('[data-sp-stage]');
-  var img = box.querySelector('[data-sp-img]');
   var cta = box.querySelector('[data-sp-cta]');
   var root = box.dataset.root || '/';
   var presets = {
-    karbon: { img: box.dataset.imgKarbon, alt: 'Ödzzi — Karbon Hexa + CHAMONIX 26', path: 'products/karbon-hexa?studio=1&txt=CHAMONIX+26&tdir=vertical&font=Anton&tpos=28' },
-    snowboard: { img: box.dataset.imgSnowboard, alt: 'Ödzzi — Après Sunset Snowboard + POWDER', path: 'products/apres-sunset?typ=snowboard&studio=1&txt=POWDER&tdir=horizontal&font=Bebas+Neue&tpos=22' },
-    redline: { img: box.dataset.imgRedline, alt: 'Ödzzi — Red Line + ÖDZZI PRO', path: 'products/red-line?studio=1&txt=%C3%96DZZI+PRO&tdir=vertical&font=Oswald&tpos=26' },
-    forest: { img: box.dataset.imgForest, alt: 'Ödzzi — Leśny Duch Mat + FREERIDE', path: 'products/lesny-duch?studio=1&fin=1&txt=FREERIDE&tdir=vertical&font=Montserrat&tpos=28' }
+    karbon: { path: 'products/karbon-hexa?studio=1&txt=CHAMONIX+26&tdir=vertical&font=Anton&tpos=28' },
+    snowboard: { path: 'products/apres-sunset?typ=snowboard&studio=1&txt=POWDER&tdir=horizontal&font=Bebas+Neue&tpos=22' },
+    redline: { path: 'products/red-line?studio=1&txt=%C3%96DZZI+PRO&tdir=vertical&font=Oswald&tpos=26' },
+    forest: { path: 'products/lesny-duch?studio=1&fin=1&txt=FREERIDE&tdir=vertical&font=Montserrat&tpos=28' }
   };
   function draw(key) {
     var p = presets[key] || presets.karbon;
-    if (img && p.img) {
-      img.classList.add('is-swapping');
-      setTimeout(function() {
-        img.src = p.img;
-        img.alt = p.alt;
-        requestAnimationFrame(function() { img.classList.remove('is-swapping'); });
-      }, 110);
-    }
-    if (stage) {
-      stage.classList.remove('is-expanded');
-      stage.setAttribute('aria-pressed', 'false');
-    }
+    if (stage) stage.classList.toggle('is-board', key === 'snowboard');
     if (cta) cta.setAttribute('href', root + p.path);
   }
   box.querySelectorAll('[data-sp-key]').forEach(function(btn) {
@@ -199,21 +185,6 @@
       draw(btn.dataset.spKey);
     });
   });
-  if (stage) {
-    if (window.matchMedia && window.matchMedia('(hover: none)').matches && stage.dataset.lblTap) {
-      stage.setAttribute('aria-label', stage.dataset.lblTap);
-      var hintEl = stage.querySelector('[data-sp-hint]');
-      if (hintEl) hintEl.textContent = stage.dataset.lblTap;
-    }
-    var toggle = function() {
-      var on = stage.classList.toggle('is-expanded');
-      stage.setAttribute('aria-pressed', String(on));
-    };
-    stage.addEventListener('click', toggle);
-    stage.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
-    });
-  }
 })();
 </script>
 {%- endunless -%}
