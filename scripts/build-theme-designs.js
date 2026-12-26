@@ -32,7 +32,9 @@ for (const d of designs) {
   const svg = fs.readFileSync(path.join(root, 'content/designs', d.file), 'utf8').trim();
   if (!svg.startsWith('<svg') || !svg.includes(`viewBox="0 0 ${d.tile.w} ${d.tile.h}"`)) throw new Error(`${d.file}: viewBox does not match tile ${d.tile.w}x${d.tile.h}`);
   if (/\{[{%]/.test(svg)) throw new Error(`${d.file}: contains Liquid syntax`);
-  if (/<script|<style|<image|href=/i.test(svg)) throw new Error(`${d.file}: only plain shapes are allowed`);
+  // one embedded webp photo is fine (shown in the design's own colours), nothing external
+  const shapes = svg.replace(/<image [^>]*href="data:image[/]webp;base64,[A-Za-z0-9+/=]+"[/]>/, '');
+  if (/<script|<style|<image|href=/i.test(shapes)) throw new Error(`${d.file}: only plain shapes are allowed`);
   for (const k of ['pl', 'en', 'de', 'fr', 'it']) if (!d.name[k] || /["'<>&{}|]/.test(d.name[k])) throw new Error(`${d.id}: missing or unsafe ${k} name`);
   tiles[d.id] = svg;
 }

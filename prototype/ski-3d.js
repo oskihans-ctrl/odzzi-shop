@@ -977,7 +977,8 @@ async function renderTopsheetCanvas(state, skiSide = 'both') {
   const inner = tileSvg
     .replace(/^[\s\S]*?<svg[^>]*>/, '')
     .replace(/<\/svg>\s*$/, '')
-    .replace(/var\(--c([123])\)/g, (m, n) => safeCols[n - 1]);
+    .replace(/var\(--c([123])\)/g, (m, n) => safeCols[n - 1])
+    .replace(/<image[^>]*>/, (m) => (safeCols.every((x, i) => tileSvg.includes(`--c${i + 1}:${x.toLowerCase()}`)) ? m : '')); // photo layer: own colours only (see designTile)
   const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${tile.w}" height="${tile.h}" viewBox="0 0 ${tile.w} ${tile.h}">${inner}</svg>`;
 
   // Physical millimeter-to-canvas densities (compensates for anamorphic canvas UV stretch on 3D mesh!)

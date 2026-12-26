@@ -86,7 +86,8 @@
   const TILE_SCALE = .58; // preview units per tile unit
   function designTile(svg, colours) { // inner markup of the tile with the zone colours filled in (anything but #rrggbb → black)
     const c = colours.map((x) => (HEX.test(x) ? x : '#000000'));
-    return svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/var\(--c([123])\)/g, (m, n) => c[n - 1]);
+    return svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/var\(--c([123])\)/g, (m, n) => c[n - 1])
+      .replace(/<image[^>]*>/, (m) => (c.every((x, i) => svg.includes(`--c${i + 1}:${x.toLowerCase()}`)) ? m : '')); // a photo layer only fits the design's own colours
   }
   function designPattern(id, svg, tile, colours) { // tile = { w, h, fit? } from designs.json
     // fit: a full-length artwork (tip at the top) stretched once over the ski/board box instead of a repeating tile
@@ -1056,6 +1057,9 @@
     same(designTile(tile, ['#aaaaaa', '#bbbbbb', '#cccccc']), '<rect fill="#aaaaaa"/><path stroke="#cccccc" fill="#bbbbbb"/><circle fill="#aaaaaa"/>', 'designTile recolour');
     console.assert(!/var\(|<svg|style=/.test(designTile(tile, ['#aaaaaa', '#bbbbbb', '#cccccc'])), 'designTile leaves a variable or the outer svg');
     console.assert(!designTile(tile, ['"/><script>', '#bbb', 'red']).includes('<script'), 'designTile accepts a non-hex colour');
+    const photo = '<svg style="--c1:#aaaaaa;--c2:#bbbbbb;--c3:#cccccc"><rect fill="var(--c1)"/><image href="data:,"/></svg>';
+    same(designTile(photo, ['#AAAAAA', '#bbbbbb', '#cccccc']), '<rect fill="#AAAAAA"/><image href="data:,"/>', 'designTile keeps the photo in its own colours');
+    same(designTile(photo, ['#111111', '#bbbbbb', '#cccccc']), '<rect fill="#111111"/>', 'designTile drops the photo when recoloured');
     console.assert(designPattern('f', tile, { w: 120, h: 1700, fit: true }, ['#aaaaaa', '#bbbbbb', '#cccccc']).startsWith('<pattern id="f" width="1" height="1" patternUnits="objectBoundingBox"'), 'designPattern fit');
     const pat = designPattern('p', tile, { w: 120, h: 80 }, ['#aaaaaa', '#bbbbbb', '#cccccc']);
     console.assert(pat.startsWith(`<pattern id="p" width="${120 * TILE_SCALE}" height="${80 * TILE_SCALE}" viewBox="0 0 120 80" patternUnits="userSpaceOnUse">`) && pat.endsWith('</pattern>'), 'designPattern');
