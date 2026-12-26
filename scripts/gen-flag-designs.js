@@ -84,22 +84,18 @@ function buildGb() {
 }
 
 function buildGr() {
-  // 9 equal stripes across full 120 width (official Greek 5:9 canton ratio)
+  // Whole-ski layout: 9 lengthwise stripes run the full length, the canton spans the full ski width at the tip
+  // with a big centred white cross (arm 24 = 1/5 of the width), so the flag reads on the whole ski.
   const sw = W / 9;
-  const cw = sw * 5; // 66.67 (stripes 0..4)
+  const cantonH = 520;
+  const arm = 24;
   let s = `<rect width="${W}" height="${H}" fill="var(--c1)"/>`;
   for (let i = 1; i < 9; i += 2) {
     s += `<rect x="${fmt2(i * sw)}" y="0" width="${fmt2(sw)}" height="${H}" fill="var(--c2)"/>`;
   }
-  // Blue canton covering first 5 stripes at tip (y=0..250) with centered full-width white cross (arm = 1 stripe)
-  // Exact 5x5 square cross (66.67 x 66.67) spanning full canton width, centered at x = cw/2 (33.33),
-  // with 2 stripes (26.67) blue margin below the horizontal bar
-  const crossBot = 250;
-  const barY = crossBot - 3 * sw; // 210..223.33
-  const vX = 2 * sw;              // 26.67..40 (exact center of 5 stripes!)
-  s += `<rect x="0" y="0" width="${fmt2(cw)}" height="${fmt2(crossBot)}" fill="var(--c1)"/>`;
-  s += `<rect x="${fmt2(vX)}" y="${fmt2(barY - 2 * sw)}" width="${fmt2(sw)}" height="${fmt2(cw)}" fill="var(--c2)"/>`;
-  s += `<rect x="0" y="${fmt2(barY)}" width="${fmt2(cw)}" height="${fmt2(sw)}" fill="var(--c2)"/>`;
+  s += `<rect x="0" y="0" width="${W}" height="${cantonH}" fill="var(--c1)"/>`;
+  s += `<rect x="${(W - arm) / 2}" y="0" width="${arm}" height="${cantonH}" fill="var(--c2)"/>`;
+  s += `<rect x="0" y="${cantonH / 2 - arm / 2}" width="${W}" height="${arm}" fill="var(--c2)"/>`;
   return s;
 }
 
@@ -485,7 +481,6 @@ for (const f of FLAGS) {
 
 // Update designs.json (preserving existing non-flag designs in order, adding/updating flag entries after them)
 const existing = JSON.parse(fs.readFileSync(DESIGNS_JSON, 'utf8'));
-const nonFlags = existing.filter((d) => d.theme !== 'flags' && !d.id.startsWith('flaga-'));
 const flagEntries = FLAGS.map((f) => ({
   id: `flaga-${f.iso}`,
   file: `flaga-${f.iso}.svg`,
@@ -497,6 +492,9 @@ const flagEntries = FLAGS.map((f) => ({
   suits: ['ski', 'snowboard'],
 }));
 
-const nextDesigns = [...nonFlags, ...flagEntries];
+// Keep designs.json order (import order = product order): replace flags in place, append only new ones
+const byId = new Map(flagEntries.map((e) => [e.id, e]));
+const nextDesigns = existing.map((d) => byId.get(d.id) || d);
+for (const e of flagEntries) if (!existing.some((d) => d.id === e.id)) nextDesigns.push(e);
 fs.writeFileSync(DESIGNS_JSON, JSON.stringify(nextDesigns, null, 2) + '\n', 'utf8');
 console.log(`ok: wrote ${FLAGS.length} flag SVGs (max ${maxKb.toFixed(1)} KB), updated designs.json (${nextDesigns.length} total designs)`);
