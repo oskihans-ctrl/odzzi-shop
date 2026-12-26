@@ -96,7 +96,7 @@
           if fit
             echo '<span class="dcard__shape"></span>'
           else
-            echo '<span class="dcard__shape odzzi-bg" style="' | append: bg | append: '"></span>'
+            echo '<span class="dcard__shape odzzi-bg" data-design="' | append: design_id | append: '" style="' | append: bg | append: '"></span>'
           endif
           echo '<svg class="dcard__line" viewBox="0 0 200 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true" data-c1="' | append: c1 | append: '">'
           if fit

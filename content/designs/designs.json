@@ -2126,5 +2126,37 @@
       "ski",
       "snowboard"
     ]
+  },
+  {
+    "id": "pizza",
+    "file": "pizza.svg",
+    "name": {
+      "pl": "Pizza",
+      "en": "Pizza",
+      "de": "Pizza",
+      "fr": "Pizza",
+      "it": "Pizza"
+    },
+    "theme": "food",
+    "tags": [
+      "food",
+      "pizza",
+      "playful",
+      "bold",
+      "park"
+    ],
+    "palette": {
+      "c1": "#eebb55",
+      "c2": "#b5301b",
+      "c3": "#3c7a2a"
+    },
+    "tile": {
+      "w": 200,
+      "h": 340
+    },
+    "suits": [
+      "ski",
+      "snowboard"
+    ]
   }
 ]

@@ -79,6 +79,7 @@
   {%- when 'flaga-tr' -%}{%- assign tw = 120 -%}{%- assign th = 1700 -%}
   {%- when 'panterka' -%}{%- assign tw = 603 -%}{%- assign th = 600 -%}
   {%- when 'chrom-lustro' -%}{%- assign tw = 120 -%}{%- assign th = 1700 -%}
+  {%- when 'pizza' -%}{%- assign tw = 200 -%}{%- assign th = 340 -%}
 {%- endcase -%}
 {%- if tw -%}
   background-image:url({{ 'odzzi-design-' | append: id | append: '.svg' | asset_url }});--tw:{{ tw }};--th:{{ th }}

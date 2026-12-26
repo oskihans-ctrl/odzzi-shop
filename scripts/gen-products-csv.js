@@ -145,6 +145,11 @@ const META = {
     body: '<p>Chrom jak lustro — srebrne refleksy i ostre odbicia światła na całej długości nart.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
     seo: 'Okleina na narty Chrom Lustro: lustrzany, chromowany wygląd z refleksami światła. Druk na wymiar pod Twój model.',
   },
+  'pizza': {
+    sku: 'PIZ',
+    body: '<p>Pepperoni, oliwki, bazylia i ciągnący się ser — pizza prosto z pieca, na całej długości nart.</p><p>Druk na wymiar pod Twoje narty — wybierasz wykończenie (połysk lub mat), resztę dopasujemy.</p>',
+    seo: 'Okleina na narty Pizza: pepperoni, oliwki, bazylia i roztopiony ser. Druk na wymiar pod Twój model.',
+  },
 };
 
 const CUSTOM_PRODUCT = {

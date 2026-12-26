@@ -293,6 +293,7 @@ a.cat:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(15, 23, 
 /* design tiles (content/designs): layout.js sets background-image, --tw and --th (tile size in px); --tk scales it */
 .tile-bg { --tk: 1; background-color: #888; background-repeat: repeat; background-size: calc(var(--tw, 120) * var(--tk) * 1px) calc(var(--th, 120) * var(--tk) * 1px); }
 .cat.tile-bg { --tk: .9; }
+.dcard__shape[data-design="pizza"] { --tk: .45; } /* 200 px tile on ~28 px skis: show the toppings, not one slice of salami */
 .banner.tile-bg { --tk: 1.5; }
 @media (max-width: 760px) { .banner.tile-bg { --tk: 1; } }
 
