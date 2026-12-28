@@ -12,12 +12,12 @@ const L = {
     ski: {
       legend: 'Ski shape', gear: 'Your skis', first: 'Classic', unknown: 'Not sure',
       dims: ['Length (cm)', 'Tip (mm)', 'Waist (mm)', 'Tail (mm)'],
-      submit: /ADD TO CART/i, badge: 'EXAMPLE', note: /Enter dimensions/i, prop: 'properties[Type]',
+      submit: /ADD TO CART/i, prop: 'properties[Type]',
     },
     board: {
       legend: 'Board shape', gear: 'Your snowboard', first: 'Twin', unknown: 'Not sure',
       dims: ['Length (cm)', 'Tip (mm)', 'Waist (mm)', 'Tail (mm)'],
-      submit: /ADD TO CART/i, badge: 'EXAMPLE', note: /Enter dimensions/i, prop: 'properties[Type]',
+      submit: /ADD TO CART/i, prop: 'properties[Type]',
     },
   },
   de: {
@@ -27,12 +27,12 @@ const L = {
     ski: {
       legend: 'Skiform', gear: 'Deine Ski', first: 'Classic', unknown: 'Weiß nicht',
       dims: ['Länge (cm)', 'Schaufel (mm)', 'Taille (mm)', 'Ende (mm)'],
-      submit: /IN DEN WARENKORB/i, badge: 'BEISPIEL', note: /Maße eingeben/i, prop: 'properties[Typ]',
+      submit: /IN DEN WARENKORB/i, prop: 'properties[Typ]',
     },
     board: {
       legend: 'Boardform', gear: 'Dein Snowboard', first: 'Twin', unknown: 'Weiß nicht',
       dims: ['Länge (cm)', 'Schaufel (mm)', 'Taille (mm)', 'Ende (mm)'],
-      submit: /IN DEN WARENKORB/i, badge: 'BEISPIEL', note: /Maße eingeben/i, prop: 'properties[Typ]',
+      submit: /IN DEN WARENKORB/i, prop: 'properties[Typ]',
     },
   },
 };
@@ -45,7 +45,7 @@ const plDiacritics = async (page) => ((await page.locator('body').innerText()).r
 
 async function assertProduct(page, kind, lang) {
   const E = L[lang][kind];
-  await expect(page.locator('#preview path').first()).toBeAttached(); // design tile loaded, preview + badge rendered
+  await expect(page.locator('#preview path').first()).toBeAttached(); // design tile loaded, preview rendered
   const n = kind === 'ski' ? 7 : 6;
   expect(await page.locator('html').getAttribute('lang'), `Konfigurator (${kind}, ${lang}) ma złe <html lang>.`).toBe(lang);
   await expect(page.locator('#shapes input')).toHaveCount(n);
@@ -58,8 +58,7 @@ async function assertProduct(page, kind, lang) {
   const dimLabels = await page.$$eval('#dims label, #config label', (els) => els.map((e) => e.innerText.trim()));
   for (const d of E.dims) expect(dimLabels, `Brak przetłumaczonej etykiety wymiaru „${d}” (${lang}).`).toContain(d);
   await expect(page.locator('#config').getByRole('button', { name: E.submit }), `Przycisk dodania do koszyka nie jest przetłumaczony (${lang}).`).toBeVisible();
-  expect((await page.locator('#preview-badge').innerText()).trim(), `Plakietka przykładu nie jest przetłumaczona (${lang}).`).toBe(E.badge);
-  expect((await page.locator('#preview-note').innerText()).trim(), `Podpowiedź podglądu nie jest przetłumaczona (${lang}).`).toMatch(E.note);
+  await expect(page.locator('#preview-note')).toHaveText(''); // no dimensions yet
   expect(await badLangLinks(page, lang), `Część linków wewnętrznych na produkcie (${kind}, ${lang}) gubi język.`).toEqual([]);
   expect(await plDiacritics(page), `Na stronie produktu (${kind}, ${lang}) została polska treść.`).toEqual([]);
 }

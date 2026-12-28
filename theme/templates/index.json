@@ -12,10 +12,7 @@
       }
     },
     "story": {
-      "type": "odzzi-home-story",
-      "settings": {
-        "part": "studio"
-      }
+      "type": "odzzi-home-story"
     },
     "tiles": {
       "type": "odzzi-category-tiles",
@@ -37,22 +34,14 @@
           "settings": {
             "design_id": "szczyt-formy"
           }
-        },
-        "tile_4": {
-          "type": "tile",
-          "settings": {
-            "design_id": "karbon-hexa"
-          }
         }
       },
       "block_order": [
         "tile_1",
         "tile_2",
-        "tile_3",
-        "tile_4"
+        "tile_3"
       ],
       "settings": {
-        "heading_size": "h2",
         "color_scheme": "scheme-1",
         "padding_top": 64,
         "padding_bottom": 64
@@ -64,37 +53,37 @@
         "banner_1": {
           "type": "banner",
           "settings": {
-            "design_id": "red-line"
+            "design_id": "pizza"
           }
         },
         "banner_2": {
           "type": "banner",
           "settings": {
-            "design_id": "kropka-nad-o"
+            "design_id": "panterka"
           }
         },
         "banner_3": {
           "type": "banner",
           "settings": {
-            "design_id": "lesny-duch"
+            "design_id": "alpejskie-trasy"
           }
         },
         "banner_4": {
           "type": "banner",
           "settings": {
-            "design_id": "szachownica"
+            "design_id": "lesny-duch"
           }
         },
         "banner_5": {
           "type": "banner",
           "settings": {
-            "design_id": "apres-sunset"
+            "design_id": "szachownica"
           }
         },
         "banner_6": {
           "type": "banner",
           "settings": {
-            "design_id": "prad-zmienny"
+            "design_id": "apres-sunset"
           }
         }
       },
@@ -110,17 +99,10 @@
         "button_link": "shopify://collections/all",
         "color_scheme": "scheme-1"
       }
-    },
-    "usp": {
-      "type": "odzzi-home-story",
-      "settings": {
-        "part": "usp"
-      }
     }
   },
   "order": [
     "hero",
-    "usp",
     "tiles",
     "story",
     "banners"

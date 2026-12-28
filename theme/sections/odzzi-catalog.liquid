@@ -18,22 +18,15 @@
     assign page_title = collection.title
   endif
   assign wm_style = 'font-family:var(--font-body-family);font-weight:700'
-  assign cta = 'odzzi.catalog.cta' | t | escape
   capture studio_url
     render 'odzzi-first-design-url'
   endcapture
   assign studio_url = studio_url | strip
 -%}
 <div class="odzzi-wrap odzzi-cat" data-odzzi-catalog>
-  <p class="odzzi-crumbs"><a href="{{ routes.root_url }}">{{ 'odzzi.chrome.nav.home' | t }}</a> / <span>{{ page_title | escape }}</span></p>
   <h1 class="odzzi-page-title">{{ page_title | escape }}</h1>
   {%- paginate collection.products by 250 -%}
     {%- liquid
-      assign n_all = 0
-      assign n_retro = 0
-      assign n_freeride = 0
-      assign n_dark = 0
-      assign n_flags = 0
       # "all" has no manual order; products were created in designs.json order, which is the prototype's order
       assign items = collection.products
       if collection.handle == 'all'
@@ -59,19 +52,6 @@
               assign groups = groups | append: ' flags'
             endif
           endfor
-          assign n_all = n_all | plus: 1
-          if groups contains 'retro'
-            assign n_retro = n_retro | plus: 1
-          endif
-          if groups contains 'freeride'
-            assign n_freeride = n_freeride | plus: 1
-          endif
-          if groups contains 'dark'
-            assign n_dark = n_dark | plus: 1
-          endif
-          if groups contains 'flags'
-            assign n_flags = n_flags | plus: 1
-          endif
           assign design_id = product.handle
           capture data
             render 'odzzi-design-data', id: design_id
@@ -107,14 +87,14 @@
             echo '<g class="dcard__sb"><clipPath id="fc-' | append: design_id | append: '-sb"><path d="' | append: sb | append: '"/></clipPath>'
             echo '<image href="' | append: art | append: '" x="62" y="10" width="76" height="420" preserveAspectRatio="none" clip-path="url(#fc-' | append: design_id | append: '-sb)"/></g>'
           endif
-          echo '<g fill="none" stroke="#0f172a" stroke-opacity=".09" stroke-width="1.2"><g class="dcard__ski"><path d="' | append: ski_a | append: '"/><path d="' | append: ski_b | append: '"/></g><g class="dcard__sb"><path d="' | append: sb | append: '"/></g></g>'
+          echo '<g fill="none" stroke="#252525" stroke-opacity=".09" stroke-width="1.2"><g class="dcard__ski"><path d="' | append: ski_a | append: '"/><path d="' | append: ski_b | append: '"/></g><g class="dcard__sb"><path d="' | append: sb | append: '"/></g></g>'
           echo '<g class="dcard__wm" fill-opacity=".68" text-anchor="middle" style="' | append: wm_style | append: '">'
           echo '<g class="dcard__ski" font-size="6.5" letter-spacing=".3"><text x="76" y="396">Ödzzi.</text><text x="124" y="396">Ödzzi.</text></g>'
           echo '<g class="dcard__sb" font-size="9" letter-spacing=".6"><text x="100" y="388">Ödzzi.</text></g></g>'
           echo '</svg></span>'
           assign name = product.title | escape
           echo '<span class="dcard__name">' | append: name | append: '</span>'
-          echo '<span class="dcard__sub">' | append: cta | append: '</span></a></li>'
+          echo '</a></li>'
         endfor
       endcapture
     -%}
@@ -122,22 +102,8 @@
       <div class="dfilters" role="group" aria-label="{{ page_title | escape }}" data-filters>
         {%- assign filter_ids = 'all,retro,freeride,dark,flags' | split: ',' -%}
         {%- for g in filter_ids -%}
-          {%- liquid
-            case g
-              when 'all'
-                assign cnt = n_all
-              when 'retro'
-                assign cnt = n_retro
-              when 'freeride'
-                assign cnt = n_freeride
-              when 'dark'
-                assign cnt = n_dark
-              else
-                assign cnt = n_flags
-            endcase
-            assign label_key = 'odzzi.catalog.filters.' | append: g
-          -%}
-          <button type="button" class="dchip{% if forloop.first %} is-active{% endif %}" data-filter="{{ g }}" aria-pressed="{{ forloop.first }}">{{ label_key | t }} <span>{{ cnt }}</span></button>
+          {%- assign label_key = 'odzzi.catalog.filters.' | append: g -%}
+          <button type="button" class="dchip{% if forloop.first %} is-active{% endif %}" data-filter="{{ g }}" aria-pressed="{{ forloop.first }}">{{ label_key | t }}</button>
         {%- endfor -%}
       </div>
       <div class="dequip">
@@ -150,11 +116,8 @@
         <a class="dcard dcard--studio" href="{{ studio_url }}?studio=1" data-card-link>
           <span class="dcard__tile">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-            <strong>{{ 'odzzi.catalog.studio_title' | t }}</strong>
-            <small>{{ 'odzzi.catalog.studio_sub' | t }}</small>
           </span>
-          <span class="dcard__name">{{ 'odzzi.catalog.studio_name' | t }}</span>
-          <span class="dcard__sub">{{ 'odzzi.catalog.studio_cta' | t }}</span>
+          <span class="dcard__name">{{ 'odzzi.catalog.studio_title' | t }}</span>
         </a>
       </li>
       {{- cards -}}
@@ -175,7 +138,7 @@
     root.querySelectorAll('[data-c1]').forEach((svg) => {
       const h = svg.dataset.c1.replace('#', '');
       const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) || 0);
-      svg.querySelector('.dcard__wm').setAttribute('fill', 0.299 * r + 0.587 * g + 0.114 * b > 152 ? '#0f172a' : '#ffffff');
+      svg.querySelector('.dcard__wm').setAttribute('fill', 0.299 * r + 0.587 * g + 0.114 * b > 152 ? '#252525' : '#ffffff');
     });
     root.querySelector('[data-filters]').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-filter]');

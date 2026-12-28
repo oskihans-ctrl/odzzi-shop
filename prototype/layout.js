@@ -53,7 +53,6 @@ window.odzziCartCount = getOdzziCartCount;
 window.refreshOdzziCartBadge = refreshOdzziCartBadge;
 
 const NAV = [
-  ['index.html', 'home'],
   ['wzory.html', 'designs'],
   ['produkt.html', 'skis'],
   ['produkt.html?typ=snowboard', 'snowboard'],
@@ -115,7 +114,7 @@ function buildChrome() {
     <div><h3>${t('site.footer.shop')}</h3><ul><li><a href="produkt.html">${t('site.nav.skis')}</a></li><li><a href="produkt.html?typ=snowboard">${t('site.nav.snowboard')}</a></li><li><a href="produkt.html?studio=1">${t('site.footer.custom')}</a></li><li><a href="wzory.html">${t('site.nav.designs')}</a></li></ul></div>
     <div><h3>${t('site.footer.help')}</h3><ul>${page('jak-nakleic')}${page('przewodnik-po-ksztaltach')}${page('co-w-paczce')}${page('wysylka-i-platnosci')}${page('faq')}${page('o-nas')}</ul></div>
   </div>
-  <p class="copy">${t('site.footer.copy')}</p>
+  <p class="copy">© ${new Date().getFullYear()} Ödzzi</p>
 </footer>`;
 
   document.getElementById('lang').addEventListener('change', (e) => {

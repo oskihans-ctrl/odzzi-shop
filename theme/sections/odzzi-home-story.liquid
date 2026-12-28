@@ -9,220 +9,47 @@
   if studio_href == blank
     assign studio_href = root_base | append: 'products/karbon-hexa?studio=1&txt=CHAMONIX+26&tdir=vertical&font=Anton&tpos=28'
   endif
-  assign usp1_t = section.settings.usp1_title
-  if usp1_t == blank
-    assign usp1_t = 'odzzi.home.usp1' | t
-  endif
-  assign usp1_s = section.settings.usp1_sub
-  if usp1_s == blank
-    assign usp1_s = 'odzzi.home.usp1b' | t
-  endif
-  assign usp2_t = section.settings.usp2_title
-  if usp2_t == blank
-    assign usp2_t = 'odzzi.home.usp2' | t
-  endif
-  assign usp2_s = section.settings.usp2_sub
-  if usp2_s == blank
-    assign usp2_s = 'odzzi.home.usp2b' | t
-  endif
-  assign usp3_t = section.settings.usp3_title
-  if usp3_t == blank
-    assign usp3_t = 'odzzi.home.usp4' | t
-  endif
-  assign usp3_s = section.settings.usp3_sub
-  if usp3_s == blank
-    assign usp3_s = 'odzzi.home.usp4b' | t
-  endif
-  assign usp4_t = section.settings.usp4_title
-  if usp4_t == blank
-    assign usp4_t = 'odzzi.home.usp3' | t
-  endif
-  assign usp4_s = section.settings.usp4_sub
-  if usp4_s == blank
-    assign usp4_s = 'odzzi.home.usp3b' | t
-  endif
-  assign st_kicker = section.settings.studio_kicker
-  if st_kicker == blank
-    assign st_kicker = 'odzzi.home.studio_kicker' | t
-  endif
   assign st_title = section.settings.studio_title
   if st_title == blank
     assign st_title = 'odzzi.home.studio_title' | t
-  endif
-  assign st_desc = section.settings.studio_desc
-  if st_desc == blank
-    assign st_desc = 'odzzi.home.studio_desc' | t
-  endif
-  assign st_pills = section.settings.studio_pills
-  if st_pills == blank
-    assign st_pills = 'odzzi.home.studio_pills' | t
   endif
   assign st_btn = section.settings.studio_btn
   if st_btn == blank
     assign st_btn = 'odzzi.home.studio_btn' | t
   endif
-  assign hw_title = section.settings.how_title
-  if hw_title == blank
-    assign hw_title = 'odzzi.home.how_title' | t
-  endif
-  assign s1_t = section.settings.step1_title
-  if s1_t == blank
-    assign s1_t = 'odzzi.home.step1_t' | t
-  endif
-  assign s1_d = section.settings.step1_desc
-  if s1_d == blank
-    assign s1_d = 'odzzi.home.step1_d' | t
-  endif
-  assign s2_t = section.settings.step2_title
-  if s2_t == blank
-    assign s2_t = 'odzzi.home.step2_t' | t
-  endif
-  assign s2_d = section.settings.step2_desc
-  if s2_d == blank
-    assign s2_d = 'odzzi.home.step2_d' | t
-  endif
-  assign s3_t = section.settings.step3_title
-  if s3_t == blank
-    assign s3_t = 'odzzi.home.step3_t' | t
-  endif
-  assign s3_d = section.settings.step3_desc
-  if s3_d == blank
-    assign s3_d = 'odzzi.home.step3_d' | t
-  endif
 -%}
 
-{%- assign part = section.settings.part | default: 'all' -%}
-{%- unless part == 'studio' -%}
-<div class="odzzi-usp">
-  <div class="page-width odzzi-usp__grid">
-    <div><strong>{{ usp1_t | escape }}</strong><span>{{ usp1_s | escape }}</span></div>
-    <div><strong>{{ usp2_t | escape }}</strong><span>{{ usp2_s | escape }}</span></div>
-    <div><strong>{{ usp3_t | escape }}</strong><span>{{ usp3_s | escape }}</span></div>
-    <div><strong>{{ usp4_t | escape }}</strong><span><a href="{{ root_base }}pages/jak-nakleic">{{ usp4_s | escape }}</a></span></div>
-  </div>
-</div>
-{%- endunless -%}
-
-{%- unless part == 'usp' -%}
 <div class="odzzi-home-story color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width">
     <div class="odzzi-studio-band">
-    <div
-      class="odzzi-studio-spot"
-      data-odzzi-spot
-      data-root="{{ root_base }}"
-    >
-      <div class="odzzi-studio-spot__copy">
-        <span class="odzzi-studio-spot__kicker">{{ st_kicker | escape }}</span>
-        <h2>{{ st_title | escape }}</h2>
-        <p>{{ st_desc | escape }}</p>
-        <div class="odzzi-studio-spot__presets" role="group" aria-label="{{ 'odzzi.home.preset_group' | t | escape }}">
-          <button type="button" class="odzzi-studio-spot__chip is-active" data-sp-key="karbon">{{ 'odzzi.home.preset_karbon' | t | escape }}</button>
-          <button type="button" class="odzzi-studio-spot__chip" data-sp-key="snowboard">{{ 'odzzi.home.snowboard' | t | escape }}</button>
-          <button type="button" class="odzzi-studio-spot__chip" data-sp-key="redline">Red Line</button>
-          <button type="button" class="odzzi-studio-spot__chip" data-sp-key="forest">{{ 'odzzi.home.preset_forest' | t | escape }}</button>
+      <div class="odzzi-studio-spot">
+        <div class="odzzi-studio-spot__copy">
+          <h2>{{ st_title | escape }}</h2>
+          <div class="odzzi-studio-spot__cta">
+            <a class="odzzi-hero__btn odzzi-hero__btn--accent" href="{{ studio_href }}">{{ st_btn | escape }}</a>
+          </div>
         </div>
-        <p class="odzzi-studio-spot__pills">{{ st_pills | escape }}</p>
-        <div class="odzzi-studio-spot__cta">
-          <a class="odzzi-hero__btn odzzi-hero__btn--accent" data-sp-cta href="{{ studio_href }}">
-            {{- st_btn | escape -}}
-          </a>
-        </div>
-      </div>
-      <div class="odzzi-studio-spot__stage" data-sp-stage role="img" aria-label="Ödzzi Wrap Studio">
-        <svg class="odzzi-studio-spot__outline" viewBox="0 0 200 300" aria-hidden="true" focusable="false">
-            <g class="odzzi-studio-spot__outline-skis"><path d="M72,12 C86,12 91,28 91,44 Q86,150 90,262 Q90,284 72,286 Q54,284 54,262 Q58,150 53,44 C53,28 58,12 72,12 Z"/><path d="M128,12 C142,12 147,28 147,44 Q142,150 146,262 Q146,284 128,286 Q110,284 110,262 Q114,150 109,44 C109,28 114,12 128,12 Z"/></g>
-            <g class="odzzi-studio-spot__outline-board"><path d="M65,60 C65,30 80,25 100,25 C120,25 135,30 135,60 Q128,150 135,240 C135,270 120,275 100,275 C80,275 65,270 65,240 Q72,150 65,60 Z"/></g>
+        <div class="odzzi-studio-spot__stage" aria-hidden="true">
+          <svg class="odzzi-studio-spot__outline" viewBox="0 0 200 300" focusable="false">
+            <path d="M72,12 C86,12 91,28 91,44 Q86,150 90,262 Q90,284 72,286 Q54,284 54,262 Q58,150 53,44 C53,28 58,12 72,12 Z"/><path d="M128,12 C142,12 147,28 147,44 Q142,150 146,262 Q146,284 128,286 Q110,284 110,262 Q114,150 109,44 C109,28 114,12 128,12 Z"/>
           </svg>
+        </div>
       </div>
-    </div>
-
-    </div>
-    <div class="odzzi-howto-wrap">
-      <h2 class="odzzi-tiles__title">{{ hw_title | escape }}</h2>
-      <ol class="odzzi-howto">
-        <li>
-          <span class="odzzi-howto__num">01</span>
-          <h3>{{ s1_t | escape }}</h3>
-          <p>{{ s1_d | escape }}</p>
-        </li>
-        <li>
-          <span class="odzzi-howto__num">02</span>
-          <h3>{{ s2_t | escape }}</h3>
-          <p>{{ s2_d | escape }}</p>
-        </li>
-        <li>
-          <span class="odzzi-howto__num">03</span>
-          <h3>{{ s3_t | escape }}</h3>
-          <p>{{ s3_d | escape }}</p>
-        </li>
-      </ol>
     </div>
   </div>
 </div>
 
-<script>
-(function() {
-  var box = document.currentScript && document.currentScript.previousElementSibling && document.currentScript.previousElementSibling.querySelector('[data-odzzi-spot]');
-  if (!box) return;
-  var stage = box.querySelector('[data-sp-stage]');
-  var cta = box.querySelector('[data-sp-cta]');
-  var root = box.dataset.root || '/';
-  var presets = {
-    karbon: { path: 'products/karbon-hexa?studio=1&txt=CHAMONIX+26&tdir=vertical&font=Anton&tpos=28' },
-    snowboard: { path: 'products/apres-sunset?typ=snowboard&studio=1&txt=POWDER&tdir=horizontal&font=Bebas+Neue&tpos=22' },
-    redline: { path: 'products/red-line?studio=1&txt=%C3%96DZZI+PRO&tdir=vertical&font=Oswald&tpos=26' },
-    forest: { path: 'products/lesny-duch?studio=1&fin=1&txt=FREERIDE&tdir=vertical&font=Montserrat&tpos=28' }
-  };
-  function draw(key) {
-    var p = presets[key] || presets.karbon;
-    if (stage) stage.classList.toggle('is-board', key === 'snowboard');
-    if (cta) cta.setAttribute('href', root + p.path);
-  }
-  box.querySelectorAll('[data-sp-key]').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      box.querySelectorAll('[data-sp-key]').forEach(function(b) { b.classList.toggle('is-active', b === btn); });
-      draw(btn.dataset.spKey);
-    });
-  });
-})();
-</script>
-{%- endunless -%}
-
 {% schema %}
 {
-  "name": "Ödzzi USP & Wrap Studio",
+  "name": "Ödzzi Wrap Studio",
   "tag": "section",
   "class": "section",
   "settings": [
-    { "type": "text", "id": "usp1_title", "label": "USP 1 title (blank = localized)" },
-    { "type": "text", "id": "usp1_sub", "label": "USP 1 subtitle (blank = localized)" },
-    { "type": "text", "id": "usp2_title", "label": "USP 2 title (blank = localized)" },
-    { "type": "text", "id": "usp2_sub", "label": "USP 2 subtitle (blank = localized)" },
-    { "type": "text", "id": "usp3_title", "label": "USP 3 title (blank = localized)" },
-    { "type": "text", "id": "usp3_sub", "label": "USP 3 subtitle (blank = localized)" },
-    { "type": "text", "id": "usp4_title", "label": "USP 4 title (blank = localized)" },
-    { "type": "text", "id": "usp4_sub", "label": "USP 4 subtitle (blank = localized)" },
-    { "type": "text", "id": "studio_kicker", "label": "Wrap Studio kicker (blank = localized)" },
-    { "type": "text", "id": "studio_title", "label": "Wrap Studio heading (blank = localized)" },
-    { "type": "textarea", "id": "studio_desc", "label": "Wrap Studio description (blank = localized)" },
-    { "type": "text", "id": "studio_pills", "label": "Wrap Studio feature line (blank = localized)" },
-    { "type": "text", "id": "studio_btn", "label": "Wrap Studio button label (blank = localized)" },
-    { "type": "url", "id": "studio_link", "label": "Wrap Studio link (optional)" },
-    { "type": "text", "id": "how_title", "label": "How it works heading (blank = localized)" },
-    { "type": "text", "id": "step1_title", "label": "Step 1 title (blank = localized)" },
-    { "type": "textarea", "id": "step1_desc", "label": "Step 1 text (blank = localized)" },
-    { "type": "text", "id": "step2_title", "label": "Step 2 title (blank = localized)" },
-    { "type": "textarea", "id": "step2_desc", "label": "Step 2 text (blank = localized)" },
-    { "type": "text", "id": "step3_title", "label": "Step 3 title (blank = localized)" },
-    { "type": "textarea", "id": "step3_desc", "label": "Step 3 text (blank = localized)" },
-    { "type": "select", "id": "part", "label": "Show", "options": [ { "value": "all", "label": "USP + Wrap Studio + How it works" }, { "value": "usp", "label": "USP strip only" }, { "value": "studio", "label": "Wrap Studio + How it works only" } ], "default": "all" },
+    { "type": "text", "id": "studio_title", "label": "Heading (blank = localized)" },
+    { "type": "text", "id": "studio_btn", "label": "Button label (blank = localized)" },
+    { "type": "url", "id": "studio_link", "label": "Button link (optional)" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
   ],
-  "presets": [
-    {
-      "name": "Ödzzi USP & Wrap Studio"
-    }
-  ]
+  "presets": [{ "name": "Ödzzi Wrap Studio" }]
 }
 {% endschema %}

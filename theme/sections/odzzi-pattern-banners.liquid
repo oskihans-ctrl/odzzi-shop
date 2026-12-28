@@ -1,6 +1,7 @@
 {{ 'odzzi.css' | asset_url | stylesheet_tag }}
 
 <div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width odzzi-banners">
   {%- for block in section.blocks -%}
     {%- liquid
       assign design_id = block.settings.design_id
@@ -38,20 +39,14 @@
         <span class="odzzi-media odzzi-ph--{{ forloop.index0 | modulo: 6 }}"></span>
       {%- endif -%}
       <h2 class="odzzi-banner__title">{{ title | escape }}</h2>
-      {%- assign b_lbl = block.settings.button_label -%}
-      {%- if b_lbl == blank -%}
-        {%- assign b_lbl = 'odzzi.home.buy' | t -%}
-      {%- endif -%}
-      {%- if b_lbl != blank -%}
-        <span class="odzzi-banner__btn">{{ b_lbl | escape }}</span>
-      {%- endif -%}
     {%- endcapture -%}
     {%- if link != blank -%}
-      <a class="odzzi-banner" href="{{ link }}" {{ block.shopify_attributes }}>{{ banner_inner }}</a>
+      <a class="odzzi-banner" data-design="{{ design_id }}" href="{{ link }}" {{ block.shopify_attributes }}>{{ banner_inner }}</a>
     {%- else -%}
       <div class="odzzi-banner" {{ block.shopify_attributes }}>{{ banner_inner }}</div>
     {%- endif -%}
   {%- endfor -%}
+  </div>
 
   {%- assign more_lbl = section.settings.button_label -%}
   {%- if more_lbl == blank -%}
@@ -99,7 +94,7 @@
           "type": "image_picker",
           "id": "image",
           "label": "Image",
-          "info": "Shown at about 2.4:1. Without an image the design below is shown."
+          "info": "Shown at 16:9. Without an image the design below is shown."
         },
         {
           "type": "select",
@@ -189,11 +184,6 @@
           "info": "Empty = design name in the shop language."
         },
         {
-          "type": "text",
-          "id": "button_label",
-          "label": "Button label (blank = localized)"
-        },
-        {
           "type": "url",
           "id": "link",
           "label": "Link",
@@ -206,12 +196,12 @@
     {
       "name": "Ödzzi pattern banners",
       "blocks": [
-        { "type": "banner", "settings": { "design_id": "red-line", "button_label": "Zobacz" } },
-        { "type": "banner", "settings": { "design_id": "kropka-nad-o", "button_label": "Zobacz" } },
-        { "type": "banner", "settings": { "design_id": "lesny-duch", "button_label": "Zobacz" } },
-        { "type": "banner", "settings": { "design_id": "szachownica", "button_label": "Zobacz" } },
-        { "type": "banner", "settings": { "design_id": "apres-sunset", "button_label": "Zobacz" } },
-        { "type": "banner", "settings": { "design_id": "prad-zmienny", "button_label": "Zobacz" } }
+        { "type": "banner", "settings": { "design_id": "red-line" } },
+        { "type": "banner", "settings": { "design_id": "kropka-nad-o" } },
+        { "type": "banner", "settings": { "design_id": "lesny-duch" } },
+        { "type": "banner", "settings": { "design_id": "szachownica" } },
+        { "type": "banner", "settings": { "design_id": "apres-sunset" } },
+        { "type": "banner", "settings": { "design_id": "prad-zmienny" } }
       ]
     }
   ]

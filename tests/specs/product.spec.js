@@ -170,11 +170,7 @@ for (const [type, T] of Object.entries(TYPES)) {
     test('podgląd: liczba desek, przykładowy podgląd tylko przy pustych wymiarach', async ({ page }) => {
       await expect(page.locator('#preview clipPath'), `Podgląd ${type === 'ski' ? 'nart powinien mieć 2 deski (para)' : 'snowboardu powinien mieć 1 deskę'}.`).toHaveCount(T.boards);
       await expect(page.locator('#preview g[clip-path]')).toHaveCount(T.boards);
-      await expect(page.locator('#preview-badge'), 'Przy pustych wymiarach podgląd nie jest oznaczony jako przykładowy.').toBeVisible();
-      expect((await page.locator('#preview-badge').innerText()).trim(), 'Plakietka nie mówi, że podgląd jest przykładem.').toMatch(/przykład/i);
-      const note = (await page.locator('#preview-note').innerText()).trim();
-      expect(note, 'Przy pustych wymiarach użytkownik nie dostaje podpowiedzi, że ma wpisać wymiary.').toMatch(/wpisz wymiary/i);
-      expect(note, 'Pusty podgląd nadal podaje przykładowe wymiary.').not.toContain(' cm');
+      await expect(page.locator('#preview-note')).toHaveText('');
       expect(await page.locator('#preview').innerHTML()).not.toMatch(/NaN|undefined/);
       const pieces = await page.$$eval('#preview clipPath', (cs) => cs.map((c) => c.querySelectorAll('path').length));
       expect(pieces, 'Każda deska na podglądzie nie składa się z 2 części (połówka + odbicie).').toEqual(Array(T.boards).fill(2));
@@ -188,7 +184,6 @@ for (const [type, T] of Object.entries(TYPES)) {
       const note = await page.locator('#preview-note').innerText();
       expect(note, 'Opis pod podglądem nie pokazuje wpisanych wymiarów.').toContain(`${T.alt.length} cm`);
       expect(note).toContain(`${T.alt.tip}-${T.alt.waist}-${T.alt.tail}`);
-      expect(note, 'Opis nadal mówi „przykład” mimo wpisanych wymiarów.').not.toMatch(/przykład/i);
       await expect(page.locator('#preview clipPath')).toHaveCount(T.boards);
       for (const k of DIMS) {
         const before = await previewD(page);
@@ -269,15 +264,13 @@ for (const [type, T] of Object.entries(TYPES)) {
         const msg = await errDims(page);
         expect(msg, `Użytkownik nie dostaje komunikatu błędu dla: ${name}.`).toMatch(re);
         expect(await invalid(page), `Zaznaczone jako błędne są złe pola (aria-invalid) — użytkownik czytnika ekranu/widzący czerwoną ramkę nie wie, które pole poprawić (${name}).`).toEqual([field]);
-        await expect(page.locator('#preview-badge'), 'Przy błędnych wymiarach podgląd nie wraca do przykładu.').toBeVisible();
-        expect(await page.locator('#preview-badge').innerText()).toMatch(/przykład/i);
-        expect(await page.locator('#preview-note').innerText(), 'Przy błędnych wymiarach podgląd nie wraca do podpowiedzi „wpisz wymiary”.').toMatch(/wpisz wymiary/i);
+        await expect(page.locator('#preview-note')).toHaveText('');
         expect(await page.locator('#preview').innerHTML()).not.toMatch(/NaN/);
         // fixing it clears the error
         await setDims(page, T.ok);
         expect(await errDims(page), 'Po poprawieniu wartości komunikat błędu nie znika.').toBe('');
         expect(await invalid(page)).toEqual([]);
-        await expect(page.locator('#preview-badge'), 'Po wpisaniu poprawnych wymiarów plakietka „przykład” zostaje.').toBeHidden();
+        await expect(page.locator('#preview-note')).not.toHaveText('');
       });
     }
 
@@ -294,7 +287,7 @@ for (const [type, T] of Object.entries(TYPES)) {
       const note = await page.locator('#preview-note').innerText();
       expect(note, 'Opis podglądu nie pokazuje długości z przecinkiem.').toContain(`${T.dec.length} cm`);
       expect(note, 'Opis podglądu nie pokazuje szerokości z przecinkiem.').toContain(`${T.dec.tip}-${T.dec.waist}-${T.dec.tail} mm`);
-      await expect(page.locator('#preview-badge')).toBeHidden();
+      await expect(page.locator('#preview-note')).not.toHaveText('');
       expect(await page.locator('#preview').innerHTML()).not.toMatch(/NaN|undefined/);
 
       // "12,5" (too short) must stay 12,5 and fail validation — never silently become 125 cm
@@ -302,13 +295,13 @@ for (const [type, T] of Object.entries(TYPES)) {
       await expect(page.locator('#length'), 'Pole zamieniło „12,5” na inną wartość.').toHaveValue('12,5');
       expect(await errDims(page), '„12,5” (za krótkie) nie wywołuje błędu długości.').toMatch(new RegExp(`${lMin}.{1,3}${lMax}`));
       expect(await invalid(page)).toEqual(['length']);
-      await expect(page.locator('#preview-badge'), 'Przy zbyt krótkiej długości podgląd nie jest oznaczony jako przykład.').toBeVisible();
+      await expect(page.locator('#preview-note')).toHaveText('');
       expect(await page.locator('#preview').innerHTML()).not.toMatch(/NaN/);
       // error clears as soon as the field is fixed
       await page.locator('#length').fill(T.dec.length);
       expect((await errDims(page)).trim(), 'Po poprawieniu długości błąd nie znika od razu.').toBe('');
       expect(await invalid(page)).toEqual([]);
-      await expect(page.locator('#preview-badge')).toBeHidden();
+      await expect(page.locator('#preview-note')).not.toHaveText('');
       // dot decimal is accepted too (shown with comma in PL)
       const dot = String(T.ok.tip + 0.5);
       await page.locator('#tip').fill(dot);
@@ -323,7 +316,7 @@ for (const [type, T] of Object.entries(TYPES)) {
       expect((await errDims(page)).trim(), 'Przy samym „88,5” (brak reszty wymiarów) nie ma komunikatu błędu.').not.toBe('');
       expect(await invalid(page), 'Puste wymiary nie są wskazane jako błędne.').toEqual(['length']);
       expect(await page.locator('#preview').innerHTML()).not.toMatch(/NaN/);
-      await expect(page.locator('#preview-badge')).toBeVisible();
+      await expect(page.locator('#preview-note')).toHaveText('');
     });
 
     test('wymiary: litery są przyjmowane w polu tekstowym, ale odrzucane walidacją z błędem', async ({ page }) => {
@@ -334,12 +327,12 @@ for (const [type, T] of Object.entries(TYPES)) {
       expect(msg, 'Litery w długości nie wywołują błędu walidacji.').not.toBe('');
       expect(msg).toMatch(new RegExp(`${lMin}.{1,3}${lMax}`));
       expect(await invalid(page)).toEqual(['length']);
-      await expect(page.locator('#preview-badge'), 'Przy literach w długości podgląd nie jest oznaczony jako przykład.').toBeVisible();
+      await expect(page.locator('#preview-note')).toHaveText('');
       expect(await page.locator('#preview').innerHTML()).not.toMatch(/NaN/);
       await page.locator('#length').fill(String(T.ok.length));
       expect((await errDims(page)).trim(), 'Po zastąpieniu liter liczbą błąd nie znika od razu.').toBe('');
       expect(await invalid(page)).toEqual([]);
-      await expect(page.locator('#preview-badge'), 'Po poprawieniu długości plakietka „przykład” zostaje.').toBeHidden();
+      await expect(page.locator('#preview-note')).not.toHaveText('');
     });
 
     // year
@@ -374,16 +367,14 @@ for (const [type, T] of Object.entries(TYPES)) {
       for (const k of DIMS) await expect(page.locator('#' + k), `Pole „${k}” nadal można edytować mimo „wymiary później”.`).toBeDisabled();
       expect(await errDims(page), 'Po zaznaczeniu „wymiary później” błąd wymiarów zostaje na ekranie.').toBe('');
       expect(await invalid(page), 'Wyłączone pola dalej są oznaczone jako błędne.').toEqual([]);
-      await expect(page.locator('#preview-badge'), 'Po zaznaczeniu „wymiary później” podgląd nie jest oznaczony jako przykład.').toBeVisible();
-      expect(await page.locator('#preview-note').innerText(), 'Po zaznaczeniu „wymiary później” podgląd nie mówi o wysłaniu wymiarów mailem.').toMatch(/mailem/i);
+      await expect(page.locator('#preview-note')).toHaveText('');
       await submit(page);
       expect(await errDims(page), 'Wysłanie z „wymiary później” nadal zgłasza błąd wymiarów.').toBe('');
-      await expect(page.locator('#preview-badge')).toBeVisible();
+      await expect(page.locator('#preview-note')).toHaveText('');
       await page.locator('#later').uncheck();
       for (const k of DIMS) await expect(page.locator('#' + k)).toBeEnabled();
       expect((await errDims(page)).trim(), 'Po odznaczeniu „wymiary później” błędna długość nie jest znowu walidowana.').not.toBe('');
-      await expect(page.locator('#preview-badge')).toBeVisible();
-      expect(await page.locator('#preview-note').innerText(), 'Po odznaczeniu „wymiary później” podgląd nie wraca do podpowiedzi „wpisz wymiary”.').toMatch(/wpisz wymiary/i);
+      await expect(page.locator('#preview-note')).toHaveText('');
     });
 
     test('„zdjęcie później”: wyłącza wybór pliku; odznaczenie przywraca', async ({ page }) => {

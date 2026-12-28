@@ -5,61 +5,47 @@
   },
   "config": {
     "preview_label": "Podgląd okleiny",
-    "preview_note_later": "Wymiary wyślesz mailem.",
     "type": {
       "legend": "Kształt nart",
-      "guide_html": "{{ link }}",
-      "guide_link": "Nie jesteś pewien? Zobacz przewodnik po kształtach",
-      "eg": "np. {{ models }}"
+      "guide_link": "Przewodnik po kształtach"
     },
     "types": {
       "ski_classic": {
-        "name": "Classic",
-        "desc": "Zaokrąglony przód, płaski tył"
+        "name": "Classic"
       },
       "ski_round_twin": {
-        "name": "Round twin",
-        "desc": "Zaokrąglony przód i tył"
+        "name": "Round twin"
       },
       "ski_tapered": {
-        "name": "Tapered",
-        "desc": "Zwężany przód, płaski tył"
+        "name": "Tapered"
       },
       "ski_freeride_twin": {
-        "name": "Freeride twin",
-        "desc": "Zwężany przód i tył"
+        "name": "Freeride twin"
       },
       "ski_pin_tail": {
-        "name": "Pin tail",
-        "desc": "Zwężany przód, szpiczasty tył"
+        "name": "Pin tail"
       },
       "ski_touring": {
-        "name": "Touring",
-        "desc": "Wycięcie na foki z przodu i z tyłu"
+        "name": "Touring"
       },
       "ski_unknown": {
         "name": "Nie wiem",
         "desc": "Dopasujemy kształt po zdjęciu"
       },
       "sb_twin": {
-        "name": "Twin",
-        "desc": "Symetryczna"
+        "name": "Twin"
       },
       "sb_directional_twin": {
-        "name": "Directional twin",
-        "desc": "Prawie symetryczna"
+        "name": "Directional twin"
       },
       "sb_directional": {
-        "name": "Directional",
-        "desc": "Dłuższy, szerszy przód"
+        "name": "Directional"
       },
       "sb_swallowtail": {
-        "name": "Swallowtail",
-        "desc": "Rozcięty tył, puch"
+        "name": "Swallowtail"
       },
       "sb_splitboard": {
-        "name": "Splitboard",
-        "desc": "Dzielona wzdłuż"
+        "name": "Splitboard"
       },
       "sb_unknown": {
         "name": "Nie wiem",
@@ -70,8 +56,7 @@
       "legend": "Twoje narty",
       "brand": "Marka",
       "model": "Model",
-      "year": "Rok",
-      "optional": "opcj."
+      "year": "Rok"
     },
     "dims": {
       "legend": "Wymiary",
@@ -82,12 +67,11 @@
       "hint": "Zwykle na tyle narty, np. 128-88-114.",
       "later": "Wymiary wyślę mailem",
       "later_value": "Mailem po zamówieniu",
-      "placeholder": "np. {{ value }}",
+      "placeholder": "{{ value }}",
       "warn": "Przód lub tył węższy niż środek? Sprawdź."
     },
     "photo": {
       "legend": "Zdjęcie z góry",
-      "hint": "Do sprawdzenia kształtu.",
       "later": "Zdjęcie wyślę mailem",
       "later_value": "Mailem po zamówieniu",
       "required": "Bez zdjęcia nie dopasujemy typu."
@@ -124,13 +108,9 @@
       "year": "Rok: 1980–{{ max }}."
     },
     "info": {
-      "print_title": "Druk + laminat.",
-      "print_text": "Uważaj na krawędzie przy noszeniu.",
-      "made_title": "Robione na wymiar",
-      "made_text": "— bez zwrotu w 14 dni. Nasz błąd? Naprawimy."
+      "made_title": "Robione na wymiar.",
+      "made_text": "Bez zwrotu w 14 dni. Wadę możesz reklamować."
     },
-    "preview_example": "Wpisz wymiary, narysujemy Twój kształt.",
-    "preview_badge": "Przykład",
     "summary": "Popraw zaznaczone pola.",
     "sb": {
       "legend": "Twoja deska",
@@ -141,24 +121,12 @@
       "errors": {
         "length": "Długość: 90–190 cm.",
         "width": "Szerokość: 180–350 mm."
-      },
-      "preview_hover": "Najedź, aby zobaczyć całą deskę",
-      "preview_full_btn": "Podgląd całej deski"
+      }
     },
-    "trust": {
-      "time": "Realizacja: {{ time }}",
-      "how_to": "Naklejanie",
-      "shape_guide": "Kształty"
-    },
-    "preview_hover": "Najedź, aby zobaczyć całe narty",
     "preview_expand": "Pokaż całość / zbliż",
-    "not_chosen": "Nie wybrano",
     "optional_short": "Opcjonalnie",
-    "tier_standard": "Standard",
-    "tier_premium": "Dopłata",
     "view_2d": "2D",
     "view_3d": "3D",
-    "drag_3d": "Przeciągnij, aby obrócić 360° · scroll = zoom",
     "loading_3d": "Ładowanie modelu 3D…",
     "cam_front": "Przód",
     "cam_side": "Profil",
@@ -166,18 +134,9 @@
     "cam_spin": "Auto-obrót",
     "cam_bindings": "Wiązania",
     "share_design": "Kopiuj link",
-    "share_copied": "Skopiowano link!",
-    "custom_art_btn": "Wgraj własną grafikę",
+    "share_copied": "Skopiowano",
     "custom_art_clear": "Wróć do wzorów",
-    "custom_art_name": "Własna grafika",
-    "progress_done": "Konfiguracja gotowa ✓",
-    "progress_steps": "Postęp: {{ done }} z {{ total }}",
-    "popular_badge": "Polecany",
-    "risk_1": "Laminat UV na mróz i wilgoć",
-    "risk_2": "Rakla i instrukcja w zestawie",
-    "risk_3": "Zdejmujesz bez śladu na nartach",
-    "preview_full_btn": "Podgląd całych nart",
-    "preview_zoom_btn": "Zbliż górę"
+    "custom_art_name": "Własna grafika"
   },
   "designs": {
     "alpejskie-trasy": "Alpejskie Trasy",
@@ -253,15 +212,15 @@
     "pizza": "Pizza"
   },
   "studio": {
-    "btn": "Edytor · Grafika i napis",
+    "btn": "Dodaj grafikę lub napis",
     "tab_art": "Grafika",
     "tab_text": "Napis",
     "tab_tone": "Styl",
-    "upload": "Wgraj zdjęcie lub logo (PNG, JPG, WebP)",
+    "upload": "Wgraj zdjęcie lub logo",
     "remove": "Usuń plik",
-    "dpi_great": "✓ Świetna jakość druku ({{w}}×{{h}} px)",
-    "dpi_good": "✓ Dobra jakość ({{w}}×{{h}} px)",
-    "dpi_low": "⚠ Niska rozdzielczość ({{w}}×{{h}} px)",
+    "dpi_great": "{{w}}×{{h}} px",
+    "dpi_good": "{{w}}×{{h}} px",
+    "dpi_low": "Niska rozdzielczość ({{w}}×{{h}} px)",
     "err_file": "Nieobsługiwany plik lub za duży (maks. 20 MB; JPG/PNG/WebP).",
     "bg_lbl": "Tło pod grafiką",
     "bg_pat": "Wzór Ödzzi",
@@ -284,7 +243,7 @@
     "panx": "Lewo / prawo",
     "rot": "Obrót",
     "opacity": "Krycie zdjęcia",
-    "txt_ph": "Wpisz napis (np. CHAMONIX, 07, Twoje imię)",
+    "txt_ph": "CHAMONIX",
     "clear": "Wyczyść",
     "font": "Czcionka",
     "dir": "Kierunek",
@@ -302,7 +261,7 @@
     "tsize": "Rozmiar",
     "tpos": "Pozycja (dziób → tył)",
     "tspace": "Odstęp liter",
-    "tone_empty": "Wgraj zdjęcie w zakładce Grafika, aby dopasować ton wydruku pod laminat.",
+    "tone_empty": "Najpierw wgraj zdjęcie.",
     "tone_lbl": "Profil koloru",
     "t_none": "Oryginał",
     "t_alpine": "Alpejski+",
@@ -310,61 +269,24 @@
     "t_vintage": "Film",
     "bri": "Jasność",
     "sat": "Nasycenie",
-    "opaque_hint": "Zdjęcie zasłania wzór — zmniejsz krycie lub kliknij Dopasuj.",
+    "opaque_hint": "Zdjęcie zasłania wzór.",
     "rights_note": "Wgrywając plik, potwierdzasz, że masz prawo do jego użycia.",
-    "bind_warn": "Napis zachodzi na strefę wiązań — przesuń go bliżej dziobu lub zmniejsz rozmiar.",
-    "drag_hint": "Przeciągnij na podglądzie, aby przesunąć",
+    "bind_warn": "Napis zachodzi na wiązania.",
     "prop_art": "Własna grafika",
     "prop_summary": "Edytor projektu",
     "close": "Zamknij"
   },
   "home": {
-    "eyebrow": "Okleiny na wymiar · Narty & Snowboard",
-    "hero1": "Jeździsz przeciętnie, <strong>wyglądasz jak pro.</strong>",
-    "hero2": "Chroni? Jasne. Bawi? <strong>Jeszcze jak.</strong>",
     "shop": "Do sklepu",
-    "studio_cta": "Wrap Studio · Własna grafika",
     "video_pause": "Wstrzymaj film w tle",
     "video_play": "Odtwórz film w tle",
-    "usp1": "Na wymiar",
-    "usp1b": "Pod Twój model",
-    "usp2": "Druk + laminat",
-    "usp2b": "Śnieg, słońce, mróz",
-    "usp3": "Naklejasz sam",
-    "usp3b": "Tutorial",
-    "usp4": "Podgląd 2D i 3D",
-    "usp4b": "Widzisz przed drukiem",
-    "studio_kicker": "Ödzzi Wrap Studio",
-    "studio_title": "Twoje zdjęcie, logo albo napis na nartach.",
-    "studio_desc": "Wgraj grafikę PNG/JPG, ustaw panoramę na dwie narty, dobierz czcionkę i sprawdź efekt na realistycznym podglądzie 3D zanim wydrukujemy.",
-    "studio_pills": "Własne foto · 8 czcionek · Panorama / Lustro · Połysk lub Mat",
+    "studio_title": "Twoje zdjęcie, logo albo napis na nartach",
     "studio_btn": "Otwórz Wrap Studio",
-    "how_title": "Jak to działa",
-    "step1_t": "Wybierz wzór lub wgraj grafikę",
-    "step1_d": "15 autorskich wzorów Ödzzi albo własne zdjęcie, logo i napis w Wrap Studio.",
-    "step2_t": "Dopasuj kształt i sprawdź w 3D",
-    "step2_d": "Podajesz model lub wymiary — od razu oglądasz swoje narty w 2D i 3D.",
-    "step3_t": "Drukujemy 1:1, naklejasz w 20 min",
-    "step3_d": "Laminat UV Połysk lub Mat odporny na mróz i krawędzie. Rakla w zestawie.",
-    "preset_group": "Podgląd przykładowych projektów",
-    "preset_karbon": "Karbon + Napis",
-    "preset_forest": "Leśny Duch · Mat",
-    "categories": "Kategorie",
-    "designs_count": "15 wzorów",
     "custom_title": "Własny projekt",
-    "custom_sub": "Wgraj swoją grafikę",
     "skis": "Narty",
     "snowboard": "Snowboard",
-    "bikes": "Rowery",
-    "soon": "Wkrótce",
-    "buy": "Zobacz",
     "all_designs": "Wszystkie wzory",
-    "spot_hover_hint": "Najedź, aby rozwinąć całość",
-    "spot_tap_hint": "Dotknij, aby zobaczyć całość",
-    "scroll_down": "Przewiń niżej",
-    "tile_designs": "Wzory",
-    "tile_artwork": "Twoja grafika",
-    "tile_soon": "Wkrótce"
+    "lead": "Okleiny na narty i snowboardy, cięte na wymiar"
   },
   "chrome": {
     "nav": {
@@ -377,11 +299,10 @@
       "about": "O nas"
     },
     "footer": {
-      "tagline": "Okleiny na narty i snowboardy. Na wymiar.",
+      "tagline": "Okleiny na narty i snowboardy, cięte na wymiar",
       "shop": "Sklep",
       "help": "Pomoc",
-      "custom": "Własny projekt",
-      "rights": "Wszelkie prawa zastrzeżone"
+      "custom": "Własny projekt"
     },
     "pages": {
       "jak-nakleic": "Naklejanie",
@@ -404,17 +325,6 @@
   "product": {
     "price_soon": "Cena: wkrótce",
     "design": "Wzór",
-    "tbd": "[do uzupełnienia]",
-    "specs": {
-      "uv": "Laminat UV",
-      "uvb": "Mróz i słońce",
-      "fit": "Na wymiar",
-      "fitb": "Pod Twój model",
-      "kit": "W zestawie",
-      "kitb_ski": "Para + rakla",
-      "kitb_snowboard": "Deska + rakla"
-    },
-    "aria_specs": "Cechy okleiny",
     "aria_equipment": "Rodzaj sprzętu",
     "start": "Start"
   },
@@ -426,17 +336,11 @@
       "dark": "Ciemne & Park",
       "flags": "Flagi"
     },
-    "cta": "Konfiguruj 2D/3D →",
-    "studio_title": "Własny projekt",
-    "studio_sub": "Twoja grafika",
-    "studio_name": "Edytor · Grafika i napis",
-    "studio_cta": "Otwórz Wrap Studio →"
+    "studio_title": "Własny projekt"
   },
   "cart": {
     "empty_title": "Twój koszyk jest pusty",
-    "empty_sub": "Wybierz gotowy wzór albo zaprojektuj własną okleinę w Ödzzi Wrap Studio.",
     "browse": "Zobacz wzory",
-    "studio": "Otwórz Wrap Studio",
     "finish": "Wykończenie",
     "shape": "Kształt",
     "dims": "Wymiary",
@@ -450,7 +354,6 @@
     "summary": "Podsumowanie",
     "items": "Pozycje",
     "price": "Cena",
-    "shipping": "Wysyłka od 299 zł gratis · druk na wymiar",
     "checkout": "Zamówienie",
     "clear": "Wyczyść koszyk"
   }

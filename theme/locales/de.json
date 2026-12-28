@@ -539,61 +539,47 @@
     },
     "config": {
       "preview_label": "Folienvorschau",
-      "preview_note_later": "Maße reichst du per E-Mail nach.",
       "type": {
         "legend": "Skiform",
-        "guide_html": "{{ link }}",
-        "guide_link": "Unsicher? Zum Skiform-Guide",
-        "eg": "z. B. {{ models }}"
+        "guide_link": "Formen im Überblick"
       },
       "types": {
         "ski_classic": {
-          "name": "Classic",
-          "desc": "Runde Spitze, flaches Ende"
+          "name": "Classic"
         },
         "ski_round_twin": {
-          "name": "Round Twin",
-          "desc": "Runde Spitze und Ende"
+          "name": "Round Twin"
         },
         "ski_tapered": {
-          "name": "Tapered",
-          "desc": "Zulaufende Spitze, flaches Ende"
+          "name": "Tapered"
         },
         "ski_freeride_twin": {
-          "name": "Freeride Twin",
-          "desc": "Zulaufende Spitze und Ende"
+          "name": "Freeride Twin"
         },
         "ski_pin_tail": {
-          "name": "Pin Tail",
-          "desc": "Zulaufende Spitze, spitzes Ende"
+          "name": "Pin Tail"
         },
         "ski_touring": {
-          "name": "Touring",
-          "desc": "Kerbe an Spitze und Ende"
+          "name": "Touring"
         },
         "ski_unknown": {
           "name": "Weiß nicht",
           "desc": "Wir prüfen dein Foto"
         },
         "sb_twin": {
-          "name": "Twin",
-          "desc": "Symmetrisch"
+          "name": "Twin"
         },
         "sb_directional_twin": {
-          "name": "Directional Twin",
-          "desc": "Fast symmetrisch"
+          "name": "Directional Twin"
         },
         "sb_directional": {
-          "name": "Directional",
-          "desc": "Längere, breitere Schaufel"
+          "name": "Directional"
         },
         "sb_swallowtail": {
-          "name": "Swallowtail",
-          "desc": "Geteiltes Ende, für Powder"
+          "name": "Swallowtail"
         },
         "sb_splitboard": {
-          "name": "Splitboard",
-          "desc": "Längs geteilt"
+          "name": "Splitboard"
         },
         "sb_unknown": {
           "name": "Weiß nicht",
@@ -604,8 +590,7 @@
         "legend": "Deine Ski",
         "brand": "Marke",
         "model": "Modell",
-        "year": "Jahr",
-        "optional": "optional"
+        "year": "Jahr"
       },
       "dims": {
         "legend": "Maße",
@@ -616,12 +601,11 @@
         "hint": "Meist am Skiende, z. B. 128-88-114.",
         "later": "Maße per E-Mail nachreichen",
         "later_value": "Per E-Mail nach Bestellung",
-        "placeholder": "z. B. {{ value }}",
+        "placeholder": "{{ value }}",
         "warn": "Schaufel oder Ende schmaler als Taille? Bitte prüfen."
       },
       "photo": {
         "legend": "Foto von oben",
-        "hint": "Zur Formprüfung.",
         "later": "Foto per E-Mail nachreichen",
         "later_value": "Per E-Mail nach Bestellung",
         "required": "Ohne Foto können wir den Typ nicht bestimmen."
@@ -658,13 +642,9 @@
         "year": "Jahr: 1980–{{ max }}."
       },
       "info": {
-        "print_title": "Druck + Laminat.",
-        "print_text": "Beim Tragen auf die Kanten achten.",
-        "made_title": "Maßanfertigung",
-        "made_text": "— kein 14-tägiges Widerrufsrecht. Unser Fehler? Wir regeln das."
+        "made_title": "Maßanfertigung.",
+        "made_text": "Kein 14-tägiges Widerrufsrecht. Mängel kannst du reklamieren."
       },
-      "preview_example": "Maße eingeben, um deine Form zu sehen.",
-      "preview_badge": "Beispiel",
       "summary": "Markierte Felder korrigieren.",
       "sb": {
         "legend": "Dein Snowboard",
@@ -675,24 +655,12 @@
         "errors": {
           "length": "Länge: 90–190 cm.",
           "width": "Breite: 180–350 mm."
-        },
-        "preview_hover": "Für ganzes Board drüberfahren",
-        "preview_full_btn": "Ganzes Board ansehen"
+        }
       },
-      "trust": {
-        "time": "Lieferzeit: {{ time }}",
-        "how_to": "Anleitung",
-        "shape_guide": "Formen"
-      },
-      "preview_hover": "Für ganze Ski drüberfahren",
       "preview_expand": "Vollansicht umschalten",
-      "not_chosen": "Nicht gewählt",
       "optional_short": "Optional",
-      "tier_standard": "Standard",
-      "tier_premium": "Aufpreis",
       "view_2d": "2D",
       "view_3d": "3D",
-      "drag_3d": "Ziehen zum Drehen (360°) · Scroll = Zoom",
       "loading_3d": "3D-Modell wird geladen…",
       "cam_front": "Vorne",
       "cam_side": "Profil",
@@ -700,18 +668,9 @@
       "cam_spin": "Auto-Drehung",
       "cam_bindings": "Bindung",
       "share_design": "Link kopieren",
-      "share_copied": "Link kopiert!",
-      "custom_art_btn": "Eigenes Motiv laden",
+      "share_copied": "Kopiert",
       "custom_art_clear": "Zurück zu Designs",
-      "custom_art_name": "Eigenes Motiv",
-      "progress_done": "Konfiguration bereit ✓",
-      "progress_steps": "Fortschritt: {{ done }} von {{ total }}",
-      "popular_badge": "Beliebt",
-      "risk_1": "Frost- & wetterfestes UV-Laminat",
-      "risk_2": "Rakel & Anleitung inklusive",
-      "risk_3": "Rückstandsfrei abziehbar",
-      "preview_full_btn": "Ganze Ski ansehen",
-      "preview_zoom_btn": "Oben zoomen"
+      "custom_art_name": "Eigenes Motiv"
     },
     "designs": {
       "alpejskie-trasy": "Alpenpisten",
@@ -787,15 +746,15 @@
       "pizza": "Pizza"
     },
     "studio": {
-      "btn": "Editor · Grafik & Text",
+      "btn": "Grafik oder Text hinzufügen",
       "tab_art": "Grafik",
       "tab_text": "Text",
       "tab_tone": "Stil",
-      "upload": "Foto oder Logo hochladen (PNG, JPG, WebP)",
+      "upload": "Foto oder Logo hochladen",
       "remove": "Entfernen",
-      "dpi_great": "✓ Top Druckqualität ({{w}}×{{h}} px)",
-      "dpi_good": "✓ Gute Qualität ({{w}}×{{h}} px)",
-      "dpi_low": "⚠ Niedrige Auflösung ({{w}}×{{h}} px)",
+      "dpi_great": "{{w}}×{{h}} px",
+      "dpi_good": "{{w}}×{{h}} px",
+      "dpi_low": "Niedrige Auflösung ({{w}}×{{h}} px)",
       "err_file": "Datei nicht unterstützt oder > 20 MB (JPG/PNG/WebP).",
       "bg_lbl": "Hintergrund",
       "bg_pat": "Ödzzi-Muster",
@@ -818,7 +777,7 @@
       "panx": "Links / rechts",
       "rot": "Drehen",
       "opacity": "Deckkraft",
-      "txt_ph": "Text eingeben (z. B. CHAMONIX, 07, Name)",
+      "txt_ph": "CHAMONIX",
       "clear": "Löschen",
       "font": "Schriftart",
       "dir": "Ausrichtung",
@@ -836,7 +795,7 @@
       "tsize": "Größe",
       "tpos": "Position (Spitze → Ende)",
       "tspace": "Zeichenabstand",
-      "tone_empty": "Lade unter Grafik ein Foto hoch, um den Farbton anzupassen.",
+      "tone_empty": "Lade zuerst ein Foto hoch.",
       "tone_lbl": "Farbprofil",
       "t_none": "Original",
       "t_alpine": "Alpin+",
@@ -844,61 +803,24 @@
       "t_vintage": "Film",
       "bri": "Helligkeit",
       "sat": "Sättigung",
-      "opaque_hint": "Foto verdeckt das Muster — Deckkraft senken oder Einpassen.",
+      "opaque_hint": "Das Foto verdeckt das Design.",
       "rights_note": "Mit dem Hochladen bestätigst du, dass du das Nutzungsrecht an der Datei besitzt.",
-      "drag_hint": "In der Vorschau ziehen zum Verschieben",
       "prop_art": "Eigene Grafik",
       "prop_summary": "Projekt-Editor",
-      "bind_warn": "Text überlappt die Bindungszone — näher zur Spitze schieben oder verkleinern.",
+      "bind_warn": "Der Text liegt unter der Bindung.",
       "close": "Schließen"
     },
     "home": {
-      "eyebrow": "Maßgefertigte Folien · Ski & Snowboard",
-      "hero1": "Fahren wie immer, <strong>aussehen wie ein Profi.</strong>",
-      "hero2": "Schützt? Klar. Macht Spaß? <strong>Und wie.</strong>",
       "shop": "Zum Shop",
-      "studio_cta": "Wrap Studio · Eigenes Motiv",
       "video_pause": "Hintergrundvideo pausieren",
       "video_play": "Hintergrundvideo abspielen",
-      "usp1": "Passgenau",
-      "usp1b": "Für dein Modell",
-      "usp2": "Druck + Laminat",
-      "usp2b": "Schnee, Sonne, Frost",
-      "usp3": "Selbst aufkleben",
-      "usp3b": "Anleitung",
-      "usp4": "2D- & 3D-Vorschau",
-      "usp4b": "Live vor dem Druck",
-      "studio_kicker": "Ödzzi Wrap Studio",
-      "studio_title": "Dein Foto, Logo oder Schriftzug auf den Ski.",
-      "studio_desc": "PNG/JPG hochladen, Panorama über beide Ski spannen, Schriftart wählen und das Ergebnis live in 3D prüfen.",
-      "studio_pills": "Eigenes Foto · 8 Schriften · Panorama / Spiegel · Glanz oder Matt",
+      "studio_title": "Dein Foto, Logo oder Schriftzug auf den Ski",
       "studio_btn": "Wrap Studio öffnen",
-      "how_title": "So funktioniert es",
-      "step1_t": "Design wählen oder Motiv hochladen",
-      "step1_d": "15 Ödzzi-Muster oder dein eigenes Foto, Logo und Text im Wrap Studio.",
-      "step2_t": "Form anpassen & in 3D prüfen",
-      "step2_d": "Modell oder Maße eingeben — sofortige 2D- und 3D-Vorschau auf deinen Ski.",
-      "step3_t": "1:1 gedruckt, in 20 Min. geklebt",
-      "step3_d": "UV-Laminat in Glanz oder Matt gegen Frost, Sonne und Kanten. Inkl. Rakel.",
-      "preset_group": "Beispiel-Vorlagen",
-      "preset_karbon": "Karbon + Text",
-      "preset_forest": "Waldgeist · Matt",
-      "categories": "Kategorien",
-      "designs_count": "15 Designs",
       "custom_title": "Eigenes Design",
-      "custom_sub": "Lade dein Motiv hoch",
       "skis": "Ski",
       "snowboard": "Snowboard",
-      "bikes": "Bikes",
-      "soon": "Demnächst",
-      "buy": "Ansehen",
       "all_designs": "Alle Designs",
-      "spot_hover_hint": "Maus bewegen für Gesamtansicht",
-      "spot_tap_hint": "Tippen für Gesamtansicht",
-      "scroll_down": "Nach unten scrollen",
-      "tile_designs": "Designs",
-      "tile_artwork": "Dein Motiv",
-      "tile_soon": "Demnächst"
+      "lead": "Ski- und Snowboardfolien nach Maß"
     },
     "chrome": {
       "nav": {
@@ -911,11 +833,10 @@
         "about": "Über uns"
       },
       "footer": {
-        "tagline": "Folien für Ski und Snowboards. Nach Maß.",
+        "tagline": "Ski- und Snowboardfolien nach Maß",
         "shop": "Shop",
         "help": "Hilfe",
-        "custom": "Eigenes Design",
-        "rights": "Alle Rechte vorbehalten"
+        "custom": "Eigenes Design"
       },
       "pages": {
         "jak-nakleic": "Anleitung",
@@ -938,17 +859,6 @@
     "product": {
       "price_soon": "Preis folgt",
       "design": "Design",
-      "tbd": "[folgt]",
-      "specs": {
-        "uv": "UV-Laminat",
-        "uvb": "Frost und Sonne",
-        "fit": "Passgenau",
-        "fitb": "Für dein Modell",
-        "kit": "Lieferumfang",
-        "kitb_ski": "Paar + Rakel",
-        "kitb_snowboard": "Board + Rakel"
-      },
-      "aria_specs": "Folienmerkmale",
       "aria_equipment": "Ausrüstung",
       "start": "Start"
     },
@@ -960,17 +870,11 @@
         "dark": "Dark & Park",
         "flags": "Flaggen"
       },
-      "cta": "2D/3D konfigurieren →",
-      "studio_title": "Eigenes Design",
-      "studio_sub": "Dein Motiv",
-      "studio_name": "Editor · Grafik & Text",
-      "studio_cta": "Wrap Studio öffnen →"
+      "studio_title": "Eigenes Design"
     },
     "cart": {
       "empty_title": "Dein Warenkorb ist leer",
-      "empty_sub": "Wähle ein Design oder gestalte deine eigene Folie im Ödzzi Wrap Studio.",
       "browse": "Designs ansehen",
-      "studio": "Wrap Studio öffnen",
       "finish": "Finish",
       "shape": "Form",
       "dims": "Maße",
@@ -984,7 +888,6 @@
       "summary": "Zusammenfassung",
       "items": "Artikel",
       "price": "Preis",
-      "shipping": "Kostenloser Versand ab 299 PLN · Maßanfertigung",
       "checkout": "Zur Kasse",
       "clear": "Warenkorb leeren"
     }

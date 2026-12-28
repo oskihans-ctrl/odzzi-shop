@@ -5,61 +5,47 @@
   },
   "config": {
     "preview_label": "Anteprima pellicola",
-    "preview_note_later": "Invierai le misure via e-mail.",
     "type": {
       "legend": "Forma degli sci",
-      "guide_html": "{{ link }}",
-      "guide_link": "Non sei sicuro? Vedi la guida alle forme",
-      "eg": "es. {{ models }}"
+      "guide_link": "Guida alle forme"
     },
     "types": {
       "ski_classic": {
-        "name": "Classic",
-        "desc": "Punta tonda, coda piatta"
+        "name": "Classic"
       },
       "ski_round_twin": {
-        "name": "Round twin",
-        "desc": "Punta e coda tonde"
+        "name": "Round twin"
       },
       "ski_tapered": {
-        "name": "Tapered",
-        "desc": "Punta affusolata, coda piatta"
+        "name": "Tapered"
       },
       "ski_freeride_twin": {
-        "name": "Freeride twin",
-        "desc": "Punta e coda affusolate"
+        "name": "Freeride twin"
       },
       "ski_pin_tail": {
-        "name": "Pin tail",
-        "desc": "Punta affusolata, coda a punta"
+        "name": "Pin tail"
       },
       "ski_touring": {
-        "name": "Scialpinismo",
-        "desc": "Intagli per pelli punta e coda"
+        "name": "Scialpinismo"
       },
       "ski_unknown": {
         "name": "Non lo so",
         "desc": "Controlliamo dalla foto"
       },
       "sb_twin": {
-        "name": "Twin",
-        "desc": "Completamente simmetrica"
+        "name": "Twin"
       },
       "sb_directional_twin": {
-        "name": "Directional twin",
-        "desc": "Quasi simmetrica"
+        "name": "Directional twin"
       },
       "sb_directional": {
-        "name": "Directional",
-        "desc": "Punta più lunga e larga"
+        "name": "Directional"
       },
       "sb_swallowtail": {
-        "name": "Swallowtail",
-        "desc": "Coda a rondine, fresca"
+        "name": "Swallowtail"
       },
       "sb_splitboard": {
-        "name": "Splitboard",
-        "desc": "Divisibile in due metà"
+        "name": "Splitboard"
       },
       "sb_unknown": {
         "name": "Non lo so",
@@ -70,8 +56,7 @@
       "legend": "I tuoi sci",
       "brand": "Marca",
       "model": "Modello",
-      "year": "Anno",
-      "optional": "opz."
+      "year": "Anno"
     },
     "dims": {
       "legend": "Dimensioni",
@@ -82,12 +67,11 @@
       "hint": "Di solito vicino alla coda, es. 128-88-114.",
       "later": "Invierò le misure via e-mail",
       "later_value": "Via e-mail dopo l’ordine",
-      "placeholder": "es. {{ value }}",
+      "placeholder": "{{ value }}",
       "warn": "Punta o coda più stretta del centro? Ricontrolla."
     },
     "photo": {
       "legend": "Foto dall’alto",
-      "hint": "Per verificare la forma.",
       "later": "Invierò la foto via e-mail",
       "later_value": "Via e-mail dopo l’ordine",
       "required": "Senza foto non possiamo abbinare la forma."
@@ -124,13 +108,9 @@
       "year": "Anno: 1980–{{ max }}."
     },
     "info": {
-      "print_title": "Stampa + laminato.",
-      "print_text": "Attenzione alle lamine durante il trasporto.",
-      "made_title": "Fatto su misura",
-      "made_text": "— nessun reso 14 giorni. Errore nostro? Rimediamo."
+      "made_title": "Fatto su misura.",
+      "made_text": "Nessun recesso di 14 giorni. Per i difetti puoi fare reclamo."
     },
-    "preview_example": "Inserisci le misure per vedere la tua forma.",
-    "preview_badge": "Esempio",
     "summary": "Correggi i campi evidenziati.",
     "sb": {
       "legend": "Il tuo snowboard",
@@ -141,24 +121,12 @@
       "errors": {
         "length": "Lunghezza: 90–190 cm.",
         "width": "Larghezza: 180–350 mm."
-      },
-      "preview_hover": "Passa sopra per vedere tutta la tavola",
-      "preview_full_btn": "Vedi tutta la tavola"
+      }
     },
-    "trust": {
-      "time": "Spedizione in {{ time }}",
-      "how_to": "Applicazione",
-      "shape_guide": "Forme"
-    },
-    "preview_hover": "Passa sopra per vedere gli sci interi",
     "preview_expand": "Mostra tutto / ingrandisci",
-    "not_chosen": "Non scelto",
     "optional_short": "Opzionale",
-    "tier_standard": "Standard",
-    "tier_premium": "Extra",
     "view_2d": "2D",
     "view_3d": "3D",
-    "drag_3d": "Trascina per ruotare 360° · rotella = zoom",
     "loading_3d": "Caricamento modello 3D…",
     "cam_front": "Fronte",
     "cam_side": "Profilo",
@@ -166,18 +134,9 @@
     "cam_spin": "Auto-rotazione",
     "cam_bindings": "Attacchi",
     "share_design": "Copia link",
-    "share_copied": "Link copiato!",
-    "custom_art_btn": "Carica tua grafica",
+    "share_copied": "Copiato",
     "custom_art_clear": "Torna alle grafiche",
-    "custom_art_name": "Tua grafica",
-    "progress_done": "Configurazione pronta ✓",
-    "progress_steps": "Avanzamento: {{ done }} di {{ total }}",
-    "popular_badge": "Popolare",
-    "risk_1": "Laminato UV contro gelo e umidità",
-    "risk_2": "Spatola e guida incluse",
-    "risk_3": "Rimozione pulita senza residui",
-    "preview_full_btn": "Anteprima sci interi",
-    "preview_zoom_btn": "Ingrandisci punta"
+    "custom_art_name": "Tua grafica"
   },
   "designs": {
     "alpejskie-trasy": "Piste Alpine",
@@ -253,15 +212,15 @@
     "pizza": "Pizza"
   },
   "studio": {
-    "btn": "Editor · Grafica e testo",
+    "btn": "Aggiungi grafica o scritta",
     "tab_art": "Grafica",
     "tab_text": "Testo",
     "tab_tone": "Stile",
-    "upload": "Carica foto o logo (PNG, JPG, WebP)",
+    "upload": "Carica foto o logo",
     "remove": "Rimuovi",
-    "dpi_great": "✓ Ottima qualità stampa ({{w}}×{{h}} px)",
-    "dpi_good": "✓ Buona qualità ({{w}}×{{h}} px)",
-    "dpi_low": "⚠ Bassa risoluzione ({{w}}×{{h}} px)",
+    "dpi_great": "{{w}}×{{h}} px",
+    "dpi_good": "{{w}}×{{h}} px",
+    "dpi_low": "Bassa risoluzione ({{w}}×{{h}} px)",
     "err_file": "File non supportato o > 20 MB (JPG/PNG/WebP).",
     "bg_lbl": "Sfondo",
     "bg_pat": "Grafica Ödzzi",
@@ -284,7 +243,7 @@
     "panx": "Sinistra / destra",
     "rot": "Rotazione",
     "opacity": "Opacità",
-    "txt_ph": "Scrivi testo (es. CORTINA, 07, il tuo nome)",
+    "txt_ph": "CHAMONIX",
     "clear": "Cancella",
     "font": "Font",
     "dir": "Direzione",
@@ -302,7 +261,7 @@
     "tsize": "Dimensione",
     "tpos": "Posizione (punta → coda)",
     "tspace": "Spaziatura",
-    "tone_empty": "Carica una foto nella scheda Grafica per regolare i toni.",
+    "tone_empty": "Carica prima una foto.",
     "tone_lbl": "Profilo colore",
     "t_none": "Originale",
     "t_alpine": "Alpino+",
@@ -310,61 +269,24 @@
     "t_vintage": "Pellicola",
     "bri": "Luminosità",
     "sat": "Saturazione",
-    "opaque_hint": "La foto copre il motivo — riduci l’opacità o premi Adatta.",
+    "opaque_hint": "La foto copre la grafica.",
     "rights_note": "Caricando un file confermi di avere il diritto di utilizzarlo.",
-    "drag_hint": "Trascina sull’anteprima per spostare",
     "prop_art": "Grafica personalizzata",
     "prop_summary": "Editor",
-    "bind_warn": "Il testo copre la zona attacchi — spostalo verso la punta o riduci la dimensione.",
+    "bind_warn": "La scritta finisce sotto gli attacchi.",
     "close": "Chiudi"
   },
   "home": {
-    "eyebrow": "Pellicole su misura · Sci & Snowboard",
-    "hero1": "Scii nella media, <strong>sembri un pro.</strong>",
-    "hero2": "Protegge? Certo. Diverte? <strong>Eccome.</strong>",
     "shop": "Vai al negozio",
-    "studio_cta": "Wrap Studio · Grafica tua",
     "video_pause": "Metti in pausa il video",
     "video_play": "Riproduci il video di sfondo",
-    "usp1": "Su misura",
-    "usp1b": "Per il tuo modello",
-    "usp2": "Stampa + laminato",
-    "usp2b": "Neve, sole, gelo",
-    "usp3": "Applichi tu",
-    "usp3b": "Tutorial",
-    "usp4": "Anteprima 2D e 3D",
-    "usp4b": "Prima della stampa",
-    "studio_kicker": "Ödzzi Wrap Studio",
-    "studio_title": "La tua foto, logo o scritta sugli sci.",
-    "studio_desc": "Carica un PNG/JPG, stendi un panorama su entrambi gli sci, scegli il font e controlla l’anteprima 3D dal vivo.",
-    "studio_pills": "Foto tua · 8 font · Panorama / Specchio · Lucido o Opaco",
+    "studio_title": "La tua foto, il tuo logo o una scritta sugli sci",
     "studio_btn": "Apri Wrap Studio",
-    "how_title": "Come funziona",
-    "step1_t": "Scegli un motivo o carica la tua grafica",
-    "step1_d": "15 grafiche Ödzzi oppure foto, logo e scritta personalizzata in Wrap Studio.",
-    "step2_t": "Adatta la forma e guarda in 3D",
-    "step2_d": "Inserisci modello o misure — controlla subito i tuoi sci in 2D e 3D.",
-    "step3_t": "Stampato 1:1, applicato in 20 min",
-    "step3_d": "Laminato UV Lucido o Opaco anti-gelo e anti-lamine. Spatola inclusa.",
-    "preset_group": "Esempi di grafiche",
-    "preset_karbon": "Carbonio + Scritta",
-    "preset_forest": "Spirito del Bosco · Opaco",
-    "categories": "Categorie",
-    "designs_count": "15 grafiche",
     "custom_title": "Progetto su misura",
-    "custom_sub": "Carica la tua grafica",
     "skis": "Sci",
     "snowboard": "Snowboard",
-    "bikes": "Bici",
-    "soon": "In arrivo",
-    "buy": "Scopri",
     "all_designs": "Tutte le grafiche",
-    "spot_hover_hint": "Passa sopra per vedere tutto",
-    "spot_tap_hint": "Tocca per vedere tutto",
-    "scroll_down": "Scorri in basso",
-    "tile_designs": "Grafiche",
-    "tile_artwork": "La tua grafica",
-    "tile_soon": "In arrivo"
+    "lead": "Pellicole per sci e snowboard, su misura"
   },
   "chrome": {
     "nav": {
@@ -377,11 +299,10 @@
       "about": "Chi siamo"
     },
     "footer": {
-      "tagline": "Pellicole e wrap per sci e snowboard. Su misura.",
+      "tagline": "Pellicole per sci e snowboard, su misura",
       "shop": "Negozio",
       "help": "Aiuto",
-      "custom": "Grafica personalizzata",
-      "rights": "Tutti i diritti riservati"
+      "custom": "Grafica personalizzata"
     },
     "pages": {
       "jak-nakleic": "Applicazione",
@@ -404,17 +325,6 @@
   "product": {
     "price_soon": "Prezzo in arrivo",
     "design": "Grafica",
-    "tbd": "[da completare]",
-    "specs": {
-      "uv": "Laminato UV",
-      "uvb": "Gelo e sole",
-      "fit": "Su misura",
-      "fitb": "Per il tuo modello",
-      "kit": "Incluso",
-      "kitb_ski": "Paio + spatola",
-      "kitb_snowboard": "Tavola + spatola"
-    },
-    "aria_specs": "Caratteristiche pellicola",
     "aria_equipment": "Attrezzatura",
     "start": "Home"
   },
@@ -426,17 +336,11 @@
       "dark": "Dark & Park",
       "flags": "Bandiere"
     },
-    "cta": "Configura 2D/3D →",
-    "studio_title": "Grafica personalizzata",
-    "studio_sub": "La tua grafica",
-    "studio_name": "Editor · Grafica e testo",
-    "studio_cta": "Apri Wrap Studio →"
+    "studio_title": "Grafica personalizzata"
   },
   "cart": {
     "empty_title": "Il tuo carrello è vuoto",
-    "empty_sub": "Scegli una grafica o crea la tua pellicola su misura in Ödzzi Wrap Studio.",
     "browse": "Vedi grafiche",
-    "studio": "Apri Wrap Studio",
     "finish": "Finitura",
     "shape": "Forma",
     "dims": "Dimensioni",
@@ -450,7 +354,6 @@
     "summary": "Riepilogo",
     "items": "Articoli",
     "price": "Prezzo",
-    "shipping": "Spedizione gratuita da 299 PLN · su misura",
     "checkout": "Checkout",
     "clear": "Svuota carrello"
   }

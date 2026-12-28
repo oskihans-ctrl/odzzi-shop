@@ -1,8 +1,8 @@
-{%- comment -%} Content page like prototype/strona.html: crumbs, uppercase title, 720px .rte column {%- endcomment -%}
+{%- comment -%} Content page like prototype/strona.html: uppercase title, 720px .rte column {%- endcomment -%}
+{%- capture own_html -%}{%- render 'odzzi-page-html', handle: page.handle -%}{%- endcapture -%}
 <div class="odzzi-wrap odzzi-page">
-  <p class="odzzi-crumbs"><a href="{{ routes.root_url }}">{{ 'odzzi.product.start' | t }}</a> / <span>{{ page.title | escape }}</span></p>
   <h1 class="odzzi-page__title">{{ page.title | escape }}</h1>
-  <article class="rte odzzi-rte">{{ page.content }}</article>
+  <article class="rte odzzi-rte">{% if own_html != blank %}{{ own_html }}{% else %}{{ page.content }}{% endif %}</article>
 </div>
 
 <script>

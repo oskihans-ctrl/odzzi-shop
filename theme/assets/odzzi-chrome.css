@@ -26,13 +26,13 @@ html { scroll-behavior: smooth; }
 .odzzi-logo { font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: -.02em; color: #252525; text-decoration: none; white-space: nowrap; }
 .odzzi-logo span { color: #be0405; }
 .odzzi-nav { display: flex; gap: 24px; margin-left: auto; }
-.odzzi-nav a { position: relative; padding: 6px 0; text-decoration: none; text-transform: uppercase; font-size: 13px; letter-spacing: .1em; font-weight: 600; color: #252525; }
+.odzzi-nav a { position: relative; padding: 6px 0; text-decoration: none; text-transform: uppercase; font-size: 13px; letter-spacing: .03em; font-weight: 600; color: #252525; }
 .odzzi-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #be0405; transform: scaleX(0); transition: transform .18s ease; }
 .odzzi-nav a:hover::after, .odzzi-nav a[aria-current="page"]::after { transform: scaleX(1); }
 .odzzi-header__tools { display: flex; align-items: center; gap: 16px; }
 .odzzi-lang-form { margin: 0; }
-.odzzi-lang { border: 1px solid var(--odzzi-line-soft); background: #fff; font-family: inherit; font-size: 13px; padding: 6px 8px; border-radius: 4px; color: #252525; }
-.odzzi-cart { font-weight: 700; font-size: 12px; line-height: 1.6; text-transform: uppercase; letter-spacing: .06em; text-decoration: none; border: 1px solid var(--odzzi-line-soft); padding: 7px 12px; border-radius: 4px; color: #252525; transition: border-color .15s; white-space: nowrap; }
+.odzzi-lang { border: 1px solid var(--odzzi-line-soft); background: #fff; font-family: inherit; font-size: 13px; padding: 6px 8px; border-radius: 3px; color: #252525; }
+.odzzi-cart { font-weight: 700; font-size: 12px; line-height: 1.6; text-transform: uppercase; letter-spacing: .03em; text-decoration: none; border: 1px solid var(--odzzi-line-soft); padding: 7px 12px; border-radius: 3px; color: #252525; transition: border-color .15s; white-space: nowrap; }
 .odzzi-cart:hover { border-color: #252525; }
 .odzzi-header a:focus-visible, .odzzi-header summary:focus-visible, .odzzi-header select:focus-visible, .odzzi-header button:focus-visible { outline: 2px solid #be0405; outline-offset: 2px; border-radius: 2px; }
 @media (max-width: 860px) { .odzzi-nav { display: none; } .odzzi-header__tools { margin-left: auto; } }
@@ -44,31 +44,25 @@ html { scroll-behavior: smooth; }
 
 /* mobile slide-out drawer */
 .odzzi-menu { display: none; position: relative; }
-.odzzi-menu summary { list-style: none; cursor: pointer; width: 42px; height: 42px; display: grid; align-content: center; gap: 5px; padding: 8px; margin-left: -8px; border-radius: 8px; }
+.odzzi-menu summary { list-style: none; cursor: pointer; width: 42px; height: 42px; display: grid; align-content: center; gap: 5px; padding: 8px; margin-left: -8px; border-radius: 3px; }
 .odzzi-menu summary::-webkit-details-marker { display: none; }
 .odzzi-menu summary span { display: block; height: 2px; background: #252525; border-radius: 1px; }
-.odzzi-menu__backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); backdrop-filter: blur(2px); z-index: 40; }
-.odzzi-menu__drawer { position: fixed; top: 0; left: 0; bottom: 0; width: min(310px, 84vw); background: #fff; box-shadow: 12px 0 32px rgba(15, 23, 42, .18); display: flex; flex-direction: column; z-index: 41; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.odzzi-menu__backdrop { position: fixed; inset: 0; background: rgba(37, 37, 37, .45);  z-index: 40; }
+.odzzi-menu__drawer { position: fixed; top: 0; left: 0; bottom: 0; width: min(310px, 84vw); background: #fff;  display: flex; flex-direction: column; z-index: 41; padding-bottom: env(safe-area-inset-bottom, 0px); }
 .odzzi-menu__top { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid var(--odzzi-line-soft); }
-.odzzi-menu__close { width: 40px; height: 40px; border: 0; background: transparent; font-size: 28px; line-height: 1; color: #252525; cursor: pointer; border-radius: 8px; display: grid; place-items: center; }
+.odzzi-menu__close { width: 40px; height: 40px; border: 0; background: transparent; font-size: 28px; line-height: 1; color: #252525; cursor: pointer; border-radius: 3px; display: grid; place-items: center; }
 .odzzi-menu__close:hover { background: #f6f5f5; }
 .odzzi-menu__panel { display: grid; padding: 8px 0; overflow-y: auto; }
-.odzzi-menu__panel a { display: flex; align-items: center; min-height: 48px; padding: 12px 20px; text-decoration: none; text-transform: uppercase; font-size: 13.5px; letter-spacing: .1em; font-weight: 700; color: #252525; border-left: 3px solid transparent; }
+.odzzi-menu__panel a { display: flex; align-items: center; min-height: 48px; padding: 12px 20px; text-decoration: none; text-transform: uppercase; font-size: 13.5px; letter-spacing: .03em; font-weight: 700; color: #252525; border-left: 3px solid transparent; }
 .odzzi-menu__panel a[aria-current="page"] { color: #be0405; background: #fff5f5; border-left-color: #be0405; }
 @media (max-width: 860px) { .odzzi-menu { display: block; } }
-
-/* hero scroll-down chevron + USP tutorial link (prototype .hero__scroll / .usp a) */
-.odzzi-hero__scroll { position: absolute; left: 50%; bottom: 18px; z-index: 3; transform: translateX(-50%); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: rgba(255, 255, 255, .72); transition: color .15s, transform .2s; }
-.odzzi-hero__scroll:hover { color: #fff; transform: translate(-50%, 3px); }
-@media (max-width: 640px) { .odzzi-hero__scroll { bottom: 12px; } }
-.odzzi-usp a { color: inherit; }
 
 /* footer */
 .odzzi-footer { background: #252525; color: #bbb; padding: 48px 0 24px; font-size: 13px; line-height: 1.6; font-family: var(--font-body-family); }
 .odzzi-footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
 .odzzi-footer .odzzi-logo { color: #fff; }
 .odzzi-footer p { margin: 8px 0 0; }
-.odzzi-footer h3 { color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; margin: 0 0 12px; }
+.odzzi-footer h3 { color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 12px; }
 .odzzi-footer ul { list-style: none; padding: 0; margin: 0; }
 .odzzi-footer li { margin-bottom: 6px; }
 .odzzi-footer a { text-decoration: none; color: inherit; }
@@ -85,23 +79,9 @@ html { scroll-behavior: smooth; }
 /* Dawn hides empty divs (div:empty{display:none}); these are intentionally empty layers */
 .odzzi-hero__overlay:empty, .odzzi-hero__ambient:empty, .odzzi-menu__backdrop:empty { display: block; }
 
-/* home sections like prototype .section / .section--alt / .cat / .section__title */
-.odzzi-tile { border-radius: 12px; padding: 18px; }
-.odzzi-tile__text { font-size: 15px; }
-.odzzi-tile__sub { font-weight: 500; font-size: 12px; letter-spacing: .04em; opacity: .88; }
-
-div.odzzi-home-story.gradient { padding: 0; background: none; }
-.odzzi-home-story > .page-width { max-width: none; padding: 0; }
-.odzzi-home-story .odzzi-studio-spot { max-width: 1200px; margin: 0 auto; }
-.odzzi-studio-band { background: #f8fafc; border-top: 1px solid #ebebeb; border-bottom: 1px solid #ebebeb; padding: 64px clamp(16px, 3.5vw, 40px); }
-.odzzi-home-story .odzzi-howto-wrap { margin: 0 auto; max-width: 1280px; padding: 64px clamp(16px, 3.5vw, 40px); }
-.odzzi-tiles__title, .odzzi-howto-wrap .odzzi-tiles__title { line-height: 1.15; text-align: center; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; font-size: clamp(22px, 3vw, 30px); margin: 0 0 32px; color: #252525; }
-.odzzi-banners__more .button { display: inline-block; padding: 14px 28px; min-height: 0; min-width: 0; background: #252525; color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-weight: 600; font-size: 13px; line-height: 1.6; border: 1px solid #252525; border-radius: 4px; transition: background .15s, color .15s; }
+.odzzi-banners__more .button { display: inline-block; padding: 14px 28px; min-height: 0; min-width: 0; background: #252525; color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: .03em; font-weight: 600; font-size: 13px; line-height: 1.6; border: 1px solid #252525; border-radius: 3px; transition: background .15s, color .15s; }
 .odzzi-banners__more .button::before, .odzzi-banners__more .button::after { display: none; }
 .odzzi-banners__more .button:hover { background: #fff; color: #252525; }
-
-.odzzi-tile--soon { filter: grayscale(.75); cursor: default; opacity: .88; }
-.odzzi-tile--soon::before { content: attr(data-soon); position: absolute; top: 12px; right: 12px; z-index: 2; padding: 4px 10px; background: #252525; color: #fff; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; }
 
 /* hero video cannot be paused by visitors (the toggle stays in the DOM because the reel controller expects it) */
 .odzzi-hero__vtoggle { display: none !important; }
@@ -118,7 +98,7 @@ div.odzzi-home-story.gradient { padding: 0; background: none; }
 .odzzi-page { max-width: 720px; padding-bottom: 64px; color: #4d4d4d; font-size: 15px; line-height: 1.6; }
 .odzzi-page .odzzi-crumbs { font-size: 12px; color: #6b6b6b; margin: 0; padding: 18px 0 14px; }
 .odzzi-page .odzzi-crumbs a { text-decoration: none; color: inherit; }
-.odzzi-page__title { font-size: clamp(28px, 4vw, 38px); font-weight: 800; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 16px; color: #252525; line-height: 1.15; }
+.odzzi-page__title { font-size: clamp(28px, 4vw, 38px); font-weight: 800; text-transform: uppercase; letter-spacing: .02em; margin: 40px 0 16px; color: #252525; line-height: 1.15; }
 .odzzi-rte { font-size: 15px; letter-spacing: 0; }
 .odzzi-rte h2, .odzzi-rte h3 { color: #252525; line-height: 1.15; letter-spacing: normal; }
 .odzzi-rte h2 { font-size: 20px; font-weight: 800; margin: 2em 0 .5em; padding-bottom: 8px; border-bottom: 1px solid #ebebeb; }
@@ -133,10 +113,10 @@ div.odzzi-home-story.gradient { padding: 0; background: none; }
 .odzzi-rte mark { background: #efefef; color: #252525; padding: 1px 6px; border-radius: 2px; font-style: italic; }
 .odzzi-rte blockquote { display: block; margin: 1em 0; padding: 12px 16px; background: #f6f5f5; border-left: 3px solid #be0405; font-style: normal; color: inherit; }
 .odzzi-rte a { color: #252525; }
-.odzzi-rte-table { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.2em 0; border: 1px solid #ebebeb; border-radius: 10px; }
+.odzzi-rte-table { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.2em 0; border: 1px solid #ebebeb; border-radius: 3px; }
 .odzzi-rte-table table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 440px; margin: 0; border: 0; table-layout: auto; }
 .odzzi-rte .odzzi-rte-table th, .odzzi-rte .odzzi-rte-table td { text-align: left; padding: 10px 12px; border: 0; border-bottom: 1px solid #ebebeb; }
-.odzzi-rte-table th { background: #f6f5f5; color: #252525; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.odzzi-rte-table th { background: #f6f5f5; color: #252525; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
 .odzzi-rte-table tr:last-child td { border-bottom: 0; }
 
 /* footer rhythm exactly like prototype (.footer .logo inline at line-height 1.6, p 1em margins, h3 .5em, .copy 32/12) */
@@ -145,23 +125,24 @@ div.odzzi-home-story.gradient { padding: 0; background: none; }
 .odzzi-footer h3 { line-height: 1.15; margin: 0 0 .5em; }
 .odzzi-footer__copy { margin-bottom: 12px; }
 
-/* phones: prototype .howto (<=760px) and .usp (<=700px) */
-@media (max-width: 760px) { .odzzi-home-story .odzzi-howto li { padding: 18px 16px; } }
-@media (max-width: 700px) {
-  .odzzi-usp .odzzi-usp__grid { padding-top: 14px; padding-bottom: 14px; line-height: 1.3; }
-  .odzzi-usp .odzzi-usp__grid strong { font-size: 10.5px; letter-spacing: .04em; margin-bottom: 2px; }
-}
-
 /* phones: prototype @media (max-width: 900px) .section / .section__title / .cat */
 @media (max-width: 900px) {
-  .odzzi-tile { padding: 12px; border-radius: 10px; aspect-ratio: 4 / 3; }
-  .odzzi-tile__text { font-size: 13px; letter-spacing: .07em; }
-  .odzzi-tile__sub { font-size: 11px; }
-  .odzzi-tiles__grid { gap: 10px; }
-  .odzzi-tiles__title, .odzzi-howto-wrap .odzzi-tiles__title { font-size: 20px; margin-bottom: 14px; }
-  .odzzi-studio-band, .odzzi-home-story .odzzi-howto-wrap { padding-top: 36px; padding-bottom: 36px; }
+
   #odzzi-shop > .page-width { padding-top: 36px; padding-bottom: 36px; }
 }
 
 /* prototype keeps the last paragraph margin inside the .page padding (Dawn zeroes it) */
 .odzzi-rte > p:last-child { margin-bottom: 1em; }
+
+div.odzzi-home-story.gradient { padding: 0; background: none; }
+.odzzi-home-story > .page-width { max-width: none; padding: 0; }
+.odzzi-home-story .odzzi-studio-spot { max-width: 1200px; margin: 0 auto; }
+.odzzi-studio-band { background: #fafafa; border-top: 1px solid #ebebeb; border-bottom: 1px solid #ebebeb; padding: 64px clamp(16px, 3.5vw, 40px); }
+.page-width.odzzi-banners { padding-top: 64px; }
+.odzzi-banners__more { padding: 32px 16px 64px; }
+@media (max-width: 760px) {
+  .odzzi-studio-band { padding-top: 44px; padding-bottom: 44px; }
+  .page-width.odzzi-banners { padding-top: 44px; }
+  .odzzi-banners__more { padding-bottom: 44px; }
+}
+@media (max-width: 760px) { .odzzi-page__title { margin-top: 28px; } }

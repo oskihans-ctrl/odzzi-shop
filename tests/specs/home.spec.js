@@ -59,18 +59,6 @@ test.describe('Strona główna', () => {
     expect(hrefs.length).toBeGreaterThan(0);
   });
 
-  test('kafel „Rowery” nie jest linkiem i klik niczego nie zmienia', async ({ page }) => {
-    await page.goto(PROTO + 'index.html');
-    const tile = page.locator('.cat--soon');
-    await expect(tile).toHaveCount(1);
-    expect(await tile.evaluate((e) => e.tagName), 'Kafel „Rowery” (Wkrótce) jest klikalnym linkiem — użytkownik wejdzie na stronę produktu, której nie ma.').not.toBe('A');
-    await expect(tile).not.toHaveAttribute('href', /.*/);
-    await expect(tile).toHaveAttribute('aria-disabled', 'true');
-    const before = page.url();
-    await tile.click();
-    expect(page.url(), 'Klik w „Rowery” zmienił adres strony.').toBe(before);
-  });
-
   test('desktop: menu poziome widoczne, hamburger ukryty', async ({ page, isMobile }) => {
     test.skip(isMobile, 'tylko desktop');
     await page.goto(PROTO + 'index.html');

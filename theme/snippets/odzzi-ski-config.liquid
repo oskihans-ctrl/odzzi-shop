@@ -4,7 +4,6 @@
   Material and finish are real product options handled by Dawn's variant picker (styled as visual row cards in odzzi.css).
 {%- enddoc -%}
 {{ 'odzzi.css' | asset_url | stylesheet_tag }}
-{{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="odzzi-studio-gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Caveat+Brush&family=JetBrains+Mono:wght@700&family=Montserrat:wght@700;800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Syncopate:wght@700&display=swap">
@@ -20,8 +19,6 @@
     assign type_ids = 'sb_twin,sb_directional_twin,sb_directional,sb_swallowtail,sb_splitboard,sb_unknown' | split: ','
     assign placeholders = '156,300,250,295' | split: ','
     assign k_preview = 'odzzi.config.sb.preview_label'
-    assign k_hover = 'odzzi.config.sb.preview_hover'
-    assign k_full_btn = 'odzzi.config.sb.preview_full_btn'
     assign k_type_legend = 'odzzi.config.sb.type_legend'
     assign k_gear_legend = 'odzzi.config.sb.legend'
     assign k_dims_hint = 'odzzi.config.sb.dims_hint'
@@ -32,8 +29,6 @@
     assign type_ids = 'ski_classic,ski_round_twin,ski_tapered,ski_freeride_twin,ski_pin_tail,ski_touring,ski_unknown' | split: ','
     assign placeholders = '170,128,88,114' | split: ','
     assign k_preview = 'odzzi.config.preview_label'
-    assign k_hover = 'odzzi.config.preview_hover'
-    assign k_full_btn = 'odzzi.config.preview_full_btn'
     assign k_type_legend = 'odzzi.config.type.legend'
     assign k_gear_legend = 'odzzi.config.ski.legend'
     assign k_dims_hint = 'odzzi.config.dims.hint'
@@ -81,15 +76,11 @@
 >
   <script type="application/json" data-i18n>
     {
-      "later": {{ 'odzzi.config.preview_note_later' | t | json }},
       "laterVal": {{ 'odzzi.config.dims.later_value' | t | json }},
       "photoLaterVal": {{ 'odzzi.config.photo.later_value' | t | json }},
-      "example": {{ 'odzzi.config.preview_example' | t | json }},
       "summary": {{ 'odzzi.config.summary' | t | json }},
       "previewLabel": {{ k_preview | t | json }},
       "sbPreviewLabel": {{ 'odzzi.config.sb.preview_label' | t | json }},
-      "fullBtn": {{ k_full_btn | t | json }},
-      "sbFullBtn": {{ 'odzzi.config.sb.preview_full_btn' | t | json }},
       "sbTypeLegend": {{ 'odzzi.config.sb.type_legend' | t | json }},
       "sbLegend": {{ 'odzzi.config.sb.legend' | t | json }},
       "sbDimsHint": {{ 'odzzi.config.sb.dims_hint' | t | json }},
@@ -100,8 +91,6 @@
         {{ 'odzzi.config.dims.placeholder' | t: value: '250' | json }},
         {{ 'odzzi.config.dims.placeholder' | t: value: '295' | json }}
       ],
-      "zoomBtn": {{ 'odzzi.config.preview_zoom_btn' | t | json }},
-      "notChosen": {{ 'odzzi.config.not_chosen' | t | json }},
       "optionalShort": {{ 'odzzi.config.optional_short' | t | json }},
       "shareDesign": {{ 'odzzi.config.share_design' | t | json }},
       "shareCopied": {{ 'odzzi.config.share_copied' | t | json }},
@@ -124,7 +113,7 @@
         {%- assign all_type_ids = 'ski_classic,ski_round_twin,ski_tapered,ski_freeride_twin,ski_pin_tail,ski_touring,ski_unknown,sb_twin,sb_directional_twin,sb_directional,sb_swallowtail,sb_splitboard,sb_unknown' | split: ',' -%}
         {%- for id in all_type_ids -%}
           {%- assign key = 'odzzi.config.types.' | append: id -%}
-          {{ id | json }}: { "name": {{ key | append: '.name' | t | json }}, "desc": {{ key | append: '.desc' | t | json }} }{% unless forloop.last %},{% endunless %}
+          {{ id | json }}: { "name": {{ key | append: '.name' | t | json }}{% if id contains 'unknown' %}, "desc": {{ key | append: '.desc' | t | json }}{% endif %} }{% unless forloop.last %},{% endunless %}
         {%- endfor -%}
       },
       "studio": {
@@ -162,13 +151,7 @@
           <button type="button" class="is-active" data-bindings aria-pressed="true">{{ 'odzzi.config.cam_bindings' | t }}</button>
           <button type="button" class="is-spinning" data-spin aria-pressed="true">{{ 'odzzi.config.cam_spin' | t }}</button>
         </div>
-        <span class="odzzi-config__3d-drag">{{ 'odzzi.config.drag_3d' | t }}</span>
       </div>
-      <span class="odzzi-config__badge" data-badge hidden>{{ 'odzzi.config.preview_badge' | t }}</span>
-      <button type="button" class="odzzi-config__fullbtn" data-fullbtn aria-pressed="false">
-        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 3.5h4v4M16.5 3.5l-5 5M7.5 16.5h-4v-4M3.5 16.5l5-5"/></svg>
-        <span data-fullbtn-txt>{{ k_full_btn | t }}</span>
-      </button>
       <button type="button" class="odzzi-config__expand" data-expand aria-pressed="false" aria-label="{{ 'odzzi.config.preview_expand' | t | escape }}" title="{{ 'odzzi.config.preview_expand' | t | escape }}">
         <svg class="ic-expand" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 3.5h4v4M16.5 3.5l-5 5M7.5 16.5h-4v-4M3.5 16.5l5-5"/></svg>
         <svg class="ic-collapse" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 7.5h-4v-4M12.5 7.5l4-4M3.5 12.5h4v4M7.5 12.5l-4 4"/></svg>
@@ -228,7 +211,7 @@
         </div>
         <p class="odzzi-wstudio__err" data-st-err role="alert" hidden></p>
         <p class="odzzi-wstudio__alert" data-st-opaque-hint role="status" hidden>{{ 'odzzi.studio.opaque_hint' | t }}</p>
-        <p class="odzzi-wstudio__rights" style="margin:.6rem 0 0;font-size:1.05rem;color:#64748b;text-align:center;">{{ 'odzzi.studio.rights_note' | t }}</p>
+        <p class="odzzi-wstudio__rights" style="margin:.6rem 0 0;font-size:1.05rem;color:#6b6b6b;text-align:center;">{{ 'odzzi.studio.rights_note' | t }}</p>
       </div>
 
       <div class="odzzi-wstudio__row">
@@ -271,7 +254,6 @@
           <label class="odzzi-wstudio__slider"><span><em>{{ 'odzzi.studio.rot' | t }}</em> <strong data-sv="rotate">0°</strong></span><input type="range" data-sl="rotate" min="-180" max="180" value="0"></label>
           <label class="odzzi-wstudio__slider"><span><em>{{ 'odzzi.studio.opacity' | t }}</em> <strong data-sv="opacity">100%</strong></span><input type="range" data-sl="opacity" min="15" max="100" value="100"></label>
         </div>
-        <p class="odzzi-wstudio__dragtip">{{ 'odzzi.studio.drag_hint' | t }}</p>
       </div>
     </div>
 
@@ -344,7 +326,6 @@
 
   <details class="odzzi-step is-done" data-step="colours" open>
     <summary class="odzzi-step__head">
-      <span class="odzzi-step__num">1</span>
       <span class="odzzi-step__title">{{ 'odzzi.config.colours.legend' | t }}</span>
       <span class="odzzi-step__val" data-val="colours">{{ 'odzzi.config.colours.original' | t }}</span>
       <span class="odzzi-step__chev" aria-hidden="true"></span>
@@ -381,9 +362,8 @@
 
   <details class="odzzi-step" data-step="shape" open>
     <summary class="odzzi-step__head">
-      <span class="odzzi-step__num">2</span>
       <span class="odzzi-step__title" id="{{ uid }}-type-legend">{{ k_type_legend | t }}</span>
-      <span class="odzzi-step__val" data-val="shape">{{ 'odzzi.config.not_chosen' | t }}</span>
+      <span class="odzzi-step__val" data-val="shape"></span>
       <span class="odzzi-step__chev" aria-hidden="true"></span>
     </summary>
     <div class="odzzi-step__body">
@@ -396,10 +376,7 @@
           aria-describedby="{{ uid }}-err-type"
         ></div>
         {%- if block.settings.shape_guide_link != blank -%}
-          {%- capture guide_link -%}
-            <a href="{{ block.settings.shape_guide_link | escape }}">{{ 'odzzi.config.type.guide_link' | t }}</a>
-          {%- endcapture -%}
-          <p class="odzzi-hint odzzi-hint--guide">{{ 'odzzi.config.type.guide_html' | t: link: guide_link }}</p>
+          <p class="odzzi-hint odzzi-hint--guide"><a href="{{ block.settings.shape_guide_link | escape }}">{{ 'odzzi.config.type.guide_link' | t }}</a></p>
         {%- endif -%}
         <p class="odzzi-error" id="{{ uid }}-err-type" data-e="type" role="alert"></p>
       </fieldset>
@@ -408,7 +385,6 @@
 
   <details class="odzzi-step" data-step="gear" open>
     <summary class="odzzi-step__head">
-      <span class="odzzi-step__num">3</span>
       <span class="odzzi-step__title">{{ k_gear_legend | t }}</span>
       <span class="odzzi-step__val" data-val="gear">{{ 'odzzi.config.optional_short' | t }}</span>
       <span class="odzzi-step__chev" aria-hidden="true"></span>
@@ -425,7 +401,7 @@
             <input id="{{ uid }}-model" name="properties[{{ 'odzzi.config.ski.model' | t | escape }}]" form="{{ product_form_id }}" autocomplete="off" data-i="model">
           </div>
           <div class="odzzi-input">
-            <label for="{{ uid }}-year">{{ 'odzzi.config.ski.year' | t }} <small>({{ 'odzzi.config.ski.optional' | t }})</small></label>
+            <label for="{{ uid }}-year">{{ 'odzzi.config.ski.year' | t }}</label>
             <input
               id="{{ uid }}-year"
               name="properties[{{ 'odzzi.config.ski.year' | t | escape }}]"
@@ -446,9 +422,8 @@
 
   <details class="odzzi-step" data-step="dims" open>
     <summary class="odzzi-step__head">
-      <span class="odzzi-step__num">4</span>
       <span class="odzzi-step__title">{{ 'odzzi.config.dims.legend' | t }}</span>
-      <span class="odzzi-step__val" data-val="dims">{{ 'odzzi.config.not_chosen' | t }}</span>
+      <span class="odzzi-step__val" data-val="dims"></span>
       <span class="odzzi-step__chev" aria-hidden="true"></span>
     </summary>
     <div class="odzzi-step__body">
@@ -493,9 +468,8 @@
 
   <details class="odzzi-step" data-step="photo" open>
     <summary class="odzzi-step__head">
-      <span class="odzzi-step__num">5</span>
       <span class="odzzi-step__title">{{ k_photo_legend | t }}</span>
-      <span class="odzzi-step__val" data-val="photo">{{ 'odzzi.config.not_chosen' | t }}</span>
+      <span class="odzzi-step__val" data-val="photo"></span>
       <span class="odzzi-step__chev" aria-hidden="true"></span>
     </summary>
     <div class="odzzi-step__body">
@@ -510,10 +484,9 @@
             accept="image/*"
             data-i="photo"
             data-field="photo"
-            aria-describedby="{{ uid }}-photo-hint {{ uid }}-err-photo"
+            aria-describedby="{{ uid }}-err-photo"
           >
         </div>
-        <p class="odzzi-hint" id="{{ uid }}-photo-hint">{{ 'odzzi.config.photo.hint' | t }}</p>
         <p class="odzzi-hint" data-photo-req hidden>{{ 'odzzi.config.photo.required' | t }}</p>
         <p class="odzzi-error" id="{{ uid }}-err-photo" data-e="photo" role="alert"></p>
         <label class="odzzi-check" data-photo-later>
@@ -531,40 +504,8 @@
     </div>
   </details>
 
-  <div class="odzzi-info">
-    <p><strong>{{ 'odzzi.config.info.print_title' | t }}</strong> {{ 'odzzi.config.info.print_text' | t }}</p>
-    <p><strong>{{ 'odzzi.config.info.made_title' | t }}</strong> {{ 'odzzi.config.info.made_text' | t }}</p>
-  </div>
-
   <div class="odzzi-after-buy" data-after-buy>
     <p class="odzzi-summary" role="alert" data-summary></p>
-    <div class="odzzi-trust">
-      {%- if shop.enabled_payment_types != empty -%}
-        <div class="odzzi-trust__payments">
-          <span class="visually-hidden">{{ 'sections.footer.payment' | t }}</span>
-          <ul class="list list-payment" role="list">
-            {%- for type in shop.enabled_payment_types -%}
-              <li class="list-payment__item">
-                {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
-              </li>
-            {%- endfor -%}
-          </ul>
-        </div>
-      {%- endif -%}
-      {%- if block.settings.production_time != blank -%}
-        <p class="odzzi-trust__time">{{ 'odzzi.config.trust.time' | t: time: block.settings.production_time | escape }}</p>
-      {%- endif -%}
-      {%- if block.settings.how_to_link != blank or block.settings.shape_guide_link != blank -%}
-        <ul class="odzzi-trust__links" role="list">
-          {%- if block.settings.how_to_link != blank -%}
-            <li><a href="{{ block.settings.how_to_link | escape }}">{{ 'odzzi.config.trust.how_to' | t }}</a></li>
-          {%- endif -%}
-          {%- if block.settings.shape_guide_link != blank -%}
-            <li><a href="{{ block.settings.shape_guide_link | escape }}">{{ 'odzzi.config.trust.shape_guide' | t }}</a></li>
-          {%- endif -%}
-        </ul>
-      {%- endif -%}
-    </div>
   </div>
 </odzzi-ski-config>
 

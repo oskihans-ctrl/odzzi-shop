@@ -163,8 +163,8 @@
     const halfMax = (W - 6) / 2;
     const scaleW = (mm) => Math.max(2.6, (mm / maxW) * halfMax);
     const ps = pieces(type, x0, W / 2, len, scaleW(tip), scaleW(waist), scaleW(tail), 1.4);
-    const fill = type.photo ? 'none' : '#0f172a';
-    const stroke = type.photo ? 'stroke="#64748b" stroke-width="1.4" stroke-dasharray="2.5 2"' : 'stroke="#0f172a" stroke-width=".6" stroke-linejoin="round"';
+    const fill = type.photo ? 'none' : '#252525';
+    const stroke = type.photo ? 'stroke="#6b6b6b" stroke-width="1.4" stroke-dasharray="2.5 2"' : 'stroke="#252525" stroke-width=".6" stroke-linejoin="round"';
     return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false"><g transform="translate(${W} 0) rotate(90)">` +
       ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="${fill}" ${stroke}/>`).join('') + '</g></svg>';
   }
@@ -1230,11 +1230,6 @@
       this.equipment = (qTyp === 'snowboard' || (qTyp !== 'ski' && this.dataset.equipment === 'snowboard')) ? 'snowboard' : 'ski';
       if (this.equipment === 'snowboard' && this.dataset.equipment !== 'snowboard') {
         if (this.i18n.sbPreviewLabel) this.i18n.previewLabel = this.i18n.sbPreviewLabel;
-        if (this.i18n.sbFullBtn) {
-          this.i18n.fullBtn = this.i18n.sbFullBtn;
-          const ft = this.$('[data-fullbtn-txt]');
-          if (ft) ft.textContent = this.i18n.sbFullBtn;
-        }
         if (this.i18n.sbTypeLegend) {
           const el = this.$('[data-step="shape"] .odzzi-step__title');
           if (el) el.textContent = this.i18n.sbTypeLegend;
@@ -1283,7 +1278,6 @@
       this.previewWrap ||= this.$('[data-preview-wrap]');
       this.previewCard = this.previewWrap.querySelector('[data-preview-card]');
       this.previewSvg = this.previewWrap.querySelector('[data-preview]');
-      this.previewBadge = this.previewWrap.querySelector('[data-badge]');
       this.previewNote = this.previewWrap.querySelector('[data-note]');
       this.mediaSlot = this.closest('.product')?.querySelector('[data-odzzi-media-slot]') || null;
 
@@ -1305,13 +1299,8 @@
       this.onExpand = () => {
         const full = this.previewCard.classList.toggle('is-full');
         this.previewWrap.querySelector('[data-expand]')?.setAttribute('aria-pressed', String(full));
-        const fb = this.previewWrap.querySelector('[data-fullbtn]');
-        const ft = this.previewWrap.querySelector('[data-fullbtn-txt]');
-        fb?.setAttribute('aria-pressed', String(full));
-        if (ft) ft.textContent = full ? this.i18n.zoomBtn : this.i18n.fullBtn;
       };
       this.previewWrap.querySelector('[data-expand]')?.addEventListener('click', this.onExpand);
-      this.previewWrap.querySelector('[data-fullbtn]')?.addEventListener('click', this.onExpand);
       this.previewWrap.querySelector('.odzzi-config__stage')?.addEventListener('click', () => {
         if (!document.body.classList.contains('is-studio-open')) this.onExpand();
       });
@@ -1565,7 +1554,6 @@
         fontsBox.innerHTML = STUDIO_FONTS.map((f) =>
           `<button type="button" class="odzzi-wstudio__font" data-sfont="${f.id}">` +
             `<strong style="font-family:${f.family};font-weight:${f.weight}">${f.label}</strong>` +
-            `<small>${f.style}</small>` +
           '</button>').join('');
         fontsBox.addEventListener('click', (e) => {
           const b = e.target.closest('.odzzi-wstudio__font');
@@ -2158,7 +2146,7 @@
       box.innerHTML = this.types.map((t) => {
         const l = this.i18n.types[t.id], id = `${this.uid}-type-${t.id}`;
         return `<input type="radio" id="${id}" name="${esc(this.dataset.typeName)}" form="${esc(this.formId)}" value="${esc(t.pl)}" data-shape="${t.id}" data-field="type">
-          <label for="${id}" class="${t.photo ? 'odzzi-shape--unknown' : ''}">${iconSvg(this.equipment, t)}<span class="odzzi-type__text"><span class="odzzi-type__name">${esc(l.name)}</span><span class="odzzi-type__desc">${esc(l.desc)}</span></span></label>`;
+          <label for="${id}" class="${t.photo ? 'odzzi-shape--unknown' : ''}">${iconSvg(this.equipment, t)}<span class="odzzi-type__text"><span class="odzzi-type__name">${esc(l.name)}</span>${t.photo ? `<span class="odzzi-type__desc">${esc(l.desc)}</span>` : ''}</span></label>`;
       }).join('');
     }
 
@@ -2225,13 +2213,13 @@
       };
       const checkedCol = this.$('.odzzi-pills input:checked');
       setStep('colours', checkedCol?.value || '', true);
-      setStep('shape', type ? this.i18n.types[type.id].name : this.i18n.notChosen, !!type);
+      setStep('shape', type ? this.i18n.types[type.id].name : '', !!type);
       const gearText = [this.input('brand')?.value.trim(), this.input('model')?.value.trim(), this.input('year')?.value.trim()].filter(Boolean).join(' ');
       setStep('gear', gearText || this.i18n.optionalShort, !!gearText && !errs.year);
       const fmt = (n) => String(n).replace('.', document.documentElement.lang.startsWith('en') ? '.' : ',');
-      setStep('dims', later ? this.i18n.laterVal : (!sample ? `${fmt(d.length)} cm` : this.i18n.notChosen), later || !sample);
+      setStep('dims', later ? this.i18n.laterVal : (!sample ? `${fmt(d.length)} cm` : ''), later || !sample);
       const photoFile = this.input('photo').files[0];
-      setStep('photo', this.photoLater ? this.i18n.photoLaterVal : (photoFile && !errs.photo ? photoFile.name : this.i18n.notChosen), !errs.photo);
+      setStep('photo', this.photoLater ? this.i18n.photoLaterVal : (photoFile && !errs.photo ? photoFile.name : ''), !errs.photo);
 
       const colours = this.custom ? ['z1', 'z2', 'z3'].map((s) => this.input(s).value) : this.design.palette;
       const singleOpt = this.options.length === 1;
@@ -2243,12 +2231,11 @@
       this.previewSvg.innerHTML = svg.html;
       this.last3DState = { equipment: this.equipment, type: shape, dims: d, colours, material, finish, designId: this.design.id, tileSvg: this.design.svg, tile: this.design.tile, customImageUrl: this.customArtUrl || '', studio: this.studio ? { ...this.studio } : null };
       if (this.is3D) this.sync3D();
-      this.previewBadge.hidden = !sample;
       const note = sample
-        ? (later ? this.i18n.later : this.i18n.example)
+        ? ''
         : [`${fmt(d.length)} cm`, `${fmt(d.tip)}-${fmt(d.waist)}-${fmt(d.tail)} mm`, type && this.i18n.types[type.id].name].filter(Boolean).join(' · ');
       this.previewNote.textContent = note;
-      this.previewSvg.setAttribute('aria-label', `${this.i18n.previewLabel}: ${note}`);
+      this.previewSvg.setAttribute('aria-label', this.i18n.previewLabel + (note && `: ${note}`));
     }
 
     onSubmit(e) {

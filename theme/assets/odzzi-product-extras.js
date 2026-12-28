@@ -1,12 +1,11 @@
 // Places the prototype-only product-page pieces (snippets/odzzi-product-extras.liquid) around the configurator
-// and mirrors prototype/ski-config.js progress: done = 2 (design + colours) + shape + dims + photo, of 5.
 (function () {
   function init() {
     const cfg = document.querySelector('odzzi-ski-config');
     if (!cfg || cfg.dataset.extrasReady) return;
     cfg.dataset.extrasReady = '1';
 
-    // equipment switch + spec row: under the preview in the media column (desktop); on phones the prototype shows
+    // equipment switch: under the preview in the media column (desktop); on phones the prototype shows
     // switch + preview above the title, so both move to the top of the info column (the configurator's own
     // placePreview() runs first on every viewport change, this listener is registered after it)
     const extras = document.querySelector('[data-odzzi-media-extras]');
@@ -49,7 +48,7 @@
       step.className = 'odzzi-step is-done odzzi-step--finish';
       step.dataset.step = 'finish';
       step.open = true;
-      step.innerHTML = '<summary class="odzzi-step__head"><span class="odzzi-step__num"></span><span class="odzzi-step__title"></span><span class="odzzi-step__val"></span><span class="odzzi-step__chev" aria-hidden="true"></span></summary><div class="odzzi-step__body"></div>';
+      step.innerHTML = '<summary class="odzzi-step__head"><span class="odzzi-step__title"></span><span class="odzzi-step__val"></span><span class="odzzi-step__chev" aria-hidden="true"></span></summary><div class="odzzi-step__body"></div>';
       step.querySelector('.odzzi-step__title').textContent = legend ? legend.textContent.trim() : '';
       step.querySelector('.odzzi-step__body').append(vs);
       colours.after(step);
@@ -61,39 +60,17 @@
       syncVal();
       vs.addEventListener('change', syncVal);
     }
-    cfg.querySelectorAll('.odzzi-step__num').forEach((n, i) => { n.textContent = String(i + 1); });
 
-    // risk pills sit between the buy button and the trust box (the configurator moves the trust box under the form)
-    const pills = document.querySelector('.odzzi-risk-pills');
-    const afterBuy = document.querySelector('[data-after-buy]');
-    if (pills && afterBuy) afterBuy.before(pills);
-
-    // gear placeholders (np. Atomic / np. Bent 100 / np. 2024)
+    // gear placeholders (Atomic / Bent 100 / 2024)
     const ph = document.querySelector('[data-odzzi-gear-ph]');
     if (ph) ['brand', 'model', 'year'].forEach((k) => { const i = cfg.querySelector('[data-i="' + k + '"]'); if (i && !i.placeholder) i.placeholder = ph.dataset[k]; });
 
-    // progress bar
-    const box = document.querySelector('[data-odzzi-progress]');
-    if (box) {
-      const bar = box.querySelector('[data-progress-bar]');
-      const pct = box.querySelector('[data-progress-pct]');
-      const label = box.querySelector('[data-progress-label]');
-      const total = 5;
-      const update = () => {
-        const done = 2 + ['shape', 'dims', 'photo'].filter((s) => cfg.querySelector(`[data-step="${s}"]`)?.classList.contains('is-done')).length;
-        const p = Math.round((done / total) * 100);
-        bar.style.width = p + '%';
-        pct.textContent = p + '%';
-        label.textContent = done === total ? box.dataset.done : box.dataset.steps.replace('__D__', done).replace('__T__', total);
-        const sub = mcta && mcta.querySelector('[data-mcta-sub]');
-        if (sub) {
-          const fin = document.querySelector('variant-selects input:checked');
-          sub.textContent = (fin ? fin.value + ' · ' : '') + done + '/' + total;
-        }
-      };
+    // chosen finish in the sticky bar
+    const sub = mcta && mcta.querySelector('[data-mcta-sub]');
+    if (sub) {
+      const update = () => { const fin = document.querySelector('variant-selects input:checked'); sub.textContent = fin ? fin.value : ''; };
       update();
       document.addEventListener('change', (e) => { if (e.target.closest && e.target.closest('variant-selects')) update(); });
-      new MutationObserver(update).observe(cfg, { subtree: true, attributes: true, attributeFilter: ['class'] });
     }
 
     // switching design keeps the current configuration (the configurator restores its state from the query)

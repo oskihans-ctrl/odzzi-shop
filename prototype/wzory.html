@@ -16,7 +16,6 @@
 <div id="site-header"></div>
 
 <main class="wrap">
-  <p class="crumbs"><a href="index.html" data-t="site.nav.home">Start</a> / <span data-t="site.nav.designs">Wzory</span></p>
   <h1 class="page-title" data-t="site.nav.designs">Wzory</h1>
   <div class="dtop">
     <div class="dfilters" id="dfilters" role="group" data-ta="aria-label:site.nav.designs" aria-label="Wzory"></div>
@@ -39,8 +38,6 @@ const FILTER_GROUPS = [
   { id: 'dark', label: { pl: 'Ciemne & Park', en: 'Dark & Park', de: 'Dark & Park', fr: 'Sombre & Park', it: 'Dark & Park' }, match: (d) => d.tags.some((g) => ['dark', 'carbon', 'tech', 'park', 'gothic', 'bold'].includes(g)) },
   { id: 'flags', label: () => t('site.catalog.flags'), match: (d) => d.theme === 'flags' },
 ];
-const CARD_CTA = { pl: 'Konfiguruj 2D/3D →', en: 'Configure 2D/3D →', de: '2D/3D konfigurieren →', fr: 'Configurer 2D/3D →', it: 'Configura 2D/3D →' };
-const STUDIO_CTA = { pl: 'Otwórz Wrap Studio →', en: 'Open Wrap Studio →', de: 'Wrap Studio öffnen →', fr: 'Ouvrir Wrap Studio →', it: 'Apri Wrap Studio →' };
 i18nReady.then(() => {
   document.title = `${t('site.nav.designs')} · Ödzzi`;
   const typ = new URLSearchParams(location.search).get('typ');
@@ -51,19 +48,17 @@ i18nReady.then(() => {
   const gridEl = document.getElementById('dgrid');
   function renderFilters() {
     filtersEl.innerHTML = FILTER_GROUPS.map((g) => {
-      const cnt = DESIGNS.filter(g.match).length;
       const on = g.id === active;
       const lbl = typeof g.label === 'function' ? g.label() : (g.label[LANG] || g.label.pl);
-      return `<button type="button" class="dchip${on ? ' is-active' : ''}" data-filter="${g.id}" aria-pressed="${on}">${escHtml(lbl)} <span>${cnt}</span></button>`;
+      return `<button type="button" class="dchip${on ? ' is-active' : ''}" data-filter="${g.id}" aria-pressed="${on}">${escHtml(lbl)}</button>`;
     }).join('');
   }
   function renderGrid() {
     const grp = FILTER_GROUPS.find((g) => g.id === active) || FILTER_GROUPS[0];
     const items = DESIGNS.filter(grp.match);
-    const sub = CARD_CTA[LANG] || CARD_CTA.pl;
     const studioHref = `produkt.html?studio=1${eq === 'snowboard' ? '&typ=snowboard' : ''}`;
     const studioCard = active === 'all'
-      ? `<li><a class="dcard dcard--studio" href="${studioHref}"><span class="dcard__tile"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><strong>${escHtml(t('site.footer.custom'))}</strong><small>${escHtml(t('site.home.artwork'))}</small></span><span class="dcard__name">${escHtml(t('site.studio.btn'))}</span><span class="dcard__sub">${escHtml(STUDIO_CTA[LANG] || STUDIO_CTA.pl)}</span></a></li>`
+      ? `<li><a class="dcard dcard--studio" href="${studioHref}"><span class="dcard__tile"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="dcard__name">${escHtml(t('site.footer.custom'))}</span></a></li>`
       : '';
     const isSb = eq === 'snowboard';
     const outlinePaths = isSb
@@ -79,7 +74,7 @@ i18nReady.then(() => {
     const cardInk = (d) => {
       const hex = (d.palette?.c1 || '#111111').replace('#', '');
       const r = parseInt(hex.slice(0, 2), 16) || 0, g = parseInt(hex.slice(2, 4), 16) || 0, b = parseInt(hex.slice(4, 6), 16) || 0;
-      return (0.299 * r + 0.587 * g + 0.114 * b) > 152 ? '#0f172a' : '#ffffff';
+      return (0.299 * r + 0.587 * g + 0.114 * b) > 152 ? '#252525' : '#ffffff';
     };
     gridEl.innerHTML = studioCard + items.map((d) => {
       const ink = cardInk(d);
@@ -87,7 +82,7 @@ i18nReady.then(() => {
       const wm = isSb
         ? `<text x="100" y="388" fill="${ink}" fill-opacity=".68" font-family="'Montserrat',sans-serif" font-weight="700" font-size="9" letter-spacing=".6" text-anchor="middle">Ödzzi.</text>`
         : `<text x="76" y="396" fill="${ink}" fill-opacity=".68" font-family="'Montserrat',sans-serif" font-weight="700" font-size="6.5" letter-spacing=".3" text-anchor="middle">Ödzzi.</text><text x="124" y="396" fill="${ink}" fill-opacity=".68" font-family="'Montserrat',sans-serif" font-weight="700" font-size="6.5" letter-spacing=".3" text-anchor="middle">Ödzzi.</text>`;
-      return `<li><a class="dcard" href="${designHref(d.id, typ)}"><span class="dcard__tile dcard__tile--board"><span class="dcard__shape${isSb ? ' dcard__shape--sb' : ''}${fit ? '' : ' tile-bg'}" data-design="${d.id}"></span><svg class="dcard__line" viewBox="0 0 200 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${fit ? fitArt(d) : ''}<g fill="none" stroke="#0f172a" stroke-opacity="${ink === '#0f172a' ? '.32' : '.09'}" stroke-width="1.2">${outlinePaths}</g>${wm}</svg></span><span class="dcard__name">${escHtml(designName(d))}</span><span class="dcard__sub">${escHtml(sub)}</span></a></li>`;
+      return `<li><a class="dcard" href="${designHref(d.id, typ)}"><span class="dcard__tile dcard__tile--board"><span class="dcard__shape${isSb ? ' dcard__shape--sb' : ''}${fit ? '' : ' tile-bg'}" data-design="${d.id}"></span><svg class="dcard__line" viewBox="0 0 200 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${fit ? fitArt(d) : ''}<g fill="none" stroke="#252525" stroke-opacity="${ink === '#252525' ? '.32' : '.09'}" stroke-width="1.2">${outlinePaths}</g>${wm}</svg></span><span class="dcard__name">${escHtml(designName(d))}</span></a></li>`;
     }).join('');
     applyDesigns(gridEl);
     localizeLinks(gridEl);

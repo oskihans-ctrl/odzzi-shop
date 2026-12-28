@@ -22,9 +22,7 @@
             "equipment": "ski",
             "material_option": "1",
             "finish_option": "2",
-            "production_time": "[do uzupełnienia]",
-            "shape_guide_link": "shopify://pages/przewodnik-po-ksztaltach",
-            "how_to_link": "shopify://pages/jak-nakleic"
+            "shape_guide_link": "shopify://pages/przewodnik-po-ksztaltach"
           }
         },
         "buy_buttons": {
@@ -67,7 +65,7 @@
           "settings": {
             "heading": "Zwroty",
             "icon": "return",
-            "content": "<p>Robione na wymiar — bez zwrotu w 14 dni. Nasz błąd? Naprawimy.</p>"
+            "content": "<p>Robione na wymiar. Bez zwrotu w 14 dni. Wadę możesz reklamować.</p>"
           }
         },
         "odzzi_head": {
@@ -81,12 +79,6 @@
           "settings": {
             "custom_liquid": "{% render 'odzzi-product-extras', part: 'media' %}"
           }
-        },
-        "odzzi_risk": {
-          "type": "custom_liquid",
-          "settings": {
-            "custom_liquid": "{% render 'odzzi-product-extras', part: 'risk' %}"
-          }
         }
       },
       "block_order": [
@@ -96,7 +88,6 @@
         "variant_picker",
         "odzzi_ski_config",
         "buy_buttons",
-        "odzzi_risk",
         "odzzi_media",
         "tab_in_the_box",
         "tab_how_to",

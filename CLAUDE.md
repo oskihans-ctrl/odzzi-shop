@@ -11,7 +11,7 @@
 ## Theme structure (Ödzzi parts on top of Dawn)
 - Chrome: `sections/odzzi-header.liquid`, `sections/odzzi-footer.liquid`, `assets/odzzi-chrome.css` (global, loaded in `layout/theme.liquid` after `odzzi.css`).
 - Product page: `templates/product.ski.json` (also `product.json`), `product.snowboard.json` = `?view=snowboard`; prototype-only pieces in `snippets/odzzi-product-extras.liquid` + `assets/odzzi-product-extras.{css,js}`; configurator in `snippets/odzzi-ski-config.liquid` + `assets/odzzi-ski-config.js` (pure block shared with `prototype/ski-config.js`).
-- Catalog `sections/odzzi-catalog.liquid`, cart `sections/odzzi-cart.liquid`, content pages `sections/odzzi-page.liquid`.
+- Catalog `sections/odzzi-catalog.liquid`, cart `sections/odzzi-cart.liquid`, content pages `sections/odzzi-page.liquid`; their text comes from `content/pages-html/*.html` via `scripts/sync-i18n.js` (editing those pages in the Shopify admin has no effect).
 - Product handle = design id; every design in `content/designs/designs.json` must exist as a product (import order = designs.json order).
 - Dawn traps already hit: `div:empty{display:none}` hides empty layers; `form.id` is clobbered by `<input name="id">` (use `getAttribute('id')`); `data-x-3d` maps to `dataset['x-3d']`; Dawn header loaded `cart-notification.js`.
 

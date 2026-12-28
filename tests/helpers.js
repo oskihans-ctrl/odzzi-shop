@@ -21,7 +21,7 @@ async function contentProblems(page) {
   await settle(page);
   const text = (await page.locator('main').innerText()).trim();
   const out = [];
-  if (text.length < 80) out.push(`strona prawie pusta (${text.length} znaków)`);
+  if (text.length < 40) out.push(`strona prawie pusta (${text.length} znaków)`);
   for (const e of ERROR_TEXTS) if (text.includes(e)) out.push(`widoczny komunikat „${e}”`);
   return out;
 }

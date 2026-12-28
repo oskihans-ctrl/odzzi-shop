@@ -231,7 +231,8 @@
                       </summary>
                       <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
                         {{ block.settings.content }}
-                        {{ block.settings.page.content }}
+                        {%- capture own_html -%}{%- render 'odzzi-page-html', handle: block.settings.page.handle -%}{%- endcapture -%}
+                        {% if own_html != blank %}{{ own_html }}{% else %}{{ block.settings.page.content }}{% endif %}
                       </div>
                     </details>
                   </div>
@@ -1054,18 +1055,6 @@
           "type": "url",
           "id": "shape_guide_link",
           "label": "Shape guide link"
-        },
-        {
-          "type": "url",
-          "id": "how_to_link",
-          "label": "How to apply link"
-        },
-        {
-          "type": "text",
-          "id": "production_time",
-          "label": "Production and delivery time",
-          "info": "Shown under the add-to-cart button. Leave empty to hide.",
-          "default": "[czas realizacji]"
         }
       ]
     },

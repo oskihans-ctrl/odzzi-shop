@@ -162,8 +162,8 @@ function iconSvg(equipment, type) {
   const halfMax = (W - 6) / 2;
   const scaleW = (mm) => Math.max(2.6, (mm / maxW) * halfMax);
   const ps = pieces(type, x0, W / 2, len, scaleW(tip), scaleW(waist), scaleW(tail), 1.4);
-  const fill = type.photo ? 'none' : '#0f172a';
-  const stroke = type.photo ? 'stroke="#64748b" stroke-width="1.4" stroke-dasharray="2.5 2"' : 'stroke="#0f172a" stroke-width=".6" stroke-linejoin="round"';
+  const fill = type.photo ? 'none' : '#252525';
+  const stroke = type.photo ? 'stroke="#6b6b6b" stroke-width="1.4" stroke-dasharray="2.5 2"' : 'stroke="#252525" stroke-width=".6" stroke-linejoin="round"';
   return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false"><g transform="translate(${W} 0) rotate(90)">` +
     ps.map((p) => `<path d="${p.d}" transform="${p.t}" fill="${fill}" ${stroke}/>`).join('') + '</g></svg>';
 }
@@ -1107,11 +1107,11 @@ const COLOUR_PRESETS = ['#ffffff', '#0ea5e9', '#93c5fd', '#0f172a', '#475569', '
 const EQUIP = {
   ski: {
     pair: true, example: { length: 170, tip: 128, waist: 88, tail: 114 },
-    k: { type: 'config.type.legend', gear: 'config.ski.legend', hint: 'config.dims.hint', preview: 'config.preview_label', hover: 'config.preview_hover', fullBtn: 'config.preview_full_btn', photo: 'config.photo.legend', length: 'config.errors.length', width: 'config.errors.width', nav: 'skis' },
+    k: { type: 'config.type.legend', gear: 'config.ski.legend', hint: 'config.dims.hint', preview: 'config.preview_label', photo: 'config.photo.legend', length: 'config.errors.length', width: 'config.errors.width', nav: 'skis' },
   },
   snowboard: {
     pair: false, example: { length: 156, tip: 292, waist: 250, tail: 292 },
-    k: { type: 'config.sb.type_legend', gear: 'config.sb.legend', hint: 'config.sb.dims_hint', preview: 'config.sb.preview_label', hover: 'config.sb.preview_hover', fullBtn: 'config.sb.preview_full_btn', photo: 'config.sb.photo_legend', length: 'config.sb.errors.length', width: 'config.sb.errors.width', nav: 'snowboard' },
+    k: { type: 'config.sb.type_legend', gear: 'config.sb.legend', hint: 'config.sb.dims_hint', preview: 'config.sb.preview_label', photo: 'config.sb.photo_legend', length: 'config.sb.errors.length', width: 'config.sb.errors.width', nav: 'snowboard' },
   },
 };
 const TYPE = new URLSearchParams(location.search).get('typ') === 'snowboard' ? 'snowboard' : 'ski';
@@ -1138,7 +1138,6 @@ i18nReady.then(async () => {
   $('#crumb-cat').textContent = catName;
   $('#crumb-cat').href = TYPE === 'ski' ? 'produkt.html' : 'produkt.html?typ=snowboard';
   $(TYPE === 'ski' ? '#sw-ski' : '#sw-board').setAttribute('aria-current', 'page');
-  $('#kit-b').textContent = t('site.product.specs.kitb_' + TYPE);
   $('#shape-legend').textContent = t(EQ.k.type);
   $('#gear-legend').textContent = t(EQ.k.gear);
   $('#dims-hint').textContent = t(EQ.k.hint);
@@ -1148,11 +1147,8 @@ i18nReady.then(async () => {
   const syncFullBtn = () => {
     const full = $('#preview-card').classList.contains('is-full');
     $('#preview-expand').setAttribute('aria-pressed', String(full));
-    $('#preview-fullbtn').setAttribute('aria-pressed', String(full));
-    $('#preview-fullbtn-txt').textContent = full ? t('config.preview_zoom_btn') : t(EQ.k.fullBtn);
   };
   syncFullBtn();
-  $('#trust-time').innerHTML = t('config.trust.time', { time: `<mark>${t('site.product.tbd')}</mark>` });
   $('#brand').placeholder = t('config.dims.placeholder', { value: t('site.product.brand_eg.' + TYPE) });
   $('#model').placeholder = t('config.dims.placeholder', { value: t('site.product.model_eg.' + TYPE) });
   $('#year').placeholder = t('config.dims.placeholder', { value: t('site.product.year_eg') });
@@ -1182,7 +1178,6 @@ i18nReady.then(async () => {
     syncFullBtn();
   };
   $('#preview-expand').addEventListener('click', toggleFullView);
-  $('#preview-fullbtn').addEventListener('click', toggleFullView);
   $('.preview__stage').addEventListener('click', toggleFullView);
 
   // Smooth rAF-throttled render for silky 60fps slider & drag interaction on mobile
@@ -1460,7 +1455,7 @@ i18nReady.then(async () => {
 
   // Render curated Google Font chips (each chip previews its own real typeface!)
   $('#st-fonts').innerHTML = STUDIO_FONTS.map((ft) =>
-    `<button type="button" class="wstudio__font${ft.id === studio.font ? ' is-active' : ''}" data-sfont="${esc(ft.id)}"><strong style="font-family:${ft.family};font-weight:${ft.weight}">${esc(ft.label)}</strong><small>${esc(ft.style)}</small></button>`,
+    `<button type="button" class="wstudio__font${ft.id === studio.font ? ' is-active' : ''}" data-sfont="${esc(ft.id)}"><strong style="font-family:${ft.family};font-weight:${ft.weight}">${esc(ft.label)}</strong></button>`,
   ).join('');
   $('#st-fonts').addEventListener('click', (e) => {
     const b = e.target.closest('[data-sfont]');
@@ -1932,10 +1927,10 @@ i18nReady.then(async () => {
     });
   });
 
-  // Shape cards: vertical silhouette icon + title + concise geometry description (matching Image 3)
+  // Shape cards: vertical silhouette icon + name
   $('#shapes').innerHTML = KINDS.map((k) =>
     `<input type="radio" id="shape-${k.id}" name="${esc(prop('config.props.type'))}" value="${esc(k.pl)}" data-shape="${k.id}">
-    <label for="shape-${k.id}" class="${k.photo ? 'shape--unknown' : ''}">${iconSvg(TYPE, k)}<span class="type__text"><span class="type__name">${esc(t(`config.types.${k.id}.name`))}</span><span class="type__desc">${esc(t(`config.types.${k.id}.desc`))}</span></span></label>`).join('');
+    <label for="shape-${k.id}" class="${k.photo ? 'shape--unknown' : ''}">${iconSvg(TYPE, k)}<span class="type__text"><span class="type__name">${esc(t(`config.types.${k.id}.name`))}</span>${k.photo ? `<span class="type__desc">${esc(t(`config.types.${k.id}.desc`))}</span>` : ''}</span></label>`).join('');
 
   const checkedValue = (name) => form.querySelector(`.pills[data-name="${name}"] input:checked`)?.value;
   const text = (id) => $('#' + id).value;
@@ -2008,7 +2003,7 @@ i18nReady.then(async () => {
     const matVal = DEFAULT_MATERIAL, finVal = checkedValue('finish') || FINISHES[0];
     $('#val-colours').textContent = checkedValue('colours') || '';
     $('#val-finish').textContent = optLabel(finVal);
-    $('#val-shape').textContent = type ? t(`config.types.${type.id}.name`) : t('config.not_chosen');
+    $('#val-shape').textContent = type ? t(`config.types.${type.id}.name`) : '';
     $('#step-shape').classList.toggle('is-done', !!type);
     const gearText = [text('brand').trim(), text('model').trim(), text('year').trim()].filter(Boolean).join(' ');
     $('#val-gear').textContent = gearText || t('config.optional_short');
@@ -2016,12 +2011,12 @@ i18nReady.then(async () => {
     const dimsDone = later || (!allEmpty() && !dimErr);
     const fmt = (n) => String(n).replace('.', LANG === 'en' ? '.' : ','); // 170.5 → "170,5" in pl/de
     const dCur = dims();
-    $('#val-dims').textContent = later ? t('config.dims.later_value') : (dimsDone ? `${fmt(dCur.length)} cm` : t('config.not_chosen'));
+    $('#val-dims').textContent = later ? t('config.dims.later_value') : (dimsDone ? `${fmt(dCur.length)} cm` : '');
     $('#step-dims').classList.toggle('is-done', dimsDone);
     const photoFile = $('#photo').files[0];
     $('#val-photo').textContent = $('#photo-later').checked && !type?.photo
       ? t('config.photo.later_value')
-      : (photoFile && !photoErr ? photoFile.name : t('config.not_chosen'));
+      : (photoFile && !photoErr ? photoFile.name : '');
     $('#step-photo').classList.toggle('is-done', !photoErr);
 
     const example = skip || !!dimErr;
@@ -2036,25 +2031,14 @@ i18nReady.then(async () => {
     $('#preview').innerHTML = svg.html;
     last3DState = { equipment: TYPE, type: shape, dims: d, colours, material: matVal, finish: finVal, designId: design.id, tileSvg, tile: design.tile, customImageUrl: customArtUrl, studio: { ...studio } };
     if (is3D) sync3D();
-    $('#preview-badge').hidden = !example;
-    $('#preview-badge').textContent = t('config.preview_badge');
 
-    // Update configuration progress bar & sticky mobile CTA bar
-    const requiredDone = 2 + (type ? 1 : 0) + (dimsDone ? 1 : 0) + (!photoErr ? 1 : 0);
-    const totalReq = 5;
-    const pct = Math.round((requiredDone / totalReq) * 100);
-    $('#progress-bar').style.width = `${pct}%`;
-    $('#progress-pct').textContent = `${pct}%`;
-    $('#progress-label').textContent = requiredDone === totalReq
-      ? t('config.progress_done')
-      : t('config.progress_steps', { done: requiredDone, total: totalReq });
     $('#mcta-title').textContent = customArtUrl ? t('config.custom_art_name') : designName(design);
-    $('#mcta-sub').textContent = `${optLabel(finVal)} · ${requiredDone}/${totalReq}`;
+    $('#mcta-sub').textContent = optLabel(finVal);
     const note = example
-      ? t(later ? 'config.preview_note_later' : 'config.preview_example')
+      ? ''
       : [`${fmt(d.length)} cm`, `${fmt(d.tip)}-${fmt(d.waist)}-${fmt(d.tail)} mm`, type && t(`config.types.${type.id}.name`)].filter(Boolean).join(' · ');
     $('#preview-note').textContent = note;
-    $('#preview').setAttribute('aria-label', `${t(EQ.k.preview)}: ${note}`);
+    $('#preview').setAttribute('aria-label', t(EQ.k.preview) + (note && `: ${note}`));
     return problems;
   }
   mobileQuery.addEventListener('change', () => { if (tileSvg) render(); });

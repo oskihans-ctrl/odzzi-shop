@@ -539,61 +539,47 @@
     },
     "config": {
       "preview_label": "Wrap preview",
-      "preview_note_later": "You’ll email your dimensions.",
       "type": {
         "legend": "Ski shape",
-        "guide_html": "{{ link }}",
-        "guide_link": "Not sure? See the ski shapes guide",
-        "eg": "e.g. {{ models }}"
+        "guide_link": "Shape guide"
       },
       "types": {
         "ski_classic": {
-          "name": "Classic",
-          "desc": "Round tip, flat tail"
+          "name": "Classic"
         },
         "ski_round_twin": {
-          "name": "Round twin",
-          "desc": "Round tip and tail"
+          "name": "Round twin"
         },
         "ski_tapered": {
-          "name": "Tapered",
-          "desc": "Tapered tip, flat tail"
+          "name": "Tapered"
         },
         "ski_freeride_twin": {
-          "name": "Freeride twin",
-          "desc": "Tapered tip and tail"
+          "name": "Freeride twin"
         },
         "ski_pin_tail": {
-          "name": "Pin tail",
-          "desc": "Tapered tip, pin tail"
+          "name": "Pin tail"
         },
         "ski_touring": {
-          "name": "Touring",
-          "desc": "Notched tip and tail"
+          "name": "Touring"
         },
         "ski_unknown": {
           "name": "Not sure",
           "desc": "We’ll check your photo"
         },
         "sb_twin": {
-          "name": "Twin",
-          "desc": "Fully symmetrical"
+          "name": "Twin"
         },
         "sb_directional_twin": {
-          "name": "Directional twin",
-          "desc": "Nearly symmetrical"
+          "name": "Directional twin"
         },
         "sb_directional": {
-          "name": "Directional",
-          "desc": "Longer, wider nose"
+          "name": "Directional"
         },
         "sb_swallowtail": {
-          "name": "Swallowtail",
-          "desc": "Split tail, for powder"
+          "name": "Swallowtail"
         },
         "sb_splitboard": {
-          "name": "Splitboard",
-          "desc": "Splits lengthwise"
+          "name": "Splitboard"
         },
         "sb_unknown": {
           "name": "Not sure",
@@ -604,8 +590,7 @@
         "legend": "Your skis",
         "brand": "Brand",
         "model": "Model",
-        "year": "Year",
-        "optional": "optional"
+        "year": "Year"
       },
       "dims": {
         "legend": "Dimensions",
@@ -616,12 +601,11 @@
         "hint": "Usually on the tail, e.g. 128-88-114.",
         "later": "I’ll email my dimensions",
         "later_value": "By email after ordering",
-        "placeholder": "e.g. {{ value }}",
+        "placeholder": "{{ value }}",
         "warn": "Tip or tail narrower than waist? Double-check."
       },
       "photo": {
         "legend": "Top-down photo",
-        "hint": "To check the shape.",
         "later": "I’ll email the photo",
         "later_value": "By email after ordering",
         "required": "We need a photo to match the type."
@@ -658,13 +642,9 @@
         "year": "Year: 1980–{{ max }}."
       },
       "info": {
-        "print_title": "Print + laminate.",
-        "print_text": "Mind the edges when carrying.",
-        "made_title": "Made to order",
-        "made_text": "— no 14-day returns. Our mistake? We’ll fix it."
+        "made_title": "Made to order.",
+        "made_text": "No 14-day returns. Faulty wraps can be claimed."
       },
-      "preview_example": "Enter dimensions to see your shape.",
-      "preview_badge": "Example",
       "summary": "Fix the highlighted fields.",
       "sb": {
         "legend": "Your snowboard",
@@ -675,24 +655,12 @@
         "errors": {
           "length": "Length: 90–190 cm.",
           "width": "Width: 180–350 mm."
-        },
-        "preview_hover": "Hover to reveal full board",
-        "preview_full_btn": "Full board preview"
+        }
       },
-      "trust": {
-        "time": "Dispatched in {{ time }}",
-        "how_to": "How-to",
-        "shape_guide": "Shapes"
-      },
-      "preview_hover": "Hover to reveal full skis",
       "preview_expand": "Toggle full view",
-      "not_chosen": "Not chosen",
       "optional_short": "Optional",
-      "tier_standard": "Standard",
-      "tier_premium": "Upgrade",
       "view_2d": "2D",
       "view_3d": "3D",
-      "drag_3d": "Drag to rotate 360° · scroll to zoom",
       "loading_3d": "Loading 3D model…",
       "cam_front": "Front",
       "cam_side": "Profile",
@@ -700,18 +668,9 @@
       "cam_spin": "Auto-spin",
       "cam_bindings": "Bindings",
       "share_design": "Copy link",
-      "share_copied": "Link copied!",
-      "custom_art_btn": "Upload own artwork",
+      "share_copied": "Copied",
       "custom_art_clear": "Back to designs",
-      "custom_art_name": "Custom artwork",
-      "progress_done": "Configuration ready ✓",
-      "progress_steps": "Progress: {{ done }} of {{ total }}",
-      "popular_badge": "Popular",
-      "risk_1": "Frost & moisture UV laminate",
-      "risk_2": "Squeegee & guide included",
-      "risk_3": "Clean removal, safe for topsheet",
-      "preview_full_btn": "Full ski preview",
-      "preview_zoom_btn": "Zoom top"
+      "custom_art_name": "Custom artwork"
     },
     "designs": {
       "alpejskie-trasy": "Alpine Pistes",
@@ -787,15 +746,15 @@
       "pizza": "Pizza"
     },
     "studio": {
-      "btn": "Editor · Art & text",
+      "btn": "Add art or text",
       "tab_art": "Art",
       "tab_text": "Text",
       "tab_tone": "Tone",
-      "upload": "Upload photo or logo (PNG, JPG, WebP)",
+      "upload": "Upload photo or logo",
       "remove": "Remove file",
-      "dpi_great": "✓ Great print quality ({{w}}×{{h}} px)",
-      "dpi_good": "✓ Good quality ({{w}}×{{h}} px)",
-      "dpi_low": "⚠ Low resolution ({{w}}×{{h}} px)",
+      "dpi_great": "{{w}}×{{h}} px",
+      "dpi_good": "{{w}}×{{h}} px",
+      "dpi_low": "Low resolution ({{w}}×{{h}} px)",
       "err_file": "Unsupported or too large (max 20 MB; JPG/PNG/WebP).",
       "bg_lbl": "Background",
       "bg_pat": "Ödzzi pattern",
@@ -818,7 +777,7 @@
       "panx": "Left / right",
       "rot": "Rotate",
       "opacity": "Photo opacity",
-      "txt_ph": "Add text (e.g. CHAMONIX, 07, your name)",
+      "txt_ph": "CHAMONIX",
       "clear": "Clear",
       "font": "Font",
       "dir": "Direction",
@@ -836,7 +795,7 @@
       "tsize": "Size",
       "tpos": "Position (tip → tail)",
       "tspace": "Letter spacing",
-      "tone_empty": "Upload a photo in the Artwork tab to fine-tune print tone.",
+      "tone_empty": "Upload a photo first.",
       "tone_lbl": "Colour profile",
       "t_none": "Original",
       "t_alpine": "Alpine+",
@@ -844,61 +803,24 @@
       "t_vintage": "Film",
       "bri": "Brightness",
       "sat": "Saturation",
-      "opaque_hint": "Your photo covers the pattern — lower opacity or tap Fit.",
+      "opaque_hint": "The photo covers the design.",
       "rights_note": "By uploading a file, you confirm you have the right to use it.",
-      "drag_hint": "Drag on preview to reposition",
       "prop_art": "Custom artwork",
       "prop_summary": "Wrap Studio",
-      "bind_warn": "Text overlaps the binding zone — move it closer to the tip or reduce size.",
+      "bind_warn": "The text runs under the bindings.",
       "close": "Close"
     },
     "home": {
-      "eyebrow": "Custom-cut wraps · Skis & Snowboards",
-      "hero1": "Ride average. <strong>Look pro.</strong>",
-      "hero2": "Protection? Sure. Fun? <strong>Loads.</strong>",
       "shop": "Shop now",
-      "studio_cta": "Wrap Studio · Custom art",
       "video_pause": "Pause background video",
       "video_play": "Play background video",
-      "usp1": "Custom fit",
-      "usp1b": "For your model",
-      "usp2": "Print + laminate",
-      "usp2b": "Snow, sun, frost",
-      "usp3": "Apply it yourself",
-      "usp3b": "Tutorial",
-      "usp4": "2D & 3D Preview",
-      "usp4b": "See before we print",
-      "studio_kicker": "Ödzzi Wrap Studio",
-      "studio_title": "Your photo, logo or lettering on your skis.",
-      "studio_desc": "Upload any PNG/JPG, span a panorama across both skis, pick a font and check the live 3D wrap preview before we print.",
-      "studio_pills": "Custom photo · 8 fonts · Panorama / Mirror · Gloss or Matte",
+      "studio_title": "Your photo, logo or lettering on your skis",
       "studio_btn": "Open Wrap Studio",
-      "how_title": "How it works",
-      "step1_t": "Pick a pattern or upload art",
-      "step1_d": "15 signature Ödzzi designs or your own photo, logo and custom typography.",
-      "step2_t": "Match your shape & view in 3D",
-      "step2_d": "Enter your model or dimensions — inspect your exact topsheet in 2D and 3D.",
-      "step3_t": "Printed 1:1, applied in 20 min",
-      "step3_d": "UV Gloss or Matte laminate built for frost, sun and edges. Squeegee included.",
-      "preset_group": "Example wrap presets",
-      "preset_karbon": "Carbon + Text",
-      "preset_forest": "Forest Spirit · Matte",
-      "categories": "Categories",
-      "designs_count": "15 designs",
       "custom_title": "Custom design",
-      "custom_sub": "Upload your artwork",
       "skis": "Skis",
       "snowboard": "Snowboard",
-      "bikes": "Bikes",
-      "soon": "Coming soon",
-      "buy": "View",
       "all_designs": "All designs",
-      "spot_hover_hint": "Hover to expand full view",
-      "spot_tap_hint": "Tap to see full view",
-      "scroll_down": "Scroll down",
-      "tile_designs": "Designs",
-      "tile_artwork": "Your artwork",
-      "tile_soon": "Coming soon"
+      "lead": "Ski and snowboard wraps, cut to fit"
     },
     "chrome": {
       "nav": {
@@ -911,11 +833,10 @@
         "about": "About"
       },
       "footer": {
-        "tagline": "Wraps for skis and snowboards. Made to measure.",
+        "tagline": "Ski and snowboard wraps, cut to fit",
         "shop": "Shop",
         "help": "Help",
-        "custom": "Custom design",
-        "rights": "All rights reserved"
+        "custom": "Custom design"
       },
       "pages": {
         "jak-nakleic": "How-to",
@@ -938,17 +859,6 @@
     "product": {
       "price_soon": "Price coming soon",
       "design": "Design",
-      "tbd": "[to be added]",
-      "specs": {
-        "uv": "UV laminate",
-        "uvb": "Frost and sun",
-        "fit": "Custom fit",
-        "fitb": "For your model",
-        "kit": "Included",
-        "kitb_ski": "Pair + squeegee",
-        "kitb_snowboard": "Board + squeegee"
-      },
-      "aria_specs": "Wrap features",
       "aria_equipment": "Equipment",
       "start": "Home"
     },
@@ -960,17 +870,11 @@
         "dark": "Dark & Park",
         "flags": "Flags"
       },
-      "cta": "Configure 2D/3D →",
-      "studio_title": "Custom design",
-      "studio_sub": "Your artwork",
-      "studio_name": "Editor · Art & text",
-      "studio_cta": "Open Wrap Studio →"
+      "studio_title": "Custom design"
     },
     "cart": {
       "empty_title": "Your cart is empty",
-      "empty_sub": "Pick a curated pattern or build your own ski & snowboard wrap in Ödzzi Wrap Studio.",
       "browse": "Browse designs",
-      "studio": "Open Wrap Studio",
       "finish": "Finish",
       "shape": "Shape",
       "dims": "Dimensions",
@@ -984,7 +888,6 @@
       "summary": "Order summary",
       "items": "Items",
       "price": "Price",
-      "shipping": "Free shipping over 299 PLN · made to measure",
       "checkout": "Checkout",
       "clear": "Clear cart"
     }

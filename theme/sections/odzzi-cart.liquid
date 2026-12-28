@@ -34,16 +34,13 @@
   assign browse_url = routes.root_url | append: '/collections/all' | replace: '//', '/'
 -%}
 <div class="odzzi-wrap odzzi-cartp">
-  <p class="odzzi-crumbs"><a href="{{ routes.root_url }}">{{ 'odzzi.chrome.nav.home' | t }}</a> / <span>{{ cart_word }}</span></p>
   <h1 class="odzzi-page-title">{{ cart_word }}</h1>
 
   {%- if cart.item_count == 0 -%}
     <div class="cart-empty">
       <h2>{{ 'odzzi.cart.empty_title' | t }}</h2>
-      <p>{{ 'odzzi.cart.empty_sub' | t }}</p>
       <div class="cart-empty__actions">
         <a class="odzzi-btn odzzi-btn--accent" href="{{ browse_url }}">{{ 'odzzi.cart.browse' | t }}</a>
-        <a class="odzzi-btn" href="{{ studio_url }}?studio=1">{{ 'odzzi.cart.studio' | t }}</a>
       </div>
     </div>
   {%- else -%}
@@ -306,7 +303,6 @@
           {%- endfor -%}
           <div><dt>{{ 'odzzi.cart.price' | t }}</dt><dd>{{ cart.total_price | money_with_currency }}</dd></div>
         </dl>
-        <p class="cart-summary__ship">{{ 'odzzi.cart.shipping' | t }}</p>
         <form action="{{ routes.cart_url }}" method="post">
           <button type="submit" name="checkout" class="odzzi-btn odzzi-btn--accent odzzi-btn--block">{{ 'odzzi.cart.checkout' | t }}</button>
         </form>

@@ -1,6 +1,5 @@
 {
   "pl": {
-    "announce": "Darmowa wysyłka od 299 zł · Druk na wymiar",
     "nav": {
       "home": "Start",
       "designs": "Wzory",
@@ -16,16 +15,14 @@
       "mobile": "Menu mobilne",
       "lang": "Język",
       "equipment": "Rodzaj sprzętu",
-      "specs": "Cechy okleiny",
       "close": "Zamknij"
     },
     "cart": "Koszyk (0)",
     "footer": {
-      "tagline": "Okleiny na narty i snowboardy. Na wymiar.",
+      "tagline": "Okleiny na narty i snowboardy, cięte na wymiar",
       "shop": "Sklep",
       "help": "Pomoc",
-      "custom": "Własny projekt",
-      "copy": "© 2026 Ödzzi · Prototyp"
+      "custom": "Własny projekt"
     },
     "pages": {
       "jak-nakleic": "Naklejanie",
@@ -38,59 +35,22 @@
       "default": "Strona"
     },
     "page": {
-      "start": "Start",
       "loading": "Wczytywanie…",
       "missing": "Nie ma takiej strony.",
       "failed": "Nie udało się wczytać."
     },
     "home": {
       "title": "Ödzzi · Okleiny na narty i snowboardy",
-      "hero1": "Jeździsz przeciętnie, <strong>wyglądasz jak pro.</strong>",
-      "hero2": "Chroni? Jasne. Bawi? <strong>Jeszcze jak.</strong>",
       "shop": "Do sklepu",
-      "usp1": "Na wymiar",
-      "usp1b": "Pod Twój model",
-      "usp2": "Druk + laminat",
-      "usp2b": "Śnieg, słońce, mróz",
-      "usp3": "Naklejasz sam",
-      "usp3b": "Tutorial",
-      "categories": "Kategorie",
-      "designs": "Wzory",
-      "artwork": "Twoja grafika",
-      "bikes": "Rowery",
-      "soon": "Wkrótce",
-      "buy": "Zobacz",
-      "upload": "Wgraj grafikę",
       "all": "Wszystkie wzory",
-      "eyebrow": "Okleiny na wymiar · Narty & Snowboard",
-      "studio_cta": "Wrap Studio · Własna grafika",
-      "usp4": "Podgląd 2D i 3D",
-      "usp4b": "Widzisz przed drukiem",
       "video_pause": "Wstrzymaj film w tle",
       "video_play": "Odtwórz film w tle",
-      "how_title": "Jak to działa",
-      "step1_t": "Wybierz wzór lub wgraj grafikę",
-      "step1_d": "15 autorskich wzorów Ödzzi albo własne zdjęcie, logo i napis w Wrap Studio.",
-      "step2_t": "Dopasuj kształt i sprawdź w 3D",
-      "step2_d": "Podajesz model lub wymiary — od razu oglądasz swoje narty w 2D i 3D.",
-      "step3_t": "Drukujemy 1:1, naklejasz w 20 min",
-      "step3_d": "Laminat UV Połysk lub Mat odporny na mróz i krawędzie. Rakla w zestawie.",
-      "studio_kicker": "Ödzzi Wrap Studio",
-      "studio_title": "Twoje zdjęcie, logo albo napis na nartach.",
-      "studio_desc": "Wgraj grafikę PNG/JPG, ustaw panoramę na dwie narty, dobierz czcionkę i sprawdź efekt na realistycznym podglądzie 3D zanim wydrukujemy.",
+      "studio_title": "Twoje zdjęcie, logo albo napis na nartach",
       "studio_btn": "Otwórz Wrap Studio",
-      "studio_pills": "Własne foto · 8 czcionek · Panorama / Lustro · Połysk lub Mat",
-      "scroll_down": "Przewiń niżej",
-      "preset_group": "Podgląd przykładowych projektów",
-      "preset_karbon": "Karbon + Napis",
-      "preset_forest": "Leśny Duch · Mat",
-      "designs_count": "15 wzorów",
       "custom_title": "Własny projekt",
-      "custom_sub": "Wgraj swoją grafikę",
       "skis": "Narty",
       "snowboard": "Snowboard",
-      "spot_hover_hint": "Najedź, aby rozwinąć całość",
-      "spot_tap_hint": "Dotknij, aby zobaczyć całość"
+      "lead": "Okleiny na narty i snowboardy, cięte na wymiar"
     },
     "product": {
       "design": "Wzór",
@@ -98,18 +58,6 @@
       "material": "Materiał",
       "finish": "Wykończenie",
       "add": "Dodaj do koszyka",
-      "added": "Dodano (prototyp).",
-      "payments": "Płatności:",
-      "tbd": "[do uzupełnienia]",
-      "specs": {
-        "uv": "Laminat UV",
-        "uvb": "Mróz i słońce",
-        "fit": "Na wymiar",
-        "fitb": "Pod Twój model",
-        "kit": "W zestawie",
-        "kitb_ski": "Para + rakla",
-        "kitb_snowboard": "Deska + rakla"
-      },
       "brand_eg": {
         "ski": "Atomic",
         "snowboard": "Burton"
@@ -118,7 +66,8 @@
         "ski": "Bent 100",
         "snowboard": "Custom"
       },
-      "year_eg": "2024"
+      "year_eg": "2024",
+      "added": "Dodano do koszyka."
     },
     "opt": {
       "plain": "Zwykły nadruk",
@@ -126,15 +75,15 @@
       "matte": "Mat"
     },
     "studio": {
-      "btn": "Edytor · Grafika i napis",
+      "btn": "Dodaj grafikę lub napis",
       "tab_art": "Grafika",
       "tab_text": "Napis",
       "tab_tone": "Styl",
-      "upload": "Wgraj zdjęcie lub logo (PNG, JPG, WebP)",
+      "upload": "Wgraj zdjęcie lub logo",
       "remove": "Usuń plik",
-      "dpi_great": "✓ Świetna jakość druku ({{w}}×{{h}} px)",
-      "dpi_good": "✓ Dobra jakość ({{w}}×{{h}} px)",
-      "dpi_low": "⚠ Niska rozdzielczość ({{w}}×{{h}} px)",
+      "dpi_great": "{{w}}×{{h}} px",
+      "dpi_good": "{{w}}×{{h}} px",
+      "dpi_low": "Niska rozdzielczość ({{w}}×{{h}} px)",
       "err_file": "Nieobsługiwany plik lub za duży (maks. 20 MB; JPG/PNG/WebP).",
       "bg_lbl": "Tło pod grafiką",
       "bg_pat": "Wzór Ödzzi",
@@ -157,7 +106,7 @@
       "panx": "Lewo / prawo",
       "rot": "Obrót",
       "opacity": "Krycie zdjęcia",
-      "txt_ph": "Wpisz napis (np. CHAMONIX, 07, Twoje imię)",
+      "txt_ph": "CHAMONIX",
       "clear": "Wyczyść",
       "font": "Czcionka",
       "dir": "Kierunek",
@@ -175,7 +124,7 @@
       "tsize": "Rozmiar",
       "tpos": "Pozycja (dziób → tył)",
       "tspace": "Odstęp liter",
-      "tone_empty": "Wgraj zdjęcie w zakładce Grafika, aby dopasować ton wydruku pod laminat.",
+      "tone_empty": "Najpierw wgraj zdjęcie.",
       "tone_lbl": "Profil koloru",
       "t_none": "Oryginał",
       "t_alpine": "Alpejski+",
@@ -183,17 +132,15 @@
       "t_vintage": "Film",
       "bri": "Jasność",
       "sat": "Nasycenie",
-      "opaque_hint": "Zdjęcie zasłania wzór — zmniejsz krycie lub kliknij Dopasuj.",
+      "opaque_hint": "Zdjęcie zasłania wzór.",
       "rights_note": "Wgrywając plik, potwierdzasz, że masz prawo do jego użycia.",
-      "bind_warn": "Napis zachodzi na strefę wiązań — przesuń go bliżej dziobu lub zmniejsz rozmiar.",
-      "drag_hint": "Przeciągnij na podglądzie, aby przesunąć"
+      "bind_warn": "Napis zachodzi na wiązania."
     },
     "catalog": {
       "flags": "Flagi"
     }
   },
   "en": {
-    "announce": "Free shipping over 299 PLN · Made to measure",
     "nav": {
       "home": "Home",
       "designs": "Designs",
@@ -209,16 +156,14 @@
       "mobile": "Mobile menu",
       "lang": "Language",
       "equipment": "Equipment",
-      "specs": "Wrap features",
       "close": "Close"
     },
     "cart": "Cart (0)",
     "footer": {
-      "tagline": "Wraps for skis and snowboards. Made to measure.",
+      "tagline": "Ski and snowboard wraps, cut to fit",
       "shop": "Shop",
       "help": "Help",
-      "custom": "Custom design",
-      "copy": "© 2026 Ödzzi · Prototype"
+      "custom": "Custom design"
     },
     "pages": {
       "jak-nakleic": "How-to",
@@ -231,59 +176,22 @@
       "default": "Page"
     },
     "page": {
-      "start": "Home",
       "loading": "Loading…",
       "missing": "Page not found.",
       "failed": "Couldn’t load page."
     },
     "home": {
       "title": "Ödzzi · Wraps for skis and snowboards",
-      "hero1": "Ride average. <strong>Look pro.</strong>",
-      "hero2": "Protection? Sure. Fun? <strong>Loads.</strong>",
       "shop": "Shop now",
-      "usp1": "Custom fit",
-      "usp1b": "For your model",
-      "usp2": "Print + laminate",
-      "usp2b": "Snow, sun, frost",
-      "usp3": "Apply it yourself",
-      "usp3b": "Tutorial",
-      "categories": "Categories",
-      "designs": "Designs",
-      "artwork": "Your artwork",
-      "bikes": "Bikes",
-      "soon": "Coming soon",
-      "buy": "View",
-      "upload": "Upload artwork",
       "all": "All designs",
-      "eyebrow": "Custom-cut wraps · Skis & Snowboards",
-      "studio_cta": "Wrap Studio · Custom art",
-      "usp4": "2D & 3D Preview",
-      "usp4b": "See before we print",
       "video_pause": "Pause background video",
       "video_play": "Play background video",
-      "how_title": "How it works",
-      "step1_t": "Pick a pattern or upload art",
-      "step1_d": "15 signature Ödzzi designs or your own photo, logo and custom typography.",
-      "step2_t": "Match your shape & view in 3D",
-      "step2_d": "Enter your model or dimensions — inspect your exact topsheet in 2D and 3D.",
-      "step3_t": "Printed 1:1, applied in 20 min",
-      "step3_d": "UV Gloss or Matte laminate built for frost, sun and edges. Squeegee included.",
-      "studio_kicker": "Ödzzi Wrap Studio",
-      "studio_title": "Your photo, logo or lettering on your skis.",
-      "studio_desc": "Upload any PNG/JPG, span a panorama across both skis, pick a font and check the live 3D wrap preview before we print.",
+      "studio_title": "Your photo, logo or lettering on your skis",
       "studio_btn": "Open Wrap Studio",
-      "studio_pills": "Custom photo · 8 fonts · Panorama / Mirror · Gloss or Matte",
-      "scroll_down": "Scroll down",
-      "preset_group": "Example wrap presets",
-      "preset_karbon": "Carbon + Text",
-      "preset_forest": "Forest Spirit · Matte",
-      "designs_count": "15 designs",
       "custom_title": "Custom design",
-      "custom_sub": "Upload your artwork",
       "skis": "Skis",
       "snowboard": "Snowboard",
-      "spot_hover_hint": "Hover to expand full view",
-      "spot_tap_hint": "Tap to see full view"
+      "lead": "Ski and snowboard wraps, cut to fit"
     },
     "product": {
       "design": "Design",
@@ -291,18 +199,6 @@
       "material": "Material",
       "finish": "Finish",
       "add": "Add to cart",
-      "added": "Added (prototype).",
-      "payments": "Payment:",
-      "tbd": "[to be added]",
-      "specs": {
-        "uv": "UV laminate",
-        "uvb": "Frost and sun",
-        "fit": "Custom fit",
-        "fitb": "For your model",
-        "kit": "Included",
-        "kitb_ski": "Pair + squeegee",
-        "kitb_snowboard": "Board + squeegee"
-      },
       "brand_eg": {
         "ski": "Atomic",
         "snowboard": "Burton"
@@ -311,7 +207,8 @@
         "ski": "Bent 100",
         "snowboard": "Custom"
       },
-      "year_eg": "2024"
+      "year_eg": "2024",
+      "added": "Added to cart."
     },
     "opt": {
       "plain": "Standard print",
@@ -319,15 +216,15 @@
       "matte": "Matte"
     },
     "studio": {
-      "btn": "Editor · Art & text",
+      "btn": "Add art or text",
       "tab_art": "Art",
       "tab_text": "Text",
       "tab_tone": "Tone",
-      "upload": "Upload photo or logo (PNG, JPG, WebP)",
+      "upload": "Upload photo or logo",
       "remove": "Remove file",
-      "dpi_great": "✓ Great print quality ({{w}}×{{h}} px)",
-      "dpi_good": "✓ Good quality ({{w}}×{{h}} px)",
-      "dpi_low": "⚠ Low resolution ({{w}}×{{h}} px)",
+      "dpi_great": "{{w}}×{{h}} px",
+      "dpi_good": "{{w}}×{{h}} px",
+      "dpi_low": "Low resolution ({{w}}×{{h}} px)",
       "err_file": "Unsupported or too large (max 20 MB; JPG/PNG/WebP).",
       "bg_lbl": "Background",
       "bg_pat": "Ödzzi pattern",
@@ -350,7 +247,7 @@
       "panx": "Left / right",
       "rot": "Rotate",
       "opacity": "Photo opacity",
-      "txt_ph": "Add text (e.g. CHAMONIX, 07, your name)",
+      "txt_ph": "CHAMONIX",
       "clear": "Clear",
       "font": "Font",
       "dir": "Direction",
@@ -368,7 +265,7 @@
       "tsize": "Size",
       "tpos": "Position (tip → tail)",
       "tspace": "Letter spacing",
-      "tone_empty": "Upload a photo in the Artwork tab to fine-tune print tone.",
+      "tone_empty": "Upload a photo first.",
       "tone_lbl": "Colour profile",
       "t_none": "Original",
       "t_alpine": "Alpine+",
@@ -376,17 +273,15 @@
       "t_vintage": "Film",
       "bri": "Brightness",
       "sat": "Saturation",
-      "opaque_hint": "Your photo covers the pattern — lower opacity or tap Fit.",
+      "opaque_hint": "The photo covers the design.",
       "rights_note": "By uploading a file, you confirm you have the right to use it.",
-      "drag_hint": "Drag on preview to reposition",
-      "bind_warn": "Text overlaps the binding zone — move it closer to the tip or reduce size."
+      "bind_warn": "The text runs under the bindings."
     },
     "catalog": {
       "flags": "Flags"
     }
   },
   "de": {
-    "announce": "Versandkostenfrei ab 299 PLN · Nach Maß",
     "nav": {
       "home": "Start",
       "designs": "Designs",
@@ -402,16 +297,14 @@
       "mobile": "Mobiles Menü",
       "lang": "Sprache",
       "equipment": "Ausrüstung",
-      "specs": "Folienmerkmale",
       "close": "Schließen"
     },
     "cart": "Warenkorb (0)",
     "footer": {
-      "tagline": "Folien für Ski und Snowboards. Nach Maß.",
+      "tagline": "Ski- und Snowboardfolien nach Maß",
       "shop": "Shop",
       "help": "Hilfe",
-      "custom": "Eigenes Design",
-      "copy": "© 2026 Ödzzi · Prototyp"
+      "custom": "Eigenes Design"
     },
     "pages": {
       "jak-nakleic": "Anleitung",
@@ -424,59 +317,22 @@
       "default": "Seite"
     },
     "page": {
-      "start": "Start",
       "loading": "Lädt…",
       "missing": "Seite nicht gefunden.",
       "failed": "Laden fehlgeschlagen."
     },
     "home": {
       "title": "Ödzzi · Folien für Ski und Snowboards",
-      "hero1": "Fahren wie immer, <strong>aussehen wie ein Profi.</strong>",
-      "hero2": "Schützt? Klar. Macht Spaß? <strong>Und wie.</strong>",
       "shop": "Zum Shop",
-      "usp1": "Passgenau",
-      "usp1b": "Für dein Modell",
-      "usp2": "Druck + Laminat",
-      "usp2b": "Schnee, Sonne, Frost",
-      "usp3": "Selbst aufkleben",
-      "usp3b": "Anleitung",
-      "categories": "Kategorien",
-      "designs": "Designs",
-      "artwork": "Dein Motiv",
-      "bikes": "Bikes",
-      "soon": "Demnächst",
-      "buy": "Ansehen",
-      "upload": "Motiv hochladen",
       "all": "Alle Designs",
-      "eyebrow": "Maßgefertigte Folien · Ski & Snowboard",
-      "studio_cta": "Wrap Studio · Eigenes Motiv",
-      "usp4": "2D- & 3D-Vorschau",
-      "usp4b": "Live vor dem Druck",
       "video_pause": "Hintergrundvideo pausieren",
       "video_play": "Hintergrundvideo abspielen",
-      "how_title": "So funktioniert es",
-      "step1_t": "Design wählen oder Motiv hochladen",
-      "step1_d": "15 Ödzzi-Muster oder dein eigenes Foto, Logo und Text im Wrap Studio.",
-      "step2_t": "Form anpassen & in 3D prüfen",
-      "step2_d": "Modell oder Maße eingeben — sofortige 2D- und 3D-Vorschau auf deinen Ski.",
-      "step3_t": "1:1 gedruckt, in 20 Min. geklebt",
-      "step3_d": "UV-Laminat in Glanz oder Matt gegen Frost, Sonne und Kanten. Inkl. Rakel.",
-      "studio_kicker": "Ödzzi Wrap Studio",
-      "studio_title": "Dein Foto, Logo oder Schriftzug auf den Ski.",
-      "studio_desc": "PNG/JPG hochladen, Panorama über beide Ski spannen, Schriftart wählen und das Ergebnis live in 3D prüfen.",
+      "studio_title": "Dein Foto, Logo oder Schriftzug auf den Ski",
       "studio_btn": "Wrap Studio öffnen",
-      "studio_pills": "Eigenes Foto · 8 Schriften · Panorama / Spiegel · Glanz oder Matt",
-      "scroll_down": "Nach unten scrollen",
-      "preset_group": "Beispiel-Vorlagen",
-      "preset_karbon": "Karbon + Text",
-      "preset_forest": "Waldgeist · Matt",
-      "designs_count": "15 Designs",
       "custom_title": "Eigenes Design",
-      "custom_sub": "Lade dein Motiv hoch",
       "skis": "Ski",
       "snowboard": "Snowboard",
-      "spot_hover_hint": "Maus bewegen für Gesamtansicht",
-      "spot_tap_hint": "Tippen für Gesamtansicht"
+      "lead": "Ski- und Snowboardfolien nach Maß"
     },
     "product": {
       "design": "Design",
@@ -484,18 +340,6 @@
       "material": "Material",
       "finish": "Oberfläche",
       "add": "In den Warenkorb",
-      "added": "Hinzugefügt (Prototyp).",
-      "payments": "Zahlung:",
-      "tbd": "[folgt]",
-      "specs": {
-        "uv": "UV-Laminat",
-        "uvb": "Frost und Sonne",
-        "fit": "Passgenau",
-        "fitb": "Für dein Modell",
-        "kit": "Lieferumfang",
-        "kitb_ski": "Paar + Rakel",
-        "kitb_snowboard": "Board + Rakel"
-      },
       "brand_eg": {
         "ski": "Atomic",
         "snowboard": "Burton"
@@ -504,7 +348,8 @@
         "ski": "Bent 100",
         "snowboard": "Custom"
       },
-      "year_eg": "2024"
+      "year_eg": "2024",
+      "added": "In den Warenkorb gelegt."
     },
     "opt": {
       "plain": "Standarddruck",
@@ -512,15 +357,15 @@
       "matte": "Matt"
     },
     "studio": {
-      "btn": "Editor · Grafik & Text",
+      "btn": "Grafik oder Text hinzufügen",
       "tab_art": "Grafik",
       "tab_text": "Text",
       "tab_tone": "Stil",
-      "upload": "Foto oder Logo hochladen (PNG, JPG, WebP)",
+      "upload": "Foto oder Logo hochladen",
       "remove": "Entfernen",
-      "dpi_great": "✓ Top Druckqualität ({{w}}×{{h}} px)",
-      "dpi_good": "✓ Gute Qualität ({{w}}×{{h}} px)",
-      "dpi_low": "⚠ Niedrige Auflösung ({{w}}×{{h}} px)",
+      "dpi_great": "{{w}}×{{h}} px",
+      "dpi_good": "{{w}}×{{h}} px",
+      "dpi_low": "Niedrige Auflösung ({{w}}×{{h}} px)",
       "err_file": "Datei nicht unterstützt oder > 20 MB (JPG/PNG/WebP).",
       "bg_lbl": "Hintergrund",
       "bg_pat": "Ödzzi-Muster",
@@ -543,7 +388,7 @@
       "panx": "Links / rechts",
       "rot": "Drehen",
       "opacity": "Deckkraft",
-      "txt_ph": "Text eingeben (z. B. CHAMONIX, 07, Name)",
+      "txt_ph": "CHAMONIX",
       "clear": "Löschen",
       "font": "Schriftart",
       "dir": "Ausrichtung",
@@ -561,7 +406,7 @@
       "tsize": "Größe",
       "tpos": "Position (Spitze → Ende)",
       "tspace": "Zeichenabstand",
-      "tone_empty": "Lade unter Grafik ein Foto hoch, um den Farbton anzupassen.",
+      "tone_empty": "Lade zuerst ein Foto hoch.",
       "tone_lbl": "Farbprofil",
       "t_none": "Original",
       "t_alpine": "Alpin+",
@@ -569,17 +414,15 @@
       "t_vintage": "Film",
       "bri": "Helligkeit",
       "sat": "Sättigung",
-      "opaque_hint": "Foto verdeckt das Muster — Deckkraft senken oder Einpassen.",
+      "opaque_hint": "Das Foto verdeckt das Design.",
       "rights_note": "Mit dem Hochladen bestätigst du, dass du das Nutzungsrecht an der Datei besitzt.",
-      "drag_hint": "In der Vorschau ziehen zum Verschieben",
-      "bind_warn": "Text überlappt die Bindungszone — näher zur Spitze schieben oder verkleinern."
+      "bind_warn": "Der Text liegt unter der Bindung."
     },
     "catalog": {
       "flags": "Flaggen"
     }
   },
   "fr": {
-    "announce": "Livraison gratuite dès 299 PLN · Sur mesure",
     "nav": {
       "home": "Accueil",
       "designs": "Motifs",
@@ -595,16 +438,14 @@
       "mobile": "Menu mobile",
       "lang": "Langue",
       "equipment": "Équipement",
-      "specs": "Caractéristiques du film",
       "close": "Fermer"
     },
     "cart": "Panier (0)",
     "footer": {
-      "tagline": "Stickers et coverings pour skis et snowboards. Sur mesure.",
+      "tagline": "Des coverings pour skis et snowboards, sur mesure",
       "shop": "Boutique",
       "help": "Aide",
-      "custom": "Design perso",
-      "copy": "© 2026 Ödzzi · Prototype"
+      "custom": "Design perso"
     },
     "pages": {
       "jak-nakleic": "Pose",
@@ -617,59 +458,22 @@
       "default": "Page"
     },
     "page": {
-      "start": "Accueil",
       "loading": "Chargement…",
       "missing": "Page introuvable.",
       "failed": "Impossible de charger la page."
     },
     "home": {
       "title": "Ödzzi · Coverings pour skis et snowboards",
-      "hero1": "Tu skies moyen, <strong>tu as l’air pro.</strong>",
-      "hero2": "Ça protège ? Oui. C’est fun ? <strong>Carrément.</strong>",
       "shop": "Voir la boutique",
-      "usp1": "Sur mesure",
-      "usp1b": "Pour ton modèle",
-      "usp2": "Impression + laminat",
-      "usp2b": "Neige, soleil, gel",
-      "usp3": "Pose facile",
-      "usp3b": "Tutoriel",
-      "categories": "Catégories",
-      "designs": "Motifs",
-      "artwork": "Ton visuel",
-      "bikes": "Vélos",
-      "soon": "Bientôt",
-      "buy": "Voir",
-      "upload": "Importer un visuel",
       "all": "Tous les motifs",
-      "eyebrow": "Skins sur mesure · Skis & Snowboards",
-      "studio_cta": "Wrap Studio · Visuel perso",
-      "usp4": "Aperçu 2D & 3D",
-      "usp4b": "Avant impression",
       "video_pause": "Mettre la vidéo en pause",
       "video_play": "Lire la vidéo de fond",
-      "how_title": "Comment ça marche",
-      "step1_t": "Choisissez un motif ou importez le vôtre",
-      "step1_d": "15 motifs Ödzzi ou votre propre photo, logo et texte dans Wrap Studio.",
-      "step2_t": "Ajustez la forme et vérifiez en 3D",
-      "step2_d": "Saisissez votre modèle ou vos cotes — aperçu 2D et 3D en temps réel.",
-      "step3_t": "Imprimé 1:1, posé en 20 min",
-      "step3_d": "Laminé UV Brillant ou Mat résistant au gel et aux carres. Raclette incluse.",
-      "studio_kicker": "Ödzzi Wrap Studio",
-      "studio_title": "Votre photo, logo ou texte sur vos skis.",
-      "studio_desc": "Importez un PNG/JPG, créez un panorama sur la paire, choisissez une police et validez le rendu en 3D avant impression.",
+      "studio_title": "Ta photo, ton logo ou ton texte sur tes skis",
       "studio_btn": "Ouvrir Wrap Studio",
-      "studio_pills": "Photo perso · 8 polices · Panorama / Miroir · Brillant ou Mat",
-      "scroll_down": "Défiler vers le bas",
-      "preset_group": "Exemples de projets",
-      "preset_karbon": "Carbone + Texte",
-      "preset_forest": "Esprit des Bois · Mat",
-      "designs_count": "15 motifs",
       "custom_title": "Projet sur mesure",
-      "custom_sub": "Importez votre visuel",
       "skis": "Skis",
       "snowboard": "Snowboard",
-      "spot_hover_hint": "Survolez pour voir en entier",
-      "spot_tap_hint": "Touchez pour voir en entier"
+      "lead": "Des coverings pour skis et snowboards, sur mesure"
     },
     "product": {
       "design": "Motif",
@@ -677,18 +481,6 @@
       "material": "Matériau",
       "finish": "Finition",
       "add": "Ajouter au panier",
-      "added": "Ajouté (prototype).",
-      "payments": "Paiement :",
-      "tbd": "[à compléter]",
-      "specs": {
-        "uv": "Laminat UV",
-        "uvb": "Gel et soleil",
-        "fit": "Sur mesure",
-        "fitb": "Pour ton modèle",
-        "kit": "Inclus",
-        "kitb_ski": "Paire + raclette",
-        "kitb_snowboard": "Planche + raclette"
-      },
       "brand_eg": {
         "ski": "Atomic",
         "snowboard": "Burton"
@@ -697,7 +489,8 @@
         "ski": "Bent 100",
         "snowboard": "Custom"
       },
-      "year_eg": "2024"
+      "year_eg": "2024",
+      "added": "Ajouté au panier."
     },
     "opt": {
       "plain": "Impression standard",
@@ -705,15 +498,15 @@
       "matte": "Mat"
     },
     "studio": {
-      "btn": "Éditeur · Visuel & texte",
+      "btn": "Ajouter un visuel ou un texte",
       "tab_art": "Visuel",
       "tab_text": "Texte",
       "tab_tone": "Style",
-      "upload": "Importer une photo ou un logo (PNG, JPG, WebP)",
+      "upload": "Importer une photo ou un logo",
       "remove": "Supprimer",
-      "dpi_great": "✓ Excellente qualité ({{w}}×{{h}} px)",
-      "dpi_good": "✓ Bonne qualité ({{w}}×{{h}} px)",
-      "dpi_low": "⚠ Résolution faible ({{w}}×{{h}} px)",
+      "dpi_great": "{{w}}×{{h}} px",
+      "dpi_good": "{{w}}×{{h}} px",
+      "dpi_low": "Résolution faible ({{w}}×{{h}} px)",
       "err_file": "Fichier non pris en charge ou > 20 Mo (JPG/PNG/WebP).",
       "bg_lbl": "Arrière-plan",
       "bg_pat": "Motif Ödzzi",
@@ -736,7 +529,7 @@
       "panx": "Gauche / droite",
       "rot": "Rotation",
       "opacity": "Opacité",
-      "txt_ph": "Ton texte (ex. CHAMONIX, 07, prénom)",
+      "txt_ph": "CHAMONIX",
       "clear": "Effacer",
       "font": "Police",
       "dir": "Orientation",
@@ -754,7 +547,7 @@
       "tsize": "Taille",
       "tpos": "Position (spatule → talon)",
       "tspace": "Espacement",
-      "tone_empty": "Importe une photo dans l’onglet Visuel pour régler les couleurs.",
+      "tone_empty": "Importe d’abord une photo.",
       "tone_lbl": "Profil couleur",
       "t_none": "Original",
       "t_alpine": "Alpin+",
@@ -762,17 +555,15 @@
       "t_vintage": "Film",
       "bri": "Luminosité",
       "sat": "Saturation",
-      "opaque_hint": "La photo couvre le motif — réduis l’opacité ou clique Ajuster.",
+      "opaque_hint": "La photo cache le motif.",
       "rights_note": "En téléversant un fichier, tu confirmes détenir les droits d’utilisation.",
-      "drag_hint": "Glisse sur l’aperçu pour déplacer",
-      "bind_warn": "Le texte chevauche la zone de fixation — décale-le vers la spatule ou réduis la taille."
+      "bind_warn": "Le texte passe sous les fixations."
     },
     "catalog": {
       "flags": "Drapeaux"
     }
   },
   "it": {
-    "announce": "Spedizione gratuita da 299 PLN · Su misura",
     "nav": {
       "home": "Home",
       "designs": "Grafiche",
@@ -788,16 +579,14 @@
       "mobile": "Menu mobile",
       "lang": "Lingua",
       "equipment": "Attrezzatura",
-      "specs": "Caratteristiche pellicola",
       "close": "Chiudi"
     },
     "cart": "Carrello (0)",
     "footer": {
-      "tagline": "Pellicole e wrap per sci e snowboard. Su misura.",
+      "tagline": "Pellicole per sci e snowboard, su misura",
       "shop": "Negozio",
       "help": "Aiuto",
-      "custom": "Grafica personalizzata",
-      "copy": "© 2026 Ödzzi · Prototipo"
+      "custom": "Grafica personalizzata"
     },
     "pages": {
       "jak-nakleic": "Applicazione",
@@ -810,59 +599,22 @@
       "default": "Pagina"
     },
     "page": {
-      "start": "Home",
       "loading": "Caricamento…",
       "missing": "Pagina non trovata.",
       "failed": "Impossibile caricare la pagina."
     },
     "home": {
       "title": "Ödzzi · Pellicole per sci e snowboard",
-      "hero1": "Scii nella media, <strong>sembri un pro.</strong>",
-      "hero2": "Protegge? Certo. Diverte? <strong>Eccome.</strong>",
       "shop": "Vai al negozio",
-      "usp1": "Su misura",
-      "usp1b": "Per il tuo modello",
-      "usp2": "Stampa + laminato",
-      "usp2b": "Neve, sole, gelo",
-      "usp3": "Applichi tu",
-      "usp3b": "Tutorial",
-      "categories": "Categorie",
-      "designs": "Grafiche",
-      "artwork": "La tua grafica",
-      "bikes": "Bici",
-      "soon": "In arrivo",
-      "buy": "Scopri",
-      "upload": "Carica grafica",
       "all": "Tutte le grafiche",
-      "eyebrow": "Pellicole su misura · Sci & Snowboard",
-      "studio_cta": "Wrap Studio · Grafica tua",
-      "usp4": "Anteprima 2D e 3D",
-      "usp4b": "Prima della stampa",
       "video_pause": "Metti in pausa il video",
       "video_play": "Riproduci il video di sfondo",
-      "how_title": "Come funziona",
-      "step1_t": "Scegli un motivo o carica la tua grafica",
-      "step1_d": "15 grafiche Ödzzi oppure foto, logo e scritta personalizzata in Wrap Studio.",
-      "step2_t": "Adatta la forma e guarda in 3D",
-      "step2_d": "Inserisci modello o misure — controlla subito i tuoi sci in 2D e 3D.",
-      "step3_t": "Stampato 1:1, applicato in 20 min",
-      "step3_d": "Laminato UV Lucido o Opaco anti-gelo e anti-lamine. Spatola inclusa.",
-      "studio_kicker": "Ödzzi Wrap Studio",
-      "studio_title": "La tua foto, logo o scritta sugli sci.",
-      "studio_desc": "Carica un PNG/JPG, stendi un panorama su entrambi gli sci, scegli il font e controlla l’anteprima 3D dal vivo.",
+      "studio_title": "La tua foto, il tuo logo o una scritta sugli sci",
       "studio_btn": "Apri Wrap Studio",
-      "studio_pills": "Foto tua · 8 font · Panorama / Specchio · Lucido o Opaco",
-      "scroll_down": "Scorri in basso",
-      "preset_group": "Esempi di grafiche",
-      "preset_karbon": "Carbonio + Scritta",
-      "preset_forest": "Spirito del Bosco · Opaco",
-      "designs_count": "15 grafiche",
       "custom_title": "Progetto su misura",
-      "custom_sub": "Carica la tua grafica",
       "skis": "Sci",
       "snowboard": "Snowboard",
-      "spot_hover_hint": "Passa sopra per vedere tutto",
-      "spot_tap_hint": "Tocca per vedere tutto"
+      "lead": "Pellicole per sci e snowboard, su misura"
     },
     "product": {
       "design": "Grafica",
@@ -870,18 +622,6 @@
       "material": "Materiale",
       "finish": "Finitura",
       "add": "Aggiungi al carrello",
-      "added": "Aggiunto (prototipo).",
-      "payments": "Pagamenti:",
-      "tbd": "[da completare]",
-      "specs": {
-        "uv": "Laminato UV",
-        "uvb": "Gelo e sole",
-        "fit": "Su misura",
-        "fitb": "Per il tuo modello",
-        "kit": "Incluso",
-        "kitb_ski": "Paio + spatola",
-        "kitb_snowboard": "Tavola + spatola"
-      },
       "brand_eg": {
         "ski": "Atomic",
         "snowboard": "Burton"
@@ -890,7 +630,8 @@
         "ski": "Bent 100",
         "snowboard": "Custom"
       },
-      "year_eg": "2024"
+      "year_eg": "2024",
+      "added": "Aggiunto al carrello."
     },
     "opt": {
       "plain": "Stampa standard",
@@ -898,15 +639,15 @@
       "matte": "Opaco"
     },
     "studio": {
-      "btn": "Editor · Grafica e testo",
+      "btn": "Aggiungi grafica o scritta",
       "tab_art": "Grafica",
       "tab_text": "Testo",
       "tab_tone": "Stile",
-      "upload": "Carica foto o logo (PNG, JPG, WebP)",
+      "upload": "Carica foto o logo",
       "remove": "Rimuovi",
-      "dpi_great": "✓ Ottima qualità stampa ({{w}}×{{h}} px)",
-      "dpi_good": "✓ Buona qualità ({{w}}×{{h}} px)",
-      "dpi_low": "⚠ Bassa risoluzione ({{w}}×{{h}} px)",
+      "dpi_great": "{{w}}×{{h}} px",
+      "dpi_good": "{{w}}×{{h}} px",
+      "dpi_low": "Bassa risoluzione ({{w}}×{{h}} px)",
       "err_file": "File non supportato o > 20 MB (JPG/PNG/WebP).",
       "bg_lbl": "Sfondo",
       "bg_pat": "Grafica Ödzzi",
@@ -929,7 +670,7 @@
       "panx": "Sinistra / destra",
       "rot": "Rotazione",
       "opacity": "Opacità",
-      "txt_ph": "Scrivi testo (es. CORTINA, 07, il tuo nome)",
+      "txt_ph": "CHAMONIX",
       "clear": "Cancella",
       "font": "Font",
       "dir": "Direzione",
@@ -947,7 +688,7 @@
       "tsize": "Dimensione",
       "tpos": "Posizione (punta → coda)",
       "tspace": "Spaziatura",
-      "tone_empty": "Carica una foto nella scheda Grafica per regolare i toni.",
+      "tone_empty": "Carica prima una foto.",
       "tone_lbl": "Profilo colore",
       "t_none": "Originale",
       "t_alpine": "Alpino+",
@@ -955,10 +696,9 @@
       "t_vintage": "Pellicola",
       "bri": "Luminosità",
       "sat": "Saturazione",
-      "opaque_hint": "La foto copre il motivo — riduci l’opacità o premi Adatta.",
+      "opaque_hint": "La foto copre la grafica.",
       "rights_note": "Caricando un file confermi di avere il diritto di utilizzarlo.",
-      "drag_hint": "Trascina sull’anteprima per spostare",
-      "bind_warn": "Il testo copre la zona attacchi — spostalo verso la punta o riduci la dimensione."
+      "bind_warn": "La scritta finisce sotto gli attacchi."
     },
     "catalog": {
       "flags": "Bandiere"

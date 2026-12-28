@@ -67,7 +67,6 @@
 {% paginate search.results by 24 %}
   <div class="template-search{% unless search.performed and search.results_count > 0 %} template-search--empty{% endunless %} section-{{ section.id }}-padding">
     <div class="template-search__header page-width odzzi-misc{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-      <p class="odzzi-crumbs"><a href="{{ routes.root_url }}">{{ 'odzzi.product.start' | t }}</a> / <span>{{ 'general.search.search' | t }}</span></p>
       <h1 class="odzzi-page__title">
         {%- if search.performed -%}
           {{- 'templates.search.title' | t -}}
