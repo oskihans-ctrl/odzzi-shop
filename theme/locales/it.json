@@ -620,7 +620,7 @@
         "legend": "Foto dall’alto",
         "later": "Invierò la foto via e-mail",
         "later_value": "Via e-mail dopo l’ordine",
-        "required": "Senza foto non possiamo abbinare la forma."
+        "required": "Senza foto non possiamo verificare la forma."
       },
       "colours": {
         "legend": "Colori",
@@ -777,8 +777,8 @@
       "pair_mir": "Specchio",
       "pair_pan": "Panorama",
       "presets_lbl": "Layout rapido",
-      "pre_full": "Foto piena",
-      "pre_logo": "Logo punta",
+      "pre_full": "Foto intera",
+      "pre_logo": "Logo in punta",
       "pre_race": "Testo race",
       "fit_cover": "Riempi",
       "fit_contain": "Adatta (logo)",
@@ -793,7 +793,7 @@
       "clear": "Cancella",
       "font": "Font",
       "dir": "Direzione",
-      "dir_v": "Lungo ↓",
+      "dir_v": "Per lungo ↓",
       "dir_s": "Verticale A↓",
       "dir_h": "Orizzontale →",
       "target": "Sci",
@@ -812,7 +812,7 @@
       "t_none": "Originale",
       "t_alpine": "Alpino+",
       "t_bw": "B&N",
-      "t_vintage": "Pellicola",
+      "t_vintage": "Analogico",
       "bri": "Luminosità",
       "sat": "Saturazione",
       "opaque_hint": "La foto copre la grafica.",
@@ -832,7 +832,7 @@
       "skis": "Sci",
       "snowboard": "Snowboard",
       "all_designs": "Tutte le grafiche",
-      "lead": "Pellicole per sci e snowboard, su misura"
+      "lead": "Pellicole su misura per sci e snowboard"
     },
     "chrome": {
       "nav": {
@@ -845,7 +845,7 @@
         "about": "Chi siamo"
       },
       "footer": {
-        "tagline": "Pellicole per sci e snowboard, su misura",
+        "tagline": "Pellicole su misura per sci e snowboard",
         "shop": "Negozio",
         "help": "Aiuto",
         "custom": "Grafica personalizzata"
@@ -900,7 +900,7 @@
       "summary": "Riepilogo",
       "items": "Articoli",
       "price": "Prezzo",
-      "checkout": "Checkout",
+      "checkout": "Vai alla cassa",
       "clear": "Svuota carrello"
     }
   }

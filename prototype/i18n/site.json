@@ -477,7 +477,7 @@
     },
     "product": {
       "design": "Motif",
-      "price": "Prix bientôt",
+      "price": "Prix à venir",
       "material": "Matériau",
       "finish": "Finition",
       "add": "Ajouter au panier",
@@ -533,9 +533,9 @@
       "clear": "Effacer",
       "font": "Police",
       "dir": "Orientation",
-      "dir_v": "Long ↓",
+      "dir_v": "En long ↓",
       "dir_s": "Empilé A↓",
-      "dir_h": "Large →",
+      "dir_h": "En large →",
       "target": "Skis",
       "tgt_both": "Les deux",
       "tgt_left": "Gauche",
@@ -556,7 +556,7 @@
       "bri": "Luminosité",
       "sat": "Saturation",
       "opaque_hint": "La photo cache le motif.",
-      "rights_note": "En téléversant un fichier, tu confirmes détenir les droits d’utilisation.",
+      "rights_note": "En important un fichier, tu confirmes détenir les droits d’utilisation.",
       "bind_warn": "Le texte passe sous les fixations."
     },
     "catalog": {
@@ -583,7 +583,7 @@
     },
     "cart": "Carrello (0)",
     "footer": {
-      "tagline": "Pellicole per sci e snowboard, su misura",
+      "tagline": "Pellicole su misura per sci e snowboard",
       "shop": "Negozio",
       "help": "Aiuto",
       "custom": "Grafica personalizzata"
@@ -614,7 +614,7 @@
       "custom_title": "Progetto su misura",
       "skis": "Sci",
       "snowboard": "Snowboard",
-      "lead": "Pellicole per sci e snowboard, su misura"
+      "lead": "Pellicole su misura per sci e snowboard"
     },
     "product": {
       "design": "Grafica",
@@ -658,8 +658,8 @@
       "pair_mir": "Specchio",
       "pair_pan": "Panorama",
       "presets_lbl": "Layout rapido",
-      "pre_full": "Foto piena",
-      "pre_logo": "Logo punta",
+      "pre_full": "Foto intera",
+      "pre_logo": "Logo in punta",
       "pre_race": "Testo race",
       "fit_cover": "Riempi",
       "fit_contain": "Adatta (logo)",
@@ -674,7 +674,7 @@
       "clear": "Cancella",
       "font": "Font",
       "dir": "Direzione",
-      "dir_v": "Lungo ↓",
+      "dir_v": "Per lungo ↓",
       "dir_s": "Verticale A↓",
       "dir_h": "Orizzontale →",
       "target": "Sci",
@@ -693,7 +693,7 @@
       "t_none": "Originale",
       "t_alpine": "Alpino+",
       "t_bw": "B&N",
-      "t_vintage": "Pellicola",
+      "t_vintage": "Analogico",
       "bri": "Luminosità",
       "sat": "Saturazione",
       "opaque_hint": "La foto copre la grafica.",

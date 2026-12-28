@@ -247,9 +247,9 @@
     "clear": "Effacer",
     "font": "Police",
     "dir": "Orientation",
-    "dir_v": "Long ↓",
+    "dir_v": "En long ↓",
     "dir_s": "Empilé A↓",
-    "dir_h": "Large →",
+    "dir_h": "En large →",
     "target": "Skis",
     "tgt_both": "Les deux",
     "tgt_left": "Gauche",
@@ -270,7 +270,7 @@
     "bri": "Luminosité",
     "sat": "Saturation",
     "opaque_hint": "La photo cache le motif.",
-    "rights_note": "En téléversant un fichier, tu confirmes détenir les droits d’utilisation.",
+    "rights_note": "En important un fichier, tu confirmes détenir les droits d’utilisation.",
     "prop_art": "Graphisme personnalisé",
     "prop_summary": "Éditeur",
     "bind_warn": "Le texte passe sous les fixations.",
@@ -323,7 +323,7 @@
     "cart": "Panier"
   },
   "product": {
-    "price_soon": "Prix bientôt",
+    "price_soon": "Prix à venir",
     "design": "Motif",
     "aria_equipment": "Équipement",
     "start": "Accueil"
@@ -339,7 +339,7 @@
     "studio_title": "Design perso"
   },
   "cart": {
-    "empty_title": "Votre panier est vide",
+    "empty_title": "Ton panier est vide",
     "browse": "Voir les motifs",
     "finish": "Finition",
     "shape": "Forme",
