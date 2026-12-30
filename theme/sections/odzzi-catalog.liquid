@@ -1,7 +1,8 @@
 {%- comment -%}
   Ödzzi design catalog (port of prototype/wzory.html): crumbs, title, filter chips with counts, Narty/Snowboard toggle,
   a card per product drawing its design (product.handle = design id) on a ski pair / snowboard outline, plus the
-  Wrap Studio card. Both outlines are in the markup; ?typ=snowboard puts .is-sb on the root (inline script below).
+  Wrap Studio card. Square swatches by default (.is-sq); ?typ=ski / ?typ=snowboard show the designs on skis / a board
+  (all variants are in the markup, the inline script below switches the root class, title and menu item).
 {%- endcomment -%}
 {{ 'odzzi-catalog.css' | asset_url | stylesheet_tag }}
 {%- liquid
@@ -23,7 +24,7 @@
   endcapture
   assign studio_url = studio_url | strip
 -%}
-<div class="odzzi-wrap odzzi-cat" data-odzzi-catalog>
+<div class="odzzi-wrap odzzi-cat is-sq" data-odzzi-catalog data-title-ski="{{ 'odzzi.chrome.nav.skis' | t | escape }}" data-title-snowboard="{{ 'odzzi.chrome.nav.snowboard' | t | escape }}">
   <h1 class="odzzi-page-title">{{ page_title | escape }}</h1>
   {%- paginate collection.products by 250 -%}
     {%- liquid
@@ -74,7 +75,7 @@
           echo '<li data-groups="' | append: groups | append: '"><a class="dcard" href="' | append: product.url | append: '" data-card-link>'
           echo '<span class="dcard__tile dcard__tile--board">'
           if fit
-            echo '<span class="dcard__shape"></span>'
+            echo '<span class="dcard__shape dcard__shape--fit" data-design="' | append: design_id | append: '" style="' | append: bg | append: '"></span>'
           else
             echo '<span class="dcard__shape odzzi-bg" data-design="' | append: design_id | append: '" style="' | append: bg | append: '"></span>'
           endif
@@ -107,7 +108,7 @@
         {%- endfor -%}
       </div>
       <div class="dequip">
-        <a href="{{ collection.url }}" data-eq="ski" class="is-active">{{ 'odzzi.chrome.nav.skis' | t }}</a>
+        <a href="{{ collection.url }}?typ=ski" data-eq="ski">{{ 'odzzi.chrome.nav.skis' | t }}</a>
         <a href="{{ collection.url }}?typ=snowboard" data-eq="snowboard">{{ 'odzzi.chrome.nav.snowboard' | t }}</a>
       </div>
     </div>
@@ -130,9 +131,18 @@
 <script>
   (() => {
     const root = document.currentScript.previousElementSibling;
-    const sb = new URLSearchParams(location.search).get('typ') === 'snowboard';
+    const q = new URLSearchParams(location.search).get('typ');
+    const typ = q === 'ski' || q === 'snowboard' ? q : '';
+    const sb = typ === 'snowboard';
+    root.classList.toggle('is-sq', !typ);
     root.classList.toggle('is-sb', sb);
-    root.querySelectorAll('.dequip a').forEach((a) => a.classList.toggle('is-active', (a.dataset.eq === 'snowboard') === sb));
+    root.querySelectorAll('.dequip a').forEach((a) => a.classList.toggle('is-active', a.dataset.eq === typ));
+    if (typ) {
+      const h1 = root.querySelector('h1');
+      h1.textContent = root.getAttribute('data-title-' + typ);
+      document.title = h1.textContent + ' · Ödzzi';
+      document.querySelectorAll('[data-nav-typ]').forEach((a) => { if (a.dataset.navTyp === typ) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    }
     if (sb) root.querySelectorAll('[data-card-link]').forEach((a) => { const u = new URL(a.href); u.searchParams.set('view', 'snowboard'); a.href = u.pathname + u.search; });
     // wordmark ink: dark on light designs, white on dark ones (same threshold as wzory.html)
     root.querySelectorAll('[data-c1]').forEach((svg) => {

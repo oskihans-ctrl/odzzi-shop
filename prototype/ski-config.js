@@ -1136,7 +1136,7 @@ i18nReady.then(async () => {
   const catName = t('site.nav.' + EQ.k.nav);
 
   $('#crumb-cat').textContent = catName;
-  $('#crumb-cat').href = TYPE === 'ski' ? 'produkt.html' : 'produkt.html?typ=snowboard';
+  $('#crumb-cat').href = `wzory.html?typ=${TYPE}`;
   $(TYPE === 'ski' ? '#sw-ski' : '#sw-board').setAttribute('aria-current', 'page');
   $('#shape-legend').textContent = t(EQ.k.type);
   $('#gear-legend').textContent = t(EQ.k.gear);

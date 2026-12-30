@@ -54,8 +54,8 @@ window.refreshOdzziCartBadge = refreshOdzziCartBadge;
 
 const NAV = [
   ['wzory.html', 'designs'],
-  ['produkt.html', 'skis'],
-  ['produkt.html?typ=snowboard', 'snowboard'],
+  ['wzory.html?typ=ski', 'skis'],
+  ['wzory.html?typ=snowboard', 'snowboard'],
   ['strona.html?p=jak-nakleic', 'howto'],
   ['strona.html?p=faq', 'faq'],
   ['strona.html?p=o-nas', 'about'],
@@ -67,7 +67,7 @@ function buildChrome() {
   q.delete('lang');
   const isNavActive = (href) => {
     if (here === 'produkt.html') {
-      return q.get('typ') === 'snowboard' ? href === 'produkt.html?typ=snowboard' : href === 'produkt.html';
+      return href === `wzory.html?typ=${q.get('typ') === 'snowboard' ? 'snowboard' : 'ski'}`;
     }
     const now = here + (q.toString() ? `?${q}` : '');
     return href === now;
@@ -111,7 +111,7 @@ function buildChrome() {
 <footer class="footer">
   <div class="wrap">
     <div><a class="logo" href="index.html">Ödzzi<span>.</span></a><p>${t('site.footer.tagline')}</p></div>
-    <div><h3>${t('site.footer.shop')}</h3><ul><li><a href="produkt.html">${t('site.nav.skis')}</a></li><li><a href="produkt.html?typ=snowboard">${t('site.nav.snowboard')}</a></li><li><a href="produkt.html?studio=1">${t('site.footer.custom')}</a></li><li><a href="wzory.html">${t('site.nav.designs')}</a></li></ul></div>
+    <div><h3>${t('site.footer.shop')}</h3><ul><li><a href="wzory.html?typ=ski">${t('site.nav.skis')}</a></li><li><a href="wzory.html?typ=snowboard">${t('site.nav.snowboard')}</a></li><li><a href="produkt.html?studio=1">${t('site.footer.custom')}</a></li><li><a href="wzory.html">${t('site.nav.designs')}</a></li></ul></div>
     <div><h3>${t('site.footer.help')}</h3><ul>${page('jak-nakleic')}${page('przewodnik-po-ksztaltach')}${page('co-w-paczce')}${page('wysylka-i-platnosci')}${page('faq')}${page('o-nas')}</ul></div>
   </div>
   <p class="copy">© ${new Date().getFullYear()} Ödzzi</p>

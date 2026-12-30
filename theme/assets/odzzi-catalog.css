@@ -67,5 +67,19 @@
 .odzzi-cat .dcard__tile { border: 0; background: #f6f5f5; }
 .odzzi-cat .dcard--studio .dcard__tile svg { width: 40px; height: 40px; color: #252525; }
 .odzzi-cat .dcard:hover .dcard__name { color: #be0405; }
+/* Wzory: square swatches; full-length art (flags, shark…) shows the square around its emblem; --fy = its place along the ski */
+.odzzi-cat.is-sq .dequip, .odzzi-cat.is-sq .dcard__line { display: none; }
+.odzzi-cat.is-sq .dcard__tile { aspect-ratio: 1; }
+.odzzi-cat.is-sq .dcard__tile::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
+.odzzi-cat.is-sq .dcard__tile--board { padding: 0; }
+.odzzi-cat.is-sq .dcard__shape { -webkit-mask-image: none; mask-image: none; }
+.odzzi-cat .dcard__shape--fit { background-size: 100% auto; background-repeat: no-repeat; background-position: center var(--fy, 24.7%); }
+.dcard__shape--fit[data-design="flaga-gr"] { --fy: 12.5%; }
+.dcard__shape--fit[data-design="flaga-by"] { --fy: 10.3%; }
+.dcard__shape--fit[data-design="flaga-cz"] { --fy: 19.0%; }
+.dcard__shape--fit[data-design="rekin"] { --fy: 15.2%; }
+.dcard__shape--fit[data-design="numer-99"] { --fy: 17.1%; }
+.dcard__shape--fit[data-design="wyciag"] { --fy: 40.5%; }
+.odzzi-cat:not(.is-sq) .dcard__shape--fit { background-image: none !important; }
 .odzzi-cat .dtop .dfilters { padding: 0; }
 @media (max-width: 760px) { .odzzi-page-title { margin-top: 28px; } }

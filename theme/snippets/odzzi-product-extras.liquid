@@ -22,7 +22,7 @@
     <div class="page-width odzzi-crumbs-wrap">
       <p class="odzzi-crumbs">
         <a href="{{ routes.root_url }}">{{ 'odzzi.chrome.nav.home' | t }}</a> /
-        {% if is_sb %}<a href="{{ product.url }}?view=snowboard">{{ 'odzzi.chrome.nav.snowboard' | t }}</a>{% else %}<a href="{{ product.url }}">{{ 'odzzi.chrome.nav.skis' | t }}</a>{% endif %} /
+        {% if is_sb %}<a href="{{ routes.all_products_collection_url }}?typ=snowboard">{{ 'odzzi.chrome.nav.snowboard' | t }}</a>{% else %}<a href="{{ routes.all_products_collection_url }}?typ=ski">{{ 'odzzi.chrome.nav.skis' | t }}</a>{% endif %} /
         <span>{{ product.title | escape }}</span>
       </p>
     </div>

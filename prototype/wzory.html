@@ -16,11 +16,11 @@
 <div id="site-header"></div>
 
 <main class="wrap">
-  <h1 class="page-title" data-t="site.nav.designs">Wzory</h1>
+  <h1 class="page-title" id="dtitle" data-t="site.nav.designs">Wzory</h1>
   <div class="dtop">
     <div class="dfilters" id="dfilters" role="group" data-ta="aria-label:site.nav.designs" aria-label="Wzory"></div>
     <div class="dequip" id="dequip">
-      <a href="wzory.html" data-eq="ski" data-t="site.nav.skis">Narty</a>
+      <a href="wzory.html?typ=ski" data-eq="ski" data-t="site.nav.skis">Narty</a>
       <a href="wzory.html?typ=snowboard" data-eq="snowboard" data-t="site.nav.snowboard">Snowboard</a>
     </div>
   </div>
@@ -30,7 +30,7 @@
 <div id="site-footer"></div>
 <script src="layout.js"></script>
 <script>
-// every design → its product page; ?typ=snowboard is passed on
+// ?typ=ski / ?typ=snowboard: the designs on skis / a board. No typ: square swatches of the designs alone.
 const FILTER_GROUPS = [
   { id: 'all', label: { pl: 'Wszystkie', en: 'All', de: 'Alle', fr: 'Tous', it: 'Tutti' }, match: () => true },
   { id: 'retro', label: { pl: 'Retro & Race', en: 'Retro & Race', de: 'Retro & Race', fr: 'Rétro & Race', it: 'Retrò & Race' }, match: (d) => d.tags.some((g) => ['retro', 'race', '80s', '90s', 'checkerboard', 'stripes', 'playful'].includes(g)) },
@@ -39,13 +39,17 @@ const FILTER_GROUPS = [
   { id: 'flags', label: () => t('site.catalog.flags'), match: (d) => d.theme === 'flags' },
 ];
 i18nReady.then(() => {
-  document.title = `${t('site.nav.designs')} · Ödzzi`;
   const typ = new URLSearchParams(location.search).get('typ');
-  const eq = typ === 'snowboard' ? 'snowboard' : 'ski';
+  const eq = typ === 'snowboard' || typ === 'ski' ? typ : null;
+  const title = t(`site.nav.${{ ski: 'skis', snowboard: 'snowboard' }[eq] || 'designs'}`);
+  document.title = `${title} · Ödzzi`;
+  document.getElementById('dtitle').textContent = title;
+  document.getElementById('dequip').hidden = !eq;
   document.querySelectorAll('#dequip a').forEach((a) => a.classList.toggle('is-active', a.dataset.eq === eq));
   let active = 'all';
   const filtersEl = document.getElementById('dfilters');
   const gridEl = document.getElementById('dgrid');
+  gridEl.classList.toggle('dgrid--sq', !eq);
   function renderFilters() {
     filtersEl.innerHTML = FILTER_GROUPS.map((g) => {
       const on = g.id === active;
@@ -77,6 +81,7 @@ i18nReady.then(() => {
       return (0.299 * r + 0.587 * g + 0.114 * b) > 152 ? '#252525' : '#ffffff';
     };
     gridEl.innerHTML = studioCard + items.map((d) => {
+      if (!eq) return `<li><a class="dcard" href="${designHref(d.id)}"><span class="dcard__tile tile-bg${d.tile.fit ? ' dcard__tile--fit' : ''}" data-design="${d.id}"></span><span class="dcard__name">${escHtml(designName(d))}</span></a></li>`;
       const ink = cardInk(d);
       const fit = Boolean(d.tile && d.tile.fit); // full-length artwork: drawn once per ski, clipped to its outline
       const wm = isSb

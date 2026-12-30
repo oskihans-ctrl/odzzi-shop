@@ -65,7 +65,7 @@ for (const [type, T] of Object.entries(TYPES)) {
       const cur = page.locator('.switch a[aria-current]');
       await expect(cur, 'Przełącznik Narty/Snowboard nie zaznacza aktualnego typu.').toHaveCount(1);
       await expect(cur).toHaveAttribute('href', type === 'ski' ? /^produkt\.html$/ : /typ=snowboard/);
-      await expect(page.locator('#crumb-cat')).toHaveAttribute('href', type === 'ski' ? 'produkt.html' : 'produkt.html?typ=snowboard');
+      await expect(page.locator('#crumb-cat')).toHaveAttribute('href', `wzory.html?typ=${type}`);
       await expect(page).toHaveTitle(type === 'ski' ? /Narty/ : /Snowboard/);
       // switching works
       await page.locator(type === 'ski' ? '#sw-board' : '#sw-ski').click();

@@ -27,10 +27,15 @@ test.describe('Strona główna', () => {
     expect(missing, 'Kliknięcie przycisku „Odpicuj swój sprzęt” nie przewija nigdzie — brak celu kotwicy.').toEqual([]);
   });
 
-  test('kafle kategorii prowadzą do właściwego typu produktu', async ({ page }) => {
+  test('kafle kategorii prowadzą do listy wzorów właściwego sprzętu', async ({ page }) => {
+    for (const [label, typ] of [['Narty', 'ski'], ['Snowboard', 'snowboard']]) {
+      await page.goto(PROTO + 'index.html');
+      await page.locator('.cats a.cat', { hasText: label }).click();
+      await expect(page.locator('#dtitle')).toHaveText(label);
+      const u = new URL(page.url());
+      expect([u.pathname.split('/').pop(), u.searchParams.get('typ')]).toEqual(['wzory.html', typ]);
+    }
     const cases = [
-      ['Narty', { typ: null, studio: null }, 'ski'],
-      ['Snowboard', { typ: 'snowboard', studio: null }, 'snowboard'],
       ['Własny projekt', { typ: null, studio: '1' }, 'ski'],
     ];
     for (const [label, want, type] of cases) {
